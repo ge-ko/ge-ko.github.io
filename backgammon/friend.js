@@ -168,7 +168,10 @@
       const c = conn;
       conn = null;
       if (c) c.close();
-      if (!live) return;
+      if (!live) {
+        if (role === 'guest' && !met) fail('blocked');
+        return;
+      }
       live = false;
       pause = next = 0;
       show('lost');
@@ -181,8 +184,8 @@
         if (now - heard > SILENT) drop();
         else if (now - pinged >= PING) { pinged = now; send({ t: 'ping' }); }
       } else if (role === 'guest' && conn && now - connAt > DIAL) {
-        if (!met) return fail('blocked');
         drop();
+        if (!role) return; // given up
       }
       if (now < next) return;
       if (peer.destroyed || (!peer.open && !peer.disconnected && now - peerAt > DIAL)) {
@@ -208,11 +211,19 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden) retry(); });
     function retry() { if (role && !live) pause = next = 0; }
 
+    // Asked for by the player: start afresh with the same code.
+    function reconnect() {
+      if (!role || live) return;
+      conn = null;
+      pause = next = 0;
+      openPeer();
+    }
+
     return {
       host: (c, known) => start('host', c, known),
       join: (c, known) => start('guest', c, known),
       leave: stop,
-      send, retry,
+      send, reconnect,
       get role() { return role; },
       get code() { return code; },
       get status() { return status; }

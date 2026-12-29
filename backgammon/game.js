@@ -351,8 +351,8 @@
       describeTurn(rollNow);
       render();
     } else if (rollNow) {
-      say(`${name(p)}’s turn.`);
-      roll();
+      say(lead + (name(p) === 'You' ? 'Your turn.' : `${name(p)}’s turn.`));
+      roll(note);
     } else {
       say(lead + (name(p) === 'You' ? 'Your turn. Roll the dice.' : `${name(p)}’s turn. Roll the dice.`));
       render();
@@ -362,10 +362,10 @@
   async function passSoon() {
     const g = game;
     await wait(2000);
-    if (g === game) beginTurn(1 - turn, 'Computer had no move.');
+    if (g === game) beginTurn(1 - turn, 'Computer had no move.', true);
   }
 
-  async function roll() {
+  async function roll(note) {
     const g = game, a = random(6) + 1, b = random(6) + 1;
     phase = 'busy';
     diceOwner = turn;
@@ -380,10 +380,10 @@
     }
     rolled = B.rollToDice(Math.max(a, b), Math.min(a, b)); // same order as announced
     left = rolled.slice();
-    const thrown = nameThrow(rolled);
+    const thrown = nameThrow(rolled), lead = note ? note + ' ' : '';
     if (!B.legalSteps(pos, turn, left).length) {
       phase = 'pass';
-      say(`${says(turn, 'threw', 'threw')} ${thrown}, but there is no legal move.`);
+      say(`${lead}${says(turn, 'threw', 'threw')} ${thrown}, but there is no legal move.`);
       render();
       share();
       if (isComputer(turn)) passSoon();
@@ -395,7 +395,7 @@
       render();
       playComputer(thrown);
     } else {
-      afterStep(`${says(turn, 'threw', 'threw')} ${thrown}.`);
+      afterStep(`${lead}${says(turn, 'threw', 'threw')} ${thrown}.`);
       share();
     }
   }
@@ -417,7 +417,7 @@
       if (g !== game) return;
     }
     left = [];
-    beginTurn(0, `Computer played ${thrown}${hit ? ' and hit you' : ''}.`);
+    beginTurn(0, `Computer played ${thrown}${hit ? ' and hit you' : ''}.`, true);
   }
 
   function apply(m) {
@@ -531,7 +531,11 @@
     render();
 
     const first = random(2);
-    toss(first, () => beginTurn(first, says(first, 'throw first.', 'throws first.')));
+    toss(first, () => {
+      // Against the computer the opening throw follows straight on.
+      if (mode === 'computer' && !isComputer(first)) beginTurn(first, '', true);
+      else beginTurn(first, says(first, 'throw first.', 'throws first.'));
+    });
   }
 
   async function toss(first, begin) {
@@ -764,6 +768,8 @@
     $('link-room').textContent = 'Room ' + link.code;
 
     $('friend-link').hidden = !role;
+    $('friend-retry').hidden = !role || (status !== 'lost' && status !== 'offline');
+    $('join').querySelector('button').textContent = joinFailed ? 'Try again' : 'Join';
     $('room').hidden = !role || status === 'opening' || (role === 'guest' && !playing);
     $('join').hidden = playing || (role === 'guest' && !joinFailed);
     $('friend-again').hidden = !(playing && phase === 'over' && inStep);
@@ -866,6 +872,16 @@
   }));
   $('link-room').addEventListener('click', openDialog);
   $('join').addEventListener('submit', e => { e.preventDefault(); joinRoom($('join-code').value); });
+  $('friend-retry').addEventListener('click', () => {
+    const b = $('friend-retry');
+    b.disabled = true;
+    b.textContent = 'Trying…';
+    link.reconnect();
+    wait(2500).then(() => {
+      b.disabled = false;
+      b.textContent = 'Try again now';
+    });
+  });
   $('friend-resume').addEventListener('click', () => { const r = read('localStorage'); if (r) resumeRoom(r); });
   $('friend-again').addEventListener('click', () => { $('friend').close(); askAgain(); });
   $('friend-leave').addEventListener('click', () => { $('friend').close(); abandon(); openMenu(); });
