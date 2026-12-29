@@ -126,6 +126,9 @@ button:disabled { opacity: .45; cursor: default; }
 .controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 #status { margin: 0; min-height: 2.8em; display: flex; align-items: center; text-wrap: pretty; }
 .buttons { display: flex; gap: 10px; flex: none; }
+.buttons #flip { width: 48px; flex: none; padding: 0; display: grid; place-items: center; }
+#flip path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+#flip[aria-pressed="true"] { background: #fff; border-color: var(--ink); }
 
 dialog {
   width: min(360px, calc(100vw - 32px));
@@ -178,7 +181,8 @@ dialog p { margin: 0; color: var(--soft); }
   .players { grid-template-columns: 1fr; gap: 2px; }
   .player { padding: 2px 10px; }
   .controls { display: grid; justify-content: stretch; align-content: space-between; gap: 6px; }
-  .buttons .quiet { padding: 0 12px; }
+  .buttons { gap: 6px; }
+  .buttons .quiet { padding: 0 10px; }
   .buttons .primary { min-width: 0; flex: 1; padding: 0 8px; }
   dialog { padding: 16px; }
   dialog[open] { gap: 8px; }

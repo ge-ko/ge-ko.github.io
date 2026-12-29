@@ -36,15 +36,49 @@
   }
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
+  /* ---------- Which way round the board is shown ----------
+   * Top to bottom follows the turn, so each player sees it from their side.
+   * Left to right is each player's own choice, remembered per kind of game. */
+
+  const STORE = 'backgammon.flip';
+  const flips = { computer: [false, false], two: [false, false] };
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE)) || {};
+    for (const m in flips) if (Array.isArray(saved[m])) flips[m] = [0, 1].map(p => saved[m][p] === true);
+  } catch (e) { /* storage blocked or unreadable: start with the defaults */ }
+
+  let flipX = false, flipY = false;
+
+  function showSideOf(p) {
+    flipX = flips[mode][p];
+    flipY = p === 1;
+    layOut();
+  }
+
+  function flip() {
+    flipX = !flipX;
+    if (phase !== 'idle' && phase !== 'over') {
+      flips[mode][turn] = flipX;
+      try { localStorage.setItem(STORE, JSON.stringify(flips)); } catch (e) { /* lasts until reload */ }
+    }
+    layOut();
+    render();
+  }
+
   /* ---------- Board geometry ----------
    * Laid out in (u, v): u runs along the long side, v across. On an upright
-   * phone u and v swap, which turns the board on its side. */
+   * phone u and v swap, which turns the board on its side. Flips are applied
+   * last, to what is seen on the screen. */
 
   const COL = 50, EDGE = 20, R = 22, DEEP = 222, GAP = 76;
   const V = 2 * EDGE + 2 * DEEP + GAP;
   const BAR_U = EDGE + 6 * COL, RIGHT_U = BAR_U + COL, TRAY_U = RIGHT_U + 6 * COL + 12;
   const TRAY_W = 54, U = TRAY_U + TRAY_W + 12;
-  const xy = (u, v) => (upright.matches ? [v, u] : [u, v]);
+  const swap = (u, v) => (upright.matches ? [v, u] : [u, v]);
+  function xy(u, v) {
+    const [x, y] = swap(u, v), [w, h] = swap(U, V);
+    return [flipX ? w - x : x, flipY ? h - y : y];
+  }
 
   function el(tag, attrs, parent) {
     const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -52,10 +86,30 @@
     if (parent) parent.appendChild(e);
     return e;
   }
-  function box(u, v, du, dv, attrs, parent) {
-    const [x, y] = xy(u, v), [width, height] = xy(du, dv);
-    return el('rect', Object.assign({ x, y, width, height }, attrs), parent);
+  function set(e, attrs) {
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
   }
+  function area(u, v, du, dv) {
+    const [width, height] = swap(du, dv), [cx, cy] = xy(u + du / 2, v + dv / 2);
+    return { x: cx - width / 2, y: cy - height / 2, width, height };
+  }
+  const box = (u, v, du, dv, attrs, parent) => el('rect', Object.assign(area(u, v, du, dv), attrs), parent);
+
+  // Fixed parts of the board, each with a function that puts it in its place.
+  const fixed = [];
+  function fix(e, place) {
+    fixed.push(() => set(e, place()));
+    return e;
+  }
+  function layOut() {
+    for (const f of fixed) f();
+    $('flip').setAttribute('aria-pressed', String(flipX));
+  }
+  const fixedBox = (u, v, du, dv, attrs, parent) => fix(el('rect', attrs, parent), () => area(u, v, du, dv));
+  const fixedText = (u, v) => fix(el('text', { class: 'num' }, svg), () => {
+    const [x, y] = xy(u, v);
+    return { x, y };
+  });
 
   // Points are named 1..24 from light's side; light's home is 1-6.
   const isTop = p => p > 12;
@@ -85,23 +139,19 @@
   let checkers = [], marks, diceLayer, hits, trayText;
 
   function build() {
-    svg.textContent = '';
-    const [w, h] = xy(U, V);
-    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    box(0, 0, U, V, { class: 'frame', rx: 12 }, svg);
-    box(EDGE, EDGE, 6 * COL, V - 2 * EDGE, { class: 'felt' }, svg);
-    box(RIGHT_U, EDGE, 6 * COL, V - 2 * EDGE, { class: 'felt' }, svg);
+    fix(svg, () => ({ viewBox: '0 0 ' + swap(U, V).join(' ') }));
+    fixedBox(0, 0, U, V, { class: 'frame', rx: 12 }, svg);
+    fixedBox(EDGE, EDGE, 6 * COL, V - 2 * EDGE, { class: 'felt' }, svg);
+    fixedBox(RIGHT_U, EDGE, 6 * COL, V - 2 * EDGE, { class: 'felt' }, svg);
     for (let p = 1; p <= 24; p++) {
       const u = pointU(p), base = isTop(p) ? EDGE : V - EDGE, s = isTop(p) ? 1 : -1;
       const pts = [[u + 2, base], [u + COL - 2, base], [u + COL / 2, base + s * (DEEP - 4)]];
-      el('polygon', { class: 'tri ' + (p % 2 ? 'a' : 'b'), points: pts.map(q => xy(...q).join()).join(' ') }, svg);
-      const [x, y] = xy(u + COL / 2, base - s * EDGE / 2);
-      el('text', { class: 'num', x, y }, svg).textContent = p;
+      fix(el('polygon', { class: 'tri ' + (p % 2 ? 'a' : 'b') }, svg), () => ({ points: pts.map(q => xy(...q).join()).join(' ') }));
+      fixedText(u + COL / 2, base - s * EDGE / 2).textContent = p;
     }
     trayText = [0, 1].map(pl => {
-      box(TRAY_U, pl === 0 ? V - EDGE - DEEP : EDGE, TRAY_W, DEEP, { class: 'well', rx: 4 }, svg);
-      const [x, y] = xy(TRAY_U + TRAY_W / 2, pl === 0 ? V - EDGE / 2 : EDGE / 2);
-      return el('text', { class: 'num', x, y }, svg);
+      fixedBox(TRAY_U, pl === 0 ? V - EDGE - DEEP : EDGE, TRAY_W, DEEP, { class: 'well', rx: 4 }, svg);
+      return fixedText(TRAY_U + TRAY_W / 2, pl === 0 ? V - EDGE / 2 : EDGE / 2);
     });
 
     diceLayer = el('g', {}, svg);
@@ -113,7 +163,10 @@
         const g = el('g', {}, layer);
         el('circle', { class: 'body', r: R - 1 }, g);
         el('circle', { class: 'groove', r: R - 8 }, g);
-        box(-23, -6, 46, 12, { class: 'slab', rx: 3 }, g);
+        fix(el('rect', { class: 'slab', rx: 3 }, g), () => {
+          const [width, height] = swap(46, 12);
+          return { x: -width / 2, y: -height / 2, width, height };
+        });
         const label = el('text', {}, g);
         checkers.push({ pl, slot: null, g, label });
       }
@@ -121,7 +174,7 @@
 
     hits = [];
     const addHit = (u, v, du, dv, where) => {
-      const e = box(u, v, du, dv, { class: 'hit', role: 'button' }, svg);
+      const e = fixedBox(u, v, du, dv, { class: 'hit', role: 'button' }, svg);
       e.addEventListener('click', () => tap(where));
       e.addEventListener('keydown', ev => {
         if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); tap(where); }
@@ -246,7 +299,9 @@
     const mid = (diceOwner === 0 ? RIGHT_U : EDGE) + 3 * COL;
     const spare = left.slice();
     values.forEach((n, k) => {
-      const [x, y] = xy(mid + (k - (values.length - 1) / 2) * 54, V / 2);
+      // Offset after flipping, so the dice always read in the order announced.
+      const [cx, cy] = xy(mid, V / 2), [dx, dy] = swap((k - (values.length - 1) / 2) * 54, 0);
+      const x = cx + dx, y = cy + dy;
       const i = spare.indexOf(n), used = !tumbling && i < 0;
       if (i >= 0) spare.splice(i, 1);
       const turnBy = tumbling ? random(50) - 25 : 0;
@@ -260,8 +315,9 @@
 
   /* ---------- Turn flow ---------- */
 
-  function beginTurn(p, note) {
+  function beginTurn(p, note, rollNow) {
     turn = p;
+    showSideOf(p);
     history = [];
     selected = null;
     options = new Map();
@@ -282,6 +338,9 @@
       render();
       const g = game;
       wait(700).then(() => { if (g === game) roll(); });
+    } else if (rollNow) {
+      say(`${name(p)}’s turn.`);
+      roll();
     } else {
       say(lead + (mode === 'computer' ? 'Your turn. Roll the dice.' : `${name(p)}’s turn. Roll the dice.`));
       render();
@@ -422,7 +481,7 @@
     if (phase === 'roll') roll();
     else if (phase === 'done' || phase === 'pass') {
       left = [];
-      beginTurn(1 - turn);
+      beginTurn(1 - turn, '', true);
     }
   });
 
@@ -442,6 +501,8 @@
     left = [];
     history = [];
     phase = 'idle';
+    turn = 0;
+    showSideOf(turn);
     select(null);
     say('Deciding who throws first.');
     render();
@@ -482,9 +543,16 @@
   $('again').addEventListener('click', () => { $('over').close(); newGame(mode); });
   $('over-menu').addEventListener('click', () => { $('over').close(); openMenu(); });
 
-  upright.addEventListener('change', () => { build(); render(); });
+  $('flip').addEventListener('click', flip);
+  document.addEventListener('keydown', e => {
+    if (e.key.toLowerCase() !== 'f' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!document.querySelector('dialog[open]')) flip();
+  });
+
+  upright.addEventListener('change', () => { layOut(); render(); });
 
   build();
+  showSideOf(turn);
   render();
   say('Choose how you want to play.');
   openMenu();
