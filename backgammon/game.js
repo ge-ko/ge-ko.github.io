@@ -46,47 +46,36 @@
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
   /* ---------- Which way round the board is shown ----------
-   * Each player has a starting orientation and two flips of their own, left to
-   * right and top to bottom, remembered per kind of game. The board follows
-   * the player whose turn it is; against the computer it always follows the
-   * human. The flips count from the starting orientation, so they carry over
+   * The board never turns by itself during a game. The two flips, left to
+   * right and top to bottom, change only when asked for and are remembered on
+   * this device. They count from the starting orientation, so they carry over
    * when a phone is turned. */
 
-  const STORE = 'backgammon.flips';
-  const flips = {};
-  for (const m of ['computer', 'two', 'friend']) flips[m] = [[false, false], [false, false]];
+  const STORE = 'backgammon.view';
+  const view = [false, false];
   try {
-    localStorage.removeItem('backgammon.flip'); // from when there was one flip
-    const saved = JSON.parse(localStorage.getItem(STORE)) || {};
-    for (const m in flips) {
-      if (Array.isArray(saved[m])) flips[m] = [0, 1].map(p => [0, 1].map(axis => !!saved[m][p] && saved[m][p][axis] === true));
-    }
+    for (const old of ['backgammon.flip', 'backgammon.flips']) localStorage.removeItem(old);
+    const saved = JSON.parse(localStorage.getItem(STORE)) || [];
+    for (const axis of [0, 1]) view[axis] = saved[axis] === true;
   } catch (e) { /* storage blocked or unreadable: start with the defaults */ }
 
-  let viewer = 0, view = [false, false]; // whose view is shown, and its flips
-  let flipX = false, flipY = false;      // what that comes to on the screen
+  let flipX = false, flipY = false; // what that comes to on the screen
 
-  /* Wide: light starts top right and collects bottom right; dark starts top
-   * left and collects bottom left. Tall: light collects top right and dark
-   * top left, whoever's turn it is. */
+  /* Wide: light starts top right and collects bottom right. The guest in a
+   * game with a friend plays dark, and on that device dark starts top left
+   * and collects bottom left. One board cannot show both at once, because
+   * each side collects in the corner where the other one starts.
+   * Tall: light collects top right and dark top left, on every device. */
   function orient() {
-    const base = upright.matches ? [false, true] : viewer === 1 ? [true, true] : [false, false];
+    const guest = mode === 'friend' && me === 1;
+    const base = upright.matches ? [false, true] : guest ? [true, true] : [false, false];
     flipX = base[0] !== view[0];
     flipY = base[1] !== view[1];
   }
 
-  function showSideOf(p) {
-    viewer = mode === 'computer' ? 0 : p;
-    view = flips[mode][viewer].slice();
-    layOut();
-  }
-
   function flip(axis) { // 0: left to right, 1: top to bottom
     view[axis] = !view[axis];
-    if (mode === 'computer' || (phase !== 'idle' && phase !== 'over')) {
-      flips[mode][viewer] = view.slice();
-      try { localStorage.setItem(STORE, JSON.stringify(flips)); } catch (e) { /* lasts until reload */ }
-    }
+    try { localStorage.setItem(STORE, JSON.stringify(view)); } catch (e) { /* lasts until reload */ }
     layOut();
     render();
   }
@@ -365,7 +354,6 @@
 
   function beginTurn(p, note, rollNow) {
     turn = p;
-    showSideOf(p);
     history = [];
     selected = null;
     options = new Map();
@@ -564,7 +552,7 @@
     history = [];
     phase = 'idle';
     turn = 0;
-    showSideOf(turn);
+    layOut();
     select(null);
     say('Deciding who throws first.');
     render();
@@ -684,7 +672,7 @@
     shared = s;
     ({ pos, turn, phase, rolled, left, diceOwner, history } = s);
     history = history.slice();
-    showSideOf(turn);
+    layOut();
     select(null);
     keep();
     showLink();
@@ -889,7 +877,7 @@
     rolled = [];
     left = [];
     history = [];
-    showSideOf(turn);
+    layOut();
     select(null);
     say('Choose how you want to play.');
     render();
@@ -985,7 +973,7 @@
   upright.addEventListener('change', () => { layOut(); render(); });
 
   build();
-  showSideOf(turn);
+  layOut();
   render();
   say('Choose how you want to play.');
 
