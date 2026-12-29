@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Backgammon</title>
+  <meta name="description" content="Play backgammon against the computer or with a friend on the same screen.">
+  <meta name="theme-color" content="#dfe6e1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317332f'/%3E%3Ccircle cx='12' cy='13' r='8' fill='%23f7f0e1'/%3E%3Ccircle cx='21' cy='20' r='8' fill='%23c56a45'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Backgammon</h1>
+      <button type="button" id="new" class="quiet">New game</button>
+    </header>
+
+    <div class="players">
+      <div class="player" id="player0"><i class="disc light"></i><b></b><span></span></div>
+      <div class="player" id="player1"><i class="disc dark"></i><b></b><span></span></div>
+    </div>
+
+    <svg id="board" role="group" aria-label="Backgammon board"></svg>
+
+    <div class="controls">
+      <p id="status" role="status"></p>
+      <div class="buttons">
+        <button type="button" id="undo" class="quiet">Undo</button>
+        <button type="button" id="main" class="primary">Roll dice</button>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="menu" aria-labelledby="menu-title">
+    <h2 id="menu-title">New game</h2>
+    <button type="button" class="choice" data-mode="computer"><b>Play the computer</b><span>You have the light checkers</span></button>
+    <button type="button" class="choice" data-mode="two"><b>Two players</b><span>Take turns on this screen</span></button>
+    <p class="hint">Light moves from point 24 down to 1, dark the other way. Tap a checker to see where it can go, then tap a highlighted spot.</p>
+    <button type="button" id="menu-cancel" class="quiet">Back to game</button>
+  </dialog>
+
+  <dialog id="toss" aria-labelledby="toss-title">
+    <p>Who throws first?</p>
+    <div class="coin" id="coin"><i class="disc light"></i><i class="disc dark"></i></div>
+    <h2 id="toss-title" aria-live="polite"></h2>
+    <button type="button" id="toss-go" class="primary">Start</button>
+  </dialog>
+
+  <dialog id="over" aria-labelledby="over-title">
+    <i class="disc" id="over-disc"></i>
+    <h2 id="over-title"></h2>
+    <p>All 15 checkers are off the board.</p>
+    <button type="button" id="again" class="primary">Play again</button>
+    <button type="button" id="over-menu" class="quiet">Change players</button>
+  </dialog>
+
+  <noscript>This game needs JavaScript.</noscript>
+  <script src="engine.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
