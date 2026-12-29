@@ -27,7 +27,11 @@
 
   function random(n) { // 0 .. n-1, without modulo bias
     const a = new Uint8Array(1), limit = 256 - (256 % n);
-    do crypto.getRandomValues(a); while (a[0] >= limit);
+    const secure = window.crypto && window.crypto.getRandomValues;
+    do {
+      if (secure) window.crypto.getRandomValues(a);
+      else a[0] = Math.floor(Math.random() * 256); // very old browsers
+    } while (a[0] >= limit);
     return a[0] % n;
   }
   const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -303,7 +307,7 @@
         if (g !== game) return;
       }
     }
-    rolled = B.rollToDice(a, b);
+    rolled = B.rollToDice(Math.max(a, b), Math.min(a, b)); // same order as announced
     left = rolled.slice();
     const thrown = a === b ? `double ${a}s` : `${Math.max(a, b)} and ${Math.min(a, b)}`;
     if (!B.legalSteps(pos, turn, left).length) {
