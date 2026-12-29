@@ -7,7 +7,7 @@
   <meta name="description" content="Play backgammon against the computer or with a friend on the same screen.">
   <meta name="theme-color" content="#dfe6e1">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317332f'/%3E%3Ccircle cx='12' cy='13' r='8' fill='%23f7f0e1'/%3E%3Ccircle cx='21' cy='20' r='8' fill='%23c56a45'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <main>
@@ -19,6 +19,11 @@
     <div class="players">
       <div class="player" id="player0"><i class="disc light"></i><b></b><span></span></div>
       <div class="player" id="player1"><i class="disc dark"></i><b></b><span></span></div>
+    </div>
+
+    <div class="link" id="link" data-state="" hidden>
+      <i></i><span id="link-text" role="status"></span>
+      <button type="button" id="link-room" class="quiet"></button>
     </div>
 
     <svg id="board" role="group" aria-label="Backgammon board"></svg>
@@ -39,8 +44,33 @@
     <h2 id="menu-title">New game</h2>
     <button type="button" class="choice" data-mode="computer"><b>Play the computer</b><span>You have the light checkers</span></button>
     <button type="button" class="choice" data-mode="two"><b>Two players</b><span>Take turns on this screen</span></button>
+    <button type="button" class="choice" id="menu-friend"><b>Play with a friend</b><span>Each on your own device</span></button>
     <p class="hint">Light moves from point 24 down to 1, dark the other way. Tap a checker to see where it can go, then tap a highlighted spot.</p>
     <button type="button" id="menu-cancel" class="quiet">Back to game</button>
+  </dialog>
+
+  <dialog id="friend" aria-labelledby="friend-title">
+    <h2 id="friend-title" tabindex="-1" autofocus>Play with a friend</h2>
+    <div id="room">
+      <p>Room code</p>
+      <strong id="code"></strong>
+      <div id="qr"></div>
+      <p class="hint">Your friend scans this, or picks “Play with a friend” and types the code.</p>
+      <button type="button" id="copy" class="quiet">Copy join link</button>
+    </div>
+    <p class="link" id="friend-link" data-state=""><i></i><span id="friend-status" role="status"></span></p>
+    <form id="join">
+      <label for="join-code">Got a code from a friend?</label>
+      <div>
+        <input id="join-code" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="6 characters">
+        <button class="primary">Join</button>
+      </div>
+      <p id="join-error" role="alert"></p>
+    </form>
+    <button type="button" id="friend-resume" class="quiet"></button>
+    <button type="button" id="friend-again" class="primary">Play again</button>
+    <button type="button" id="friend-close" class="quiet">Back</button>
+    <button type="button" id="friend-leave" class="quiet">Leave this game</button>
   </dialog>
 
   <dialog id="toss" aria-labelledby="toss-title">
@@ -59,7 +89,8 @@
   </dialog>
 
   <noscript>This game needs JavaScript.</noscript>
-  <script src="engine.js"></script>
-  <script src="game.js"></script>
+  <script src="engine.js?v=4"></script>
+  <script src="friend.js?v=4"></script>
+  <script src="game.js?v=4"></script>
 </body>
 </html>

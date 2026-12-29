@@ -173,19 +173,65 @@ dialog p { margin: 0; color: var(--soft); }
 
 /* Phones on their side: controls move next to the board. */
 @media (max-height: 520px) and (orientation: landscape) {
-  main { max-width: 1060px; grid-template-columns: minmax(0, 1fr) 220px; grid-template-rows: auto auto 1fr; gap: 6px 14px; padding-top: 6px; }
-  #board { grid-column: 1; grid-row: 1 / 4; max-height: max(270px, calc(100vh - 14px)); max-height: max(270px, calc(100dvh - 14px)); }
+  main { max-width: 1060px; grid-template-columns: minmax(0, 1fr) 220px; grid-template-rows: auto auto auto 1fr; gap: 6px 14px; padding-top: 6px; }
+  #board { grid-column: 1; grid-row: 1 / 5; max-height: max(270px, calc(100vh - 14px)); max-height: max(270px, calc(100dvh - 14px)); }
   header, .players, .controls { grid-column: 2; }
   header button { padding: 0 10px; }
   h1 { font-size: 1rem; }
   .players { grid-template-columns: 1fr; gap: 2px; }
   .player { padding: 2px 10px; }
-  .controls { display: grid; justify-content: stretch; align-content: space-between; gap: 6px; }
+  .controls { grid-row: 4; display: grid; justify-content: stretch; align-content: space-between; gap: 6px; }
   .buttons { gap: 6px; }
   .buttons .quiet { padding: 0 10px; }
   .buttons .primary { min-width: 0; flex: 1; padding: 0 8px; }
   dialog { padding: 16px; }
   dialog[open] { gap: 8px; }
+}
+
+/* ---------- Play with a friend ---------- */
+
+[hidden] { display: none !important; }
+.link { display: flex; align-items: center; gap: 8px; min-height: 36px; font-size: .9375rem; }
+.link i { flex: none; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--soft); }
+.link[data-state="connected"] i { background: #2c8a5b; border-color: #2c8a5b; }
+.link[data-state="lost"], .link[data-state="offline"] { font-weight: 600; color: #a13c1a; }
+.link[data-state="lost"] i, .link[data-state="offline"] i { border-color: #a13c1a; }
+.link button { margin-left: auto; min-height: 36px; padding: 0 12px; font-size: .875rem; color: var(--ink); }
+body.friend { --chrome: 238px; }
+
+#friend { grid-template-columns: minmax(0, 1fr); }
+#friend h2:focus { outline: none; }
+#room { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; justify-items: center; text-align: center; }
+#code { font-size: 2.25rem; line-height: 1.1; letter-spacing: .14em; margin-right: -.14em; font-variant-numeric: tabular-nums; user-select: all; -webkit-user-select: all; }
+#qr svg { display: block; width: min(200px, 28vh); min-width: 150px; }
+#friend .link { justify-content: center; text-align: center; min-height: 0; color: var(--ink); }
+#friend .link[data-state="lost"], #friend .link[data-state="offline"] { color: #a13c1a; }
+#join { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; border-top: 1px solid var(--line); padding-top: 14px; }
+#join div { display: flex; gap: 8px; }
+#join .primary { min-width: 84px; }
+#join input {
+  font: inherit;
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--soft);
+  border-radius: 8px;
+  color: inherit;
+  background: #fff;
+  text-transform: uppercase;
+}
+#join input::placeholder { text-transform: none; color: var(--soft); }
+#join input:focus-visible { outline: 3px solid var(--copper); outline-offset: 1px; }
+#join-error { color: #a13c1a; }
+#join-error:empty { display: none; }
+
+@media (max-width: 640px) and (orientation: portrait) {
+  body.friend { --chrome: 262px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  main > .link { grid-column: 2; font-size: .8125rem; line-height: 1.2; }
+  main > .link button { padding: 0 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
