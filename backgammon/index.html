@@ -7,13 +7,20 @@
   <meta name="description" content="Play backgammon against the computer or with a friend on the same screen.">
   <meta name="theme-color" content="#dfe6e1">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317332f'/%3E%3Ccircle cx='12' cy='13' r='8' fill='%23f7f0e1'/%3E%3Ccircle cx='21' cy='20' r='8' fill='%23c56a45'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <main>
     <header>
-      <h1>Backgammon</h1>
-      <button type="button" id="new" class="quiet">New game</button>
+      <h1 data-t="title">Backgammon</h1>
+      <div class="tools">
+        <label class="lang">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>
+          <span aria-hidden="true">EN</span>
+          <select data-t-label="language" aria-label="Language"></select>
+        </label>
+        <button type="button" id="new" class="quiet" data-t="newGame">New game</button>
+      </div>
     </header>
 
     <div class="players">
@@ -22,20 +29,20 @@
     </div>
 
     <div class="link" id="link" data-state="" hidden>
-      <i></i><span id="link-text" role="status"></span>
+      <i></i><span><span id="link-text" role="status"></span> <span id="link-watch" class="count" role="status"></span></span>
       <button type="button" id="link-room" class="quiet"></button>
     </div>
 
-    <svg id="board" role="group" aria-label="Backgammon board"></svg>
+    <svg id="board" role="group" data-t-label="board" aria-label="Backgammon board"></svg>
 
     <div class="controls">
       <p id="status" role="status"></p>
       <div class="buttons">
-        <button type="button" id="undo" class="quiet">Undo</button>
-        <button type="button" id="flip-x" class="quiet flip" aria-label="Flip board left to right" aria-pressed="false" aria-keyshortcuts="F" title="Flip board left to right (F)">
+        <button type="button" id="undo" class="quiet" data-t="undo">Undo</button>
+        <button type="button" id="flip-x" class="quiet flip" data-t-label="flipX" data-key="F" aria-label="Flip board left to right" aria-pressed="false" aria-keyshortcuts="F">
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v18M8.5 7v10h-6zM15.5 7v10h6z"/></svg>
         </button>
-        <button type="button" id="flip-y" class="quiet flip" aria-label="Flip board top to bottom" aria-pressed="false" aria-keyshortcuts="V" title="Flip board top to bottom (V)">
+        <button type="button" id="flip-y" class="quiet flip" data-t-label="flipY" data-key="V" aria-label="Flip board top to bottom" aria-pressed="false" aria-keyshortcuts="V">
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path transform="rotate(90 12 12)" d="M12 3v18M8.5 7v10h-6zM15.5 7v10h6z"/></svg>
         </button>
         <button type="button" id="main" class="primary">Roll dice</button>
@@ -44,57 +51,66 @@
   </main>
 
   <dialog id="menu" aria-labelledby="menu-title">
-    <h2 id="menu-title">New game</h2>
-    <button type="button" class="choice" data-mode="computer"><b>Play the computer</b><span>You have the light checkers</span></button>
-    <button type="button" class="choice" data-mode="two"><b>Two players</b><span>Take turns on this screen</span></button>
-    <button type="button" class="choice" id="menu-friend"><b>Play with a friend</b><span>Each on your own device</span></button>
-    <p class="hint">Light moves from point 24 down to 1, dark the other way. Each side collects in the tray marked with its colour. Tap a checker to see where it can go, then tap a highlighted spot.</p>
-    <button type="button" id="menu-cancel" class="quiet">Back to game</button>
+    <div class="title-row">
+      <h2 id="menu-title" tabindex="-1" autofocus data-t="newGame">New game</h2>
+      <label class="lang">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>
+        <span aria-hidden="true">EN</span>
+        <select data-t-label="language" aria-label="Language"></select>
+      </label>
+    </div>
+    <button type="button" class="choice" data-mode="computer"><b data-t="menuComputer">Play the computer</b><span data-t="menuComputerSub">You have the light checkers</span></button>
+    <button type="button" class="choice" data-mode="two"><b data-t="menuTwo">Two players</b><span data-t="menuTwoSub">Take turns on this screen</span></button>
+    <button type="button" class="choice" id="menu-friend"><b data-t="menuFriend">Play with a friend</b><span>Each on your own device</span></button>
+    <p class="hint" data-t="hint">Light moves from point 24 down to 1, dark the other way. Each side collects in the tray marked with its colour. Tap a checker to see where it can go, then tap a highlighted spot.</p>
+    <button type="button" id="menu-cancel" class="quiet" data-t="backToGame">Back to game</button>
   </dialog>
 
   <dialog id="friend" aria-labelledby="friend-title">
-    <h2 id="friend-title" tabindex="-1" autofocus>Play with a friend</h2>
+    <h2 id="friend-title" tabindex="-1" autofocus data-t="menuFriend">Play with a friend</h2>
     <div id="room">
-      <p>Room code</p>
+      <p data-t="roomCode">Room code</p>
       <strong id="code"></strong>
       <div id="qr"></div>
-      <p class="hint">Your friend scans this, or picks “Play with a friend” and types the code.</p>
-      <button type="button" id="copy" class="quiet">Copy join link</button>
+      <p class="hint" id="room-hint"></p>
+      <button type="button" id="copy" class="quiet"></button>
     </div>
-    <p class="link" id="friend-link" data-state=""><i></i><span id="friend-status" role="status"></span></p>
-    <button type="button" id="friend-retry" class="primary">Try again now</button>
+    <p class="link" id="friend-link" data-state=""><i></i><span><span id="friend-status" role="status"></span> <span id="friend-watch" class="count"></span></span></p>
+    <button type="button" id="friend-retry" class="primary"></button>
     <form id="join">
-      <label for="join-code">Got a code from a friend?</label>
+      <label for="join-code" data-t="gotCode">Got a code from a friend?</label>
       <div>
-        <input id="join-code" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="6 characters">
-        <button class="primary">Join</button>
+        <input id="join-code" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button id="join-go" class="primary"></button>
       </div>
+      <button type="button" id="watch-go" class="quiet" data-t="watchCode">Watch with a code</button>
       <p id="join-error" role="alert"></p>
     </form>
     <button type="button" id="friend-resume" class="quiet"></button>
-    <button type="button" id="friend-again" class="primary">Play again</button>
-    <button type="button" id="friend-close" class="quiet">Back</button>
-    <button type="button" id="friend-leave" class="quiet">Leave this game</button>
+    <button type="button" id="friend-again" class="primary" data-t="again">Play again</button>
+    <button type="button" id="friend-close" class="quiet"></button>
+    <button type="button" id="friend-leave" class="quiet" data-t="leave">Leave this game</button>
   </dialog>
 
   <dialog id="toss" aria-labelledby="toss-title">
-    <p>Who throws first?</p>
+    <p data-t="whoFirst">Who throws first?</p>
     <div class="coin" id="coin"><i class="disc light"></i><i class="disc dark"></i></div>
     <h2 id="toss-title" aria-live="polite"></h2>
-    <button type="button" id="toss-go" class="primary">Start</button>
+    <button type="button" id="toss-go" class="primary" data-t="start">Start</button>
   </dialog>
 
   <dialog id="over" aria-labelledby="over-title">
     <i class="disc" id="over-disc"></i>
     <h2 id="over-title"></h2>
-    <p>All 15 checkers are off the board.</p>
-    <button type="button" id="again" class="primary">Play again</button>
-    <button type="button" id="over-menu" class="quiet">Change players</button>
+    <p data-t="allOff">All 15 checkers are off the board.</p>
+    <button type="button" id="again" class="primary" data-t="again">Play again</button>
+    <button type="button" id="over-menu" class="quiet" data-t="changePlayers">Change players</button>
   </dialog>
 
   <noscript>This game needs JavaScript.</noscript>
-  <script src="engine.js?v=7"></script>
-  <script src="friend.js?v=7"></script>
-  <script src="game.js?v=7"></script>
+  <script src="i18n.js?v=8"></script>
+  <script src="engine.js?v=8"></script>
+  <script src="friend.js?v=8"></script>
+  <script src="game.js?v=8"></script>
 </body>
 </html>

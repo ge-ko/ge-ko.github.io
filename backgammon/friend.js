@@ -6,7 +6,11 @@
  *
  * Statuses passed to onStatus:
  *   opening | waiting | joining | connected | lost | offline
- * onFail gets a reason when joining is given up: missing | blocked | full
+ * onFail gets a reason when joining is given up:
+ *   missing | blocked | full | crowded
+ *
+ * Spectators connect to the host as well, each on a channel of their own. The
+ * host only ever sends on those; whatever arrives on them is thrown away.
  */
 (function () {
   'use strict';
@@ -15,6 +19,7 @@
   const LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no I, L, O, 0 or 1
   const LENGTH = 6;
   const ICE = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] }; // no TURN
+  const MAX_WATCHERS = 10;
   const PING = 3000, SILENT = 10000, DIAL = 15000, SLOWEST = 15000;
 
   const scripts = {};
@@ -48,6 +53,8 @@
     let peer = null, peerAt = 0;  // our line to the introduction server
     let conn = null, connAt = 0;  // the channel to the friend
     let live = false;             // that channel is open
+    const watchers = new Map();   // for the host: a spectator's channel -> { token, heard }
+    let watchPinged = 0;
     let met = false;              // the two have been connected before
     let settled = false;          // this code has been ours, so never swap it
     let token = '', friendToken = '';
@@ -79,6 +86,7 @@
       role = peer = conn = null;
       live = false;
       friendToken = status = '';
+      watchers.clear();
       if (p) p.destroy();
     }
 
@@ -100,7 +108,7 @@
         settled = true;
         if (live) return;
         show(resting());
-        if (role === 'guest' && !conn) dial();
+        if (role !== 'host' && !conn) dial();
       });
       p.on('connection', c => { if (p === peer && role === 'host') answer(c); });
       p.on('error', e => {
@@ -119,7 +127,7 @@
     }
 
     function dial() {
-      const c = conn = peer.connect(PREFIX + code, { reliable: true, serialization: 'json', metadata: { token } });
+      const c = conn = peer.connect(PREFIX + code, { reliable: true, serialization: 'json', metadata: { token, watch: role === 'watch' } });
       connAt = Date.now();
       later();
       if (!c) return;
@@ -128,6 +136,7 @@
     }
 
     function answer(c) {
+      if (c.metadata && c.metadata.watch) return seat(c);
       const who = String((c.metadata && c.metadata.token) || '');
       c.on('open', () => {
         if (role !== 'host') return;
@@ -145,11 +154,41 @@
       });
     }
 
+    function seat(c) {
+      const who = String(c.metadata.token || '');
+      const gone = () => { if (watchers.delete(c)) on.watching(watchers.size); };
+      c.on('open', () => {
+        if (role !== 'host') return;
+        for (const [old, w] of watchers) {
+          if (w.token !== who) continue; // the same spectator, back again
+          watchers.delete(old);
+          old.close();
+        }
+        if (watchers.size >= MAX_WATCHERS) {
+          c.send({ t: 'crowded' });
+          setTimeout(() => c.close(), 1000);
+          return;
+        }
+        watchers.set(c, { token: who, heard: Date.now() });
+        on.watching(watchers.size);
+      });
+      // A sign of life is all that is taken from a spectator.
+      c.on('data', () => { const w = watchers.get(c); if (w) w.heard = Date.now(); });
+      c.on('close', gone);
+      c.on('error', gone);
+    }
+
+    function broadcast(data) {
+      for (const c of watchers.keys()) {
+        if (c.open) try { c.send(data); } catch (e) { /* its silence will be noticed */ }
+      }
+    }
+
     function listen(c) {
       c.on('data', d => {
         if (c !== conn || !d || typeof d !== 'object') return;
         heard = Date.now();
-        if (d.t === 'full') fail('full');
+        if (d.t === 'full' || d.t === 'crowded') fail(d.t);
         else if (d.t !== 'ping') on.message(d);
       });
       c.on('close', () => { if (c === conn) drop(); });
@@ -169,7 +208,7 @@
       conn = null;
       if (c) c.close();
       if (!live) {
-        if (role === 'guest' && !met) fail('blocked');
+        if (role !== 'host' && !met) fail('blocked');
         return;
       }
       live = false;
@@ -180,10 +219,20 @@
     // Once a second: notice silence, and rebuild whatever has gone.
     function tend() {
       const now = Date.now();
+      if (watchers.size && now - watchPinged >= PING) {
+        watchPinged = now;
+        broadcast({ t: 'ping' });
+        for (const [c, w] of watchers) {
+          if (now - w.heard <= SILENT) continue;
+          watchers.delete(c);
+          c.close();
+          on.watching(watchers.size);
+        }
+      }
       if (live) {
         if (now - heard > SILENT) drop();
         else if (now - pinged >= PING) { pinged = now; send({ t: 'ping' }); }
-      } else if (role === 'guest' && conn && now - connAt > DIAL) {
+      } else if (role !== 'host' && conn && now - connAt > DIAL) {
         drop();
         if (!role) return; // given up
       }
@@ -194,7 +243,7 @@
         peerAt = now;
         later();
         peer.reconnect();
-      } else if (role === 'guest' && peer.open && !conn) {
+      } else if (role !== 'host' && peer.open && !conn) {
         dial();
       }
     }
@@ -222,6 +271,8 @@
     return {
       host: (c, known) => start('host', c, known),
       join: (c, known) => start('guest', c, known),
+      watch: (c, known) => start('watch', c, known),
+      broadcast,
       leave: stop,
       send, reconnect,
       get role() { return role; },
@@ -231,7 +282,7 @@
   }
 
   /* A QR code as an SVG element, black on white with the usual quiet border. */
-  function qr(text) {
+  function qr(text, label) {
     const q = window.qrcode(0, 'M');
     q.addData(text);
     q.make();
@@ -242,7 +293,7 @@
     svg.setAttribute('viewBox', `0 0 ${n + 8} ${n + 8}`);
     svg.setAttribute('shape-rendering', 'crispEdges');
     svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', 'QR code with the link to join');
+    svg.setAttribute('aria-label', label);
     path.setAttribute('d', d);
     svg.appendChild(path);
     return svg;

@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   const B = window.Backgammon;
+  const { t } = window.I18n;
   const $ = id => document.getElementById(id);
   const svg = $('board'), statusEl = $('status'), mainBtn = $('main'), undoBtn = $('undo');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -21,18 +22,45 @@
   let history = [];
   let game = 0;       // goes up with each new game, so old timers can tell they are stale
 
-  let me = 0;          // our side in a game with a friend: the host is 0
+  let me = 0;          // our side in a game with a friend: the host is 0, a spectator -1
   let inStep = false;  // connected, and both devices hold the same game
 
   const isComputer = p => mode === 'computer' && p === 1;
   const isFriend = p => mode === 'friend' && p !== me;
-  // Whether player p may act on this device right now.
-  const canPlay = p => (mode === 'friend' ? p === me && inStep : !isComputer(p));
-  function name(p) {
-    if (mode === 'friend') return p === me ? 'You' : 'Friend';
-    return (mode === 'computer' ? ['You', 'Computer'] : ['Light', 'Dark'])[p];
+  // Whether player p may act on this device right now. A spectator never may.
+  function canPlay(p) {
+    if (mode === 'watch') return false;
+    return mode === 'friend' ? p === me && inStep : !isComputer(p);
   }
-  const says = (p, you, other) => name(p) + ' ' + (name(p) === 'You' ? you : other);
+
+  /* ---------- Words ----------
+   * A message is a key of the translation table, or { key, vars } where a
+   * value may itself be a message. Keeping messages rather than text lets
+   * everything on the screen change language at once. */
+
+  function who(p) {
+    if (mode === 'friend') return p === me ? 'you' : 'friend';
+    return (mode === 'computer' ? ['you', 'computer'] : COLOR)[p];
+  }
+  const name = p => t(who(p));
+  const msg = (key, vars) => ({ key, vars });
+  // A sentence about player p, in the second person where that is "you".
+  const about = (key, p, vars) => msg(who(p) === 'you' ? key + '_you' : key, Object.assign({ name: who(p) }, vars));
+  const thrown = d => (d[0] === d[1] ? msg('diceDouble', { a: d[0] }) : msg('dicePair', { a: d[0], b: d[1] }));
+
+  function words(m) {
+    if (typeof m === 'string') return t(m);
+    const vars = {};
+    for (const k in m.vars) vars[k] = typeof m.vars[k] === 'number' || k === 'code' ? m.vars[k] : words(m.vars[k]);
+    return t(m.key, vars);
+  }
+
+  const labels = new Map(); // element -> the messages it shows
+  function put(e, ...parts) {
+    parts = parts.flat().filter(Boolean);
+    labels.set(e, parts);
+    e.textContent = parts.map(words).join(window.I18n.gap);
+  }
 
   function random(n) { // 0 .. n-1, without modulo bias
     const a = new Uint8Array(1), limit = 256 - (256 % n);
@@ -154,6 +182,7 @@
   }
 
   let checkers = [], marks, diceLayer, hits, trayText;
+  const legend = [];
 
   function build() {
     fix(svg, () => ({ viewBox: '0 0 ' + swap(U, V).join(' ') }));
@@ -173,17 +202,18 @@
 
     // Which way each colour travels: arrows at both ends of the bar, and a
     // checker beside each tray pointing into the one where it collects.
-    const line = (pl, pts) => fix(el('polyline', { class: 'way ' + COLOR[pl] }, svg), () => ({ points: pts.map(q => xy(...q).join()).join(' ') }));
+    const line = (pl, pts) => fix(el('polyline', { class: 'way ' + COLOR[pl] }, legend[pl]), () => ({ points: pts.map(q => xy(...q).join()).join(' ') }));
     const arrow = (pl, u, v, du, dv) => { // du, dv: a unit step along the arrow
       line(pl, [[u - du * 15, v - dv * 15], [u + du * 15, v + dv * 15]]);
       line(pl, [[u + du * 8 - dv * 6, v + dv * 8 - du * 6], [u + du * 15, v + dv * 15], [u + du * 8 + dv * 6, v + dv * 8 + du * 6]]);
     };
     for (const pl of [0, 1]) {
+      const g = legend[pl] = el('g', { role: 'img' }, svg); // named in render()
       const d = pl === 0 ? 1 : -1, shift = pl === 0 ? 0 : 17;
       arrow(pl, BAR_U + COL / 2, EDGE + 2 + shift, -d, 0);
       arrow(pl, BAR_U + COL / 2, V - EDGE - 2 - shift, d, 0);
       const u = TRAY_U + TRAY_W / 2, v = V / 2 + d * 19;
-      fix(el('circle', { class: 'home ' + COLOR[pl], r: 9 }, svg), () => {
+      fix(el('circle', { class: 'home ' + COLOR[pl], r: 9 }, g), () => {
         const [cx, cy] = xy(u - 13, v);
         return { cx, cy };
       });
@@ -212,6 +242,7 @@
     hits = [];
     const addHit = (u, v, du, dv, where) => {
       const e = fixedBox(u, v, du, dv, { class: 'hit', role: 'button' }, svg);
+      if (where.slot === B.OFF) el('title', {}, e);
       e.addEventListener('click', () => tap(where));
       e.addEventListener('keydown', ev => {
         if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); tap(where); }
@@ -268,28 +299,31 @@
       e.classList.toggle('live', live);
       e.setAttribute('tabindex', live ? '0' : '-1');
       e.setAttribute('aria-disabled', String(!live));
-      e.setAttribute('aria-label', describe(where) + (isTarget ? ', move here' : live ? ', can move' : ''));
+      if (!where.point && where.slot === B.OFF) e.firstChild.textContent = t('collects', { name: t(COLOR[where.pl]) });
+      e.setAttribute('aria-label', describe(where) + (isTarget ? ', ' + t('moveHere') : live ? ', ' + t('canMove') : ''));
     }
 
     [0, 1].forEach(pl => {
+      const side = { name: t(COLOR[pl]) };
+      legend[pl].setAttribute('aria-label', `${t('travels', side)}. ${t('collects', side)}`);
       const e = $('player' + pl);
       e.classList.toggle('active', turn === pl && phase !== 'idle' && phase !== 'over');
       e.querySelector('b').textContent = name(pl);
-      e.querySelector('span').textContent = B.pips(pos[pl]) + ' pips';
+      e.querySelector('span').textContent = t('pips', { n: B.pips(pos[pl]) });
       trayText[pl].textContent = pos[pl][B.OFF] ? pos[pl][B.OFF] : '';
     });
 
     drawDice(rolled);
     const human = canPlay(turn);
-    mainBtn.textContent = { move: human ? 'Done' : 'Roll dice', done: 'Done', pass: 'Pass turn' }[phase] || 'Roll dice';
+    mainBtn.textContent = t({ move: human ? 'done' : 'roll', done: 'done', pass: 'pass' }[phase] || 'roll');
     mainBtn.disabled = !(human && ['roll', 'done', 'pass'].includes(phase));
     undoBtn.disabled = !(human && history.length && (phase === 'move' || phase === 'done'));
   }
 
   function describe(where) {
-    if (!where.point) return `${name(where.pl)} ${where.slot === B.BAR ? 'on the bar' : 'borne off'}: ${pos[where.pl][where.slot]}`;
+    if (!where.point) return `${name(where.pl)}, ${t(where.slot === B.BAR ? 'bar' : 'tray')}: ${pos[where.pl][where.slot]}`;
     const a = pos[0][where.point], b = pos[1][25 - where.point];
-    return `Point ${where.point}, ` + (a ? `${a} light` : b ? `${b} dark` : 'empty');
+    return `${t('point', { n: where.point })}, ` + (a ? `${t('light')}: ${a}` : b ? `${t('dark')}: ${b}` : t('empty'));
   }
 
   /* Keep every checker that is already in the right place and slide the rest. */
@@ -348,7 +382,7 @@
     });
   }
 
-  function say(text) { statusEl.textContent = text; }
+  const say = (...parts) => put(statusEl, ...parts);
 
   /* ---------- Turn flow ---------- */
 
@@ -357,19 +391,18 @@
     history = [];
     selected = null;
     options = new Map();
-    const lead = note ? note + ' ' : '';
     if (B.shutOut(pos, p)) {
       phase = 'pass';
       left = [];
       rolled = [];
-      say(lead + `${says(p, 'are', 'is')} shut out by a closed board, so the turn passes.`);
+      say(note, about('shutOut', p));
       render();
       if (isComputer(p)) passSoon();
       return;
     }
     phase = 'roll';
     if (isComputer(p)) {
-      say(lead + 'Computer is throwing the dice.');
+      say(note, about('throwing', p));
       phase = 'busy';
       render();
       const g = game;
@@ -378,10 +411,10 @@
       describeTurn(rollNow);
       render();
     } else if (rollNow) {
-      say(lead + (name(p) === 'You' ? 'Your turn.' : `${name(p)}’s turn.`));
+      say(note, about('turn', p));
       roll(note);
     } else {
-      say(lead + (name(p) === 'You' ? 'Your turn. Roll the dice.' : `${name(p)}’s turn. Roll the dice.`));
+      say(note, about('turn', p));
       render();
     }
   }
@@ -389,7 +422,7 @@
   async function passSoon() {
     const g = game;
     await wait(2000);
-    if (g === game) beginTurn(1 - turn, 'Computer had no move.', true);
+    if (g === game) beginTurn(1 - turn, 'compNoMove', true);
   }
 
   async function roll(note) {
@@ -407,10 +440,10 @@
     }
     rolled = B.rollToDice(Math.max(a, b), Math.min(a, b)); // same order as announced
     left = rolled.slice();
-    const thrown = nameThrow(rolled), lead = note ? note + ' ' : '';
+    const threw = about('threw', turn, { dice: thrown(rolled) });
     if (!B.legalSteps(pos, turn, left).length) {
       phase = 'pass';
-      say(`${lead}${says(turn, 'threw', 'threw')} ${thrown}, but there is no legal move.`);
+      say(note, threw, 'noMove');
       render();
       share();
       if (isComputer(turn)) passSoon();
@@ -418,19 +451,18 @@
     }
     phase = 'move';
     if (isComputer(turn)) {
-      say(`Computer threw ${thrown}.`);
+      say(threw);
       render();
-      playComputer(thrown);
+      playComputer();
     } else {
-      afterStep(`${lead}${says(turn, 'threw', 'threw')} ${thrown}.`);
+      afterStep([note, threw]);
       share();
     }
   }
 
-  const nameThrow = d => (d[0] === d[1] ? `double ${d[0]}s` : `${d[0]} and ${d[1]}`);
 
-  async function playComputer(thrown) {
-    const g = game;
+  async function playComputer() {
+    const g = game, dice = thrown(rolled);
     await wait(500);
     if (g !== game) return;
     const path = B.choose(pos, turn, left);
@@ -444,7 +476,7 @@
       if (g !== game) return;
     }
     left = [];
-    beginTurn(0, `Computer played ${thrown}${hit ? ' and hit you' : ''}.`, true);
+    beginTurn(0, msg(hit ? 'playedHit' : 'played', { dice }), true);
   }
 
   function apply(m) {
@@ -460,11 +492,12 @@
   }
 
   function announceWin() {
-    const g = game, text = says(turn, 'win!', 'wins!');
+    const g = game, text = about('win', turn);
     say(text);
     render();
-    $('over-title').textContent = text;
+    put($('over-title'), text);
     $('over-disc').className = 'disc ' + COLOR[turn];
+    if (mode === 'watch') return;
     wait(700).then(() => { if (g === game && !document.querySelector('dialog[open]')) $('over').showModal(); });
   }
 
@@ -476,20 +509,21 @@
   /* Work out what the player can do next and say so. */
   function afterStep(lead) {
     const steps = B.legalSteps(pos, turn, left);
-    const say2 = t => say((lead ? lead + ' ' : '') + t);
+    const go = (...m) => say(lead, ...m);
+    const pressDone = msg('pressDone', { done: 'done' });
     phase = 'move';
     select(null);
     if (!steps.length) {
       phase = 'done';
-      say2(left.length ? 'No more legal moves. Press Done to end the turn.' : 'Press Done to end the turn.');
+      go(left.length && 'noMoreMoves', pressDone);
     } else if (pos[turn][B.BAR]) {
       select(B.BAR);
-      say2('Bring your checker in from the bar.');
+      go('fromBar');
     } else {
       const only = left.length > 1 && new Set(steps.map(m => m.die)).size === 1 && left[0] !== left[1];
-      say2(only && B.maxDice(pos, turn, left) === 1
-        ? `Only one die can be played, and it must be the ${steps[0].die}.`
-        : 'Choose a checker to move.');
+      go(only && B.maxDice(pos, turn, left) === 1
+        ? msg('onlyDie', { n: steps[0].die })
+        : 'chooseChecker');
     }
     render();
   }
@@ -505,20 +539,20 @@
         apply(m);
       }
       select(null);
-      if (!won()) afterStep(hit ? 'Hit!' : '');
+      if (!won()) afterStep(hit && 'hit');
       share();
       return;
     }
     const canMove = slot !== null && B.legalSteps(pos, turn, left).some(m => m.from === slot);
     if (canMove && slot !== selected) {
       select(slot);
-      say(options.has(B.OFF) ? 'Tap a highlighted point, or the tray to bear off.' : 'Tap a highlighted point to move there.');
-      if (options.size === 1 && options.has(B.OFF)) say('Tap the tray to bear off.');
+      say(options.has(B.OFF) ? 'tapPointTray' : 'tapPoint');
+      if (options.size === 1 && options.has(B.OFF)) say('tapTray');
     } else if (pos[turn][B.BAR]) {
-      say('Bring your checker in from the bar first.');
+      say('fromBar');
     } else {
       select(null);
-      say(slot && pos[turn][slot] && !canMove ? 'That checker has no legal move.' : 'Choose a checker to move.');
+      say(slot && pos[turn][slot] && !canMove ? 'cantMove' : 'chooseChecker');
     }
     render();
   }
@@ -528,7 +562,7 @@
     if (phase === 'roll') roll();
     else if (phase === 'done' || phase === 'pass') {
       left = [];
-      beginTurn(1 - turn, '', true);
+      beginTurn(1 - turn, null, true);
       if (mode === 'friend') share(true);
     }
   });
@@ -536,7 +570,7 @@
   undoBtn.addEventListener('click', () => {
     if (!history.length || !canPlay(turn)) return;
     ({ pos, left } = history.pop());
-    afterStep('Move undone.');
+    afterStep('undone');
     share();
   });
 
@@ -554,19 +588,19 @@
     turn = 0;
     layOut();
     select(null);
-    say('Deciding who throws first.');
+    say('whoFirst');
     render();
 
     const first = random(2);
     // The opening throw follows straight on.
-    toss(first, () => beginTurn(first, isComputer(first) ? 'Computer throws first.' : '', true));
+    toss(first, () => beginTurn(first, null, true));
   }
 
   let tosses = 0;
   async function toss(first, begin) {
     const t = ++tosses;
     const title = $('toss-title'), go = $('toss-go'), coin = $('coin');
-    title.textContent = '';
+    put(title);
     go.disabled = true;
     if (!$('toss').open) $('toss').showModal();
     const end = `rotateY(${1440 + first * 180}deg)`;
@@ -576,7 +610,7 @@
       await wait(1400);
       if (t !== tosses) return;
     }
-    title.textContent = says(first, 'throw first', 'throws first');
+    put(title, about('first', first));
     go.disabled = false;
     go.focus();
     go.onclick = () => {
@@ -592,24 +626,16 @@
 
   const net = window.FriendLink;
   const ROOM = 'backgammon.room';
-  const link = net && net.create({ status: linkStatus, open: linkOpen, message: linkMessage, fail: linkFailed });
+  const link = net && net.create({ status: linkStatus, open: linkOpen, message: linkMessage, fail: linkFailed, watching: linkWatching });
   let shared = null;      // the last version of the game both sides should have
   let wantAgain = false;
   let joinFailed = false;
-
-  const LINK_TEXT = {
-    opening: 'Getting a room code…',
-    waiting: 'Waiting for your friend',
-    joining: 'Connecting to your friend…',
-    connected: 'Connected',
-    lost: 'Friend disconnected',
-    offline: 'Can’t reach the connection service. Trying again…'
-  };
+  let watchers = 0;       // spectators, as far as this player's device knows
 
   function read(store) {
     try {
       const r = JSON.parse(window[store].getItem(ROOM));
-      if (r && (r.role === 'host' || r.role === 'guest') && net.isCode(r.code) && (r.state === null || valid(r.state))) return r;
+      if (r && (r.role === 'host' || r.role === 'guest' || (r.role === 'watch' && store === 'sessionStorage')) && net.isCode(r.code) && (r.state === null || valid(r.state))) return r;
     } catch (e) { /* blocked or unreadable */ }
     return null;
   }
@@ -618,10 +644,10 @@
   // the game for "Continue" if the tab was closed.
   function keep() {
     if (!link.role) return;
-    const text = JSON.stringify({ role: link.role, code: link.code, state: shared, at: Date.now() });
+    const text = JSON.stringify({ role: link.role, code: link.code, state: link.role === 'watch' ? null : shared, at: Date.now() });
     try {
       sessionStorage.setItem(ROOM, text);
-      if (shared) localStorage.setItem(ROOM, text);
+      if (shared && link.role !== 'watch') localStorage.setItem(ROOM, text);
     } catch (e) { /* the friend's device still has the game */ }
   }
 
@@ -630,6 +656,7 @@
     link.leave();
     shared = null;
     inStep = wantAgain = false;
+    watchers = 0;
     try { sessionStorage.removeItem(ROOM); } catch (e) { /* nothing kept */ }
     showLink();
   }
@@ -656,6 +683,7 @@
     };
     keep();
     link.send({ t: 'state', state: shared });
+    tellWatchers();
     if (!inStep) { // the connection went while the dice were rolling
       select(null);
       describeTurn();
@@ -676,10 +704,11 @@
     select(null);
     keep();
     showLink();
+    tellWatchers();
     if (fresh) {
       for (const d of document.querySelectorAll('dialog[open]')) d.close();
       wantAgain = false;
-      say('Deciding who throws first.');
+      say('whoFirst');
       render();
       toss(turn, () => {
         if (phase === 'busy') return; // our throw is already under way
@@ -698,20 +727,54 @@
   }
 
   function describeTurn(rollNow) {
-    const who = name(turn), threw = rolled.length ? `${who} threw ${nameThrow(rolled)}` : '';
-    if (phase === 'over') return say(says(turn, 'win!', 'wins!'));
-    if (!inStep) return say('Friend disconnected. The game is saved and goes on when you are both back.');
-    if (phase === 'pass') {
-      return say(threw ? threw + ', but there is no legal move.' : `${says(turn, 'are', 'is')} shut out by a closed board, so the turn passes.`);
-    }
+    if (phase === 'over') return say(about('win', turn));
+    if (!inStep) return say(mode !== 'watch' ? 'paused' : link.status === 'connected' ? 'playersAway' : 'link_cut');
+    const threw = rolled.length ? about('threw', turn, { dice: thrown(rolled) }) : null;
+    if (phase === 'pass') return threw ? say(threw, 'noMove') : say(about('shutOut', turn));
     if (turn === me) {
-      if (phase === 'roll') say((shared.step === 0 ? 'You throw first. ' : 'Your turn. ') + 'Roll the dice.');
-      else afterStep(left.length === rolled.length ? threw + '.' : '');
+      if (phase === 'roll') say(about('turn', turn));
+      else afterStep(left.length === rolled.length && threw);
     } else if (phase === 'roll') {
-      say(rollNow ? 'Friend is throwing the dice.' : 'Friend’s turn to roll the dice.');
+      say(shared.step === 0 ? about('first', turn) : about(rollNow ? 'throwing' : 'turn', turn));
     } else {
-      say(`${threw}${phase === 'done' ? ' and is about to finish.' : left.length < rolled.length ? ' and is moving.' : '.'}`);
+      say(threw, left.length < rolled.length && about('moving', turn));
     }
+  }
+
+  /* ---------- Spectators ----------
+   * They get a copy of the game from the host after every change. Nothing
+   * they send is read (see friend.js), and nothing here lets them act. */
+
+  function tellWatchers() {
+    if (link.role === 'host') link.broadcast({ t: 'watch', state: mode === 'friend' ? shared : null, away: !inStep });
+  }
+
+  function linkWatching(n) { // on the host's device
+    watchers = n;
+    link.send({ t: 'watching', n });
+    tellWatchers();
+    showLink();
+  }
+
+  // On a spectator's device: show what the host sent.
+  function watch(state, away) {
+    const arriving = mode !== 'watch';
+    game++;
+    mode = 'watch';
+    me = -1;
+    inStep = !away;
+    shared = state;
+    ({ pos, turn, phase, rolled, left, diceOwner } = state ||
+      { pos: B.start(), turn: 0, phase: 'idle', rolled: [], left: [], diceOwner: 0 });
+    history = [];
+    layOut();
+    select(null);
+    keep();
+    if (arriving) for (const d of document.querySelectorAll('dialog[open]')) d.close();
+    showLink();
+    if (state) describeTurn(state.rollNow);
+    else say('waitingPlayers');
+    render();
   }
 
   function startRound() {
@@ -730,8 +793,17 @@
 
   function linkMessage(m) {
     const theirs = valid(m.state) ? m.state : null;
+    if (link.role === 'watch') {
+      if (m.t === 'watch' && (theirs || m.state === null)) watch(theirs, m.away === true);
+      return;
+    }
+    if (m.t === 'watching' && link.role === 'guest') {
+      if (Number.isInteger(m.n) && m.n >= 0 && m.n < 1000) watchers = m.n;
+      return showLink();
+    }
     if (m.t === 'hello' && link.role === 'host') {
       inStep = true;
+      link.send({ t: 'watching', n: watchers });
       if (!shared && !theirs) return startRound();
       show(newer(theirs, shared) ? theirs : shared);
       link.send({ t: 'state', state: shared });
@@ -749,7 +821,8 @@
 
   function linkStatus(status) {
     if (status !== 'connected') inStep = false;
-    if (mode === 'friend' && shared && status !== 'connected') {
+    if (status !== 'connected' && link.role === 'guest') watchers = 0;
+    if ((mode === 'friend' || mode === 'watch') && shared && status !== 'connected') {
       select(null);
       if (phase !== 'busy') {
         describeTurn();
@@ -757,65 +830,71 @@
       }
     }
     if (status === 'waiting') keep(); // the code is ours now
+    if (status === 'lost') tellWatchers();
     showLink();
   }
-
-  const FAILED = {
-    missing: code => `No game found with the code ${code}. Check it, and ask your friend to keep their page open.`,
-    blocked: () => 'Your friend was found, but the two devices could not connect directly. Try both on the same Wi-Fi.',
-    full: () => 'Someone else is already playing in that room.'
-  };
 
   function linkFailed(reason) {
     const code = $('join-code').value;
     joinFailed = true;
     try { sessionStorage.removeItem(ROOM); } catch (e) { /* nothing kept */ }
-    if (mode === 'friend') { // the seat was taken while we were away
+    const why = msg('fail_' + reason, { code });
+    if (mode === 'friend' || mode === 'watch') { // the seat was taken while we were away
       shared = null;
       inStep = false;
-      say(FAILED[reason](code));
+      say(why);
       render();
     }
     if (!$('friend').open) openDialog();
     showLink();
-    $('join-error').textContent = FAILED[reason](code);
+    put($('join-error'), why);
   }
 
   function askAgain() {
     if (link.role === 'host') return startRound();
     wantAgain = true;
-    say('Asking your friend for another game.');
+    say('askingAgain');
     if (inStep) link.send({ t: 'again' });
   }
 
   /* The dialog shows a new room, a join in progress, or the room in use. */
   function showLink() {
-    const role = link.role, status = link.status, playing = mode === 'friend' && !!shared && !!role;
-    document.body.classList.toggle('friend', playing);
-    $('link').hidden = !playing;
+    if (!link) return;
+    const role = link.role, status = link.status, watching = mode === 'watch' && !!role;
+    const playing = mode === 'friend' && !!shared && !!role;
+    const count = watchers > 0 && role !== 'watch' ? msg('watching', { n: watchers }) : null;
+    document.body.classList.toggle('friend', playing || watching);
+    document.body.classList.toggle('watch', watching);
+    $('link').hidden = !(playing || watching);
     $('link').dataset.state = $('friend-link').dataset.state = status;
-    $('link-text').textContent = $('friend-status').textContent = LINK_TEXT[status] || '';
-    $('link-room').textContent = 'Room ' + link.code;
+    put($('friend-status'), status && 'link_' + status);
+    put($('link-text'), watching ? (status === 'connected' ? 'link_watching' : 'link_cut') : status && 'link_' + status);
+    put($('link-watch'), count);
+    put($('friend-watch'), count);
+    put($('link-room'), watching ? 'stopWatching' : msg('room', { code: link.code }));
 
     $('friend-link').hidden = !role;
     $('friend-retry').hidden = !role || (status !== 'lost' && status !== 'offline');
-    $('join').querySelector('button').textContent = joinFailed ? 'Try again' : 'Join';
-    $('room').hidden = !role || status === 'opening' || (role === 'guest' && !playing);
-    $('join').hidden = playing || (role === 'guest' && !joinFailed);
+    if (!$('friend-retry').disabled) put($('friend-retry'), 'tryAgain');
+    put($('join-go'), joinFailed ? 'tryAgain' : 'join');
+    $('join-code').placeholder = t('codeLength', { n: net.LENGTH });
+    put($('room-hint'), msg('roomHint', { label: 'menuFriend' }));
+    $('room').hidden = !role || status === 'opening' || (role !== 'host' && !playing);
+    $('join').hidden = playing || (!!role && role !== 'host' && !joinFailed);
     $('friend-again').hidden = !(playing && phase === 'over' && inStep);
     $('friend-leave').hidden = !playing;
-    $('friend-close').textContent = playing ? 'Back to game' : 'Back';
-    const last = playing || role === 'guest' ? null : read('localStorage');
+    put($('friend-close'), playing ? 'backToGame' : 'back');
+    const last = playing || (role && role !== 'host') ? null : read('localStorage');
     const usable = last && last.state && last.state.phase !== 'over' && Date.now() - last.at < 7 * 864e5;
     $('friend-resume').hidden = !usable;
-    if (usable) $('friend-resume').textContent = `Continue your last game (${last.code})`;
+    if (usable) put($('friend-resume'), msg('resume', { code: last.code }));
 
     if (!$('room').hidden && $('code').textContent !== link.code) {
       $('code').textContent = link.code;
-      $('copy').textContent = 'Copy join link';
+      put($('copy'), 'copy');
       $('qr').textContent = '';
       const code = link.code;
-      net.loadQr().then(() => { if (code === link.code) $('qr').replaceChildren(net.qr(joinLink())); }, () => { /* the code alone will do */ });
+      net.loadQr().then(() => { if (code === link.code) $('qr').replaceChildren(net.qr(joinLink(), t('qrAlt'))); }, () => { /* the code alone will do */ });
     }
   }
 
@@ -832,37 +911,38 @@
   function withFriendLink(then) {
     const note = $('menu-friend').querySelector('span');
     const no = () => {
-      note.textContent = 'Unavailable right now: the connection part did not load';
+      put(note, 'menuFriendOff');
       if (!document.querySelector('dialog[open]')) openMenu();
     };
     if (!net) return no();
     net.load().then(() => {
-      note.textContent = 'Each on your own device';
+      put(note, 'menuFriendSub');
       then();
     }, no);
   }
 
   function hostRoom() {
     joinFailed = false;
-    $('join-error').textContent = '';
+    put($('join-error'));
     $('join-code').value = '';
     link.host();
     openDialog();
   }
 
-  function joinRoom(text) {
+  function joinRoom(text, asWatcher) {
     const code = net.tidy(text);
     $('join-code').value = code;
     if (!net.isCode(code)) {
-      $('join-error').textContent = `A code has ${net.LENGTH} letters and digits, and never uses I, L, O, 0 or 1.`;
+      put($('join-error'), msg('badCode', { n: net.LENGTH }));
       joinFailed = true;
       if (!$('friend').open) openDialog();
       return;
     }
     joinFailed = false;
-    $('join-error').textContent = '';
-    if (mode === 'friend') abandon();
-    link.join(code);
+    put($('join-error'));
+    if (mode === 'friend' || mode === 'watch') abandon();
+    if (asWatcher) link.watch(code);
+    else link.join(code);
     openDialog();
   }
 
@@ -879,7 +959,7 @@
     history = [];
     layOut();
     select(null);
-    say('Choose how you want to play.');
+    say('choose');
     render();
   }
 
@@ -887,8 +967,9 @@
     leaveFriend();
     joinFailed = false;
     if (room.role === 'host') link.host(room.code, !!room.state);
+    else if (room.role === 'watch') link.watch(room.code);
     else link.join(room.code, !!room.state);
-    $('join-code').value = room.role === 'guest' ? room.code : '';
+    $('join-code').value = room.role === 'host' ? '' : room.code;
     if (room.state) {
       shared = room.state; // already seen, so no toss
       for (const d of document.querySelectorAll('dialog[open]')) d.close();
@@ -897,19 +978,28 @@
   }
 
   $('menu-friend').addEventListener('click', () => withFriendLink(() => {
+    if (link.role === 'watch') abandon();
     if (link.role) openDialog();
     else hostRoom();
   }));
-  $('link-room').addEventListener('click', openDialog);
+  $('link-room').addEventListener('click', () => {
+    if (mode !== 'watch') return openDialog();
+    abandon();
+    openMenu();
+  });
+  $('watch-go').addEventListener('click', () => {
+    if ($('join-code').value.trim()) return joinRoom($('join-code').value, true);
+    $('join-code').focus();
+  });
   $('join').addEventListener('submit', e => { e.preventDefault(); joinRoom($('join-code').value); });
   $('friend-retry').addEventListener('click', () => {
     const b = $('friend-retry');
     b.disabled = true;
-    b.textContent = 'Trying…';
+    put(b, 'trying');
     link.reconnect();
     wait(2500).then(() => {
       b.disabled = false;
-      b.textContent = 'Try again now';
+      put(b, 'tryAgain');
     });
   });
   $('friend-resume').addEventListener('click', () => { const r = read('localStorage'); if (r) resumeRoom(r); });
@@ -921,13 +1011,13 @@
     $('friend').close();
     if (mode === 'friend' && shared) return;
     leaveFriend();
-    if (mode === 'friend') abandon();
+    if (mode === 'friend' || mode === 'watch') abandon();
     if (phase === 'idle' || phase === 'over') openMenu();
   }
   $('copy').addEventListener('click', () => {
-    const done = t => { $('copy').textContent = t; };
-    if (navigator.clipboard) navigator.clipboard.writeText(joinLink()).then(() => done('Link copied'), () => done(joinLink()));
-    else done(joinLink());
+    const showIt = () => { labels.delete($('copy')); $('copy').textContent = joinLink(); };
+    if (navigator.clipboard) navigator.clipboard.writeText(joinLink()).then(() => put($('copy'), 'copied'), showIt);
+    else showIt();
   });
 
   function linkInAddress() {
@@ -944,7 +1034,7 @@
   });
 
   function openMenu() {
-    $('menu-cancel').hidden = phase === 'idle' || phase === 'over';
+    $('menu-cancel').hidden = mode !== 'watch' && (phase === 'idle' || phase === 'over');
     $('menu').showModal();
   }
 
@@ -975,10 +1065,19 @@
   build();
   layOut();
   render();
-  say('Choose how you want to play.');
+  say('choose');
 
-  const invited = linkInAddress(), room = net && read('sessionStorage');
-  if (invited) withFriendLink(() => joinRoom(invited));
-  else if (room) withFriendLink(() => resumeRoom(room));
-  else openMenu();
+  put($('menu-friend').querySelector('span'), 'menuFriendSub');
+  window.I18n.onChange(() => {
+    for (const [e, parts] of labels) put(e, ...parts);
+    render();
+    showLink();
+  });
+
+  window.I18n.ready.then(() => {
+    const invited = linkInAddress(), room = net && read('sessionStorage');
+    if (invited) withFriendLink(() => joinRoom(invited));
+    else if (room) withFriendLink(() => resumeRoom(room));
+    else openMenu();
+  });
 })();
