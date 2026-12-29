@@ -90,6 +90,14 @@ button:disabled { opacity: .45; cursor: default; }
 .frame { fill: var(--frame); }
 .felt { fill: var(--felt); }
 .well { fill: #0f2522; }
+.well.light { stroke: var(--light); stroke-width: 2; }
+.well.dark { stroke: var(--dark-edge); stroke-width: 2; }
+.way { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.way.light { stroke: var(--light); }
+.way.dark { stroke: var(--dark-edge); }
+.home { stroke-width: 2; }
+.home.light { fill: var(--light); stroke: var(--light-edge); }
+.home.dark { fill: var(--dark); stroke: var(--dark-edge); }
 .tri.a { fill: var(--copper); }
 .tri.b { fill: var(--sage); }
 .num { fill: #b9cdc5; font-size: 12px; text-anchor: middle; dominant-baseline: central; }
@@ -126,9 +134,9 @@ button:disabled { opacity: .45; cursor: default; }
 .controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 #status { margin: 0; min-height: 2.8em; display: flex; align-items: center; text-wrap: pretty; }
 .buttons { display: flex; gap: 10px; flex: none; }
-.buttons #flip { width: 48px; flex: none; padding: 0; display: grid; place-items: center; }
-#flip path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
-#flip[aria-pressed="true"] { background: #fff; border-color: var(--ink); }
+.buttons .flip { width: 48px; flex: none; padding: 0; display: grid; place-items: center; }
+.flip path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.flip[aria-pressed="true"] { background: #fff; border-color: var(--ink); }
 
 dialog {
   width: min(360px, calc(100vw - 32px));
@@ -166,6 +174,9 @@ dialog p { margin: 0; color: var(--soft); }
 }
 
 @media (max-width: 350px) {
+  .buttons { gap: 6px; }
+  .buttons button { padding: 0 12px; }
+  .buttons .primary { min-width: 0; }
   .player { font-size: .875rem; }
   .player span { font-size: .75rem; }
   .player .disc { width: 16px; height: 16px; }
@@ -181,7 +192,8 @@ dialog p { margin: 0; color: var(--soft); }
   .players { grid-template-columns: 1fr; gap: 2px; }
   .player { padding: 2px 10px; }
   .controls { grid-row: 4; display: grid; justify-content: stretch; align-content: space-between; gap: 6px; }
-  .buttons { gap: 6px; }
+  .buttons { display: grid; grid-template-columns: 1fr 48px 48px; gap: 6px; }
+  .buttons .primary { grid-column: 1 / -1; }
   .buttons .quiet { padding: 0 10px; }
   .buttons .primary { min-width: 0; flex: 1; padding: 0 8px; }
   dialog { padding: 16px; }

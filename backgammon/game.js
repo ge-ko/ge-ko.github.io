@@ -46,28 +46,45 @@
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
   /* ---------- Which way round the board is shown ----------
-   * Top to bottom follows the turn, so each player sees it from their side.
-   * Left to right is each player's own choice, remembered per kind of game. */
+   * Each player has a starting orientation and two flips of their own, left to
+   * right and top to bottom, remembered per kind of game. The board follows
+   * the player whose turn it is; against the computer it always follows the
+   * human. The flips count from the starting orientation, so they carry over
+   * when a phone is turned. */
 
-  const STORE = 'backgammon.flip';
-  const flips = { computer: [false, false], two: [false, false], friend: [false, false] };
+  const STORE = 'backgammon.flips';
+  const flips = {};
+  for (const m of ['computer', 'two', 'friend']) flips[m] = [[false, false], [false, false]];
   try {
+    localStorage.removeItem('backgammon.flip'); // from when there was one flip
     const saved = JSON.parse(localStorage.getItem(STORE)) || {};
-    for (const m in flips) if (Array.isArray(saved[m])) flips[m] = [0, 1].map(p => saved[m][p] === true);
+    for (const m in flips) {
+      if (Array.isArray(saved[m])) flips[m] = [0, 1].map(p => [0, 1].map(axis => !!saved[m][p] && saved[m][p][axis] === true));
+    }
   } catch (e) { /* storage blocked or unreadable: start with the defaults */ }
 
-  let flipX = false, flipY = false;
+  let viewer = 0, view = [false, false]; // whose view is shown, and its flips
+  let flipX = false, flipY = false;      // what that comes to on the screen
+
+  /* Wide: light starts top right and collects bottom right; dark starts top
+   * left and collects bottom left. Tall: light collects top right and dark
+   * top left, whoever's turn it is. */
+  function orient() {
+    const base = upright.matches ? [false, true] : viewer === 1 ? [true, true] : [false, false];
+    flipX = base[0] !== view[0];
+    flipY = base[1] !== view[1];
+  }
 
   function showSideOf(p) {
-    flipX = flips[mode][p];
-    flipY = p === 1;
+    viewer = mode === 'computer' ? 0 : p;
+    view = flips[mode][viewer].slice();
     layOut();
   }
 
-  function flip() {
-    flipX = !flipX;
-    if (phase !== 'idle' && phase !== 'over') {
-      flips[mode][turn] = flipX;
+  function flip(axis) { // 0: left to right, 1: top to bottom
+    view[axis] = !view[axis];
+    if (mode === 'computer' || (phase !== 'idle' && phase !== 'over')) {
+      flips[mode][viewer] = view.slice();
       try { localStorage.setItem(STORE, JSON.stringify(flips)); } catch (e) { /* lasts until reload */ }
     }
     layOut();
@@ -111,8 +128,10 @@
     return e;
   }
   function layOut() {
+    orient();
     for (const f of fixed) f();
-    $('flip').setAttribute('aria-pressed', String(flipX));
+    $('flip-x').setAttribute('aria-pressed', String(view[0]));
+    $('flip-y').setAttribute('aria-pressed', String(view[1]));
   }
   const fixedBox = (u, v, du, dv, attrs, parent) => fix(el('rect', attrs, parent), () => area(u, v, du, dv));
   const fixedText = (u, v) => fix(el('text', { class: 'num' }, svg), () => {
@@ -159,9 +178,29 @@
       fixedText(u + COL / 2, base - s * EDGE / 2).textContent = p;
     }
     trayText = [0, 1].map(pl => {
-      fixedBox(TRAY_U, pl === 0 ? V - EDGE - DEEP : EDGE, TRAY_W, DEEP, { class: 'well', rx: 4 }, svg);
+      fixedBox(TRAY_U, pl === 0 ? V - EDGE - DEEP : EDGE, TRAY_W, DEEP, { class: 'well ' + COLOR[pl], rx: 4 }, svg);
       return fixedText(TRAY_U + TRAY_W / 2, pl === 0 ? V - EDGE / 2 : EDGE / 2);
     });
+
+    // Which way each colour travels: arrows at both ends of the bar, and a
+    // checker beside each tray pointing into the one where it collects.
+    const line = (pl, pts) => fix(el('polyline', { class: 'way ' + COLOR[pl] }, svg), () => ({ points: pts.map(q => xy(...q).join()).join(' ') }));
+    const arrow = (pl, u, v, du, dv) => { // du, dv: a unit step along the arrow
+      line(pl, [[u - du * 15, v - dv * 15], [u + du * 15, v + dv * 15]]);
+      line(pl, [[u + du * 8 - dv * 6, v + dv * 8 - du * 6], [u + du * 15, v + dv * 15], [u + du * 8 + dv * 6, v + dv * 8 + du * 6]]);
+    };
+    for (const pl of [0, 1]) {
+      const d = pl === 0 ? 1 : -1, shift = pl === 0 ? 0 : 17;
+      arrow(pl, BAR_U + COL / 2, EDGE + 2 + shift, -d, 0);
+      arrow(pl, BAR_U + COL / 2, V - EDGE - 2 - shift, d, 0);
+      const u = TRAY_U + TRAY_W / 2, v = V / 2 + d * 19;
+      fix(el('circle', { class: 'home ' + COLOR[pl], r: 9 }, svg), () => {
+        const [cx, cy] = xy(u - 13, v);
+        return { cx, cy };
+      });
+      line(pl, [[u + 11, v - d * 9], [u + 11, v + d * 9]]);
+      line(pl, [[u + 5, v + d * 3], [u + 11, v + d * 9], [u + 17, v + d * 3]]);
+    }
 
     diceLayer = el('g', {}, svg);
     marks = el('g', {}, svg);
@@ -531,15 +570,13 @@
     render();
 
     const first = random(2);
-    toss(first, () => {
-      // Against the computer the opening throw follows straight on.
-      if (mode === 'computer' && !isComputer(first)) beginTurn(first, '', true);
-      else beginTurn(first, says(first, 'throw first.', 'throws first.'));
-    });
+    // The opening throw follows straight on.
+    toss(first, () => beginTurn(first, isComputer(first) ? 'Computer throws first.' : '', true));
   }
 
+  let tosses = 0;
   async function toss(first, begin) {
-    const g = game;
+    const t = ++tosses;
     const title = $('toss-title'), go = $('toss-go'), coin = $('coin');
     title.textContent = '';
     go.disabled = true;
@@ -549,7 +586,7 @@
     if (!calm.matches && coin.animate) {
       coin.animate([{ transform: 'rotateY(0)' }, { transform: end }], { duration: 1400, easing: 'cubic-bezier(.2,.7,.3,1)' });
       await wait(1400);
-      if (g !== game) return;
+      if (t !== tosses) return;
     }
     title.textContent = says(first, 'throw first', 'throws first');
     go.disabled = false;
@@ -656,11 +693,16 @@
       wantAgain = false;
       say('Deciding who throws first.');
       render();
-      toss(turn, () => { describeTurn(shared.rollNow); render(); });
+      toss(turn, () => {
+        if (phase === 'busy') return; // our throw is already under way
+        if (phase === 'roll' && canPlay(turn)) return roll();
+        describeTurn(shared.rollNow);
+        render();
+      });
       return;
     }
     if (phase === 'over') announceWin();
-    else if (canPlay(turn) && phase === 'roll' && s.rollNow) roll();
+    else if (canPlay(turn) && phase === 'roll' && (s.rollNow || (s.step === 0 && !$('toss').open))) roll();
     else {
       describeTurn(s.rollNow);
       render();
@@ -932,10 +974,12 @@
   });
   $('over-menu').addEventListener('click', () => { $('over').close(); openMenu(); });
 
-  $('flip').addEventListener('click', flip);
+  $('flip-x').addEventListener('click', () => flip(0));
+  $('flip-y').addEventListener('click', () => flip(1));
   document.addEventListener('keydown', e => {
-    if (e.key.toLowerCase() !== 'f' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (!document.querySelector('dialog[open]')) flip();
+    const axis = ['f', 'v'].indexOf(e.key.toLowerCase());
+    if (axis < 0 || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!document.querySelector('dialog[open]')) flip(axis);
   });
 
   upright.addEventListener('change', () => { layOut(); render(); });

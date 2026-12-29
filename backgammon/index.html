@@ -7,7 +7,7 @@
   <meta name="description" content="Play backgammon against the computer or with a friend on the same screen.">
   <meta name="theme-color" content="#dfe6e1">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317332f'/%3E%3Ccircle cx='12' cy='13' r='8' fill='%23f7f0e1'/%3E%3Ccircle cx='21' cy='20' r='8' fill='%23c56a45'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <main>
@@ -32,8 +32,11 @@
       <p id="status" role="status"></p>
       <div class="buttons">
         <button type="button" id="undo" class="quiet">Undo</button>
-        <button type="button" id="flip" class="quiet" aria-label="Flip board left to right" aria-pressed="false" aria-keyshortcuts="F" title="Flip board left to right (F)">
+        <button type="button" id="flip-x" class="quiet flip" aria-label="Flip board left to right" aria-pressed="false" aria-keyshortcuts="F" title="Flip board left to right (F)">
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v18M8.5 7v10h-6zM15.5 7v10h6z"/></svg>
+        </button>
+        <button type="button" id="flip-y" class="quiet flip" aria-label="Flip board top to bottom" aria-pressed="false" aria-keyshortcuts="V" title="Flip board top to bottom (V)">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path transform="rotate(90 12 12)" d="M12 3v18M8.5 7v10h-6zM15.5 7v10h6z"/></svg>
         </button>
         <button type="button" id="main" class="primary">Roll dice</button>
       </div>
@@ -45,7 +48,7 @@
     <button type="button" class="choice" data-mode="computer"><b>Play the computer</b><span>You have the light checkers</span></button>
     <button type="button" class="choice" data-mode="two"><b>Two players</b><span>Take turns on this screen</span></button>
     <button type="button" class="choice" id="menu-friend"><b>Play with a friend</b><span>Each on your own device</span></button>
-    <p class="hint">Light moves from point 24 down to 1, dark the other way. Tap a checker to see where it can go, then tap a highlighted spot.</p>
+    <p class="hint">Light moves from point 24 down to 1, dark the other way. Each side collects in the tray marked with its colour. Tap a checker to see where it can go, then tap a highlighted spot.</p>
     <button type="button" id="menu-cancel" class="quiet">Back to game</button>
   </dialog>
 
@@ -90,8 +93,8 @@
   </dialog>
 
   <noscript>This game needs JavaScript.</noscript>
-  <script src="engine.js?v=5"></script>
-  <script src="friend.js?v=5"></script>
-  <script src="game.js?v=5"></script>
+  <script src="engine.js?v=6"></script>
+  <script src="friend.js?v=6"></script>
+  <script src="game.js?v=6"></script>
 </body>
 </html>
