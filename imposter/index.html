@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Imposter</title>
+  <meta name="description" content="The hidden-word party game. Everyone knows the word except the imposter.">
+  <meta name="theme-color" content="#241a33">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23241a33'/%3E%3Ccircle cx='9' cy='16' r='4' fill='%23f3ecfa'/%3E%3Ccircle cx='23' cy='16' r='4' fill='%23f3ecfa'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23f5bd3d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div id="bar">
+    <span id="where"></span>
+    <button type="button" id="rules-open" class="text">Rules</button>
+  </div>
+  <main id="app"></main>
+  <p id="live" class="sr" aria-live="polite"></p>
+
+  <dialog id="rules" aria-labelledby="rules-title">
+    <h1 id="rules-title" tabindex="-1" autofocus>How to play</h1>
+    <p>Everyone gets the same secret word, except the imposter, who has to bluff. You need 3 to 12 players.</p>
+    <ol>
+      <li><b>Look at your word.</b> Keep it to yourself. The imposter sees only “You are the imposter”, and the word’s category if the hint is on.</li>
+      <li><b>Give a clue.</b> In turn, say one word out loud that fits the secret word. Too obvious and you help the imposter; too vague and you look like one.</li>
+      <li><b>Vote.</b> After the clue rounds, talk it over and each pick a suspect. The player with the most votes is out. If it’s a tie, nobody is.</li>
+      <li><b>One last guess.</b> An imposter who is voted out gets one guess at the word. Get it right and the imposter still wins.</li>
+    </ol>
+    <h2>Points</h2>
+    <p>If the imposter wins the round: 2 points for the imposter.</p>
+    <p>If the others win: 1 point for each of them who voted for an imposter.</p>
+    <h2>Two imposters</h2>
+    <p>With 6 or more players you can have two. They aren’t told about each other. Catching either one counts, and both score if the imposters win.</p>
+    <button type="button" id="rules-close" class="main">Got it</button>
+  </dialog>
+
+  <noscript>This game needs JavaScript.</noscript>
+  <script src="words.js?v=1"></script>
+  <script src="rules.js?v=1"></script>
+  <script src="link.js?v=1"></script>
+  <script src="game.js?v=1"></script>
+</body>
+</html>
