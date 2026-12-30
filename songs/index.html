@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Name That Song</title>
+  <meta name="description" content="Hear one line of a famous song and say its name. For one to eight players on one phone.">
+  <meta name="theme-color" content="#0f2522">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2324574f'/%3E%3Cpath d='M13 22V9l11-2v13' fill='none' stroke='%23ffd94d' stroke-width='2.5'/%3E%3Ccircle cx='10' cy='22' r='3.5' fill='%23ffd94d'/%3E%3Ccircle cx='21' cy='20' r='3.5' fill='%23ffd94d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Name That Song</h1>
+      <button type="button" id="new" class="quiet" hidden>New game</button>
+    </header>
+
+    <label class="field" id="lang-field"><span>Speak the lines in</span><select id="lang"></select></label>
+
+    <section id="setup">
+      <p class="lead">Hear one line of a famous song. Say its name.</p>
+      <div class="modes" role="group" aria-label="Players">
+        <button type="button" data-mode="solo" aria-pressed="true"><b>Solo</b><span>Just me</span></button>
+        <button type="button" data-mode="party" aria-pressed="false"><b>Pass the phone</b><span>2 to 8 players</span></button>
+      </div>
+      <div id="party" hidden>
+        <ol id="names"></ol>
+        <button type="button" id="add" class="quiet">Add a player</button>
+      </div>
+      <label class="field"><span id="count-label">Songs</span><select id="count"></select></label>
+      <button type="button" id="start" class="primary big">Start</button>
+      <p class="hint">Title: 10 points. Artist only: 5 points. You get three tries per song. Turn the volume up and take the phone off silent.</p>
+      <p class="hint" id="support"></p>
+    </section>
+
+    <section id="pass" hidden>
+      <p class="lead" id="pass-count"></p>
+      <h2 id="pass-name" tabindex="-1"></h2>
+      <p id="pass-hint"></p>
+      <button type="button" id="ready" class="primary big">Play the line</button>
+      <ol class="scores" id="pass-scores"></ol>
+    </section>
+
+    <section id="round" hidden>
+      <div class="turn"><b id="who"></b><span id="progress"></span></div>
+
+      <div class="stage" id="stage">
+        <p id="status" role="status"></p>
+        <p id="heard"></p>
+        <blockquote id="words" hidden></blockquote>
+      </div>
+
+      <div id="asking">
+        <button type="button" id="talk" class="primary big">Guess out loud</button>
+        <form id="typed">
+          <input id="guess" type="text" maxlength="80" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Or type your guess" aria-label="Type your guess">
+          <button type="submit">Guess</button>
+        </form>
+        <button type="button" id="show-options">Show 4 options</button>
+        <div id="options" role="group" aria-label="Which song is it?" hidden></div>
+        <div class="pair">
+          <button type="button" id="again">Hear it again</button>
+          <button type="button" id="show-words">Show the words</button>
+        </div>
+        <div class="say" role="group" aria-labelledby="say-label">
+          <p id="say-label">Say it in</p>
+          <div id="chips"></div>
+        </div>
+        <button type="button" id="give-up" class="quiet">Give up</button>
+      </div>
+
+      <div id="answer" hidden>
+        <p>The song was</p>
+        <h2 id="answer-title" tabindex="-1"></h2>
+        <p id="answer-artist"></p>
+        <p id="answer-points"></p>
+        <button type="button" id="next" class="primary big">Next</button>
+      </div>
+    </section>
+
+    <section id="end" hidden>
+      <p class="lead" id="end-lead"></p>
+      <h2 id="end-title" tabindex="-1"></h2>
+      <p id="end-note"></p>
+      <ol class="scores" id="end-scores"></ol>
+      <button type="button" id="replay" class="primary big">Play again</button>
+      <button type="button" id="change" class="quiet">Change players</button>
+    </section>
+  </main>
+
+  <footer>Lyric excerpts quoted briefly for a private quiz; all rights with the writers and publishers.</footer>
+
+  <noscript>This game needs JavaScript.</noscript>
+  <script src="data.js?v=1"></script>
+  <script src="match.js?v=1"></script>
+  <script src="voice.js?v=1"></script>
+  <script src="game.js?v=1"></script>
+</body>
+</html>
