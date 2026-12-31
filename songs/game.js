@@ -36,6 +36,22 @@
   let half = false;  // the artist was named
   let phase = 'setup'; // setup | pass | ask | answer | end
   let micOk = Voice.canListen;
+  let micTrouble = false; // the last try at listening failed
+
+  const NO_VOICE = 'Voice guessing is not available in this browser; open the page in ' +
+    (Voice.ios ? 'Safari' : 'Safari, Chrome or Edge') + ' or type your guess.';
+  const BLOCKED = Voice.ios
+    ? 'Microphone is blocked. In Safari tap the aA menu, Website Settings, Microphone, Allow, then try again.'
+    : 'Microphone is blocked. Allow it in the browser\'s settings for this site, then try again.';
+  const MIC_TEXT = {
+    'not-allowed': () => BLOCKED,
+    // The microphone may be fine and only dictation switched off.
+    'service-not-allowed': () => BLOCKED + (Voice.ios && Voice.micAllowed() ? ' If it is allowed already, turn on Dictation in Settings, General, Keyboard.' : ''),
+    'audio-capture': () => 'No microphone found.',
+    network: () => 'Speech recognition needs a connection.',
+    busy: () => 'Something else is using the microphone. Close it, then try again.',
+    'language-not-supported': () => 'This device cannot listen in this song\'s language.'
+  };
 
   const player = () => players[turn % players.length];
   const original = s => s.lang || 'en';
@@ -63,6 +79,8 @@
     phase = name;
     for (const id of ['setup', 'pass', 'round', 'end']) $(id).hidden = id !== (name === 'ask' || name === 'answer' ? 'round' : name);
     $('new').hidden = name === 'setup';
+    $('voice-field').hidden = name !== 'setup';
+    $('in-app').hidden = name !== 'setup' || !Voice.inApp;
     $('lang-field').hidden = name === 'answer' || name === 'end';
     $('asking').hidden = name !== 'ask';
     $('answer').hidden = name !== 'answer';
@@ -105,6 +123,38 @@
     $('count').replaceChildren(...sizes.map(n => new Option(n, n)));
     $('count').value = sizes.includes(old) ? old : sizes[Math.min(1, sizes.length - 1)];
   }
+
+  /* ---------- The voice setting ---------- */
+
+  let picked = store.get('voices', {});
+  if (typeof picked !== 'object') picked = {};
+  Voice.choose(picked);
+
+  // The game's own language is English, so that is what "Original" sets.
+  const voiceLang = () => (lang === 'orig' ? 'en' : lang);
+  const SAMPLE = {
+    en: 'Hello! Listen to this voice. Do you like how it sounds?',
+    bg: 'Здравей! Чуй този глас. Харесва ли ти как звучи?',
+    de: 'Hallo! Hör dir diese Stimme an. Gefällt dir, wie sie klingt?',
+    fr: 'Bonjour ! Écoute cette voix. Est-ce qu\'elle te plaît ?',
+    es: '¡Hola! Escucha esta voz. ¿Te gusta cómo suena?',
+    it: 'Ciao! Ascolta questa voce. Ti piace come suona?'
+  };
+
+  function drawVoices() {
+    const l = voiceLang(), all = Voice.voicesFor(l), none = !Voice.canSay(l);
+    const label = v => {
+      const extra = Voice.natural(v) && !/enhanced|premium|neural|natural/i.test(v.name) ? ', enhanced' : '';
+      return `${v.name} (${v.lang.replace('_', '-')}${extra})`;
+    };
+    const auto = none ? `No ${LANG_NAME[l]} voice` : all.length ? `Automatic: ${all[0].name}` : 'Automatic';
+    $('voice').replaceChildren(new Option(auto, ''), ...all.map(v => new Option(label(v), Voice.idOf(v))));
+    $('voice').value = all.some(v => Voice.idOf(v) === picked[l]) ? picked[l] : '';
+    $('voice').disabled = $('try-voice').disabled = none;
+    $('voice-tip').hidden = !(Voice.ios && all.length && !all.some(Voice.natural));
+  }
+
+  function tryVoice() { Voice.say(Voice.sentences(SAMPLE[voiceLang()], voiceLang())); }
 
   function start() {
     const each = Number($('count').value);
@@ -172,11 +222,16 @@
     play(lang === 'orig' ? original(song) : lang);
   }
 
-  // Options stand in for the microphone, so they show only where it is missing.
+  // Options stand in for the microphone, so they show only where it is missing
+  // or has just failed.
   function drawControls() {
     $('talk').hidden = !micOk;
     $('talk').textContent = Voice.listening() ? 'Done talking' : 'Guess out loud';
-    $('show-options').hidden = micOk || !$('options').hidden;
+    $('show-options').hidden = (micOk && !micTrouble) || !$('options').hidden;
+    $('mic-note').hidden = micOk;
+    $('mic-note').textContent = NO_VOICE;
+    $('guess').placeholder = micOk ? 'Or type your guess' : 'Type your guess';
+    for (const id of ['type-go', 'show-options']) $(id).classList.toggle('primary', !micOk);
   }
 
   function showWords() {
@@ -196,7 +251,7 @@
       return;
     }
     stage('speaking', 'Listen…', l === original(song) ? '' : `In ${LANG_NAME[l]}`);
-    Voice.say([{ text: lineIn(song, l), lang: l, rate: 0.9 }], () => {
+    Voice.say(Voice.sentences(lineIn(song, l), l), () => {
       if (phase === 'ask') stage('idle', 'Which song is it?', triesLeft());
     });
   }
@@ -206,8 +261,13 @@
   function talk() {
     if (Voice.listening()) { Voice.stopListening(); return; }
     const now = song;
-    stage('listening', 'Listening…', 'Say the title, the artist, or both.');
+    stage('idle', 'Starting the microphone…', 'If the phone asks, tap Allow.');
     Voice.listen(original(song), {
+      ready() {
+        micTrouble = false;
+        stage('listening', 'Listening…', 'Say the title, the artist, or both.');
+        drawControls();
+      },
       partial(texts) {
         $('heard').textContent = `“${texts[0]}”`;
         return Match.best(texts, now, SONGS).verdict === 'title';
@@ -218,11 +278,12 @@
         guess(texts);
       },
       fail(code) {
-        micOk = false;
+        micTrouble = true;
+        // Other iPhone browsers may offer recognition that never works.
+        if (code === 'service-not-allowed' && Voice.ios && (Voice.inApp || !Voice.safariName)) micOk = false;
         drawControls();
-        stage('idle', 'I cannot hear you', code === 'network'
-          ? 'Speech recognition needs a connection. Type your guess, or show 4 options.'
-          : 'The microphone is not available. Type your guess, or show 4 options.');
+        const why = !micOk ? NO_VOICE : MIC_TEXT[code] ? MIC_TEXT[code]() : 'The microphone did not start. Tap the button to try again.';
+        stage('idle', 'I cannot hear you', why + (micOk ? ' You can also type your guess or show 4 options.' : ''));
       }
     });
     drawControls();
@@ -230,7 +291,7 @@
 
   /* ---------- Verdict ---------- */
 
-  const nameSong = () => [{ text: `${song.title}. ${song.artist}.`, lang: original(song) }];
+  const nameSong = () => [song.title, song.artist].map(text => ({ text, lang: original(song) }));
 
   function guess(texts) {
     const { verdict, text } = Match.best(texts, song, SONGS);
@@ -242,12 +303,12 @@
       half = true;
       if (tries < 1) return finish(HALF, quote);
       stage('yes', news ? 'Yes, right artist' : 'Still the right artist', `${quote} Now the title? ${triesLeft()}`);
-      Voice.say([{ text: 'Yes, that is the artist. What is the title?', lang: 'en' }]);
+      Voice.say(Voice.sentences('Yes, that is the artist. What is the title?', 'en'));
       return;
     }
     if (tries < 1) return finish(half ? HALF : 0, quote);
     stage('no', 'No', `${quote} ${triesLeft()}`);
-    Voice.say([{ text: tries === 1 ? 'No. Last try.' : 'No. Try again.', lang: 'en' }]);
+    Voice.say(Voice.sentences(tries === 1 ? 'No. Last try.' : 'No. Try again.', 'en'));
   }
 
   function finish(points, heard) {
@@ -269,7 +330,7 @@
     $('answer-points').textContent = yes ? `${FULL} points` : points ? `${HALF} points for the artist` : 'No points';
     $('next').textContent = turn + 1 === deck.length ? 'See the result' : mode === 'solo' ? 'Next song' : 'Next player';
     $('answer-title').focus({ preventScroll: true });
-    Voice.say([{ text: yes ? 'Yes! It is' : points ? 'No. Half the points for the artist. It was' : 'No. It was', lang: 'en' }].concat(nameSong()));
+    Voice.say(Voice.sentences(yes ? 'Yes! It is' : points ? 'No. Half the points for the artist. It was' : 'No. It was', 'en').concat(nameSong()));
   }
 
   function showOptions() {
@@ -319,7 +380,7 @@
       fillScores($('end-scores'), best);
     }
     $('end-title').focus();
-    Voice.say([{ text: speech, lang: 'en' }]);
+    Voice.say(Voice.sentences(speech, 'en'));
   }
 
   function toSetup() {
@@ -336,6 +397,7 @@
   $('lang').addEventListener('change', () => {
     lang = $('lang').value;
     store.set('lang', lang);
+    drawVoices();
     if (phase === 'ask') play(lang === 'orig' ? original(song) : lang);
   });
   document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; drawSetup(); }));
@@ -370,6 +432,26 @@
   });
   addEventListener('pagehide', () => { Voice.quit(); Voice.hush(); });
 
-  $('support').textContent = Voice.canListen ? '' : 'This browser cannot listen, so you will type your guess or pick from 4 options.';
+  $('voice').addEventListener('change', () => {
+    picked[voiceLang()] = $('voice').value;
+    store.set('voices', picked);
+    tryVoice();
+  });
+  $('try-voice').addEventListener('click', tryVoice);
+  Voice.onVoices(drawVoices);
+  drawVoices();
+
+  $('in-app-text').textContent = Voice.ios
+    ? 'Open in Safari: this page is inside another app, where the voice and microphone may not work. Copy the link and paste it into Safari.'
+    : 'Open in your browser: this page is inside another app, where the voice and microphone may not work.';
+  $('in-app-url').textContent = location.href;
+  $('copy-url').addEventListener('click', () => {
+    const say = text => { $('copy-url').textContent = text; };
+    if (!navigator.clipboard) { say('Press and hold the link to copy it'); return; }
+    navigator.clipboard.writeText(location.href).then(() => say('Copied'), () => say('Press and hold the link to copy it'));
+  });
+
+  $('support').textContent = NO_VOICE;
+  $('support').hidden = Voice.canListen;
   toSetup();
 })();

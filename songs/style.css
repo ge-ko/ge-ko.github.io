@@ -65,6 +65,14 @@ input::placeholder { color: var(--soft); opacity: 1; }
 .field span { flex: none; color: var(--soft); }
 .field select { width: auto; flex: 0 1 220px; }
 
+#voice-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+#voice-field .field { min-width: 0; }
+#voice-field select { flex: 1 1 0; }
+#voice-field .hint { grid-column: 1 / -1; }
+.notice { padding: 12px 14px; border: 1px solid var(--mark); border-radius: 10px; font-size: 1rem; }
+div.notice { display: grid; gap: 8px; }
+#in-app-url { font-weight: 600; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+
 .modes, .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .modes button { display: grid; gap: 2px; padding: 14px 10px; border-width: 2px; }
 .modes span { font-weight: 400; font-size: .9375rem; color: var(--soft); }

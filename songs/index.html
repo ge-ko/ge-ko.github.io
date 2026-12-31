@@ -7,7 +7,7 @@
   <meta name="description" content="Hear one line of a famous song and say its name. For one to eight players on one phone.">
   <meta name="theme-color" content="#0f2522">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2324574f'/%3E%3Cpath d='M13 22V9l11-2v13' fill='none' stroke='%23ffd94d' stroke-width='2.5'/%3E%3Ccircle cx='10' cy='22' r='3.5' fill='%23ffd94d'/%3E%3Ccircle cx='21' cy='20' r='3.5' fill='%23ffd94d'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <main>
@@ -17,6 +17,18 @@
     </header>
 
     <label class="field" id="lang-field"><span>Speak the lines in</span><select id="lang"></select></label>
+
+    <div id="voice-field">
+      <label class="field"><span>Voice</span><select id="voice"></select></label>
+      <button type="button" id="try-voice">Try it</button>
+      <p class="hint" id="voice-tip" hidden>For a more natural voice: Settings, Accessibility, Spoken Content, Voices, pick the language, download an Enhanced or Premium voice, then reload this page and pick it here.</p>
+    </div>
+
+    <div class="notice" id="in-app" hidden>
+      <p id="in-app-text"></p>
+      <p id="in-app-url"></p>
+      <button type="button" id="copy-url">Copy the link</button>
+    </div>
 
     <section id="setup">
       <p class="lead">Hear one line of a famous song. Say its name.</p>
@@ -31,7 +43,7 @@
       <label class="field"><span id="count-label">Songs</span><select id="count"></select></label>
       <button type="button" id="start" class="primary big">Start</button>
       <p class="hint">Title: 10 points. Artist only: 5 points. You get three tries per song. Turn the volume up and take the phone off silent.</p>
-      <p class="hint" id="support"></p>
+      <p class="notice" id="support" hidden></p>
     </section>
 
     <section id="pass" hidden>
@@ -53,9 +65,10 @@
 
       <div id="asking">
         <button type="button" id="talk" class="primary big">Guess out loud</button>
+        <p class="notice" id="mic-note" hidden></p>
         <form id="typed">
           <input id="guess" type="text" maxlength="80" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Or type your guess" aria-label="Type your guess">
-          <button type="submit">Guess</button>
+          <button type="submit" id="type-go">Guess</button>
         </form>
         <button type="button" id="show-options">Show 4 options</button>
         <div id="options" role="group" aria-label="Which song is it?" hidden></div>
@@ -94,7 +107,7 @@
   <noscript>This game needs JavaScript.</noscript>
   <script src="data.js?v=3"></script>
   <script src="match.js?v=1"></script>
-  <script src="voice.js?v=1"></script>
-  <script src="game.js?v=1"></script>
+  <script src="voice.js?v=2"></script>
+  <script src="game.js?v=2"></script>
 </body>
 </html>

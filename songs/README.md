@@ -14,10 +14,16 @@ Play: open `index.html`, or https://ge-ko.github.io/songs/. There is no build st
 ## Browsers
 
 - Guessing out loud needs speech recognition: Safari on iPhone and Mac, Chrome, Edge. On iPhone, Siri or Dictation must be on.
-- Where that is missing (desktop Firefox) or the microphone is refused, type the guess or choose from 4 options.
+- The first tap on "Guess out loud" asks for the microphone. If it was refused on iPhone: aA menu, Website Settings, Microphone, Allow.
+- Where recognition is missing (Chrome and Firefox on iPhone, desktop Firefox) or fails, type the guess or choose from 4 options.
+- Inside another app (a link tapped in a message, for example) the first screen suggests opening the page in Safari.
 - If the device has no voice for a language, the line is shown as text.
 
 The game itself loads nothing from other sites. Speech recognition is done by the browser, and most browsers send the recording to their maker (Apple, Google, Microsoft).
+
+## Voices
+
+The game picks the best voice the device has for each language. The Voice menu overrides it, separately for each language: with "Original" selected it sets the English voice, which also speaks the verdicts. On iPhone, better voices can be downloaded in Settings, Accessibility, Spoken Content, Voices. Siri's own voices are not available to web pages.
 
 ## Files
 
