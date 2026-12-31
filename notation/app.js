@@ -471,6 +471,7 @@ ui.copyBtn.onclick = async () => {
 function drawSettings() {
   ui.providers.replaceChildren(...providers.map((p) => {
     const input = make('input', { type: 'text', value: p.clientId, placeholder: p.placeholder, autocomplete: 'off', spellcheck: false });
+    const builtIn = make('small', { className: 'built-in', textContent: 'built-in' });
     const status = make('p', { className: 'account' });
     const button = make('button', { type: 'button' });
     const refresh = () => {
@@ -478,13 +479,17 @@ function drawSettings() {
       status.textContent = p.connected ? `Connected as ${who}` : 'Not connected';
       button.textContent = p.connected ? 'Disconnect' : 'Connect';
       button.className = p.connected ? '' : 'primary';
-      button.disabled = !p.connected && !input.value.trim();
+      button.disabled = !p.connected && !p.clientId;
+      builtIn.hidden = !p.usesBuiltIn;
     };
     input.oninput = () => { p.setClientId(input.value); refresh(); };
+    input.onchange = () => { input.value = p.clientId; }; // a cleared field shows the built-in ID again
     button.onclick = async () => {
       button.disabled = true;
       try {
-        if (p.connected) await p.disconnect(); else return await connect(p);
+        if (!p.connected) return await connect(p);
+        await p.disconnect();
+        if (p.builtInId) { p.setClientId(''); input.value = p.clientId; }
       } catch (e) { status.textContent = e.message; button.disabled = false; return; }
       refresh();
     };
@@ -494,7 +499,7 @@ function drawSettings() {
     for (const a of steps.querySelectorAll('a')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
     const details = make('details', { open: !p.clientId }, make('summary', { textContent: `How to get the ${p.idLabel}` }), steps);
     return make('section', { className: 'provider' }, make('h3', { textContent: p.name }),
-      make('label', { className: 'field' }, `${p.idLabel} `, input),
+      make('label', { className: 'field' }, `${p.idLabel} `, builtIn, input),
       make('div', { className: 'connect' }, status, button), make('p', { className: 'hint', textContent: p.note }), details);
   }));
 }

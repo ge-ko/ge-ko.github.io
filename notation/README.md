@@ -11,6 +11,7 @@ music with playback. No build step and no server: serve the folder as it is.
 | `audio.js` | AudioContext and checked soundfont downloads |
 | `abc.js` | Text only: find ABC fences, read and rewrite `%%MIDI program` per voice |
 | `providers.js` | Google Drive and Dropbox behind one interface; add more here |
+| `config.js` | Built-in public client IDs; empty means each user pastes their own |
 | `store.js` | The Recent list |
 | `vendor/` | marked, DOMPurify and abcjs, pinned |
 

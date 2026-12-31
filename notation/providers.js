@@ -3,7 +3,8 @@
 //
 //   id, name, idLabel          who it is, and what it calls its client ID
 //   steps(redirectUri)         registration steps, as an array of HTML strings
-//   clientId / setClientId(v)  kept in localStorage
+//   configKey                  its built-in client ID's name in config.js
+//   clientId / setClientId(v)  the pasted ID (in localStorage), else the built-in one
 //   connected, account         account is { name, email } or null
 //   connect()                  leaves the page for the provider's sign-in
 //   finish(params)             called on return, with the redirect's parameters
@@ -40,11 +41,19 @@ async function call(name, url, options) {
 }
 
 class Provider {
-  get clientId() { return load(`client.${this.id}`) || ''; }
+  get builtInId() {
+    const v = window.NOTATION_CONFIG?.[this.configKey];
+    return typeof v === 'string' ? v.trim() : '';
+  }
+  get pastedId() { return load(`client.${this.id}`) || ''; }
+  get clientId() { return this.pastedId || this.builtInId; }
+  get usesBuiltIn() { return !this.pastedId && Boolean(this.builtInId); }
+  // An empty value, or the built-in ID itself, means "use the built-in one".
   setClientId(v) {
+    const before = this.clientId;
     const id = v.trim();
-    if (id !== this.clientId) this.token = null; // tokens belong to the old app
-    store(`client.${this.id}`, id || null);
+    store(`client.${this.id}`, id && id !== this.builtInId ? id : null);
+    if (this.clientId !== before) this.token = null; // tokens belong to the old app
   }
   get token() { return load(`token.${this.id}`); }
   set token(v) { store(`token.${this.id}`, v); }
@@ -75,6 +84,7 @@ class GoogleDrive extends Provider {
   id = 'google';
   name = 'Google Drive';
   idLabel = 'Client ID';
+  configKey = 'googleClientId';
   placeholder = '1234567890-abc123.apps.googleusercontent.com';
   note = 'Google signs you in for about an hour at a time, then asks you to tap “Sign in again”. This app sees only the files it created.';
 
@@ -178,6 +188,7 @@ class Dropbox extends Provider {
   id = 'dropbox';
   name = 'Dropbox';
   idLabel = 'App key';
+  configKey = 'dropboxAppKey';
   placeholder = 'abc123def456ghi';
   note = 'You stay signed in until you disconnect. This app sees only its own folder, Apps / (your app’s name).';
 

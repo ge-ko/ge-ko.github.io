@@ -134,6 +134,7 @@ dialog::backdrop { background: rgb(0 0 0 / .45); }
 .dialog-head button { border: 0; background: none; }
 .field { display: block; margin: .8rem 0; font-weight: 600; }
 .field input { display: block; width: 100%; margin-top: .3rem; font-weight: 400; }
+.built-in { margin-left: .3rem; padding: .1rem .5rem; border: 1px solid var(--line); border-radius: 1rem; color: var(--muted); font-weight: 400; }
 .copy { display: flex; gap: .5rem; align-items: end; }
 .places { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0; }
 .provider { border-top: 1px solid var(--line); margin-top: 1.2rem; }
