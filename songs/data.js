@@ -1,17 +1,341 @@
-/* The song bank.
+/* The song bank, in packs. The first pack is the one a new player gets.
  *
- * STARTER SET: this whole list will be replaced by one based on the owner's
- * own taste. Nothing else in the game depends on which songs are here.
- *
- * Each entry:
+ * Each song:
  *   id, title, artist, year, genre
  *   lang          language of the original: 'en' (left out) or 'bg'
- *   line          the excerpt, at most 12 words, original wording
+ *   line          the excerpt, at most 12 words, original wording, without
+ *                 the title or the artist in it
  *   translations  the same line in bg, de, fr, es, it (and en for songs not in
  *                 English). They give the meaning; they are not official versions.
  *   titleAlso, artistAlso   optional: other answers to accept
+ *
+ * A song may be in both packs under the same id.
  */
-window.SONGS = [
+window.PACKS = [
+{ id: 'taste', name: 'Your taste', songs: [
+  { id: 'bohemian-rhapsody', title: 'Bohemian Rhapsody', artist: 'Queen', artistAlso: ['Freddie Mercury'], year: 1975, genre: 'rock',
+    line: 'Is this the real life? Is this just fantasy?',
+    translations: {
+      bg: 'Това истинският живот ли е? Или е просто фантазия?',
+      de: 'Ist das das wahre Leben? Ist das nur Fantasie?',
+      fr: 'Est-ce la vraie vie ? Est-ce juste un rêve ?',
+      es: '¿Es esto la vida real? ¿Es solo fantasía?',
+      it: 'È questa la vita vera? È solo fantasia?' } },
+  { id: 'somebody-to-love', title: 'Somebody to Love', artist: 'Queen', artistAlso: ['Freddie Mercury'], titleAlso: ['Find Me Somebody to Love', 'Someone to Love'], year: 1976, genre: 'rock',
+    line: 'Each morning I get up I die a little',
+    translations: {
+      bg: 'Всяка сутрин, щом стана, умирам по малко',
+      de: 'Jeden Morgen, wenn ich aufstehe, sterbe ich ein wenig',
+      fr: 'Chaque matin, quand je me lève, je meurs un peu',
+      es: 'Cada mañana, al levantarme, muero un poco',
+      it: 'Ogni mattina, quando mi alzo, muoio un po\'' } },
+  { id: 'we-are-the-champions', title: 'We Are the Champions', artist: 'Queen', artistAlso: ['Freddie Mercury'], year: 1977, genre: 'rock',
+    line: 'And bad mistakes, I\'ve made a few',
+    translations: {
+      bg: 'И лоши грешки, допуснал съм няколко',
+      de: 'Und schlimme Fehler, ein paar habe ich gemacht',
+      fr: 'Et de grosses erreurs, j\'en ai fait quelques-unes',
+      es: 'Y errores graves, he cometido unos cuantos',
+      it: 'E brutti errori, ne ho fatto qualcuno' } },
+  { id: 'dont-stop-me-now', title: 'Don\'t Stop Me Now', artist: 'Queen', artistAlso: ['Freddie Mercury'], year: 1978, genre: 'rock',
+    line: 'Tonight I\'m gonna have myself a real good time',
+    translations: {
+      bg: 'Тази вечер ще си прекарам наистина добре',
+      de: 'Heute Nacht werde ich mich richtig gut amüsieren',
+      fr: 'Ce soir, je vais vraiment passer un bon moment',
+      es: 'Esta noche voy a pasármelo realmente bien',
+      it: 'Stasera me la spasserò davvero' } },
+  { id: 'under-pressure', title: 'Under Pressure', artist: 'Queen & David Bowie', artistAlso: ['Queen', 'David Bowie', 'Bowie', 'Freddie Mercury'], year: 1981, genre: 'rock',
+    line: 'It\'s the terror of knowing what this world is about',
+    translations: {
+      bg: 'Това е ужасът да знаеш какъв е този свят',
+      de: 'Es ist der Schrecken zu wissen, worum es in dieser Welt geht',
+      fr: 'C\'est la terreur de savoir ce qu\'est vraiment ce monde',
+      es: 'Es el terror de saber de qué va este mundo',
+      it: 'È il terrore di sapere com\'è fatto questo mondo' } },
+  { id: 'i-want-to-break-free', title: 'I Want to Break Free', artist: 'Queen', artistAlso: ['Freddie Mercury'], titleAlso: ['Break Free'], year: 1984, genre: 'rock',
+    line: 'I\'ve fallen in love for the first time',
+    translations: {
+      bg: 'Влюбих се за първи път',
+      de: 'Ich habe mich zum ersten Mal verliebt',
+      fr: 'Je suis tombé amoureux pour la première fois',
+      es: 'Me he enamorado por primera vez',
+      it: 'Mi sono innamorato per la prima volta' } },
+  { id: 'killing-in-the-name', title: 'Killing in the Name', artist: 'Rage Against the Machine', artistAlso: ['Rage', 'RATM'], titleAlso: ['Killing in the Name Of'], year: 1992, genre: 'rock',
+    line: 'Some of those that work forces are the same that burn crosses',
+    translations: {
+      bg: 'Някои от онези в силите на реда са същите, които горят кръстове',
+      de: 'Manche von denen bei der Truppe sind dieselben, die Kreuze verbrennen',
+      fr: 'Certains de ceux des forces de l\'ordre sont ceux qui brûlent des croix',
+      es: 'Algunos de los que están en las fuerzas son los que queman cruces',
+      it: 'Alcuni di quelli nelle forze sono gli stessi che bruciano croci' } },
+  { id: 'bulls-on-parade', title: 'Bulls on Parade', artist: 'Rage Against the Machine', artistAlso: ['Rage', 'RATM'], year: 1996, genre: 'rock',
+    line: 'With a pocket full of shells',
+    translations: {
+      bg: 'С джоб, пълен с патрони',
+      de: 'Mit einer Tasche voller Patronen',
+      fr: 'Avec une poche pleine de cartouches',
+      es: 'Con un bolsillo lleno de cartuchos',
+      it: 'Con una tasca piena di cartucce' } },
+  { id: 'guerrilla-radio', title: 'Guerrilla Radio', artist: 'Rage Against the Machine', artistAlso: ['Rage', 'RATM'], titleAlso: ['Gorilla Radio'], year: 1999, genre: 'rock',
+    line: 'It has to start somewhere, it has to start sometime',
+    translations: {
+      bg: 'Трябва да започне някъде, трябва да започне някога',
+      de: 'Es muss irgendwo anfangen, es muss irgendwann anfangen',
+      fr: 'Il faut que ça commence quelque part, il faut que ça commence un jour',
+      es: 'Tiene que empezar en algún lugar, tiene que empezar en algún momento',
+      it: 'Deve cominciare da qualche parte, deve cominciare prima o poi' } },
+  { id: 'chop-suey', title: 'Chop Suey!', artist: 'System of a Down', artistAlso: ['System', 'SOAD'], year: 2001, genre: 'metal',
+    line: 'Why\'d you leave the keys upon the table?',
+    translations: {
+      bg: 'Защо остави ключовете на масата?',
+      de: 'Warum hast du die Schlüssel auf dem Tisch gelassen?',
+      fr: 'Pourquoi as-tu laissé les clés sur la table ?',
+      es: '¿Por qué dejaste las llaves sobre la mesa?',
+      it: 'Perché hai lasciato le chiavi sul tavolo?' } },
+  { id: 'toxicity', title: 'Toxicity', artist: 'System of a Down', artistAlso: ['System', 'SOAD'], year: 2001, genre: 'metal',
+    line: 'Somewhere between the sacred silence, sacred silence and sleep',
+    translations: {
+      bg: 'Някъде между свещената тишина, свещената тишина и съня',
+      de: 'Irgendwo zwischen der heiligen Stille, heiliger Stille und Schlaf',
+      fr: 'Quelque part entre le silence sacré, le silence sacré et le sommeil',
+      es: 'En algún lugar entre el silencio sagrado, el silencio sagrado y el sueño',
+      it: 'Da qualche parte tra il silenzio sacro, il silenzio sacro e il sonno' } },
+  { id: 'aerials', title: 'Aerials', artist: 'System of a Down', artistAlso: ['System', 'SOAD'], titleAlso: ['Ariels'], year: 2001, genre: 'metal',
+    line: 'Life is a waterfall, we\'re one in the river',
+    translations: {
+      bg: 'Животът е водопад, в реката сме едно',
+      de: 'Das Leben ist ein Wasserfall, wir sind eins im Fluss',
+      fr: 'La vie est une cascade, nous ne faisons qu\'un dans la rivière',
+      es: 'La vida es una cascada, somos uno en el río',
+      it: 'La vita è una cascata, siamo una cosa sola nel fiume' } },
+  { id: 'byob', title: 'B.Y.O.B.', artist: 'System of a Down', artistAlso: ['System', 'SOAD'], titleAlso: ['Bring Your Own Bombs'], year: 2005, genre: 'metal',
+    line: 'Why do they always send the poor?',
+    translations: {
+      bg: 'Защо винаги пращат бедните?',
+      de: 'Warum schicken sie immer die Armen?',
+      fr: 'Pourquoi envoient-ils toujours les pauvres ?',
+      es: '¿Por qué siempre mandan a los pobres?',
+      it: 'Perché mandano sempre i poveri?' } },
+  { id: 'wake-up', title: 'Wake Up', artist: 'Arcade Fire', year: 2004, genre: 'indie',
+    line: 'Now that I\'m older, my heart\'s colder',
+    translations: {
+      bg: 'Сега, когато съм по-голям, сърцето ми е по-студено',
+      de: 'Jetzt, da ich älter bin, ist mein Herz kälter',
+      fr: 'Maintenant que je suis plus vieux, mon cœur est plus froid',
+      es: 'Ahora que soy mayor, mi corazón es más frío',
+      it: 'Ora che sono più grande, il mio cuore è più freddo' } },
+  { id: 'rebellion-lies', title: 'Rebellion (Lies)', artist: 'Arcade Fire', titleAlso: ['Lies'], year: 2004, genre: 'indie',
+    line: 'Sleeping is giving in, no matter what the time is',
+    translations: {
+      bg: 'Да спиш, значи да се предадеш, независимо колко е часът',
+      de: 'Schlafen heißt aufgeben, egal wie spät es ist',
+      fr: 'Dormir, c\'est céder, quelle que soit l\'heure',
+      es: 'Dormir es rendirse, sea la hora que sea',
+      it: 'Dormire è arrendersi, qualunque ora sia' } },
+  { id: 'neighborhood-tunnels', title: 'Neighborhood #1 (Tunnels)', artist: 'Arcade Fire', titleAlso: ['Tunnels', 'Neighborhood', 'Neighborhood One'], year: 2004, genre: 'indie',
+    line: 'You climb out the chimney and meet me in the middle',
+    translations: {
+      bg: 'Ти излез през комина и ме чакай по средата',
+      de: 'Du kletterst aus dem Schornstein und triffst mich in der Mitte',
+      fr: 'Tu sors par la cheminée et tu me rejoins au milieu',
+      es: 'Sales por la chimenea y te encuentras conmigo en el medio',
+      it: 'Tu esci dal camino e mi incontri a metà strada' } },
+  { id: 'no-cars-go', title: 'No Cars Go', artist: 'Arcade Fire', titleAlso: ['Where No Cars Go'], year: 2007, genre: 'indie',
+    line: 'We know a place where no planes go',
+    translations: {
+      bg: 'Знаем едно място, където не летят самолети',
+      de: 'Wir kennen einen Ort, wo keine Flugzeuge hinkommen',
+      fr: 'Nous connaissons un endroit où aucun avion ne va',
+      es: 'Conocemos un lugar adonde no van los aviones',
+      it: 'Conosciamo un posto dove non arrivano gli aerei' } },
+  { id: 'the-suburbs', title: 'The Suburbs', artist: 'Arcade Fire', titleAlso: ['Suburb'], year: 2010, genre: 'indie',
+    line: 'Sometimes I can\'t believe it, I\'m moving past the feeling',
+    translations: {
+      bg: 'Понякога не мога да повярвам, подминавам това чувство',
+      de: 'Manchmal kann ich es nicht glauben, ich lasse das Gefühl hinter mir',
+      fr: 'Parfois je n\'arrive pas à y croire, je dépasse ce sentiment',
+      es: 'A veces no puedo creerlo, estoy dejando atrás el sentimiento',
+      it: 'A volte non riesco a crederci, mi sto lasciando alle spalle la sensazione' } },
+  { id: 'ready-to-start', title: 'Ready to Start', artist: 'Arcade Fire', year: 2010, genre: 'indie',
+    line: 'All the kids have always known that the emperor wears no clothes',
+    translations: {
+      bg: 'Всички деца винаги са знаели, че царят е гол',
+      de: 'Alle Kinder wussten schon immer, dass der Kaiser nackt ist',
+      fr: 'Tous les enfants ont toujours su que l\'empereur est nu',
+      es: 'Todos los niños siempre han sabido que el emperador va desnudo',
+      it: 'Tutti i bambini hanno sempre saputo che l\'imperatore è nudo' } },
+  { id: 'chicago', title: 'Chicago', artist: 'Sufjan Stevens', artistAlso: ['Sufjan', 'Stevens'], titleAlso: ['All Things Go'], year: 2005, genre: 'indie folk',
+    line: 'I made a lot of mistakes',
+    translations: {
+      bg: 'Направих много грешки',
+      de: 'Ich habe viele Fehler gemacht',
+      fr: 'J\'ai fait beaucoup d\'erreurs',
+      es: 'Cometí muchos errores',
+      it: 'Ho fatto tanti errori' } },
+  { id: 'fourth-of-july', title: 'Fourth of July', artist: 'Sufjan Stevens', artistAlso: ['Sufjan', 'Stevens'], titleAlso: ['4th of July', 'July 4th', 'July Fourth'], year: 2015, genre: 'indie folk',
+    line: 'We\'re all gonna die',
+    translations: {
+      bg: 'Всички ще умрем',
+      de: 'Wir werden alle sterben',
+      fr: 'Nous allons tous mourir',
+      es: 'Todos vamos a morir',
+      it: 'Moriremo tutti' } },
+  { id: 'should-have-known-better', title: 'Should Have Known Better', artist: 'Sufjan Stevens', artistAlso: ['Sufjan', 'Stevens'], titleAlso: ['Should\'ve Known Better'], year: 2015, genre: 'indie folk',
+    line: 'My brother had a daughter, the beauty that she brings, illumination',
+    translations: {
+      bg: 'На брат ми му се роди дъщеря, красотата, която тя носи, озарение',
+      de: 'Mein Bruder bekam eine Tochter, die Schönheit, die sie bringt, Erleuchtung',
+      fr: 'Mon frère a eu une fille, la beauté qu\'elle apporte, illumination',
+      es: 'Mi hermano tuvo una hija, la belleza que ella trae, iluminación',
+      it: 'Mio fratello ha avuto una figlia, la bellezza che porta, illuminazione' } },
+  { id: 'mystery-of-love', title: 'Mystery of Love', artist: 'Sufjan Stevens', artistAlso: ['Sufjan', 'Stevens'], year: 2017, genre: 'indie folk',
+    line: 'Oh, to see without my eyes',
+    translations: {
+      bg: 'О, да виждам без очите си',
+      de: 'Oh, zu sehen ohne meine Augen',
+      fr: 'Oh, voir sans mes yeux',
+      es: 'Oh, ver sin mis ojos',
+      it: 'Oh, vedere senza i miei occhi' } },
+  { id: 'every-time-the-sun-comes-up', title: 'Every Time the Sun Comes Up', artist: 'Sharon Van Etten', artistAlso: ['Van Etten'], year: 2014, genre: 'indie',
+    line: 'People say I\'m a one-hit wonder',
+    translations: {
+      bg: 'Хората казват, че съм изпълнителка с един-единствен хит',
+      de: 'Die Leute sagen, ich bin ein One-Hit-Wonder',
+      fr: 'Les gens disent que je suis la chanteuse d\'un seul tube',
+      es: 'La gente dice que soy cantante de un solo éxito',
+      it: 'La gente dice che sono una cantante da un solo successo' } },
+  { id: 'your-love-is-killing-me', title: 'Your Love Is Killing Me', artist: 'Sharon Van Etten', artistAlso: ['Van Etten'], year: 2014, genre: 'indie',
+    line: 'Break my legs so I won\'t walk to you',
+    translations: {
+      bg: 'Счупи ми краката, за да не вървя към теб',
+      de: 'Brich mir die Beine, damit ich nicht zu dir gehe',
+      fr: 'Casse-moi les jambes pour que je ne marche pas vers toi',
+      es: 'Rómpeme las piernas para que no camine hacia ti',
+      it: 'Spezzami le gambe così non camminerò verso di te' } },
+  { id: 'seventeen', title: 'Seventeen', artist: 'Sharon Van Etten', artistAlso: ['Van Etten'], titleAlso: ['17'], year: 2019, genre: 'indie',
+    line: 'Afraid that you\'ll be just like me',
+    translations: {
+      bg: 'Страхуваш се, че ще станеш точно като мен',
+      de: 'Voller Angst, dass du genau wie ich wirst',
+      fr: 'Tu as peur de devenir exactement comme moi',
+      es: 'Con miedo de que seas igual que yo',
+      it: 'Hai paura di diventare proprio come me' } },
+  { id: 'little-bit', title: 'Little Bit', artist: 'Lykke Li', artistAlso: ['Likke Lee', 'Lickey Lee', 'Luke Lee'], year: 2008, genre: 'indie pop',
+    line: 'Hands down, I\'m too proud for love',
+    translations: {
+      bg: 'Без съмнение, твърде горда съм за любов',
+      de: 'Ganz klar, ich bin zu stolz für die Liebe',
+      fr: 'Sans aucun doute, je suis trop fière pour l\'amour',
+      es: 'Sin duda, soy demasiado orgullosa para el amor',
+      it: 'Senza dubbio, sono troppo orgogliosa per l\'amore' } },
+  { id: 'possibility', title: 'Possibility', artist: 'Lykke Li', artistAlso: ['Likke Lee', 'Lickey Lee', 'Luke Lee'], year: 2009, genre: 'indie pop',
+    line: 'Tell me when you hear my heart stop',
+    translations: {
+      bg: 'Кажи ми, когато чуеш сърцето ми да спира',
+      de: 'Sag mir, wenn du mein Herz stehen bleiben hörst',
+      fr: 'Dis-moi quand tu entendras mon cœur s\'arrêter',
+      es: 'Dime cuándo oyes que mi corazón se para',
+      it: 'Dimmi quando senti il mio cuore fermarsi' } },
+  { id: 'i-follow-rivers', title: 'I Follow Rivers', artist: 'Lykke Li', artistAlso: ['Likke Lee', 'Lickey Lee', 'Luke Lee'], titleAlso: ['Follow Rivers', 'I Follow You'], year: 2011, genre: 'indie pop',
+    line: 'Oh, I beg you, can I follow?',
+    translations: {
+      bg: 'О, умолявам те, може ли да те последвам?',
+      de: 'Oh, ich flehe dich an, darf ich folgen?',
+      fr: 'Oh, je t\'en supplie, puis-je te suivre ?',
+      es: 'Oh, te lo ruego, ¿puedo seguirte?',
+      it: 'Oh, ti prego, posso seguirti?' } },
+  { id: 'midnight-city', title: 'Midnight City', artist: 'M83', artistAlso: ['M eighty three', 'Em 83'], year: 2011, genre: 'synth-pop',
+    line: 'Waiting for a ride in the dark',
+    translations: {
+      bg: 'Чакам някой да ме повози в тъмното',
+      de: 'Ich warte im Dunkeln auf eine Mitfahrgelegenheit',
+      fr: 'J\'attends qu\'on m\'emmène dans le noir',
+      es: 'Esperando que me lleven en la oscuridad',
+      it: 'Aspettando un passaggio nel buio' } },
+  { id: 'outro', title: 'Outro', artist: 'M83', artistAlso: ['M eighty three', 'Em 83'], year: 2011, genre: 'synth-pop',
+    line: 'I\'m the king of my own land',
+    translations: {
+      bg: 'Аз съм кралят на собствената си земя',
+      de: 'Ich bin der König meines eigenen Landes',
+      fr: 'Je suis le roi de ma propre terre',
+      es: 'Soy el rey de mi propia tierra',
+      it: 'Sono il re della mia terra' } },
+  { id: 'popular', title: 'Popular', artist: 'Nada Surf', year: 1996, genre: 'indie',
+    line: 'Three important rules for breaking up',
+    translations: {
+      bg: 'Три важни правила за раздяла',
+      de: 'Drei wichtige Regeln fürs Schlussmachen',
+      fr: 'Trois règles importantes pour rompre',
+      es: 'Tres reglas importantes para romper con alguien',
+      it: 'Tre regole importanti per lasciarsi' } },
+  { id: 'always-love', title: 'Always Love', artist: 'Nada Surf', year: 2005, genre: 'indie',
+    line: 'Hate will get you every time',
+    translations: {
+      bg: 'Омразата ще те надвие всеки път',
+      de: 'Der Hass erwischt dich jedes Mal',
+      fr: 'La haine t\'aura à chaque fois',
+      es: 'El odio te atrapará siempre',
+      it: 'L\'odio ti fregherà ogni volta' } },
+  { id: 'we-fell-in-love-in-october', title: 'we fell in love in october', artist: 'girl in red', titleAlso: ['Love in October'], year: 2018, genre: 'indie pop',
+    line: 'You look so pretty and I love this view',
+    translations: {
+      bg: 'Изглеждаш толкова красива и обожавам тази гледка',
+      de: 'Du siehst so hübsch aus und ich liebe diese Aussicht',
+      fr: 'Tu es si jolie et j\'adore cette vue',
+      es: 'Estás tan guapa y me encanta esta vista',
+      it: 'Sei così carina e adoro questa vista' } },
+  { id: 'i-wanna-be-your-girlfriend', title: 'i wanna be your girlfriend', artist: 'girl in red', year: 2018, genre: 'indie pop',
+    line: 'I don\'t wanna be your friend, I wanna kiss your lips',
+    translations: {
+      bg: 'Не искам да съм ти приятелка, искам да целуна устните ти',
+      de: 'Ich will nicht nur befreundet sein, ich will deine Lippen küssen',
+      fr: 'Je ne veux pas être ton amie, je veux embrasser tes lèvres',
+      es: 'No quiero ser tu amiga, quiero besar tus labios',
+      it: 'Non voglio essere tua amica, voglio baciare le tue labbra' } },
+  { id: 'river-of-deceit', title: 'River of Deceit', artist: 'Mad Season', artistAlso: ['Layne Staley'], year: 1995, genre: 'grunge',
+    line: 'My pain is self-chosen',
+    translations: {
+      bg: 'Болката ми е мой собствен избор',
+      de: 'Mein Schmerz ist selbst gewählt',
+      fr: 'Ma douleur, je l\'ai choisie',
+      es: 'Mi dolor es elegido por mí',
+      it: 'Il mio dolore l\'ho scelto io' } },
+  { id: 'long-gone-day', title: 'Long Gone Day', artist: 'Mad Season', artistAlso: ['Layne Staley', 'Mark Lanegan'], year: 1995, genre: 'grunge',
+    line: 'Am I the only one who remembers that summer',
+    translations: {
+      bg: 'Само аз ли помня онова лято',
+      de: 'Bin ich der Einzige, der sich an jenen Sommer erinnert',
+      fr: 'Suis-je le seul à me souvenir de cet été-là',
+      es: '¿Soy el único que recuerda aquel verano?',
+      it: 'Sono l\'unico che ricorda quell\'estate' } },
+  { id: 'satellite-heart', title: 'Satellite Heart', artist: 'Anya Marina', artistAlso: ['Marina'], year: 2009, genre: 'indie',
+    line: 'So pretty, so smart, such a waste of a young heart',
+    translations: {
+      bg: 'Толкова красива, толкова умна, такова прахосване на младо сърце',
+      de: 'So hübsch, so klug, so eine Verschwendung eines jungen Herzens',
+      fr: 'Si jolie, si intelligente, quel gâchis d\'un jeune cœur',
+      es: 'Tan guapa, tan lista, qué desperdicio de un corazón joven',
+      it: 'Così bella, così intelligente, che spreco di un giovane cuore' } },
+  { id: 'whatever-you-like', title: 'Whatever You Like', artist: 'Anya Marina', artistAlso: ['Marina', 'T.I.'], titleAlso: ['You Can Have Whatever You Like'], year: 2009, genre: 'indie',
+    line: 'Stacks on deck, Patrón on ice',
+    translations: {
+      bg: 'Пачки пари подръка, текила в леда',
+      de: 'Geldbündel parat, Tequila auf Eis',
+      fr: 'Des liasses à portée de main, la tequila sur glace',
+      es: 'Fajos a mano, tequila en hielo',
+      it: 'Mazzette a portata di mano, tequila in ghiaccio' } },
+  { id: 'good-looking', title: 'Good Looking', artist: 'Suki Waterhouse', artistAlso: ['Suki', 'Waterhouse'], year: 2017, genre: 'indie pop',
+    line: 'The skyline falls as I try to make sense of it all',
+    translations: {
+      bg: 'Силуетът на града рухва, докато се опитвам да проумея всичко',
+      de: 'Die Skyline fällt, während ich versuche, all das zu verstehen',
+      fr: 'L\'horizon s\'effondre tandis que j\'essaie de comprendre tout ça',
+      es: 'El horizonte se derrumba mientras intento entenderlo todo',
+      it: 'L\'orizzonte crolla mentre cerco di dare un senso a tutto' } }
+] },
+
+{ id: 'party', name: 'Party classics', songs: [
   { id: 'cant-help-falling', title: 'Can\'t Help Falling in Love', artist: 'Elvis Presley', artistAlso: ['Elvis'], year: 1961, genre: 'pop',
     line: 'Wise men say only fools rush in',
     translations: {
@@ -338,4 +662,5 @@ window.SONGS = [
       fr: 'Mais tu ne mets dans nos cœurs que chagrin et peine',
       es: 'Pero infundes en nuestros corazones solo pena y dolor',
       it: 'Ma infondi nei nostri cuori solo dolore e tristezza' } }
+] }
 ];

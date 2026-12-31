@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const SONGS = window.SONGS, Match = window.Match, Voice = window.Voice;
+  const PACKS = window.PACKS, Match = window.Match, Voice = window.Voice;
   const $ = id => document.getElementById(id);
 
   const LANGS = [['orig', 'Original'], ['bg', 'Bulgarian'], ['de', 'German'], ['fr', 'French'], ['es', 'Spanish'], ['it', 'Italian']];
@@ -24,6 +24,9 @@
   names = names.slice(0, MAX).map(String);
   let lang = store.get('lang', 'orig');
   if (!LANGS.some(l => l[0] === lang)) lang = 'orig';
+
+  let pack = PACKS.find(p => p.id === store.get('pack', '')) || PACKS[0];
+  let SONGS = pack.songs;
 
   /* ---------- Game state ---------- */
 
@@ -71,7 +74,8 @@
     const heard = new Set(store.get('heard', []));
     const fresh = shuffle(SONGS.filter(s => !heard.has(s.id)));
     if (fresh.length >= n) return fresh.slice(0, n);
-    store.set('heard', []);
+    const here = new Set(SONGS.map(s => s.id));
+    store.set('heard', [...heard].filter(id => !here.has(id)));
     return shuffle(fresh.concat(shuffle(SONGS.filter(s => heard.has(s.id))).slice(0, n - fresh.length)));
   }
 
@@ -362,7 +366,7 @@
     let speech;
     $('end-scores').hidden = mode === 'solo';
     if (mode === 'solo') {
-      const p = players[0], key = 'best' + deck.length, old = store.get(key, 0);
+      const p = players[0], key = (pack.id === 'party' ? 'best' : `best.${pack.id}.`) + deck.length, old = store.get(key, 0);
       const record = p.score > old;
       if (record) store.set(key, p.score);
       $('end-lead').textContent = record && old ? 'A new best!' : 'Your score';
@@ -401,6 +405,14 @@
     if (phase === 'ask') play(lang === 'orig' ? original(song) : lang);
   });
   document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; drawSetup(); }));
+  $('pack').replaceChildren(...PACKS.map(p => new Option(p.name, p.id)));
+  $('pack').value = pack.id;
+  $('pack').addEventListener('change', () => {
+    pack = PACKS.find(p => p.id === $('pack').value);
+    SONGS = pack.songs;
+    store.set('pack', pack.id);
+    drawSetup();
+  });
   $('add').addEventListener('click', () => {
     names.push('');
     drawSetup();

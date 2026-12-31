@@ -9,7 +9,8 @@ Play: open `index.html`, or https://ge-ko.github.io/songs/. There is no build st
 - Solo, or 2 to 8 players passing one phone.
 - Three tries per song. Title: 10 points. Artist only: 5 points, and you can still go for the title.
 - The line can be spoken in the original or in Bulgarian, German, French, Spanish or Italian. The menu sets the default; the "Say it in" buttons change it for one song.
-- The original is English, except for the four Bulgarian songs, which can also be spoken in English.
+- Two song packs: "Your taste" (the default) and "Party classics". Each has 40 songs.
+- The original is English, except for the four Bulgarian songs in "Party classics", which can also be spoken in English.
 
 ## Browsers
 
@@ -29,7 +30,7 @@ The game picks the best voice the device has for each language. The Voice menu o
 
 | File | What it holds |
 | --- | --- |
-| `data.js` | The song bank. A starter set, to be replaced by a list based on the owner's taste. |
+| `data.js` | The song packs. |
 | `match.js` | Compares a guess with the title and artist. |
 | `voice.js` | Speaking and listening. |
 | `game.js` | Screens, turns and scores. |
