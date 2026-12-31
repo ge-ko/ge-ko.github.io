@@ -7,6 +7,6 @@
 //
 // Anything the user pastes in Settings overrides the value here.
 window.NOTATION_CONFIG = {
-  googleClientId: "",
+  googleClientId: "112469421531-qpm75447g4ssr7i0f6p8up652l9goj7q.apps.googleusercontent.com",
   dropboxAppKey: "79uqhb1s5gwnvwy",
 };

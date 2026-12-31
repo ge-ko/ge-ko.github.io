@@ -39,6 +39,7 @@
     <p class="hint drop-hint">You can also drop a file anywhere on this page.</p>
     <h2>Recent</h2>
     <ul id="recent" class="files"></ul>
+    <footer class="foot"><a href="privacy.html">Privacy</a></footer>
   </section>
   <textarea id="editor" hidden spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Markdown text"></textarea>
   <article id="doc" hidden></article>
@@ -57,13 +58,13 @@
 
 <dialog id="settings" aria-labelledby="settingsTitle">
   <div class="dialog-head"><h2 id="settingsTitle">Settings</h2><button type="button" data-close aria-label="Close">✕</button></div>
-  <p>Connect your own Google Drive or Dropbox. You register a free app with the provider once and paste its ID here. The page talks to the provider directly; there is no server in between.</p>
+  <p>Connect your own Google Drive or Dropbox. Where an ID is marked “built-in”, just press Connect. Otherwise, or to use an app of your own, register a free app with the provider and paste its ID. The page talks to the provider directly; there is no server in between.</p>
   <div class="field">
     <label for="redirect">Redirect URI, for the registration</label>
     <div class="copy"><input id="redirect" type="text" readonly><button type="button" id="copyBtn">Copy</button></div>
   </div>
   <div id="providers"></div>
-  <p class="plain"><strong>Where your sign-in is kept.</strong> Client IDs and access tokens are stored unencrypted in this browser’s localStorage. Anyone who can use this browser profile, and any other page on this same site, could read them. Disconnect removes them.</p>
+  <p class="plain"><strong>Where your sign-in is kept.</strong> Client IDs and access tokens are stored unencrypted in this browser’s localStorage. Anyone who can use this browser profile, and any other page on this same site, could read them. Disconnect removes the tokens. <a href="privacy.html" target="_blank" rel="noopener">Privacy: what is stored, and where</a></p>
 </dialog>
 
 <noscript><p class="lead">This app needs JavaScript.</p></noscript>

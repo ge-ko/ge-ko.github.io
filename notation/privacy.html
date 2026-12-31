@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Privacy – Notation</title>
+<meta name="description" content="What the Notation app stores, and where.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5fbf'/%3E%3Cellipse cx='13' cy='22' rx='5' ry='3.7' fill='%23fff' transform='rotate(-20 13 22)'/%3E%3Cpath d='M17.5 21V7' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="prose">
+  <p><a href="./">← Notation</a></p>
+  <h1>Privacy</h1>
+  <p>Notation runs entirely in your browser. There is no server of ours, no account with us, and no analytics or tracking. We never receive your documents or your sign-in.</p>
+
+  <h2>Your documents</h2>
+  <p>A document is saved only where you choose to save it:</p>
+  <ul>
+    <li><strong>Your Google Drive.</strong> The app can see and change only the files it created itself.</li>
+    <li><strong>Your Dropbox.</strong> The app can see and change only its own app folder.</li>
+    <li><strong>Your device</strong>, when you open or save a local file.</li>
+  </ul>
+  <p>Documents travel directly between your browser and Google or Dropbox.</p>
+
+  <h2>What is kept in this browser</h2>
+  <ul>
+    <li><strong>Sign-in, in localStorage:</strong> the client IDs you paste, the access tokens from Google and Dropbox, Dropbox’s refresh token, and the name and email of the connected account. They are not encrypted, so anyone who can use this browser profile, and any other page on this same site, could read them.</li>
+    <li><strong>The Recent list, in localStorage:</strong> the name of each document and where it is kept.</li>
+    <li><strong>Access to recent local files, in IndexedDB:</strong> a link to the file. Where the browser cannot keep a link, as in Safari, a copy of the file is kept instead, so that it can be reopened.</li>
+    <li><strong>While you sign in, in sessionStorage:</strong> the open document and a one-time sign-in code. They are removed when you come back to the app.</li>
+  </ul>
+
+  <h2>Removing it</h2>
+  <ul>
+    <li><strong>Disconnect</strong> in Settings removes the stored tokens and account name, and asks the provider to cancel them.</li>
+    <li><strong>✕</strong> beside a Recent entry removes that entry and any copy kept with it.</li>
+    <li>Clearing this site’s data in your browser removes everything listed above. Files in your Drive, your Dropbox or on your device stay until you delete them there.</li>
+  </ul>
+
+  <h2>Other sites the app contacts</h2>
+  <ul>
+    <li><strong>GitHub Pages</strong> serves this app, and the instrument sounds (from <code>paulrosen.github.io</code>) when you press Play.</li>
+    <li><strong>Google and Dropbox</strong>, only if you connect them.</li>
+    <li><strong>Any site a document shows pictures from</strong>, when you open that document.</li>
+  </ul>
+  <p>As with any website, these can see your IP address, and their own privacy policies apply. Your documents are not sent to GitHub or to the picture sites.</p>
+
+  <h2>Questions</h2>
+  <p>Write to <a href="mailto:gkostov@gmail.com">gkostov@gmail.com</a>.</p>
+  <p class="hint">Last updated 31 December 2026.</p>
+</main>
+</body>
+</html>
