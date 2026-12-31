@@ -7,7 +7,7 @@ music with playback. No build step and no server: serve the folder as it is.
 | --- | --- |
 | `app.js` | Opening, saving, Markdown, dialogs |
 | `score.js` | One score card: staff, transport, instruments, highlighting |
-| `piano.js` | The piano keyboard view |
+| `piano.js` | The piano keyboard and falling-notes views |
 | `audio.js` | AudioContext and checked soundfont downloads |
 | `abc.js` | Text only: find ABC fences, read and rewrite `%%MIDI program` per voice |
 | `providers.js` | Google Drive and Dropbox behind one interface; add more here |

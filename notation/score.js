@@ -6,7 +6,7 @@
 // sequence, the same one the audio is made from, for the keys.
 import { readVoices, voiceAt, programAt, setVoiceProgram } from './abc.js';
 import { audioSupported, wakeAudio, loadSamples } from './audio.js';
-import { Piano } from './piano.js';
+import { Piano, drawFalling } from './piano.js';
 
 const ABCJS = window.ABCJS;
 
@@ -40,6 +40,9 @@ export class ScoreCard {
     this.build();
     this.render();
     cards.add(this);
+    this.scheme = matchMedia('(prefers-color-scheme: dark)');
+    this.repaint = () => this.fall();
+    this.scheme.addEventListener('change', this.repaint);
     let width = 0;
     this.resizer = new ResizeObserver(([entry]) => {
       const w = Math.round(entry.contentRect.width);
@@ -50,7 +53,10 @@ export class ScoreCard {
     });
     this.resizer.observe(this.staff);
     // The pinned keys cover this much of the staff, so that much room is kept below it.
-    this.panelSizer = new ResizeObserver(() => this.el.style.setProperty('--panel-height', `${this.piano.el.offsetHeight}px`));
+    this.panelSizer = new ResizeObserver(() => {
+      this.el.style.setProperty('--panel-height', `${this.piano.el.offsetHeight}px`);
+      this.fall();
+    });
     this.panelSizer.observe(this.piano.el);
   }
 
@@ -58,6 +64,7 @@ export class ScoreCard {
     this.stop();
     this.resizer.disconnect();
     this.panelSizer.disconnect();
+    this.scheme.removeEventListener('change', this.repaint);
     clearTimeout(this.rebuildTimer);
     cards.delete(this);
   }
@@ -72,7 +79,7 @@ export class ScoreCard {
     const views = el('div', { className: 'views' });
     views.setAttribute('role', 'group');
     views.setAttribute('aria-label', 'View');
-    for (const [key, label] of [['staff', 'Notation'], ['keys', 'Piano keys'], ['both', 'Both']]) {
+    for (const [key, label] of [['staff', 'Notation'], ['keys', 'Piano keys'], ['both', 'Both'], ['fall', 'Falling notes']]) {
       const b = el('button', { type: 'button', textContent: label, onclick: () => this.setView(key) });
       b.dataset.view = key;
       views.append(b);
@@ -115,7 +122,8 @@ export class ScoreCard {
   setView(view) {
     this.el.dataset.view = view;
     for (const b of this.views.children) b.setAttribute('aria-pressed', String(b.dataset.view === view));
-    if (this.state === 'playing') this.follow(this.lit);
+    if (this.state === 'playing') { this.follow(this.lit); this.reveal(); }
+    this.fall();
   }
 
   say(text, kind = 'info') {
@@ -299,6 +307,7 @@ export class ScoreCard {
     this.tempo = bpm;
     this.rebuild();
     this.showTime();
+    this.fall();
   }
 
   setVolume(v) {
@@ -395,6 +404,7 @@ export class ScoreCard {
     node.start(0, at);
     this.say(this.missingNote);
     this.setState('playing');
+    this.reveal();
     const tick = () => {
       if (node !== this.node) return;
       this.capture();
@@ -477,13 +487,27 @@ export class ScoreCard {
     const keys = new Map();
     for (const n of this.notes) if (on(n) && (n.colour !== CHORDS || !keys.has(n.pitch))) keys.set(n.pitch, n.colour);
     this.piano.show(keys);
+    this.fall();
+  }
+
+  // The falling notes show the next three seconds, whatever the tempo.
+  fall() {
+    if (this.el.dataset.view === 'fall' && this.notes) drawFalling(this.piano, this.notes, this.pos, 3 / this.whole());
+  }
+
+  // The keys views do not scroll with the music; just make sure they are on screen.
+  reveal() {
+    if (!['keys', 'fall'].includes(this.el.dataset.view)) return;
+    const over = this.piano.el.getBoundingClientRect().bottom + 8 - innerHeight;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (over > 0) scrollBy({ top: over, behavior: calm ? 'auto' : 'smooth' });
   }
 
   // On a new line of music, bring the whole system (every staff of it) into the
   // space between the pinned controls and the pinned keys.
   follow(lit) {
     const note = lit.values().next().value;
-    if (!note || this.el.dataset.view === 'keys') return;
+    if (!note || !['staff', 'both'].includes(this.el.dataset.view)) return;
     const box = (note.closest('.abcjs-staff-wrapper') || note).getBoundingClientRect();
     const header = document.querySelector('.bar')?.offsetHeight || 0;
     const top = header + this.transport.offsetHeight + 8;

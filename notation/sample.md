@@ -8,7 +8,7 @@ code block tagged `abc` becomes a score you can *play*.
 ## Things to try
 
 1. Press **Play**. The notes light up on the staff as they sound.
-2. Switch to **Piano keys**, or show **Both**.
+2. Switch to **Piano keys** or **Falling notes**, or show **Both**.
 3. Give a voice another instrument. The file itself changes, so **Save** keeps your choice.
 4. Slow the tempo down:
    - the pitch stays the same
