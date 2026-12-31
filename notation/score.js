@@ -49,11 +49,15 @@ export class ScoreCard {
       if (!first) this.draw();
     });
     this.resizer.observe(this.staff);
+    // The pinned keys cover this much of the staff, so that much room is kept below it.
+    this.panelSizer = new ResizeObserver(() => this.el.style.setProperty('--panel-height', `${this.piano.el.offsetHeight}px`));
+    this.panelSizer.observe(this.piano.el);
   }
 
   destroy() {
     this.stop();
     this.resizer.disconnect();
+    this.panelSizer.disconnect();
     clearTimeout(this.rebuildTimer);
     cards.delete(this);
   }
@@ -98,7 +102,7 @@ export class ScoreCard {
 
     this.el = el('section', { className: 'score' },
       views,
-      el('div', { className: 'transport' },
+      this.transport = el('div', { className: 'transport' },
         el('div', { className: 'group' }, this.playBtn, this.stopBtn, this.time),
         el('div', { className: 'group' }, this.beat, step(-5, '−', 'Slower'), this.bpm, step(5, '+', 'Faster')),
         el('div', { className: 'group volume' }, el('label', { htmlFor: vol.id, textContent: 'Volume' }), vol)),
@@ -111,6 +115,7 @@ export class ScoreCard {
   setView(view) {
     this.el.dataset.view = view;
     for (const b of this.views.children) b.setAttribute('aria-pressed', String(b.dataset.view === view));
+    if (this.state === 'playing') this.follow(this.lit);
   }
 
   say(text, kind = 'info') {
@@ -151,11 +156,16 @@ export class ScoreCard {
     this.renderedWidth = width;
     const options = { add_classes: true, responsive: 'resize', foregroundColor: 'currentColor',
       paddingleft: 0, paddingright: 0, paddingtop: 6, paddingbottom: 6 };
-    if (width < 640) { // re-flow the bars instead of shrinking the notes
+    const reflow = width < 640;
+    if (reflow) { // re-flow the bars instead of shrinking the notes
       options.staffwidth = Math.max(300, width);
       options.wrap = { minSpacing: 1.5, maxSpacing: 2.6, preferredMeasuresPerLine: 3 };
     } else options.staffwidth = Math.min(860, width) - 20;
-    this.tune = ABCJS.renderAbc(this.staff, this.abc, options)[0];
+    this.drawn = ABCJS.renderAbc(this.staff, this.abc, options)[0];
+    // Re-flowing makes abcjs mix up voices around `&` overlays, in the sound as
+    // well as the timing. So both come from the lines as written, never drawn,
+    // and are matched to the drawn notes by their position in the text.
+    this.tune = reflow ? ABCJS.renderAbc(document.createElement('div'), this.abc, { staffwidth: 740 })[0] : this.drawn;
 
     const warnings = (this.tune.warnings || []).map((w) => new DOMParser().parseFromString(w, 'text/html').body.textContent);
     this.warn.hidden = !warnings.length;
@@ -182,18 +192,18 @@ export class ScoreCard {
     const seq = this.tune.setUpAudio({ defaultQpm: this.naturalBpm() });
     this.notes = [];
     for (const track of seq.tracks) {
-      const first = track.find((e) => e.startChar !== undefined);
-      const voice = first ? voiceAt(this.info, first.startChar) : null;
-      let char = first?.startChar;
+      // Chord-symbol tracks have no place in the text. A voice track can hold
+      // notes of more than one V: when overlays are used, so ask per note.
+      let char = track.find((e) => e.startChar !== undefined)?.startChar;
+      const written = char !== undefined;
       let current = 0;
       for (const e of track) {
         if (e.cmd === 'program') { current = e.instrument; continue; }
         if (e.cmd !== 'note') continue;
         if (e.instrument === undefined) e.instrument = current;
-        if (voice !== null && e.instrument !== 128) { // 128 is percussion
-          char = e.startChar ?? char;
-          e.instrument = programAt(this.info, voice, char);
-        }
+        char = e.startChar ?? char;
+        const voice = written ? voiceAt(this.info, char) : null;
+        if (written && e.instrument !== 128) e.instrument = programAt(this.info, voice, char); // 128 is percussion
         if (e.duration > 0 && e.volume > 0) {
           this.notes.push({ from: e.start, to: e.start + e.duration, pitch: e.pitch, char: e.startChar,
             colour: voice === null ? CHORDS : this.colourOf(voice) });
@@ -220,6 +230,12 @@ export class ScoreCard {
         if (elem.abcelem?.pitches && elem.duration) written.set(elem.abcelem.startChar, elem.duration);
       }
     }
+    const drawn = new Map();
+    for (const voice of this.drawn.makeVoicesArray()) {
+      for (const { elem, line } of voice) {
+        if (elem.abcelem?.pitches) drawn.set(elem.abcelem.startChar, { els: elem.elemset.filter(Boolean), line });
+      }
+    }
     const played = new Map();
     for (const n of this.notes) {
       if (n.char !== undefined) (played.get(n.char) || played.set(n.char, []).get(n.char)).push(n);
@@ -229,14 +245,14 @@ export class ScoreCard {
     const scale = 1000 * base * this.naturalBpm() / Math.round(this.naturalBpm());
     for (const ev of timing.noteTimings) {
       if (ev.type !== 'event') continue;
-      ev.elements.forEach((els, i) => {
-        const char = ev.startCharArray[i];
-        if (!written.has(char) || !els.length) return;
+      for (const [i, char] of ev.startCharArray.entries()) {
+        // No elements: an invisible rest that fills an overlay, not a note.
+        if (!ev.elements[i].length || !written.has(char) || !drawn.has(char)) continue;
         const from = ev.milliseconds / scale;
         const hits = (played.get(char) || []).filter((n) => Math.abs(n.from - from) < 0.02);
         const to = hits.length ? Math.max(...hits.map((n) => n.to)) : from + written.get(char);
-        this.spans.push({ from, to, els, line: ev.line, colour: this.colourOf(voiceAt(this.info, char)) });
-      });
+        this.spans.push({ from, to, ...drawn.get(char), colour: this.colourOf(voiceAt(this.info, char)) });
+      }
     }
   }
 
@@ -463,16 +479,19 @@ export class ScoreCard {
     this.piano.show(keys);
   }
 
-  // On a new line of music, scroll it into view if it is off the screen.
+  // On a new line of music, bring the whole system (every staff of it) into the
+  // space between the pinned controls and the pinned keys.
   follow(lit) {
-    if (this.el.dataset.view === 'keys') return;
-    const e = lit.values().next().value;
-    const box = e.getBoundingClientRect();
-    const keys = this.el.dataset.view === 'both' ? this.piano.el.offsetHeight : 0;
-    const top = this.staff.parentElement.querySelector('.transport').getBoundingClientRect().bottom;
-    if (box.top >= Math.max(60, top) && box.bottom <= innerHeight - keys - 40) return;
+    const note = lit.values().next().value;
+    if (!note || this.el.dataset.view === 'keys') return;
+    const box = (note.closest('.abcjs-staff-wrapper') || note).getBoundingClientRect();
+    const header = document.querySelector('.bar')?.offsetHeight || 0;
+    const top = header + this.transport.offsetHeight + 8;
+    const bottom = innerHeight - (this.el.dataset.view === 'both' ? this.piano.el.offsetHeight : 0) - 8;
+    if (box.top >= top && box.bottom <= bottom) return;
+    const spare = Math.max(0, bottom - top - box.height);
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    scrollBy({ top: box.top - Math.max(innerHeight / 3, 180), behavior: calm ? 'auto' : 'smooth' });
+    scrollBy({ top: box.top - top - Math.min(spare, 24), behavior: calm ? 'auto' : 'smooth' });
   }
 }
 

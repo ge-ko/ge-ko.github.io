@@ -93,8 +93,9 @@ main { max-width: 54rem; margin: 0 auto; padding: 1.2rem max(1rem, env(safe-area
 .staff [data-on], .staff [data-on] * { fill: var(--lit); stroke: var(--lit); }
 .staff text[data-on], .staff [data-on] text, .staff [data-on] tspan { stroke: none; }
 
-.piano { margin: .4rem 0 .8rem; }
-.piano-now { margin: 0 0 .3rem; font-weight: 600; font-size: 1.15rem; min-height: 1.6em; }
+.piano { display: flex; align-items: center; gap: .8rem; margin: .4rem 0 .8rem; padding: .6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.piano-now { flex: 0 0 5.2rem; margin: 0; font-weight: 600; font-size: 1.1rem; line-height: 1.35; text-align: center; }
+.piano-keys { flex: 1; min-width: 0; }
 .piano svg { display: block; width: 100%; height: auto; }
 .key rect { stroke: #59616c; }
 .white rect { fill: #fbfbf9; } .black rect { fill: #23272d; }
@@ -106,7 +107,9 @@ main { max-width: 54rem; margin: 0 auto; padding: 1.2rem max(1rem, env(safe-area
 
 .transport { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; }
 .score[data-state=playing] .transport { position: sticky; top: var(--bar, 3.7rem); z-index: 3; background: var(--bg); padding: .4rem 0; }
-.score[data-view=both][data-state=playing] .piano { position: sticky; bottom: 0; z-index: 2; background: var(--bg); padding-bottom: max(.4rem, env(safe-area-inset-bottom)); }
+.score[data-view=both]:not([data-state=idle]) .piano { position: sticky; bottom: 0; z-index: 2; margin-bottom: 0; padding-bottom: max(.6rem, env(safe-area-inset-bottom)); }
+/* Not padding: abcjs sizes the staff with its own padding-bottom. */
+.score[data-view=both]:not([data-state=idle]) .staff { margin-bottom: var(--panel-height, 12rem); }
 .group { display: flex; align-items: center; gap: .45rem; }
 .play { min-width: 6.5rem; }
 .time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .92rem; }
@@ -144,5 +147,7 @@ dialog ol { padding-left: 1.3rem; } dialog li { margin: .4rem 0; }
   .actions button { flex: 1 1 auto; padding: .3rem .4rem; white-space: nowrap; font-size: .88rem; }
   .doc-name { text-align: right; }
   .score[data-state=playing] .transport .group + .group { display: none; } /* room for the music */
+  .piano { flex-direction: column; align-items: stretch; gap: .2rem; padding: .3rem .4rem .4rem; }
+  .piano-now { flex: none; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .score { margin-inline: -.6rem; padding: .7rem .6rem; }
 }
