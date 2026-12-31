@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<!-- Documents are untrusted: only this folder's scripts run, and only these hosts are called. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src * data: blob:; media-src 'self'; connect-src 'self' https://paulrosen.github.io https://www.googleapis.com https://oauth2.googleapis.com https://api.dropboxapi.com https://content.dropboxapi.com; base-uri 'none'; form-action 'none'">
+<!-- Documents are untrusted: only this folder's scripts and Google's file picker run, and only these hosts are called. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://apis.google.com; frame-src https://docs.google.com https://drive.google.com https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src * data: blob:; media-src 'self'; connect-src 'self' https://paulrosen.github.io https://www.googleapis.com https://oauth2.googleapis.com https://api.dropboxapi.com https://content.dropboxapi.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Notation</title>
 <meta name="description" content="Open a Markdown file. ABC music blocks become sheet music you can play.">
@@ -64,7 +64,7 @@
     <div class="copy"><input id="redirect" type="text" readonly><button type="button" id="copyBtn">Copy</button></div>
   </div>
   <div id="providers"></div>
-  <p class="plain"><strong>Where your sign-in is kept.</strong> Client IDs and access tokens are stored unencrypted in this browser’s localStorage. Anyone who can use this browser profile, and any other page on this same site, could read them. Disconnect removes the tokens. <a href="privacy.html" target="_blank" rel="noopener">Privacy: what is stored, and where</a></p>
+  <p class="plain"><strong>Where your sign-in is kept.</strong> Client IDs, API keys and access tokens are stored unencrypted in this browser’s localStorage. Anyone who can use this browser profile, and any other page on this same site, could read them. Disconnect removes the tokens. <a href="privacy.html" target="_blank" rel="noopener">Privacy: what is stored, and where</a></p>
 </dialog>
 
 <noscript><p class="lead">This app needs JavaScript.</p></noscript>

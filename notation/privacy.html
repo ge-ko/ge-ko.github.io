@@ -20,7 +20,7 @@
   <h2>Your documents</h2>
   <p>A document is saved only where you choose to save it:</p>
   <ul>
-    <li><strong>Your Google Drive.</strong> The app can see and change only the files it created itself.</li>
+    <li><strong>Your Google Drive.</strong> The app can see and change only the files it created itself and the files you pick with “Choose any file in Drive…”. It cannot see the rest of your Drive.</li>
     <li><strong>Your Dropbox.</strong> The app can see and change only its own app folder.</li>
     <li><strong>Your device</strong>, when you open or save a local file.</li>
   </ul>
@@ -28,7 +28,7 @@
 
   <h2>What is kept in this browser</h2>
   <ul>
-    <li><strong>Sign-in, in localStorage:</strong> the client IDs you paste, the access tokens from Google and Dropbox, Dropbox’s refresh token, and the name and email of the connected account. They are not encrypted, so anyone who can use this browser profile, and any other page on this same site, could read them.</li>
+    <li><strong>Sign-in, in localStorage:</strong> the client IDs and API key you paste, the access tokens from Google and Dropbox, Dropbox’s refresh token, and the name and email of the connected account. They are not encrypted, so anyone who can use this browser profile, and any other page on this same site, could read them.</li>
     <li><strong>The Recent list, in localStorage:</strong> the name of each document and where it is kept.</li>
     <li><strong>Access to recent local files, in IndexedDB:</strong> a link to the file. Where the browser cannot keep a link, as in Safari, a copy of the file is kept instead, so that it can be reopened.</li>
     <li><strong>While you sign in, in sessionStorage:</strong> the open document and a one-time sign-in code. They are removed when you come back to the app.</li>
@@ -44,7 +44,7 @@
   <h2>Other sites the app contacts</h2>
   <ul>
     <li><strong>GitHub Pages</strong> serves this app, and the instrument sounds (from <code>paulrosen.github.io</code>) when you press Play.</li>
-    <li><strong>Google and Dropbox</strong>, only if you connect them.</li>
+    <li><strong>Google and Dropbox</strong>, only if you connect them. Google’s file picker, including a script from <code>apis.google.com</code>, is loaded only when you choose “Choose any file in Drive…”.</li>
     <li><strong>Any site a document shows pictures from</strong>, when you open that document.</li>
   </ul>
   <p>As with any website, these can see your IP address, and their own privacy policies apply. Your documents are not sent to GitHub or to the picture sites.</p>

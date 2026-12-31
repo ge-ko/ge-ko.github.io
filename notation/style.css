@@ -147,6 +147,12 @@ dialog::backdrop { background: rgb(0 0 0 / .45); }
 dialog ol { padding-left: 1.3rem; } dialog li { margin: .4rem 0; }
 .plain { background: var(--panel); border-radius: 8px; padding: .7rem .9rem; font-size: .95rem; }
 
+/* Google's file picker is never narrower than 566px by itself. */
+@media (max-width: 40rem) {
+  .picker.picker-dialog { left: 0 !important; width: 100% !important; box-sizing: border-box; }
+  .picker-dialog .picker-dialog-content { width: 100% !important; }
+}
+
 @media (max-width: 40rem) {
   body { font-size: 16px; }
   .bar { gap: .3rem .5rem; }

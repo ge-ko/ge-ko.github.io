@@ -234,6 +234,7 @@ ui.picker.onchange = guard(async () => {
 
 async function openFromCloud(provider, id) {
   const f = await provider.open(id);
+  if (f.text.includes('\0')) throw new Error(`“${f.name}” is not a text file.`);
   closeDialogs();
   show({ name: f.name, text: f.text, source: { type: provider.id, id: f.id, rev: f.rev } });
   remember({ key: `${provider.id}:${f.id}`, type: provider.id, id: f.id, name: f.name });
@@ -399,6 +400,7 @@ addEventListener('keydown', (e) => {
 
 function chooseWhere(mode) {
   const saving = mode === 'save';
+  listing++; // whatever an earlier dialog was waiting for is no longer wanted
   ui.filesTitle.textContent = saving ? 'Save to' : 'Open from';
   ui.nameRow.hidden = !saving;
   if (saving) ui.saveName.value = doc.name;
@@ -421,11 +423,12 @@ function chooseWhere(mode) {
       if (saving) return saveToDevice(name());
       if (mayLeave()) return openFromDevice();
     }) }),
-    ...providers.map((p) => make('button', { type: 'button', textContent: p.connected ? p.name : `${p.name} (set up)`,
+    ...providers.flatMap((p) => [make('button', { type: 'button', textContent: p.connected ? p.name : `${p.name} (set up)`,
       onclick: step(() => {
         if (!p.connected) { ui.files.close(); return openSettings(); }
         return saving ? saveToCloud(p, name()) : listCloud(p, step);
-      }) })));
+      }) }),
+    ...(!saving && p.pick && p.connected ? [make('button', { type: 'button', textContent: p.pickLabel, onclick: step(() => pickFromCloud(p)) })] : [])]));
   if (!ui.files.open) ui.files.showModal();
 }
 
@@ -436,9 +439,25 @@ async function listCloud(provider, step) {
   ui.filesStatus.textContent = `Looking in ${provider.name}…`;
   const files = await provider.list();
   if (turn !== listing) return;
-  ui.filesStatus.textContent = files.length ? `${provider.name}:` : `No Markdown files in ${provider.name} yet. This app sees only its own files; use “Save to…” to put one there.`;
+  ui.filesStatus.textContent = files.length ? `${provider.listLabel || provider.name}:`
+    : `No Markdown files in ${provider.name} yet. This list has only the app’s own files; ${provider.pick ? `use “${provider.pickLabel}” to open another, or ` : 'use '}“Save to…” to put one there.`;
   ui.fileList.replaceChildren(...files.map((f) => make('li', {},
     fileButton(f.name, new Date(f.modified).toLocaleString(), step(async () => { if (mayLeave()) await openFromCloud(provider, f.id); })))));
+}
+
+async function pickFromCloud(provider) {
+  const turn = ++listing;
+  ui.fileList.replaceChildren();
+  ui.filesStatus.textContent = `Opening the ${provider.name} file picker…`;
+  const file = await provider.pick(() => {
+    if (turn !== listing || !ui.files.open) return false;
+    ui.files.close(); // a modal would cover the picker
+    return true;
+  });
+  if (!file || !mayLeave()) return;
+  notice(`Opening “${file.name}”…`);
+  await openFromCloud(provider, file.id);
+  notice('');
 }
 
 ui.openBtn.onclick = () => chooseWhere('open');
@@ -472,6 +491,10 @@ function drawSettings() {
   ui.providers.replaceChildren(...providers.map((p) => {
     const input = make('input', { type: 'text', value: p.clientId, placeholder: p.placeholder, autocomplete: 'off', spellcheck: false });
     const builtIn = make('small', { className: 'built-in', textContent: 'built-in' });
+    const key = p.setApiKey && make('input', { type: 'text', value: p.needsApiKey ? p.apiKey : '', autocomplete: 'off', spellcheck: false,
+      oninput: () => p.setApiKey(key.value) });
+    const keyField = key ? make('div', {}, make('label', { className: 'field' }, 'API key ', key),
+      make('p', { className: 'hint', textContent: `You are using your own ${p.idLabel}, so “${p.pickLabel}” also needs an API key from your own project. The last step below says how to get one. Everything else works without it.` })) : '';
     const status = make('p', { className: 'account' });
     const button = make('button', { type: 'button' });
     const refresh = () => {
@@ -481,6 +504,7 @@ function drawSettings() {
       button.className = p.connected ? '' : 'primary';
       button.disabled = !p.connected && !p.clientId;
       builtIn.hidden = !p.usesBuiltIn;
+      if (key) keyField.hidden = !p.needsApiKey;
     };
     input.oninput = () => { p.setClientId(input.value); refresh(); };
     input.onchange = () => { input.value = p.clientId; }; // a cleared field shows the built-in ID again
@@ -489,7 +513,11 @@ function drawSettings() {
       try {
         if (!p.connected) return await connect(p);
         await p.disconnect();
-        if (p.builtInId) { p.setClientId(''); input.value = p.clientId; }
+        if (p.builtInId) {
+          p.setClientId('');
+          input.value = p.clientId;
+          if (key) { p.setApiKey(''); key.value = ''; }
+        }
       } catch (e) { status.textContent = e.message; button.disabled = false; return; }
       refresh();
     };
@@ -499,7 +527,7 @@ function drawSettings() {
     for (const a of steps.querySelectorAll('a')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
     const details = make('details', { open: !p.clientId }, make('summary', { textContent: `How to get the ${p.idLabel}` }), steps);
     return make('section', { className: 'provider' }, make('h3', { textContent: p.name }),
-      make('label', { className: 'field' }, `${p.idLabel} `, builtIn, input),
+      make('label', { className: 'field' }, `${p.idLabel} `, builtIn, input), keyField,
       make('div', { className: 'connect' }, status, button), make('p', { className: 'hint', textContent: p.note }), details);
   }));
 }

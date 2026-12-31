@@ -14,6 +14,12 @@
 //   create(name, text)         -> { id, name, rev }
 //   save(id, text, rev)        -> { id, name, rev }; throws Conflict if rev is stale
 //
+// A provider with its own file picker, for files that list() cannot see, also has:
+//   pickLabel, listLabel       its button, and what list() shows
+//   pick(ready)                -> { id, name }, or null if nothing was chosen; ready()
+//                              is called just before the picker shows, false stops it
+//   needsApiKey, apiKey / setApiKey(v)   for people who paste their own client ID
+//
 // Everything runs in this page. No client secret is used anywhere.
 
 const PREFIX = 'notation.';
@@ -73,6 +79,26 @@ class Provider {
 
 /* ---------- Google Drive ---------- */
 
+// Google's picker library, fetched the first time someone asks to pick a file.
+// A failed load is forgotten, so the next try starts again.
+let pickerLibrary = null;
+function loadPicker() {
+  pickerLibrary ??= new Promise((yes, no) => {
+    const fail = () => no(new Error(navigator.onLine === false ? 'This device is offline, so Google’s file picker cannot be loaded.'
+      : 'Google’s file picker could not be loaded. Check the connection, or whether a content blocker stops apis.google.com, and try again.'));
+    setTimeout(fail, 20000); // does nothing once the picker is there
+    const script = document.createElement('script');
+    script.src = 'https://apis.google.com/js/api.js';
+    script.onerror = () => { script.remove(); fail(); };
+    script.onload = () => {
+      if (!window.gapi?.load) return fail();
+      window.gapi.load('picker', { callback: () => window.google?.picker ? yes(window.google.picker) : fail(), onerror: fail });
+    };
+    document.head.append(script);
+  }).catch((e) => { pickerLibrary = null; throw e; });
+  return pickerLibrary;
+}
+
 // Google's token endpoint refuses a code + PKCE exchange from a "Web application"
 // client unless it carries the client secret, which a page cannot hold. So this
 // uses Google's own flow for pages without a server: the access token comes back
@@ -86,18 +112,29 @@ class GoogleDrive extends Provider {
   idLabel = 'Client ID';
   configKey = 'googleClientId';
   placeholder = '1234567890-abc123.apps.googleusercontent.com';
-  note = 'Google signs you in for about an hour at a time, then asks you to tap “Sign in again”. This app sees only the files it created.';
+  note = 'Google signs you in for about an hour at a time, then asks you to tap “Sign in again”. You can open any file in your Drive by picking it with “Choose any file in Drive…”. A file you pick becomes visible to this app, like the files it created; it cannot see the rest of your Drive.';
+  listLabel = 'Files this app saved or opened in Google Drive';
+  pickLabel = 'Choose any file in Drive…';
+
+  // The picker's API key and app ID (the project number, which also starts every
+  // client ID) must come from the same project as the client ID in use.
+  get needsApiKey() { return Boolean(this.pastedId); }
+  get apiKey() { return (this.pastedId ? load('apikey.google') : window.NOTATION_CONFIG?.googleApiKey) || ''; }
+  setApiKey(v) { store('apikey.google', v.trim() || null); }
+  get appId() { return (!this.pastedId && window.NOTATION_CONFIG?.googleAppId) || this.clientId.match(/^\d+/)?.[0] || ''; }
 
   steps() {
     return [
       'Open <a href="https://console.cloud.google.com/projectcreate">Google Cloud Console</a> and create a project (any name).',
       'Open <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com">Google Drive API</a> for that project and press <b>Enable</b>.',
+      'Do the same for the <a href="https://console.cloud.google.com/apis/library/picker.googleapis.com">Google Picker API</a>, which lets you choose any file in your Drive.',
       'Open <a href="https://console.cloud.google.com/auth/overview">Google Auth Platform</a>, press <b>Get started</b>, fill in an app name and your email, and choose <b>External</b>.',
       'Under <b>Data Access</b>, add the scope <code>https://www.googleapis.com/auth/drive.file</code>.',
       'Under <b>Audience</b>, either add your own Google address as a test user, or press <b>Publish app</b>.',
       'Under <b>Clients</b>, press <b>Create client</b> and choose the type <b>Web application</b>.',
       'Under <b>Authorized redirect URIs</b>, add the redirect URI shown above, exactly, with the final slash.',
       'Press <b>Create</b>, copy the <b>Client ID</b> and paste it here. Leave the client secret where it is: this app never needs it.',
+      `Open <a href="https://console.cloud.google.com/apis/credentials">Credentials</a> in the same project, press <b>Create credentials</b> and choose <b>API key</b>. Under <b>Application restrictions</b> choose <b>Websites</b> and add both <code>${location.origin}/*</code> and <code>https://docs.google.com/*</code>. Under <b>API restrictions</b> allow the <b>Google Picker API</b> and the <b>Google Drive API</b>. Paste the key into <b>API key</b>, which appears here once you use your own Client ID.`,
     ];
   }
 
@@ -131,13 +168,17 @@ class GoogleDrive extends Provider {
     if (access) await fetch('https://oauth2.googleapis.com/revoke', { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ token: access }) }).catch(() => {});
   }
 
-  async request(url, options = {}) {
+  signInAgain() { return new NeedsSignIn(this, 'The Google sign-in has run out (it lasts about an hour). Your text is safe here.'); }
+  freshAccess() {
     const token = this.token;
     if (!token) throw new NeedsSignIn(this, 'Google Drive is not connected.');
-    const again = () => new NeedsSignIn(this, 'The Google sign-in has run out (it lasts about an hour). Your text is safe here.');
-    if (Date.now() > token.expires - 30000) throw again();
-    const r = await call(this.name, url, { ...options, headers: { ...options.headers, Authorization: `Bearer ${token.access}` } });
-    if (r.status === 401) throw again();
+    if (Date.now() > token.expires - 30000) throw this.signInAgain();
+    return token.access;
+  }
+  async request(url, options = {}) {
+    const access = this.freshAccess();
+    const r = await call(this.name, url, { ...options, headers: { ...options.headers, Authorization: `Bearer ${access}` } });
+    if (r.status === 401) throw this.signInAgain();
     if (!r.ok) {
       const body = await r.json().catch(() => null);
       if (r.status === 404) throw new Error('Google Drive has no such file, or this app may not see it.');
@@ -159,7 +200,59 @@ class GoogleDrive extends Provider {
     } while (pageToken);
     return files.filter((f) => MARKDOWN.test(f.name)).map((f) => ({ id: f.id, name: f.name, modified: f.modifiedTime }));
   }
-  meta(id) { return this.json(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}?fields=id,name,headRevisionId`); }
+
+  // Picking a file is what lets this app see it, under the same drive.file scope.
+  async pick(ready) {
+    this.freshAccess(); // before anything is fetched from Google
+    if (!this.apiKey) {
+      throw new Error(this.pastedId ? 'You use your own Google client ID, so choosing any file also needs an API key from your own Google Cloud project. Paste it in Settings, under Google Drive.'
+        : 'Google’s file picker is not set up: config.js has no googleApiKey.');
+    }
+    const picker = await loadPicker();
+    const access = this.freshAccess();
+    if (!ready()) return null;
+    const file = await this.showPicker(picker, access);
+    if (!file) return null;
+    // Checked here and not with a filter, because Drive is inconsistent about
+    // the type of uploaded Markdown.
+    if (/^application\/vnd\.google-apps\./.test(file.mimeType)) {
+      throw new Error(`“${file.name}” is a Google Docs, Sheets or similar file, which this app cannot read. In Google Docs, use File → Download → Markdown, then open that file.`);
+    }
+    if (!MARKDOWN.test(file.name)) throw new Error(`“${file.name}” was not opened: this app reads only .md, .markdown and .txt files.`);
+    if (Number(file.sizeBytes) > 5e6) throw new Error(`“${file.name}” is larger than 5 MB, so it was not opened.`);
+    return { id: file.id, name: file.name };
+  }
+  showPicker(picker, access) {
+    // The API key is tied to this site, which Google can check only if the page
+    // says where it is. The rest of the time the page sends no referrer.
+    const referrer = document.querySelector('meta[name=referrer]');
+    const usual = referrer.content;
+    let dialog;
+    return new Promise((yes, no) => {
+      const view = new picker.DocsView(picker.ViewId.DOCS).setIncludeFolders(true).setMode(picker.DocsViewMode.LIST);
+      referrer.content = 'strict-origin';
+      dialog = new picker.PickerBuilder()
+        .addView(view)
+        .setOAuthToken(access)
+        .setDeveloperKey(this.apiKey)
+        .setAppId(this.appId)
+        .setTitle('Choose a Markdown or text file')
+        .setSize(Math.min(innerWidth - 24, 1051), Math.min(innerHeight - 24, 650))
+        .setCallback((data) => {
+          if (data.action === picker.Action.PICKED) yes(data.docs[0]);
+          else if (data.action === picker.Action.CANCEL) yes(null);
+          else if (data.action === picker.Action.ERROR) no(new Error('Google’s file picker reported an error. Try again in a moment.'));
+        })
+        .build();
+      dialog.setVisible(true);
+    }).finally(() => {
+      referrer.content = usual;
+      dialog?.setVisible(false);
+      dialog?.dispose();
+    });
+  }
+
+  meta(id) { return this.json(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}?fields=id,name,mimeType,headRevisionId,capabilities/canEdit`); }
 
   async open(id) {
     const meta = await this.meta(id);
@@ -175,9 +268,13 @@ class GoogleDrive extends Provider {
     return { id: f.id, name: f.name, rev: f.headRevisionId };
   }
   async save(id, text, rev) {
-    if (rev && (await this.meta(id)).headRevisionId !== rev) throw new Conflict('This file was changed in Google Drive after you opened it.');
+    // The file may be one this app did not create: keep its type, and it may be read-only.
+    const now = await this.meta(id);
+    if (now.capabilities?.canEdit === false) throw new Error(`You may read “${now.name}” in Google Drive but not change it. Use “Save to…” to keep your version as a new file.`);
+    if (rev && now.headRevisionId !== rev) throw new Conflict('This file was changed in Google Drive after you opened it.');
+    const type = now.mimeType || 'text/markdown';
     const f = await this.json(`https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(id)}?uploadType=media&fields=id,name,headRevisionId`,
-      { method: 'PATCH', headers: { 'Content-Type': 'text/markdown; charset=UTF-8' }, body: text });
+      { method: 'PATCH', headers: { 'Content-Type': /^text\/[^;]+$/.test(type) ? `${type}; charset=UTF-8` : type }, body: text });
     return { id: f.id, name: f.name, rev: f.headRevisionId };
   }
 }
