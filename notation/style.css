@@ -19,11 +19,11 @@ a { color: var(--accent); }
 code, pre, textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
 button, input, select { font: inherit; color: inherit; }
-button, select, input[type=text], input[type=number] {
+button, select, input:is([type=text], [type=password], [type=search]), input[type=number] {
   min-height: 2.6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: .3rem .8rem;
 }
 /* 16px or more keeps iOS from zooming in on focus */
-input[type=text], input[type=number], select, textarea { font-size: 16px; }
+input:is([type=text], [type=password], [type=search]), input[type=number], select, textarea { font-size: 16px; }
 button { cursor: pointer; font-size: .95rem; touch-action: manipulation; }
 button:hover:not(:disabled) { border-color: var(--accent); }
 button:disabled { opacity: .5; cursor: default; }
@@ -44,6 +44,7 @@ button.quiet { border-color: transparent; background: none; color: var(--muted);
 
 .notice { display: flex; align-items: center; gap: .6rem; padding: .5rem 1rem; background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: var(--bar, 3.7rem); z-index: 4; }
 .notice span { flex: 1; }
+.account[data-kind=error] { color: var(--error); }
 .notice[data-kind=error], .status[data-kind=error] { background: var(--error-bg); color: var(--error); }
 
 main { max-width: 54rem; margin: 0 auto; padding: 1.2rem max(1rem, env(safe-area-inset-right)) 4rem max(1rem, env(safe-area-inset-left)); }
@@ -90,6 +91,44 @@ body:is([data-mode=split], [data-mode=edit]) main { flex: 1; min-height: 0; widt
 #work[data-mode=split] #editor { border-right: 1px solid var(--line); }
 #work[data-mode=split] #preview { --stick: 0px; overflow: auto; overscroll-behavior: contain; padding: 1rem 1.2rem 3rem; }
 .statusbar { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem max(1rem, env(safe-area-inset-right)) max(.3rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); border-top: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+
+/* Books: the contents stand left of the chapter; on a phone they cover it. */
+#bookBar button { display: inline-flex; align-items: center; gap: .4rem; }
+#contents { background: var(--bg); overflow-y: auto; overscroll-behavior: contain; padding: .9rem 1rem 2rem max(1rem, env(safe-area-inset-left)); }
+.book-head { margin-bottom: .7rem; }
+.book-title { margin: 0; font-weight: 700; font-size: 1.1rem; line-height: 1.3; overflow-wrap: anywhere; }
+.book-head .hint { margin: .15rem 0 0; }
+#bookSearch { width: 100%; }
+#searchStatus { margin: .5rem 0; }
+#toc { margin-top: .7rem; }
+#toc ol { list-style: none; margin: 0; padding: 0; } #toc ol ol { padding-left: .9rem; border-left: 1px solid var(--line); margin-left: .5rem; }
+#toc button, #toc span, .hits button { display: block; width: 100%; min-height: 2.3rem; text-align: left; border-color: transparent; background: none; padding: .35rem .6rem; line-height: 1.35; overflow-wrap: anywhere; }
+#toc span { min-height: 0; color: var(--muted); font-size: .92rem; }
+#toc [aria-current] { background: var(--panel); border-color: var(--line); color: var(--accent); font-weight: 600; }
+.hits { list-style: none; margin: 0; padding: 0; } .hits li { border-top: 1px solid var(--line); }
+.hits button { border-radius: 0; padding-block: .5rem; } .hits button:hover { background: var(--panel); }
+.hits strong, .hits span { display: block; } .hits strong { font-size: .85rem; color: var(--muted); }
+mark { background: color-mix(in srgb, var(--accent) 28%, transparent); color: inherit; border-radius: 3px; }
+#contents :focus-visible, #doc [tabindex="-1"]:focus-visible { outline-offset: -2px; }
+.pager { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.pager button { flex: 1 1 12rem; text-align: left; padding: .6rem .9rem; line-height: 1.35; } .pager .next { text-align: right; }
+.pager small, .pager span { display: block; } .pager small { color: var(--muted); } .pager span { color: var(--accent); overflow-wrap: anywhere; }
+.failed { padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+#doc .failed h1 { margin: 0 0 .5rem; font-size: 1.3rem; }
+
+@media (min-width: 48.01rem) {
+  body[data-sidebar] main { display: grid; grid-template-columns: 17rem minmax(0, 1fr); }
+  body[data-sidebar]:is([data-mode=split], [data-mode=edit]) main { grid-template-rows: minmax(0, 1fr); }
+  body[data-sidebar] #contents { border-right: 1px solid var(--line); }
+  body[data-sidebar][data-mode=view] main { max-width: 74rem; padding-left: 0; column-gap: 2rem; }
+  body[data-sidebar][data-mode=view] main { padding-top: 0; }
+  body[data-sidebar][data-mode=view] #work { padding-top: 1.2rem; max-width: 52rem; min-width: 0; }
+  body[data-sidebar][data-mode=view] #contents { position: sticky; top: var(--bar, 3.7rem); height: calc(100dvh - var(--bar, 3.7rem)); }
+}
+@media (max-width: 48rem) {
+  #contents { position: fixed; inset: var(--bar, 3.7rem) 0 0; z-index: 6; }
+  body[data-sidebar] { overflow: hidden; }
+}
 
 /* Opening a link */
 .url { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: 1rem; }
@@ -215,6 +254,8 @@ dialog ol { padding-left: 1.3rem; } dialog li { margin: .4rem 0; }
   .workbar { flex-wrap: nowrap; gap: .5rem; overflow-x: auto; scrollbar-width: none; margin: -5px; padding: 5px; flex-basis: calc(100% + 10px); }
   .segment button { padding: .3rem .6rem; white-space: nowrap; }
   .status-hint { display: none; }
+  #contentsBtn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #bookBar button { min-width: 2.4rem; justify-content: center; }
   .gallery { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: .5rem; }
   #sampleTabs { flex-direction: row; overflow-x: auto; }
   .score[data-state=playing] .transport .group + .group { display: none; } /* room for the music */

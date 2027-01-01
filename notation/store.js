@@ -28,25 +28,27 @@ export function recents() {
 }
 function write(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch { /* storage is full or off */ } }
 
-// entry: { key, type, id, name }
+// entry: { key, type, id, name }, and for a book what it takes to open it again in `book`
 export function remember(entry) {
   const list = [entry, ...recents().filter((r) => r.key !== entry.key)];
-  for (const old of list.splice(LIMIT)) dropFile(old.key);
+  for (const old of list.splice(LIMIT)) dropFile(old.book?.id || old.key);
   write(list);
 }
 export function forget(key) {
-  write(recents().filter((r) => r.key !== key));
-  dropFile(key);
+  const list = recents();
+  write(list.filter((r) => r.key !== key));
+  dropFile(list.find((r) => r.key === key)?.book?.id || key);
 }
 
 // The key under which this very file is already known, if it is.
-export async function keyForHandle(handle) {
+export async function keyForHandle(handle, type = 'file') {
   for (const r of recents()) {
-    if (r.type !== 'file') continue;
-    const known = await getFile(r.key);
-    try { if (known?.handle && await known.handle.isSameEntry(handle)) return r.key; } catch { /* stale handle */ }
+    const key = type === 'file' ? r.key : r.book?.id;
+    if (r.type !== (type === 'file' ? 'file' : 'book') || !key) continue;
+    const known = await getFile(key);
+    try { if (known?.handle && await known.handle.isSameEntry(handle)) return key; } catch { /* stale handle */ }
   }
-  return `file:${crypto.randomUUID()}`;
+  return `${type}:${crypto.randomUUID()}`;
 }
 
 /* ---------- Drafts ---------- */

@@ -1,6 +1,9 @@
 import { findAbcFences, replaceFence, splitTunes } from './abc.js';
 import { ScoreCard } from './score.js';
-import { providers, providerById, finishSignIn, redirectUri, NeedsSignIn, Conflict } from './providers.js';
+import { providers, providerById, finishSignIn, redirectUri, NeedsSignIn, Conflict, Missing } from './providers.js';
+import { github, fileId, splitId, isMarkdown } from './github.js';
+import { openFolder, deviceFolder, pickedFolder, findIndex } from './folders.js';
+import { Book, resolveLink, splitFrontMatter } from './books.js';
 import { recents, remember, forget, getFile, putFile, keyForHandle, claimDraft, keepDraft, dropDraft, choice, keepChoice } from './store.js';
 import { setUpEditor, setText, counts, isShortcut } from './editor.js';
 import { openLink, parseLink } from './remote.js';
@@ -9,20 +12,28 @@ import { date, language, languages, number, onLanguage, setLanguage, t, translat
 
 const $ = (id) => document.getElementById(id);
 const ui = Object.fromEntries(['homeBtn', 'docName', 'openBtn', 'saveBtn', 'saveAsBtn', 'settingsBtn', 'language', 'workbar', 'modes', 'tools',
-  'syncRow', 'sync', 'notice', 'noticeAct', 'noticeClose', 'home', 'recent', 'work', 'editor', 'preview', 'doc', 'status', 'counts', 'drop', 'picker',
+  'syncRow', 'sync', 'notice', 'noticeLink', 'noticeAct', 'noticeClose', 'home', 'recent', 'work', 'editor', 'preview', 'doc', 'status', 'counts', 'drop', 'picker',
   'files', 'filesTitle', 'nameRow', 'saveName', 'places', 'filesStatus', 'fileList', 'urlForm', 'url', 'urlGo', 'urlStatus', 'urlRecent', 'urlList',
-  'samples', 'samplesStatus', 'sampleTabs', 'samplePanel', 'sampleList', 'settings', 'redirect', 'copyBtn', 'providers'].map((id) => [id, $(id)]));
+  'bookBar', 'contentsBtn', 'prevBtn', 'nextBtn', 'contents', 'bookTitle', 'bookBy', 'bookSearch', 'searchStatus', 'hits', 'toc', 'pager', 'folderPicker',
+  'folderActs', 'githubBox', 'samples', 'samplesStatus', 'sampleTabs', 'samplePanel', 'sampleList', 'settings', 'redirect', 'copyBtn', 'providers'].map((id) => [id, $(id)]));
 const DRAFT = 'notation.draft'; // in sessionStorage, only while signing in
 
 // { name, text, eol, dirty, source: { type, id, rev, key } }
-// type: file (with a handle) | copy (kept in this browser) | google | dropbox | url | sample | new
+// type: file (with a handle) | copy (kept in this browser) | google | dropbox | github | url | sample | new
+//     | book: a chapter, { type, book, path, rev }, where `book` is the book's desc, to find it again
+// failed: set instead of text when a chapter could not be read
 let doc = null;
+let book = null; // the open Book, when doc is one of its chapters
 let leaving = false;
+const clouds = [...providers, github];
+const cloudById = (id) => clouds.find((p) => p.id === id);
 
 const placeName = ({ type, id }) => {
   if (type === 'url') { try { return new URL(id).host; } catch { return id; } }
-  return providerById(type)?.name || t(`place.${type}`);
+  return cloudById(type)?.name || t(`place.${type}`);
 };
+// A book says where its folder is as well.
+const entryPlace = (r) => r.type === 'book' ? t('book.in', { place: placeName({ type: r.book.type }) }) : placeName(r);
 
 function make(tag, props = {}, ...kids) {
   const e = Object.assign(document.createElement(tag), props);
@@ -33,7 +44,7 @@ function make(tag, props = {}, ...kids) {
 /* ---------- Messages ---------- */
 
 let noticeTimer;
-function notice(text, { kind = 'info', action, run } = {}) {
+function notice(text, { kind = 'info', action, run, link } = {}) {
   clearTimeout(noticeTimer);
   ui.notice.hidden = !text;
   ui.notice.dataset.kind = kind;
@@ -41,7 +52,10 @@ function notice(text, { kind = 'info', action, run } = {}) {
   ui.noticeAct.hidden = !action;
   ui.noticeAct.textContent = action || '';
   ui.noticeAct.onclick = run || null;
-  if (text && kind === 'info' && !action) noticeTimer = setTimeout(() => notice(''), 5000);
+  ui.noticeLink.hidden = !link;
+  ui.noticeLink.textContent = link ? t('save.seeOnGitHub') : '';
+  if (link) ui.noticeLink.href = link; else ui.noticeLink.removeAttribute('href');
+  if (text && kind === 'info' && !action && !link) noticeTimer = setTimeout(() => notice(''), 5000);
 }
 ui.noticeClose.onclick = () => notice('');
 
@@ -96,6 +110,7 @@ function parse(text) {
   for (const a of fragment.querySelectorAll('a[href]')) {
     if (!a.getAttribute('href').startsWith('#')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
   }
+  if (book) adoptLinks(fragment);
   for (const table of fragment.querySelectorAll('table')) {
     const box = make('div', { className: 'table' });
     table.replaceWith(box);
@@ -122,7 +137,8 @@ function locateFences() {
 function render({ now = false } = {}) {
   clearTimeout(renderTimer);
   renderTimer = null;
-  const fragment = parse(doc.text);
+  if (doc.failed) return showFailure();
+  const fragment = parse(book ? splitFrontMatter(doc.text).body : doc.text);
   const wanted = locateFences();
 
   // Same text first, then whatever is left, in order: that is a fence being edited.
@@ -242,13 +258,15 @@ function scoreChanged(slot, i, abc) {
 }
 
 ui.doc.addEventListener('click', (e) => {
-  const a = e.target.closest('a[href^="#"]');
-  if (!a) return;
+  const a = e.target.closest('a[href]');
+  if (book && bookLinks.has(a)) { e.preventDefault(); return followLink(bookLinks.get(a)); }
+  if (!a?.getAttribute('href').startsWith('#')) return;
   e.preventDefault();
   let slug = a.getAttribute('href').slice(1);
   try { slug = decodeURIComponent(slug); } catch { /* use as written */ }
-  document.getElementById(`user-content-${slug}`)?.scrollIntoView();
+  scrollToAnchor(slug);
 });
+const scrollToAnchor = (slug) => document.getElementById(`user-content-${slug}`)?.scrollIntoView();
 
 /* ---------- The current document ---------- */
 
@@ -258,11 +276,14 @@ function show(next, { edit = false } = {}) {
   clearTimeout(draftTimer);
   dropDraft(); // the last document was saved, or given up
   doc = { dirty: false, eol, ...next, text: next.text.replace(/^\ufeff/, '').replace(/\r\n?/g, '\n') };
+  if (next.source.type !== 'book') leaveBook();
   ui.home.hidden = true;
   for (const e of [ui.work, ui.workbar, ui.saveBtn, ui.saveAsBtn]) e.hidden = false;
+  ui.modes.hidden = ui.saveBtn.hidden = ui.saveAsBtn.hidden = Boolean(doc.failed);
+  drawBook();
   ui.editor.value = doc.text;
   ui.editor.setSelectionRange(0, 0);
-  const usual = modes[width()];
+  const usual = doc.failed ? 'view' : modes[width()];
   setMode(edit && usual === 'view' ? (narrow.matches ? 'edit' : 'split') : usual);
   showName();
   showCounts();
@@ -271,9 +292,11 @@ function show(next, { edit = false } = {}) {
 }
 
 function showName() {
-  ui.docName.textContent = doc ? `${doc.dirty ? '• ' : ''}${doc.name}` : '';
-  ui.docName.title = doc ? t(doc.dirty ? 'doc.tipDirty' : 'doc.tip', { name: doc.name, place: placeName(doc.source) }) : '';
-  document.title = doc ? `${doc.name} – Notation` : 'Notation';
+  const name = book && doc ? (doc.source.path === book.index ? book.title : `${book.title} › ${book.titleOf(doc.source.path)}`) : doc?.name;
+  ui.docName.textContent = doc ? `${doc.dirty ? '• ' : ''}${name}` : '';
+  const at = doc?.source.type === 'book' ? { name: doc.source.path, place: doc.source.book ? placeName(doc.source.book) : t('place.folder') } : doc && { name: doc.name, place: placeName(doc.source) };
+  ui.docName.title = doc ? t(doc.dirty ? 'doc.tipDirty' : 'doc.tip', at) : '';
+  document.title = doc ? `${name} – Notation` : 'Notation';
 }
 function showCounts() {
   if (!doc) return;
@@ -336,7 +359,9 @@ function toggleView() {
 }
 ui.modes.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) chooseMode(b.dataset.mode); });
 narrow.addEventListener('change', () => {
-  if (doc) setMode(narrow.matches && document.activeElement === ui.editor ? 'edit' : modes[width()]);
+  sidebar = narrow.matches ? false : choice('contents', true);
+  drawBook();
+  if (doc) setMode(doc.failed ? 'view' : narrow.matches && document.activeElement === ui.editor ? 'edit' : modes[width()]);
 });
 
 const commands = setUpEditor(ui.editor, { leave: () => ui.modes.querySelector('[aria-pressed=true]').focus() });
@@ -353,14 +378,15 @@ ui.editor.addEventListener('input', () => {
 // The pane that the person is using leads and the other follows, each by the
 // share of its own length. Only the leader is listened to, so they never fight.
 let driver = null;
+let still = false; // both panes were just placed on purpose, until the person moves one
 const scrollPart = (e) => e.scrollTop / Math.max(1, e.scrollHeight - e.clientHeight);
 const scrollToPart = (e, part) => { e.scrollTop = part * (e.scrollHeight - e.clientHeight); };
 let frame = 0;
 for (const [pane, other] of [[ui.editor, ui.preview], [ui.preview, ui.editor]]) {
-  for (const type of ['pointerdown', 'wheel', 'touchstart', 'keydown', 'focusin']) pane.addEventListener(type, () => { driver = pane; }, { passive: true });
+  for (const type of ['pointerdown', 'wheel', 'touchstart', 'keydown', 'focusin']) pane.addEventListener(type, () => { driver = pane; still = false; }, { passive: true });
   pane.addEventListener('scroll', () => {
     driver ||= pane;
-    if (driver !== pane || mode !== 'split' || !ui.sync.checked) return;
+    if (still || driver !== pane || mode !== 'split' || !ui.sync.checked) return;
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => scrollToPart(other, scrollPart(pane)));
   }, { passive: true });
@@ -373,7 +399,7 @@ ui.sync.onchange = () => {
 
 /* ---------- Leaving ---------- */
 
-const mayLeave = () => !doc?.dirty || confirm(t('doc.leave', { name: doc.name }));
+const mayLeave = () => !doc?.dirty || confirm(t('doc.leave', { name: book ? book.titleOf(doc.source.path) : doc.name }));
 
 function goHome() {
   if (!mayLeave()) return;
@@ -381,6 +407,7 @@ function goHome() {
   clearTimeout(draftTimer);
   dropDraft();
   doc = null;
+  leaveBook();
   for (const e of [ui.work, ui.workbar, ui.status, ui.saveBtn, ui.saveAsBtn]) e.hidden = true;
   delete document.body.dataset.mode;
   delete ui.work.dataset.mode;
@@ -469,6 +496,11 @@ async function openRecent(r) {
     return notice('');
   }
   if (!mayLeave()) return;
+  if (r.type === 'book') {
+    notice(t('open.opening', { name: r.name }));
+    await enterBook(await findBook(r.book));
+    return notice('');
+  }
   if (r.type === 'sample') return openSample(r.id || 'first-steps'); // entries from before the library have no id
   if (r.type === 'file') {
     const kept = await getFile(r.key);
@@ -485,7 +517,7 @@ async function openRecent(r) {
     return remember(r);
   }
   notice(t('open.opening', { name: r.name }));
-  await openFromCloud(providerById(r.type), r.id);
+  await openFromCloud(cloudById(r.type), r.id);
   notice('');
 }
 
@@ -494,7 +526,7 @@ function recentRows(list, run, again) {
   return list.map((r) => {
     const drop = make('button', { type: 'button', className: 'quiet', textContent: '✕', onclick: () => { forget(r.key); again(); } });
     drop.setAttribute('aria-label', t('home.forget', { name: r.name }));
-    return make('li', {}, fileButton(r.name, placeName(r), run(r)), drop);
+    return make('li', {}, fileButton(r.name, entryPlace(r), run(r)), drop);
   });
 }
 function drawRecent() {
@@ -521,11 +553,13 @@ addEventListener('drop', (e) => {
   const file = e.dataTransfer.files[0];
   // The handle has to be asked for before this event ends.
   const asking = e.dataTransfer.items?.[0]?.getAsFileSystemHandle?.();
+  const isFolder = e.dataTransfer.items?.[0]?.webkitGetAsEntry?.()?.isDirectory;
   guard(async () => {
     if (!file || !mayLeave()) return;
     closeDialogs();
     const handle = await Promise.resolve(asking).catch(() => null);
-    if (handle?.kind === 'directory') throw new Error(t('open.folder'));
+    if (handle?.kind === 'directory') return startBook(await deviceFolder(handle), handle.name);
+    if (isFolder) throw new Error(t('open.folder'));
     await (handle ? openHandle(handle) : openPlainFile(file));
   })();
 });
@@ -535,7 +569,7 @@ addEventListener('drop', (e) => {
 const output = () => doc.eol === '\r\n' ? doc.text.replace(/\n/g, '\r\n') : doc.text;
 
 // Text typed while a save is on its way must still count as unsaved.
-function saved(current, text, message) {
+function saved(current, text, message, link) {
   if (doc === current) {
     if (current.text === text) {
       current.dirty = false;
@@ -544,11 +578,13 @@ function saved(current, text, message) {
     } else changed(); // the draft now belongs to the saved file
     showName();
   }
-  notice(message);
+  notice(message, { link });
 }
 
 async function save() {
   const current = doc, text = doc.text, { source } = doc;
+  if (current.failed) return;
+  if (source.type === 'book') return saveChapter();
   if (source.type === 'file') {
     const kept = await getFile(source.key);
     if (kept?.handle) {
@@ -561,20 +597,22 @@ async function save() {
     await putFile(source.key, { text });
     return download();
   }
-  const provider = providerById(source.type);
+  const provider = cloudById(source.type);
   if (!provider) return chooseWhere('save');
+  if (provider === github && !github.canSave) return askForToken();
   notice(t('save.savingTo', { place: provider.name }));
   let done;
   try {
     done = await provider.save(source.id, output(), source.rev);
   } catch (e) {
     if (!(e instanceof Conflict)) throw e;
+    if (provider === github) return offerNewName(e);
     notice('');
     if (!confirm(t('save.replace', { problem: e.message }))) return notice(t('save.kept'), { kind: 'error' });
     done = await provider.save(source.id, output(), null);
   }
   source.rev = done.rev;
-  saved(current, text, t('save.savedTo', { place: provider.name }));
+  saved(current, text, t('save.savedTo', { place: provider.name }), done.link);
 }
 
 async function writeHandle(handle) {
@@ -601,9 +639,10 @@ async function saveToDevice(name) {
   const key = await keyForHandle(handle);
   await putFile(key, { handle });
   closeDialogs();
+  remember({ key, type: 'file', name: handle.name });
+  if (current.source.type === 'book') return notice(t('book.copySaved', { name: handle.name }));
   current.source = { type: 'file', key };
   current.name = handle.name;
-  remember({ key, type: 'file', name: handle.name });
   saved(current, text, t('save.saved', { name: handle.name }));
 }
 
@@ -617,21 +656,57 @@ async function saveToCloud(provider, name) {
     if (e instanceof Conflict) throw new Error(t('save.taken', { place: provider.name, name }));
     throw e;
   }
+  savedAs(current, text, provider, f);
+}
+// A document moves to where it was saved; a chapter stays in its book, and the new file is a copy.
+function savedAs(current, text, provider, f) {
   closeDialogs();
+  remember({ key: `${provider.id}:${f.id}`, type: provider.id, id: f.id, name: f.name });
+  if (current.source.type === 'book') return notice(t('book.copySaved', { name: f.name }), { link: f.link });
   current.source = { type: provider.id, id: f.id, rev: f.rev };
   current.name = f.name;
-  remember({ key: `${provider.id}:${f.id}`, type: provider.id, id: f.id, name: f.name });
-  saved(current, text, t('save.savedTo', { place: provider.name }));
+  saved(current, text, t('save.savedTo', { place: provider.name }), f.link);
+}
+
+/* Saving to GitHub */
+
+// dir is the folder inside the repository, '' for its root
+async function saveToGitHub(repo, branch, dir, name) {
+  const current = doc, text = doc.text;
+  const id = fileId(repo, branch, [dir, name.replace(/[\\/]/g, '-')].filter(Boolean).join('/'));
+  ui.filesStatus.textContent = t('save.savingTo', { place: github.name });
+  const there = current.source.id === id ? current.source.rev : await github.revision(id);
+  if (there && current.source.id !== id && !confirm(t('github.exists', { name }))) { ui.filesStatus.textContent = ''; return; }
+  savedAs(current, text, github, await github.save(id, output(), there));
+}
+function askForToken() {
+  notice(t('github.saveNeedsToken'), { kind: 'error', action: t('bar.settings'), run: () => { notice(''); openSettings(); } });
+}
+// Someone else changed the file. Nothing is overwritten; the text can go beside it.
+function offerNewName(e) {
+  notice(e.message, { kind: 'error', action: t('github.newName'), run: () => {
+    notice('');
+    const from = doc.source.type === 'book' ? splitId(`${doc.source.book.id}/${doc.source.path}`.replace(':/', ':')) : splitId(doc.source.id);
+    const dir = from.path.split('/').slice(0, -1).join('/');
+    chooseWhere('save');
+    ui.saveName.value = doc.name.replace(/(\.[^.]*)?$/, '-2$1');
+    browseGitHub(dir, from);
+    ui.saveName.focus();
+  } });
 }
 
 ui.saveBtn.onclick = guard(save);
 ui.saveAsBtn.onclick = () => chooseWhere('save');
 addEventListener('keydown', (e) => {
   if (!doc) return;
+  if (book && e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && (e.key === 'PageUp' || e.key === 'PageDown') && !document.querySelector('dialog[open]')) {
+    e.preventDefault();
+    return turnPage(e.key === 'PageUp' ? -1 : 1);
+  }
   if (isShortcut(e, 's')) {
     e.preventDefault();
     if (!document.querySelector('dialog[open]')) guard(save)();
-  } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.altKey && !document.querySelector('dialog[open]')) {
+  } else if (!doc.failed && e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.altKey && !document.querySelector('dialog[open]')) {
     e.preventDefault();
     toggleView();
   }
@@ -639,47 +714,114 @@ addEventListener('keydown', (e) => {
 
 /* ---------- The Open / Save dialog ---------- */
 
+let step = null; // runs something for the dialog: its errors belong there while it is open
 function chooseWhere(mode) {
-  const saving = mode === 'save';
+  const saving = mode === 'save', books = mode === 'book';
   listing++; // whatever an earlier dialog was waiting for is no longer wanted
-  ui.filesTitle.textContent = t(saving ? 'files.saveTo' : 'files.openFrom');
+  ui.files.dataset.mode = mode;
+  ui.filesTitle.textContent = t(saving ? 'files.saveTo' : books ? 'book.openFrom' : 'files.openFrom');
   ui.nameRow.hidden = !saving;
-  ui.urlForm.hidden = saving;
+  ui.urlForm.hidden = mode !== 'open';
   sayUrl('');
   drawLinks();
   if (saving) ui.saveName.value = doc.name;
-  ui.filesStatus.textContent = '';
+  ui.filesStatus.textContent = books ? t('book.what') : '';
+  ui.folderActs.hidden = true;
   ui.fileList.replaceChildren();
-  const name = () => {
-    const n = ui.saveName.value.trim() || t('doc.untitled');
-    return /\.[A-Za-z0-9]+$/.test(n) ? n : `${n}.md`;
-  };
-  // Errors belong in the dialog while it is open.
-  const step = (fn) => async () => {
+  step = (fn) => async () => {
     try { await fn(); } catch (e) {
       if (e?.name === 'AbortError') return;
       if (e instanceof NeedsSignIn || !ui.files.open) return report(e);
       ui.filesStatus.textContent = e.message;
     }
   };
-  ui.places.replaceChildren(
-    make('button', { type: 'button', textContent: t('place.file'), onclick: step(() => {
-      if (saving) return saveToDevice(name());
-      if (mayLeave()) return openFromDevice();
-    }) }),
-    ...providers.flatMap((p) => [make('button', { type: 'button', textContent: p.connected ? p.name : t('files.setUp', { place: p.name }),
-      onclick: step(() => {
-        if (!p.connected) { ui.files.close(); return openSettings(); }
-        return saving ? saveToCloud(p, name()) : listCloud(p, step);
-      }) }),
-    ...(!saving && p.pick && p.connected ? [make('button', { type: 'button', textContent: p.pickLabel, onclick: step(() => pickFromCloud(p)) })] : [])]),
-    ...(saving ? [] : [make('button', { type: 'button', textContent: t('home.samples'), onclick: () => { ui.files.close(); openSamples(); } })]));
+  const place = (textContent, run) => make('button', { type: 'button', textContent, onclick: step(run) });
+  // A place that is not set up yet leads to Settings.
+  const cloud = (p, run, label = p.name) => place(p.connected ? label : t('files.setUp', { place: p.name }), () => {
+    if (!p.connected) { ui.files.close(); return openSettings(p.id); }
+    return run();
+  });
+  const [google, dropbox] = [providerById('google'), providerById('dropbox')];
+  ui.places.replaceChildren(...(books ? [
+    place(t('book.deviceFolder'), () => mayLeave() && openDeviceBook()),
+    cloud(google, pickDriveBook),
+    cloud(dropbox, () => browseDropbox('')),
+    cloud(github, () => browseGitHub()),
+    place(t('book.example'), () => mayLeave() && openExampleBook()),
+  ] : [
+    place(t('place.file'), () => saving ? saveToDevice(fileName()) : mayLeave() && openFromDevice()),
+    ...providers.flatMap((p) => [cloud(p, () => saving ? saveToCloud(p, fileName()) : listCloud(p)),
+      ...(!saving && p.pick && p.connected ? [place(p.pickLabel, () => pickFromCloud(p))] : [])]),
+    cloud(github, () => browseGitHub()),
+    ...(saving ? [] : [place(t('home.book'), () => chooseWhere('book')), place(t('home.samples'), () => { ui.files.close(); openSamples(); })]),
+  ]));
   if (!ui.files.open) ui.files.showModal();
+}
+function fileName() {
+  const n = ui.saveName.value.trim() || t('doc.untitled');
+  return /\.[A-Za-z0-9]+$/.test(n) ? n : `${n}.md`;
+}
+
+// Shows one folder of a cloud, with the way up, its folders and, when opening, its files.
+// acts are buttons for the folder itself.
+async function browse({ place, heading, dir, list, go, openFile, acts = [], note }) {
+  const turn = ++listing;
+  const hadFocus = ui.fileList.contains(document.activeElement);
+  ui.fileList.replaceChildren();
+  ui.folderActs.hidden = true;
+  ui.filesStatus.textContent = t('files.looking', { place });
+  let all, problem;
+  try { all = await list(dir); } catch (e) {
+    if (!(e instanceof Missing)) throw e;
+    all = []; // a folder that is not there yet can still be saved to
+    problem = e.message;
+  }
+  if (turn !== listing) return;
+  const byName = (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true });
+  const folders = all.filter((f) => f.folder).sort(byName);
+  const files = openFile ? all.filter((f) => !f.folder && isMarkdown(f.name)).sort(byName) : [];
+  const inside = (name) => [dir, name].filter(Boolean).join('/');
+  const row = (label, detail, run) => make('li', {}, fileButton(label, detail, step(run)));
+  ui.filesStatus.textContent = [t('files.heading', { place: [heading, dir].filter(Boolean).join('/') }), problem, !problem && !folders.length && !files.length && openFile && t('files.emptyFolder'), note].filter(Boolean).join(' ');
+  ui.folderActs.replaceChildren(...acts.map(({ label, run, primary }) => make('button', { type: 'button', textContent: label, className: primary ? 'primary' : '', onclick: step(run) })));
+  ui.folderActs.hidden = !acts.length;
+  ui.fileList.replaceChildren(
+    ...(dir ? [row(t('files.up'), '↑', () => go(dir.split('/').slice(0, -1).join('/')))] : []),
+    ...folders.map((f) => row(f.name, t('files.folder'), () => go(inside(f.name)))),
+    ...files.map((f) => row(f.name, '', () => openFile(inside(f.name)))));
+  if (hadFocus) ui.fileList.querySelector('button')?.focus();
+}
+
+// Opening, saving and choosing a book in the repository from Settings, or another one.
+function browseGitHub(dir = github.settings.folder || '', { repo, branch } = github.settings) {
+  const mode = ui.files.dataset.mode, saving = mode === 'save';
+  if (saving && !github.canSave) {
+    listing++;
+    ui.fileList.replaceChildren();
+    ui.filesStatus.textContent = t('github.saveNeedsToken');
+    ui.folderActs.replaceChildren(make('button', { type: 'button', textContent: t('bar.settings'), onclick: () => { ui.files.close(); openSettings('github'); } }));
+    ui.folderActs.hidden = false;
+    return;
+  }
+  return browse({ place: github.name, heading: `${repo}`, dir,
+    list: (d) => github.folder(repo, branch, d),
+    go: (d) => browseGitHub(d, { repo, branch }),
+    openFile: mode === 'open' ? async (path) => { if (mayLeave()) await openFromCloud(github, fileId(repo, branch, path)); } : null,
+    note: github.canSave ? '' : t('github.readOnly'),
+    acts: saving ? [{ label: t('github.saveHere'), primary: true, run: () => saveToGitHub(repo, branch, dir, fileName()) }]
+      : [{ label: t('book.openThis'), primary: mode === 'book', run: () => openCloudBook({ type: 'github', id: fileId(repo, branch, dir) }, dir.split('/').pop() || repo.split('/')[1]) }],
+  });
+}
+function browseDropbox(dir) {
+  const box = providerById('dropbox');
+  return browse({ place: box.name, heading: box.name, dir, list: (d) => box.folder(d), go: browseDropbox,
+    acts: [{ label: t('book.openThis'), primary: true, run: () => openCloudBook({ type: 'dropbox', id: dir }, dir.split('/').pop() || box.name) }] });
 }
 
 let listing = 0;
-async function listCloud(provider, step) {
+async function listCloud(provider) {
   const turn = ++listing;
+  ui.folderActs.hidden = true;
   ui.fileList.replaceChildren();
   ui.filesStatus.textContent = t('files.looking', { place: provider.name });
   const files = await provider.list();
@@ -709,6 +851,7 @@ ui.openBtn.onclick = () => chooseWhere('open');
 ui.home.addEventListener('click', guard(async (e) => {
   const act = e.target.closest('[data-act]')?.dataset.act;
   if (act === 'open') return providers.some((p) => p.connected) ? chooseWhere('open') : openFromDevice();
+  if (act === 'book') return chooseWhere('book');
   if (act === 'url') { chooseWhere('open'); return ui.url.focus(); }
   if (act === 'samples') return openSamples();
   if (act === 'new') return newDocument();
@@ -789,13 +932,462 @@ for (const d of [ui.files, ui.samples, ui.settings]) {
   d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
 }
 
+/* ---------- Books ---------- */
+
+// Opens a book again from what was kept of it. Only a click may ask for permission.
+async function findBook(desc, ask = true) {
+  const { index, bookName, ...folder } = desc;
+  return Book.open(await openFolder(folder, ask), index, bookName);
+}
+
+async function openDeviceBook() {
+  if (!window.showDirectoryPicker) {
+    ui.folderPicker.value = '';
+    return ui.folderPicker.click();
+  }
+  const handle = await showDirectoryPicker({ id: 'notation-book' });
+  return startBook(await deviceFolder(handle), handle.name);
+}
+ui.folderPicker.onchange = guard(async () => {
+  const files = [...ui.folderPicker.files];
+  if (!files.length) return;
+  const folder = pickedFolder(files);
+  await startBook(folder, folder.name);
+});
+async function openCloudBook(desc, name) {
+  if (mayLeave()) await startBook(await openFolder(desc), name);
+}
+const openExampleBook = async () => startBook(await openFolder({ type: 'sample', id: 'samples/book/' }), 'Notation');
+
+// Google shows the app only files that were picked, so after the folder come its files.
+async function pickDriveBook() {
+  const drive = providerById('google');
+  const turn = ++listing;
+  ui.filesStatus.textContent = t('files.picker', { place: drive.name });
+  const picked = await drive.pickFolder(() => turn === listing && ui.files.open && (ui.files.close(), true));
+  if (!picked) return;
+  const folder = await openFolder({ type: 'google', id: picked.id });
+  const start = async () => { if (mayLeave()) { notice(''); await startBook(folder, picked.name); } };
+  if ((await folder.list('')).some((f) => isMarkdown(f.name))) return start();
+  notice(t('book.drivePick', { name: picked.name }), { action: t('book.chooseFiles'), run: guard(async () => {
+    const files = await drive.pickFiles(picked.id, () => true);
+    if (!files.length) return;
+    folder.addPicked(files);
+    await start();
+  }) });
+}
+
+// Finds the index, asking when it is not clear which file that is.
+async function startBook(folder, name) {
+  const { name: index, names } = await findIndex(folder);
+  const begin = async (file) => {
+    const opened = await Book.open(folder, file, name);
+    closeDialogs();
+    await enterBook(opened);
+  };
+  if (index) return begin(index);
+  if (!names.length) throw new Error(t('book.noMarkdown', { name }));
+  chooseWhere('book');
+  ui.filesStatus.textContent = t('book.whichIndex');
+  ui.fileList.replaceChildren(...names.map((n) => make('li', {}, fileButton(n, '', step(() => begin(n))))));
+  ui.fileList.querySelector('button').focus();
+}
+
+async function enterBook(opened, path = opened.index, where) {
+  book = opened;
+  hideHits();
+  ui.bookSearch.value = '';
+  sidebar = narrow.matches ? false : choice('contents', true);
+  remembered(opened);
+  await openChapter(path, { entering: true, ...where });
+}
+function remembered(b) {
+  openBooks.set(b.key, b);
+  if (b.desc) remember({ key: b.key, type: 'book', name: b.title, book: b.desc });
+}
+// The browser's history can lead back into a book that was left.
+const openBooks = new Map();
+function leaveBook() {
+  if (!book && !history.state?.book) return;
+  book = null;
+  drawBook();
+  ui.doc.lang = '';
+  history.replaceState({ n: placed }, '');
+}
+
+// Shows a chapter; a chapter that cannot be read shows why, in its place.
+let turning = 0;
+async function openChapter(path, { anchor = '', hit = null, entering = false, history: how = 'push', asked = false } = {}) {
+  const here = doc?.source.type === 'book' && doc.source.path === path && !entering && !doc.failed;
+  if (here) {
+    if (narrow.matches) setSidebar(false);
+    return arrive({ anchor, hit });
+  }
+  if (!asked && !entering && !mayLeave()) return;
+  const turn = ++turning, from = book;
+  let chapter, failed;
+  try { chapter = await from.chapter(path); } catch (e) { failed = e; }
+  if (turn !== turning || book !== from) return;
+  if (!entering) notice(''); // it was about the last chapter
+  if (narrow.matches) sidebar = false;
+  const name = path.split('/').pop();
+  show({ name, text: chapter?.text ?? '', failed, source: { type: 'book', book: from.desc, path, rev: chapter?.rev } });
+  if (how !== 'none') placeInHistory(how);
+  arrive({ anchor, hit });
+}
+function arrive({ anchor, hit }) {
+  if (hit) showHit(hit);
+  else if (anchor) scrollToAnchor(anchor);
+}
+function turnPage(by) {
+  const to = book.neighbour(doc.source.path, by);
+  if (to) return guard(openChapter)(to);
+}
+ui.prevBtn.onclick = () => turnPage(-1);
+ui.nextBtn.onclick = () => turnPage(1);
+
+// Chapter text that cannot be shown: the reason, and what can be done about it.
+function showFailure() {
+  const e = doc.failed, { path } = doc.source;
+  const again = () => guard(openChapter)(path, { history: 'none' });
+  const acts = [make('button', { type: 'button', textContent: t('score.again'), onclick: again })];
+  if (e instanceof NeedsSignIn) acts.unshift(make('button', { type: 'button', className: 'primary', textContent: t('app.signInAgain'), onclick: guard(() => connect(e.provider)) }));
+  if (book?.folder.addPicked && e instanceof Missing) {
+    acts.unshift(make('button', { type: 'button', className: 'primary', textContent: t('book.chooseFiles'), onclick: guard(async () => {
+      const files = await providerById('google').pickFiles(book.folder.desc.id, () => true);
+      if (!files.length) return;
+      book.folder.addPicked(files);
+      remembered(book);
+      await again();
+    }) }));
+  }
+  const box = make('div', { className: 'failed', lang: language() },
+    make('h1', { textContent: t('book.failed', { name: book?.titleOf(path) || doc.name }) }),
+    make('p', { textContent: e.message || t('app.wrong') }), make('p', { className: 'hint', textContent: t('book.restWorks') }), make('p', { className: 'home-actions' }, ...acts));
+  ui.doc.replaceChildren(box);
+}
+
+/* The sidebar */
+
+let sidebar = true;
+function setSidebar(open) {
+  sidebar = open;
+  if (!narrow.matches) keepChoice('contents', open);
+  drawSidebar();
+}
+function drawSidebar() {
+  ui.contents.hidden = !book || !sidebar;
+  document.body.toggleAttribute('data-sidebar', Boolean(book && sidebar));
+  ui.contentsBtn.setAttribute('aria-expanded', String(Boolean(sidebar)));
+}
+ui.contentsBtn.onclick = () => { setSidebar(!sidebar); if (sidebar && narrow.matches) ui.bookSearch.focus(); };
+ui.contents.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  e.preventDefault(); // a search field would also empty itself
+  if (ui.bookSearch.value) { ui.bookSearch.value = ''; hideHits(); ui.bookSearch.focus(); }
+  else { if (narrow.matches) setSidebar(false); ui.contentsBtn.focus(); }
+});
+
+function drawBook() {
+  ui.bookBar.hidden = ui.pager.hidden = !book;
+  drawSidebar();
+  if (!book || !doc) return;
+  const here = doc.source.path;
+  const { author, language: code } = book.meta;
+  const known = /^[a-z]{2,3}(-[a-z\d]+)*$/i.test(code || '') ? code : '';
+  let tongue = code || '';
+  try { if (known) tongue = new Intl.DisplayNames(language(), { type: 'language' }).of(known); } catch { /* as written */ }
+  ui.doc.lang = ui.toc.lang = ui.bookTitle.lang = ui.hits.lang = known;
+  ui.bookTitle.textContent = book.title;
+  ui.bookBy.textContent = [author, tongue].filter(Boolean).join(' · ');
+  ui.bookBy.hidden = !ui.bookBy.textContent;
+  let marked = false;
+  const link = (path, title, anchor) => {
+    const b = make('button', { type: 'button', textContent: title, onclick: () => guard(openChapter)(path, { anchor }) });
+    if (path === here && !marked) { b.setAttribute('aria-current', 'page'); marked = true; } // the first of several links to it
+    return b;
+  };
+  const list = (entries) => make('ol', {}, ...entries.map((e) => make('li', {}, e.path ? link(e.path, e.title, e.anchor) : make('span', { textContent: e.title }), ...(e.children.length ? [list(e.children)] : []))));
+  const first = make('li', {}, link(book.index, book.title));
+  const tree = list(book.contents);
+  tree.prepend(first);
+  const top = ui.contents.scrollTop, focused = ui.toc.contains(document.activeElement);
+  ui.toc.replaceChildren(tree);
+  ui.contents.scrollTop = top;
+  const current = ui.toc.querySelector('[aria-current]');
+  if (focused) current?.focus({ preventScroll: true });
+  if (current && !ui.contents.hidden) {
+    const a = current.getBoundingClientRect(), b = ui.contents.getBoundingClientRect();
+    if (a.top < b.top || a.bottom > b.bottom) ui.contents.scrollTop += a.top - b.top - b.height / 3;
+  }
+  const [prev, next] = [-1, 1].map((by) => book.neighbour(here, by));
+  ui.prevBtn.disabled = !prev;
+  ui.nextBtn.disabled = !next;
+  const turn = (path, id, by) => {
+    const b = make('button', { type: 'button', className: by < 0 ? 'prev' : 'next', onclick: () => turnPage(by) },
+      make('small', { textContent: t(id) }), ' ', make('span', { textContent: book.titleOf(path), lang: known }));
+    return b;
+  };
+  ui.pager.replaceChildren(...(prev ? [turn(prev, 'book.prev', -1)] : []), ...(next ? [turn(next, 'book.next', 1)] : []));
+}
+
+/* Links and pictures inside a chapter */
+
+const bookLinks = new WeakMap(); // <a> -> where it leads
+function adoptLinks(fragment) {
+  const from = doc.source.path;
+  for (const a of fragment.querySelectorAll('a[href]')) {
+    const to = resolveLink(from, a.getAttribute('href'));
+    if (!to || to.kind === 'anchor') continue;
+    bookLinks.set(a, to);
+    a.removeAttribute('target');
+    a.title ||= to.path || '';
+    a.href = '#'; // the address in the text means nothing to the browser
+  }
+  for (const img of fragment.querySelectorAll('img[src]')) {
+    const to = resolveLink(from, img.getAttribute('src'));
+    if (!to || !to.path) continue;
+    img.removeAttribute('src');
+    img.dataset.path = to.path; // so that a changed address counts as a change
+    picture(book, to.path).then((url) => { img.src = url; }, () => { img.alt ||= to.path; img.src = 'data:,'; });
+  }
+}
+function picture(from, path) {
+  from.pictures ||= new Map();
+  if (!from.pictures.has(path)) {
+    const url = from.folder.blob(path).then((b) => URL.createObjectURL(b.type || !/\.svg$/i.test(path) ? b : b.slice(0, b.size, 'image/svg+xml')));
+    url.catch(() => from.pictures.delete(path));
+    from.pictures.set(path, url);
+  }
+  return from.pictures.get(path);
+}
+
+function followLink(to) {
+  if (to.kind === 'chapter') return guard(openChapter)(to.path, { anchor: to.anchor });
+  if (to.kind === 'outside') return notice(t('book.outside'), { kind: 'error' });
+  const page = book.folder.page?.(to.path);
+  if (page) return window.open(page, '_blank', 'noopener,noreferrer');
+  const tab = window.open('', '_blank'); // now, while the click still allows it
+  if (tab) tab.opener = null;
+  book.folder.blob(to.path).then((b) => showFile(b, to.path, tab)).catch((e) => { tab?.close(); report(e); });
+}
+// A file from someone's folder opens with this site's address, so only kinds that
+// cannot run scripts are shown; the rest are downloaded.
+const SHOWN = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif', pdf: 'application/pdf',
+  mp3: 'audio/mpeg', ogg: 'audio/ogg', wav: 'audio/wav', m4a: 'audio/mp4', mp4: 'video/mp4', webm: 'video/webm',
+  txt: 'text/plain;charset=utf-8', abc: 'text/plain;charset=utf-8', csv: 'text/plain;charset=utf-8' };
+function showFile(blob, path, tab) {
+  const name = path.split('/').pop(), type = SHOWN[name.split('.').pop().toLowerCase()];
+  const url = URL.createObjectURL(new Blob([blob], { type: type || 'application/octet-stream' }));
+  setTimeout(() => URL.revokeObjectURL(url), 600000);
+  if (type && tab) { tab.location = url; return; }
+  tab?.close();
+  const a = make('a', { href: url, download: name });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  notice(t('book.downloaded', { name }));
+}
+
+/* Saving a chapter */
+
+async function saveChapter() {
+  const current = doc, text = doc.text, { source } = doc;
+  if (!book) {
+    if (!source.book) return chooseWhere('save');
+    await rejoinBook(source.book, true);
+    if (!book) return;
+  }
+  const { folder } = book, from = book;
+  if (folder.readOnly) return chooseWhere('save');
+  if (source.book.type === 'github' && !github.canSave) return askForToken();
+  const place = placeName(source.book);
+  notice(t('save.savingTo', { place }));
+  let done;
+  try {
+    done = await folder.write(source.path, output(), source.rev);
+  } catch (e) {
+    if (!(e instanceof Conflict)) throw e;
+    from.chapters.delete(source.path); // the next visit reads what is there now
+    if (source.book.type === 'github') return offerNewName(e);
+    notice('');
+    if (!confirm(t('save.replace', { problem: e.message }))) return notice(t('save.kept'), { kind: 'error' });
+    done = await folder.write(source.path, output(), null);
+  }
+  source.rev = done.rev;
+  from.chapters.set(source.path, { ...done, text });
+  if (source.path === from.index) { // its links may have changed
+    from.update();
+    remembered(from);
+    if (book === from) drawBook();
+  }
+  saved(current, text, t('save.savedTo', { place }), done.link);
+}
+
+/* Back and forward */
+
+// Every chapter is a place in the browser's history: { n, book, path }, n counting up.
+let placed = history.state?.n || 0;
+function placeInHistory(how) {
+  if (how === 'push') placed++;
+  history.scrollRestoration = 'manual';
+  history[how === 'push' ? 'pushState' : 'replaceState']({ n: placed, book: book.key, path: doc.source.path, desc: book.desc }, '');
+}
+let settle = null; // set while the page puts the history back itself
+addEventListener('popstate', guard(async (e) => {
+  if (settle) { const done = settle; settle = null; return done(); }
+  const to = e.state, n = to?.n || 0;
+  if (!to?.book) {
+    if (!book) { placed = n; return; }
+    if (!mayLeave()) return stay(n);
+    placed = n;
+    doc.dirty = false; // just asked
+    return goHome();
+  }
+  if (!mayLeave()) return stay(n);
+  placed = n;
+  closeDialogs();
+  await returnToBook(to);
+}));
+const stay = (n) => new Promise((yes) => { settle = yes; history.go(placed - n); });
+async function returnToBook({ book: key, path, desc }, ask = true) {
+  const known = book?.key === key ? book : openBooks.get(key);
+  const opened = known || (desc && await findBook(desc, ask));
+  if (!opened) { if (book) goHome(); return; }
+  if (opened === book) return openChapter(path, { history: 'none', asked: true });
+  return enterBook(opened, path, { history: 'none' });
+}
+
+// A chapter that was put aside, for a reload or a sign-in, finds its book again.
+async function rejoinBook(desc, ask = false) {
+  if (!desc || book || doc?.source.type !== 'book') return;
+  try {
+    const found = await findBook(desc, ask);
+    if (book || doc?.source.type !== 'book') return;
+    book = found;
+  } catch (e) {
+    if (ask) throw e;
+    return askForBook(desc);
+  }
+  sidebar = narrow.matches ? false : choice('contents', true);
+  remembered(book);
+  showName();
+  drawBook();
+  placeInHistory('push');
+  if (mode !== 'edit') render({ now: true });
+}
+function askForBook(desc) {
+  notice(t('book.restored', { name: doc.name }), { action: t('book.reopen'), run: guard(async () => { notice(''); await rejoinBook(desc, true); }) });
+}
+
+/* Search */
+
+const FEW = 200;
+let searching = 0, searchTimer = null;
+function hideHits() {
+  clearTimeout(searchTimer);
+  searching++;
+  ui.hits.hidden = ui.searchStatus.hidden = true;
+  ui.hits.replaceChildren();
+  ui.toc.hidden = false;
+}
+ui.bookSearch.addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  if (ui.bookSearch.value.trim().length < 2) return hideHits();
+  searchTimer = setTimeout(guard(searchBook), 300);
+});
+ui.bookSearch.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && ui.bookSearch.value.trim().length > 1) { e.preventDefault(); clearTimeout(searchTimer); guard(searchBook)(); }
+});
+async function searchBook() {
+  const turn = ++searching, from = book;
+  ui.toc.hidden = true;
+  ui.hits.hidden = ui.searchStatus.hidden = false;
+  ui.hits.replaceChildren();
+  ui.searchStatus.textContent = t('book.searching');
+  const unsaved = doc.failed ? null : { path: doc.source.path, text: doc.text };
+  await from.search(ui.bookSearch.value, unsaved, ({ hits, failed, done, all }) => {
+    if (turn !== searching || book !== from) return false;
+    const over = done === all;
+    ui.searchStatus.textContent = [
+      over ? hits.length ? t('book.found', { hits: number(hits.length), chapters: number(new Set(hits.map((h) => h.path)).size) }) : t('book.nothing') : t('book.searched', { done: number(done), all: number(all) }),
+      over && hits.length > FEW && t('book.firstOnly', { few: number(FEW) }),
+      over && failed.length && t('book.unread', { names: failed.map((p) => from.titleOf(p)).join(', ') })].filter(Boolean).join(' ');
+    // Redrawn only at the end once someone is moving through the list.
+    if (over || !ui.hits.contains(document.activeElement)) ui.hits.replaceChildren(...hits.slice(0, FEW).map(hitRow));
+    return true;
+  });
+}
+function hitRow(hit) {
+  const before = hit.text.slice(0, hit.start).trimStart();
+  const cut = before.length > 40 ? `…${before.slice(-36)}` : before;
+  const after = hit.text.slice(hit.start + hit.length).trimEnd();
+  return make('li', {}, make('button', { type: 'button', onclick: () => guard(openChapter)(hit.path, { hit }) },
+    make('strong', { textContent: book.titleOf(hit.path) }), ' ',
+    make('span', {}, cut, make('mark', { textContent: hit.text.slice(hit.start, hit.start + hit.length) }), after.length > 90 ? `${after.slice(0, 86)}…` : after)));
+}
+
+// Brings a hit on screen: in the text, in the rendered chapter, or both.
+function showHit(hit) {
+  if (mode !== 'view') {
+    const { editor } = ui;
+    editor.setSelectionRange(hit.at, hit.at + hit.length);
+    const ruler = editor.cloneNode(); // how far down the text it is, wrapped lines included
+    ruler.removeAttribute('id');
+    ruler.style.cssText = `position:absolute;visibility:hidden;height:0;min-height:0;width:${editor.clientWidth}px;padding:${getComputedStyle(editor).padding};font:${getComputedStyle(editor).font};border:0;overflow:hidden`;
+    ruler.value = editor.value.slice(0, hit.at + hit.length);
+    document.body.append(ruler);
+    const down = ruler.scrollHeight;
+    ruler.remove();
+    still = true;
+    editor.scrollTop = down - editor.clientHeight / 2;
+    if (mode === 'edit') return editor.focus({ preventScroll: true });
+  }
+  const spot = spotOf(hit);
+  if (!spot) return;
+  spot.element.tabIndex = -1;
+  spot.element.focus({ preventScroll: true });
+  still = true;
+  spot.element.scrollIntoView({ block: 'center' });
+  if (spot.range) { const s = getSelection(); s.removeAllRanges(); s.addRange(spot.range); }
+}
+// Where a line of the source ended up in the rendered chapter.
+function spotOf(hit) {
+  const lines = doc.text.split('\n');
+  const fence = findAbcFences(doc.text).findIndex((f) => hit.line >= f.first - 1 && hit.line <= f.end);
+  if (fence >= 0) { const slot = slots.find((s) => s.fence === fence); return slot && { element: slot.el }; }
+  const squeeze = (s) => s.replace(/\s+/g, ' ').trim();
+  const said = (line) => { const d = document.createElement('div'); d.append(window.DOMPurify.sanitize(markdown.parse(line.replace(/^(\s|>)+/, '').replaceAll('|', ' ')), { RETURN_DOM_FRAGMENT: true })); return squeeze(d.textContent); };
+  const wanted = said(lines[hit.line]), word = squeeze(hit.text.slice(hit.start, hit.start + hit.length)).toLowerCase();
+  const blocks = [...ui.doc.querySelectorAll('p, li, h1, h2, h3, h4, h5, h6, td, th, tr, pre, dt, dd, summary')].filter((e) => !e.closest('.score'));
+  const inner = (list) => list.filter((e) => !list.some((o) => o !== e && e.contains(o)));
+  // The same words can stand in several lines: take the one with the same number.
+  const same = lines.slice(0, hit.line).filter((l) => l === lines[hit.line]).length;
+  const exact = wanted ? inner(blocks.filter((e) => squeeze(e.textContent).includes(wanted))) : [];
+  const loose = exact.length ? exact : inner(blocks.filter((e) => squeeze(e.textContent).toLowerCase().includes(word)));
+  const element = loose[Math.min(same, loose.length - 1)];
+  if (!element) return null;
+  const nth = lines[hit.line].slice(0, hit.start).toLowerCase().split(word).length - 1;
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), places = [];
+  for (let n; (n = walker.nextNode()); ) {
+    for (let at = -1; (at = n.nodeValue.toLowerCase().indexOf(word, at + 1)) >= 0; ) places.push([n, at]);
+  }
+  const found = places[Math.min(nth, places.length - 1)];
+  if (!found) return { element };
+  const range = document.createRange();
+  range.setStart(found[0], found[1]);
+  range.setEnd(found[0], Math.min(found[0].nodeValue.length, found[1] + word.length));
+  return { element, range };
+}
+
 /* ---------- Settings ---------- */
 
-function openSettings() {
+function openSettings(place) {
   drawSettings();
   if (!ui.settings.open) ui.settings.showModal();
+  if (place === 'github') ui.githubBox.querySelector('input').focus();
 }
-ui.settingsBtn.onclick = openSettings;
+ui.settingsBtn.onclick = () => openSettings();
 ui.redirect.value = redirectUri;
 ui.copyBtn.onclick = async () => {
   try { await navigator.clipboard.writeText(redirectUri); } catch { ui.redirect.select(); document.execCommand('copy'); }
@@ -804,6 +1396,7 @@ ui.copyBtn.onclick = async () => {
 };
 
 function drawSettings() {
+  drawGitHubSettings();
   ui.providers.replaceChildren(...providers.map((p) => {
     const input = make('input', { type: 'text', value: p.clientId, placeholder: p.placeholder, autocomplete: 'off', spellcheck: false });
     const builtIn = make('small', { className: 'built-in', textContent: t('set.builtIn') });
@@ -849,10 +1442,56 @@ function drawSettings() {
   }));
 }
 
+function drawGitHubSettings() {
+  const now = github.settings;
+  const field = (id, value, props = {}) => {
+    const input = make('input', { type: 'text', value: value || '', autocomplete: 'off', spellcheck: false, autocapitalize: 'off', ...props });
+    return [input, make('label', { className: 'field' }, `${t(`github.${id}`)} `, input)];
+  };
+  const [token, tokenField] = field('token', now.token, { type: 'password', autocomplete: 'new-password', placeholder: 'github_pat_…' });
+  const [repo, repoField] = field('repo', now.repo, { placeholder: t('github.repoExample') });
+  const [branch, branchField] = field('branch', now.branch || 'main');
+  const [folder, folderField] = field('folder', now.folder, { placeholder: t('github.folderExample') });
+  const status = make('p', { className: 'account' });
+  status.setAttribute('role', 'status');
+  const go = make('button', { type: 'submit', className: 'primary', textContent: t('set.connect') });
+  go.setAttribute('aria-label', `${t('set.connect')}: ${github.name}`);
+  const forgetBtn = make('button', { type: 'button', textContent: t('github.forget') });
+  const refresh = (extra = '') => {
+    const s = github.settings;
+    status.dataset.kind = 'info';
+    status.textContent = [!s.repo ? t('set.notConnected') : s.token ? t('github.connectedTo', s) : t('github.publicOnly', s), extra].filter(Boolean).join(' ');
+    forgetBtn.hidden = !s.token;
+  };
+  forgetBtn.onclick = () => { github.forget(); token.value = ''; refresh(); token.focus(); };
+  refresh();
+  const steps = make('ol');
+  steps.innerHTML = [1, 2, 3, 4, 5].map((n) => `<li>${t(`github.step${n}`)}</li>`).join(''); // fixed text from i18n.js
+  for (const a of steps.querySelectorAll('a')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+  const form = make('form', { className: 'provider', onsubmit: async (e) => {
+    e.preventDefault();
+    go.disabled = true;
+    status.textContent = t('github.checking');
+    try {
+      const { folderFound } = await github.connect({ token: token.value, repo: repo.value, branch: branch.value, folder: folder.value });
+      for (const [input, key] of [[repo, 'repo'], [branch, 'branch'], [folder, 'folder']]) input.value = github.settings[key];
+      refresh(folderFound ? '' : t('github.newFolder', { folder: github.settings.folder }));
+    } catch (err) {
+      status.dataset.kind = 'error';
+      status.textContent = err.message;
+    }
+    go.disabled = false;
+  } }, make('h3', { textContent: github.name }), make('p', { className: 'hint', textContent: t('github.note') }),
+  repoField, branchField, folderField, tokenField,
+  make('div', { className: 'connect' }, status, forgetBtn, go),
+  make('details', {}, make('summary', { textContent: t('github.howTo') }), steps));
+  ui.githubBox.replaceChildren(form);
+}
+
 // Signing in leaves this page, so the open document is put aside and restored.
 async function connect(provider) {
   if (doc) {
-    try { sessionStorage.setItem(DRAFT, JSON.stringify(doc)); } catch {
+    try { sessionStorage.setItem(DRAFT, JSON.stringify({ ...doc, failed: Boolean(doc.failed) })); } catch {
       if (!mayLeave()) return;
     }
   }
@@ -875,6 +1514,8 @@ onLanguage(() => {
   notice(''); // whatever it said is in the other language
   showName();
   showCounts();
+  drawBook();
+  if (doc?.failed) showFailure();
   drawRecent();
   for (const s of slots) for (const c of s.cards) c?.relabel();
   for (const e of ui.doc.querySelectorAll('.score.bad')) { e.lang = language(); e.firstElementChild.textContent = t('doc.badBlock'); }
@@ -890,15 +1531,25 @@ async function start() {
   sessionStorage.removeItem(DRAFT);
   const left = await claimDraft();
   const draft = aside ? JSON.parse(aside) : left && { ...left, dirty: true };
-  if (draft && !doc) {
+  // A chapter that could not be read has no text to put back: it is opened again once signed in.
+  const retry = draft?.failed ? draft.source : null;
+  if (draft && !retry && !doc) {
     const { dirty, eol, warned, ...kept } = draft;
+    const from = kept.source.type === 'book' ? kept.source.book : null;
+    // Straight away if it can be had without asking, otherwise when the person presses the button.
+    if (from && !back) book = await findBook(from, false).catch(() => null);
     show(kept);
     doc.eol = eol;
     if (dirty) { changed(); keepDraftNow(); }
-    if (!aside) notice(t('doc.restored', { name: doc.name }));
+    if (book) { remembered(book); placeInHistory('replace'); }
+    if (from && !book && !back) askForBook(from);
+    else if (!aside) notice(t('doc.restored', { name: doc.name }));
+  } else if (!doc && history.state?.book && !back) {
+    await returnToBook(history.state, false).catch(() => history.replaceState(null, ''));
   }
   if (!back) return;
-  const provider = await finishSignIn();
+  const provider = await finishSignIn().finally(() => rejoinBook(doc?.source.book));
+  if (retry?.book && !doc) await enterBook(await findBook(retry.book, false), retry.path);
   if (provider) notice(t('set.connectedTo', { place: provider.name }));
 }
 guard(start)();

@@ -22,23 +22,24 @@
   <ul>
     <li data-i18n-html="priv.docs2"><strong>Your Google Drive.</strong> The app can see and change only the files it created itself and the files you pick with “Choose any file in Drive…”. It cannot see the rest of your Drive.</li>
     <li data-i18n-html="priv.docs3"><strong>Your Dropbox.</strong> The app can see and change only its own app folder.</li>
+    <li data-i18n-html="priv.docsGh"><strong>Your GitHub repository.</strong> The app can see and change only what the token you paste allows. Every save is a commit there, and in a public repository anyone can read it.</li>
     <li data-i18n-html="priv.docs4"><strong>Your device</strong>, when you open or save a local file.</li>
   </ul>
-  <p data-i18n-html="priv.docs5">Documents travel directly between your browser and Google or Dropbox. A document you open from a link is read directly from the site in the link.</p>
+  <p data-i18n-html="priv.docs5">Documents travel directly between your browser and Google, Dropbox or GitHub. A document you open from a link is read directly from the site in the link.</p>
 
   <h2 data-i18n="priv.kept">What is kept in this browser</h2>
   <ul>
-    <li data-i18n-html="priv.kept1"><strong>Sign-in, in localStorage:</strong> the client IDs and API key you paste, the access tokens from Google and Dropbox, Dropbox’s refresh token, and the name and email of the connected account. They are not encrypted, so anyone who can use this browser profile, and any other page on this same site, could read them.</li>
-    <li data-i18n-html="priv.kept2"><strong>The Recent list, in localStorage:</strong> the name of each document and where it is kept, including the full address of links you open.</li>
+    <li data-i18n-html="priv.kept1"><strong>Sign-in, in localStorage:</strong> the client IDs and API key you paste, the access tokens from Google and Dropbox, Dropbox’s refresh token, the GitHub token you paste with its account and repository names, and the name and email of the connected account. They are not encrypted, so anyone who can use this browser profile, and any other page on this same site, could read them.</li>
+    <li data-i18n-html="priv.kept2"><strong>The Recent list, in localStorage:</strong> the name of each document or book and where it is kept, including the full address of links you open.</li>
     <li data-i18n-html="priv.kept3"><strong>A draft of unsaved changes, in localStorage:</strong> the text of a document you have changed but not saved, so that a reload does not lose it. It is removed when you save the document or leave it.</li>
-    <li data-i18n-html="priv.kept4"><strong>Your choices, in localStorage:</strong> the interface language, the editor layout and whether the two panes scroll together.</li>
-    <li data-i18n-html="priv.kept5"><strong>Access to recent local files, in IndexedDB:</strong> a link to the file. Where the browser cannot keep a link, as in Safari, a copy of the file is kept instead, so that it can be reopened.</li>
+    <li data-i18n-html="priv.kept4"><strong>Your choices, in localStorage:</strong> the interface language, the editor layout, whether the contents of a book are open, and whether the two panes scroll together.</li>
+    <li data-i18n-html="priv.kept5"><strong>Access to recent local files and folders, in IndexedDB:</strong> a link to the file or folder. Where the browser cannot keep a link, as in Safari, a copy of the file is kept instead, so that it can be reopened.</li>
     <li data-i18n-html="priv.kept6"><strong>While you sign in, in sessionStorage:</strong> the open document and a one-time sign-in code. They are removed when you come back to the app. A random number that tells this tab’s draft from another’s stays until you close the tab.</li>
   </ul>
 
   <h2 data-i18n="priv.remove">Removing it</h2>
   <ul>
-    <li data-i18n-html="priv.remove1"><strong>Disconnect</strong> in Settings removes the stored tokens and account name, and asks the provider to cancel them.</li>
+    <li data-i18n-html="priv.remove1"><strong>Disconnect</strong> in Settings removes the stored tokens and account name, and asks the provider to cancel them. <strong>Forget token</strong> does the same for the GitHub token in this browser; delete the token itself on GitHub.</li>
     <li data-i18n-html="priv.remove2"><strong>✕</strong> beside a Recent entry removes that entry and any copy kept with it.</li>
     <li data-i18n-html="priv.remove3">Clearing this site’s data in your browser removes everything listed above. Files in your Drive, your Dropbox or on your device stay until you delete them there.</li>
   </ul>
@@ -46,11 +47,11 @@
   <h2 data-i18n="priv.sites">Other sites the app contacts</h2>
   <ul>
     <li data-i18n-html="priv.sites1"><strong>GitHub Pages</strong> serves this app, and the instrument sounds (from <code>paulrosen.github.io</code>) when you press Play.</li>
-    <li data-i18n-html="priv.sites2"><strong>Google and Dropbox</strong>, only if you connect them. Google’s file picker, including a script from <code>apis.google.com</code>, is loaded only when you choose “Choose any file in Drive…”.</li>
+    <li data-i18n-html="priv.sites2"><strong>Google, Dropbox and GitHub’s API</strong>, only if you connect them. Google’s file picker, including a script from <code>apis.google.com</code>, is loaded only when you choose “Choose any file in Drive…”.</li>
     <li data-i18n-html="priv.sites3"><strong>The site in a link you open</strong> with “Open from URL”. For a gist, the app also asks <code>api.github.com</code> which files it has.</li>
     <li data-i18n-html="priv.sites4"><strong>Any site a document shows pictures from</strong>, when you open that document.</li>
   </ul>
-  <p data-i18n-html="priv.sites5">As with any website, these can see your IP address, and their own privacy policies apply. Your documents are not sent to GitHub, to the sites in links or to the picture sites.</p>
+  <p data-i18n-html="priv.sites5">As with any website, these can see your IP address, and their own privacy policies apply. Your documents are sent to GitHub only when you save them there, and never to the sites in links or to the picture sites.</p>
 
   <h2 data-i18n="priv.ask">Questions</h2>
   <p data-i18n-html="priv.ask1">Write to <a href="mailto:gkostov@gmail.com">gkostov@gmail.com</a>.</p>

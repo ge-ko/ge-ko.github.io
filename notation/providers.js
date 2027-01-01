@@ -20,11 +20,14 @@
 //                              is called just before the picker shows, false stops it
 //   needsApiKey, apiKey / setApiKey(v)   for people who paste their own client ID
 //
+// GitHub works differently (a token and a repository) and is in github.js. What a
+// book needs from each place, a folder to read and write, is in folders.js.
+//
 // Everything runs in this page. No client secret is used anywhere.
 import { language, t } from './i18n.js';
 
 const PREFIX = 'notation.';
-const MARKDOWN = /\.(md|markdown|mdown|txt)$/i;
+export const MARKDOWN = /\.(md|markdown|mdown|txt)$/i;
 
 export const redirectUri = new URL('.', location.href).href.split(/[?#]/)[0];
 
@@ -32,14 +35,15 @@ export class NeedsSignIn extends Error {
   constructor(provider, message) { super(message); this.provider = provider; }
 }
 export class Conflict extends Error {}
+export class Missing extends Error {}
 
-const load = (k) => { try { return JSON.parse(localStorage.getItem(PREFIX + k)); } catch { return null; } };
-const store = (k, v) => v == null ? localStorage.removeItem(PREFIX + k) : localStorage.setItem(PREFIX + k, JSON.stringify(v));
+export const load = (k) => { try { return JSON.parse(localStorage.getItem(PREFIX + k)); } catch { return null; } };
+export const store = (k, v) => v == null ? localStorage.removeItem(PREFIX + k) : localStorage.setItem(PREFIX + k, JSON.stringify(v));
 
 const b64url = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const random = (n) => b64url(crypto.getRandomValues(new Uint8Array(n)));
 
-async function call(name, url, options) {
+export async function call(name, url, options) {
   try {
     return await fetch(url, options);
   } catch {
@@ -168,36 +172,36 @@ class GoogleDrive extends Provider {
     if (r.status === 401) throw this.signInAgain();
     if (!r.ok) {
       const body = await r.json().catch(() => null);
-      if (r.status === 404) throw new Error(t('google.noFile'));
+      if (r.status === 404) throw new Missing(t('google.noFile'));
       throw new Error(t('cloud.answered', { place: this.name, problem: body?.error?.message || r.status }));
     }
     return r;
   }
   async json(url, options) { return (await this.request(url, options)).json(); }
 
-  async list() {
+  // Everything this app may see that matches a Drive query.
+  async find(query) {
     const files = [];
     let pageToken = '';
     do {
-      const q = new URLSearchParams({ q: "trashed = false and mimeType != 'application/vnd.google-apps.folder'",
-        orderBy: 'modifiedTime desc', pageSize: 200, fields: 'nextPageToken,files(id,name,modifiedTime)', ...(pageToken && { pageToken }) });
+      const q = new URLSearchParams({ q: `trashed = false and ${query}`,
+        orderBy: 'modifiedTime desc', pageSize: 200, fields: 'nextPageToken,files(id,name,mimeType,modifiedTime)', ...(pageToken && { pageToken }) });
       const page = await this.json(`https://www.googleapis.com/drive/v3/files?${q}`);
       files.push(...page.files);
       pageToken = page.nextPageToken;
     } while (pageToken);
+    return files;
+  }
+  async list() {
+    const files = await this.find("mimeType != 'application/vnd.google-apps.folder'");
     return files.filter((f) => MARKDOWN.test(f.name)).map((f) => ({ id: f.id, name: f.name, modified: f.modifiedTime }));
   }
 
   // Picking a file is what lets this app see it, under the same drive.file scope.
   async pick(ready) {
-    this.freshAccess(); // before anything is fetched from Google
-    if (!this.apiKey) {
-      throw new Error(t(this.pastedId ? 'google.ownKey' : 'google.noKey'));
-    }
-    const picker = await loadPicker();
-    const access = this.freshAccess();
-    if (!ready()) return null;
-    const file = await this.showPicker(picker, access);
+    const docs = await this.choose(ready, (picker) => ({ title: t('google.pickTitle'),
+      view: new picker.DocsView(picker.ViewId.DOCS).setIncludeFolders(true).setMode(picker.DocsViewMode.LIST) }));
+    const file = docs?.[0];
     if (!file) return null;
     // Checked here and not with a filter, because Drive is inconsistent about
     // the type of uploaded Markdown.
@@ -208,25 +212,46 @@ class GoogleDrive extends Provider {
     if (Number(file.sizeBytes) > 5e6) throw new Error(t('open.tooBig', { name: file.name }));
     return { id: file.id, name: file.name };
   }
-  showPicker(picker, access) {
+  // A folder, for a book. Google does not count this as picking the files in it.
+  async pickFolder(ready) {
+    const docs = await this.choose(ready, (picker) => ({ title: t('google.pickFolderTitle'),
+      view: new picker.DocsView(picker.ViewId.FOLDERS).setIncludeFolders(true).setSelectFolderEnabled(true).setMode(picker.DocsViewMode.LIST) }));
+    return docs ? { id: docs[0].id, name: docs[0].name } : null;
+  }
+  // The files in that folder, several at once. Resolves to the Markdown ones.
+  async pickFiles(folder, ready) {
+    const docs = await this.choose(ready, (picker) => ({ title: t('google.pickFilesTitle'), several: true,
+      view: new picker.DocsView(picker.ViewId.DOCS).setParent(folder).setIncludeFolders(true).setMode(picker.DocsViewMode.LIST) }));
+    return (docs || []).filter((f) => MARKDOWN.test(f.name)).map((f) => ({ id: f.id, name: f.name }));
+  }
+  async choose(ready, options) {
+    this.freshAccess(); // before anything is fetched from Google
+    if (!this.apiKey) throw new Error(t(this.pastedId ? 'google.ownKey' : 'google.noKey'));
+    const picker = await loadPicker();
+    const access = this.freshAccess();
+    if (!ready()) return null;
+    return this.showPicker(picker, access, options(picker));
+  }
+  showPicker(picker, access, { view, title, several }) {
     // The API key is tied to this site, which Google can check only if the page
     // says where it is. The rest of the time the page sends no referrer.
     const referrer = document.querySelector('meta[name=referrer]');
     const usual = referrer.content;
     let dialog;
     return new Promise((yes, no) => {
-      const view = new picker.DocsView(picker.ViewId.DOCS).setIncludeFolders(true).setMode(picker.DocsViewMode.LIST);
       referrer.content = 'strict-origin';
-      dialog = new picker.PickerBuilder()
+      const builder = new picker.PickerBuilder();
+      if (several) builder.enableFeature(picker.Feature.MULTISELECT_ENABLED);
+      dialog = builder
         .addView(view)
         .setOAuthToken(access)
         .setDeveloperKey(this.apiKey)
         .setAppId(this.appId)
-        .setTitle(t('google.pickTitle'))
+        .setTitle(title)
         .setLocale(language())
         .setSize(Math.min(innerWidth - 24, 1051), Math.min(innerHeight - 24, 650))
         .setCallback((data) => {
-          if (data.action === picker.Action.PICKED) yes(data.docs[0]);
+          if (data.action === picker.Action.PICKED) yes(data.docs);
           else if (data.action === picker.Action.CANCEL) yes(null);
           else if (data.action === picker.Action.ERROR) no(new Error(t('google.pickerError')));
         })
@@ -246,6 +271,7 @@ class GoogleDrive extends Provider {
     const r = await this.request(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}?alt=media`);
     return { id, name: meta.name, rev: meta.headRevisionId, text: await r.text() };
   }
+  async blob(id) { return (await this.request(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}?alt=media`)).blob(); }
   async create(name, text) {
     const boundary = `notation-${random(12)}`;
     const body = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({ name, mimeType: 'text/markdown' })}\r\n`
@@ -340,7 +366,7 @@ class Dropbox extends Provider {
       let summary = text;
       try { summary = JSON.parse(text).error_summary || text; } catch { /* plain text */ }
       if (/conflict/.test(summary)) throw new Conflict(t('dropbox.changed'));
-      if (/not_found/.test(summary)) throw new Error(t('dropbox.noFile'));
+      if (/not_found/.test(summary)) throw new Missing(t('dropbox.noFile'));
       if (/missing_scope/.test(summary)) throw new Error(t('dropbox.noScope'));
       throw new Error(t('cloud.answered', { place: this.name, problem: summary.slice(0, 200) }));
     }
@@ -370,6 +396,19 @@ class Dropbox extends Provider {
     try { meta = JSON.parse(r.headers.get('Dropbox-API-Result')); } catch { /* ask below */ }
     meta ||= await this.rpc('files/get_metadata', { path: id });
     return { id: meta.id, name: meta.name, rev: meta.rev, text };
+  }
+  async blob(path) {
+    return (await this.request('https://content.dropboxapi.com/2/files/download', { method: 'POST', headers: { 'Dropbox-API-Arg': this.arg({ path }) } })).blob();
+  }
+  // One folder, not what is under it. '' is the app's own folder.
+  async folder(path) {
+    let page = await this.rpc('files/list_folder', { path: path && `/${path}` });
+    const entries = [...page.entries];
+    while (page.has_more) {
+      page = await this.rpc('files/list_folder/continue', { cursor: page.cursor });
+      entries.push(...page.entries);
+    }
+    return entries.map((e) => ({ name: e.name, folder: e['.tag'] === 'folder' }));
   }
   async upload(path, mode, text) {
     const r = await this.request('https://content.dropboxapi.com/2/files/upload', { method: 'POST',
