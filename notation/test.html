@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title data-i18n="test.title">Notation: self-check</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="prose">
+  <p><a href="./" data-i18n="priv.back">← Notation</a></p>
+  <h1 data-i18n="test.title">Notation: self-check</h1>
+  <p data-i18n="test.intro">This page checks the app in this browser. It calls no other site.</p>
+  <p id="total" class="plain" role="status" data-i18n="test.running">Running…</p>
+  <div id="results" lang="en"></div>
+  <div id="bench" aria-hidden="true" style="height: 0; overflow: hidden"></div>
+</main>
+<script src="vendor/marked-18.4.5.umd.js"></script>
+<script src="vendor/dompurify-3.5.3.min.js"></script>
+<script src="vendor/abcjs-basic-6.7.3.min.js"></script>
+<script type="module" src="test.js"></script>
+</body>
+</html>

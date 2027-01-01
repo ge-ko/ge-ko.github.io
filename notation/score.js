@@ -12,6 +12,7 @@ import { DRUMS, closePanel, drumName, instrumentButton, instrumentName, openPane
 import { Player } from './player.js';
 import { choice, keepChoice } from './store.js';
 import { Guitar, Scope, Words } from './views.js';
+import { announce } from './live.js';
 import { language, number, t } from './i18n.js';
 
 const ABCJS = window.ABCJS;
@@ -27,6 +28,7 @@ const el = (tag, props = {}, ...kids) => {
 };
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const signed = (n) => n > 0 ? `+${number(n)}` : number(n).replace('-', '−');
+const calm = matchMedia('(prefers-reduced-motion: reduce)'); // then nothing slides: see still()
 let uid = 0;
 const cards = new Set();
 let latest = null; // the card that was used last; the keyboard goes to it
@@ -93,12 +95,24 @@ export class ScoreCard {
     this.scope = new Scope();
 
     const views = this.views = el('div', { className: 'views' });
-    views.setAttribute('role', 'group');
+    views.setAttribute('role', 'tablist');
     for (const key of VIEWS) {
       const b = button({}, () => { this.setView(key); keepChoice('view', key); });
       b.dataset.view = key;
+      b.id = `${id}-tab-${key}`;
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-controls', `${id}-panel`);
       views.append(b);
     }
+    views.addEventListener('keydown', (e) => {
+      const all = [...views.children], at = all.indexOf(e.target);
+      const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: all.length - 1 }[e.key];
+      if (at < 0 || to === undefined) return;
+      e.preventDefault();
+      const next = all[(to + all.length) % all.length];
+      next.click();
+      next.focus();
+    });
 
     this.playBtn = button({ className: 'primary play' }, () => this.toggle());
     this.stopBtn = button({ disabled: true }, () => this.stop());
@@ -139,7 +153,6 @@ export class ScoreCard {
     this.fx = el('details', { className: 'effects', ontoggle: () => this.showEffects(true) }, this.fxSummary, this.fxBox);
 
     this.status = el('p', { className: 'status', hidden: true });
-    this.status.setAttribute('role', 'status');
     this.warn = el('p', { className: 'abc-warning', hidden: true });
     this.source = el('code', { lang: '' });
     this.summary = el('summary');
@@ -155,9 +168,11 @@ export class ScoreCard {
       el('div', { className: 'knobs' },
         el('div', { className: 'group tempo' }, this.beat, this.tempoBar, this.bpm, this.tapBtn, this.tempoBack),
         el('div', { className: 'group volume' }, this.volumeLabel, this.volumeBar)),
-      this.status, this.mixer, this.fx, this.warn, this.staff, this.piano.el, this.guitar.el, this.words.el, this.scope.el,
+      this.status, this.mixer, this.fx, this.warn,
+      this.panel = el('div', { className: 'view-panel', id: `${id}-panel` }, this.staff, this.piano.el, this.guitar.el, this.words.el, this.scope.el),
       el('details', { className: 'source' }, this.summary, el('pre', {}, this.source)));
     this.loopGroup.setAttribute('role', 'group');
+    this.panel.setAttribute('role', 'tabpanel');
     for (const type of ['pointerdown', 'focusin']) this.el.addEventListener(type, () => { latest = this; });
     const view = choice('view', 'staff');
     this.setView(VIEWS.includes(view) ? view : 'staff');
@@ -220,13 +235,19 @@ export class ScoreCard {
 
   setView(view) {
     this.el.dataset.view = view;
-    for (const b of this.views.children) b.setAttribute('aria-pressed', String(b.dataset.view === view));
+    for (const b of this.views.children) {
+      const on = b.dataset.view === view;
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+      if (on) this.panel.setAttribute('aria-labelledby', b.id);
+    }
     this.freshen();
     if (this.notes) this.paint();
     if (this.state === 'playing') this.follow(true);
   }
 
-  say(text, kind = 'info') {
+  say(text, kind = 'info', quiet = false) {
+    if (!quiet && text !== this.status.textContent) announce(text || '', kind);
     this.status.hidden = !text;
     this.status.textContent = text || '';
     this.status.dataset.kind = kind;
@@ -245,9 +266,15 @@ export class ScoreCard {
 
   help() {
     if (this.helpBtn.getAttribute('aria-expanded') === 'true') return closePanel();
-    const rows = [[t('key.space'), 'help.space'], ['← →', 'help.seek'], ['↑ ↓', 'help.volume'], ['Esc', 'help.escape']];
-    const panel = el('div', { className: 'panel help-panel', tabIndex: -1 }, el('h3', { textContent: t('play.help') }),
-      el('dl', {}, ...rows.flatMap(([key, id]) => [el('dt', {}, el('kbd', { textContent: key })), el('dd', { textContent: t(id) })])),
+    const mod = t('key.mod');
+    const groups = [
+      ['help.player', [[t('key.space'), 'help.space'], ['← →', 'help.seek'], ['↑ ↓', 'help.volume'], ['Esc', 'help.escape']]],
+      ['help.document', [[`${mod}+S`, 'help.save'], [`${mod}+Enter`, 'help.preview'], ['Alt+Page Up / Down', 'help.chapter']]],
+      ['help.editor', [[`${mod}+B / I / K`, 'help.format'], ['Tab / Shift+Tab', 'help.indent'], ['Esc', 'help.leave']]],
+    ];
+    const panel = el('div', { className: 'panel help-panel', tabIndex: 0 }, el('h2', { textContent: t('play.help') }),
+      ...groups.flatMap(([title, rows]) => [el('h3', { textContent: t(title) }),
+        el('dl', {}, ...rows.flatMap(([key, id]) => [el('dt', {}, el('kbd', { textContent: key })), el('dd', { textContent: t(id) })]))]),
       el('p', { className: 'hint', textContent: t('help.note') }));
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-label', t('play.help'));
@@ -728,7 +755,7 @@ export class ScoreCard {
     const { pitchToNoteName, instrumentIndexToName } = ABCJS.synth;
     const notes = this.notes.map((n) => ({ from: n.from, to: n.stop, volume: n.volume, cents: n.cents, voice: n.voice, sound: `${instrumentIndexToName[n.instrument]}/${pitchToNoteName[n.pitch]}` }));
     const missing = await loadSounds(new Set(notes.map((n) => n.sound)), (done, all) => {
-      if (run === this.run) this.say(done < all ? t('score.sounds', { done: number(done), all: number(all) }) : t('score.preparing'));
+      if (run === this.run) this.say(done < all ? t('score.sounds', { done: number(done), all: number(all) }) : t('score.preparing'), 'info', true);
     });
     if (run !== this.run) return false;
     this.missingNote = () => missing.size ? t('score.silent', { notes: [...missing].map((m) => {
@@ -974,9 +1001,9 @@ export class ScoreCard {
   showTime(all = false) {
     const pos = this.scrub ?? this.pos, whole = this.whole(), total = this.length * whole;
     const share = this.length ? Math.min(1, pos / this.length) : 0;
-    this.fill.style.width = this.knob.style.left = `${share * 100}%`;
-    const text = `${mmss(Math.min(pos * whole, total))} / ${mmss(total)}`;
-    if (this.time.textContent === text && !all) return;
+    const text = `${mmss(Math.min(pos * whole, total))} / ${mmss(total)}`, same = this.time.textContent === text && !all;
+    if (!same || !calm.matches) this.fill.style.width = this.knob.style.left = `${share * 100}%`;
+    if (same) return;
     this.time.textContent = text;
     this.track.setAttribute('aria-valuemax', Math.round(total));
     this.track.setAttribute('aria-valuenow', Math.round(pos * whole));
@@ -1023,13 +1050,20 @@ export class ScoreCard {
     if (this.state === 'playing' && line !== null && line !== this.line) { this.line = line; this.follow(); }
   }
 
+  // For people who asked for less motion, the sliding views turn a page for each bar
+  // instead, the seek bar moves once a second, and the waveform is a picture a second.
+  still() { return calm.matches && this.pos < this.length ? this.barAt(this.pos)?.from ?? 0 : this.pos; }
+
   // The views that are drawn afresh on every frame.
   drawView() {
     const second = 1 / this.whole();
     switch (this.notes && this.el.dataset.view) {
-      case 'fall': return drawFalling(this.piano, this.falling, this.pos, 3 * second); // three seconds, whatever the tempo
-      case 'guitar': return this.guitar.slide(this.pos, second);
-      case 'wave': return this.scope.draw(this.state === 'playing' ? this.player?.master.meter : null);
+      case 'fall': return drawFalling(this.piano, this.falling, this.still(), 3 * second); // three seconds, whatever the tempo
+      case 'guitar': return this.guitar.slide(this.still(), second, this.pos);
+      case 'wave':
+        if (calm.matches && this.state === 'playing' && performance.now() - (this.drawnAt || 0) < 1000) return undefined;
+        this.drawnAt = performance.now();
+        return this.scope.draw(this.state === 'playing' ? this.player?.master.meter : null);
     }
   }
 
@@ -1061,7 +1095,7 @@ export class ScoreCard {
   // What the score scrolls in: itself when it fills the screen, the preview pane beside
   // the editor, or the page.
   viewport() {
-    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    const behavior = calm.matches ? 'auto' : 'smooth';
     const pane = this.zen ? this.el : this.el.closest('#preview');
     if (pane && getComputedStyle(pane).overflowY === 'auto') {
       const { top, bottom } = pane.getBoundingClientRect();

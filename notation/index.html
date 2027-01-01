@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light dark">
 <!-- Documents are untrusted: only this folder's scripts and Google's file picker run. connect-src has https: because
-     “Open from URL” reads whatever address the person pastes; scripts, frames and forms stay limited to the named hosts. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://apis.google.com; frame-src https://docs.google.com https://drive.google.com https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src * data: blob:; media-src 'self'; connect-src 'self' https:; base-uri 'none'; form-action 'none'">
+     “Open from URL” reads whatever address the person pastes; that covers GitHub, the assistant's providers and the small
+     models on huggingface.co too. Scripts, workers, frames and forms stay limited to the named hosts. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://apis.google.com; frame-src https://docs.google.com https://drive.google.com https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src * data: blob:; media-src 'self'; connect-src 'self' https:; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Notation</title>
 <meta name="description" data-i18n-attr="content:app.description" content="Open a Markdown file. ABC music blocks become sheet music you can play.">
@@ -14,6 +15,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" id="skip" href="#doc" data-i18n="app.skip">Skip to the document</a>
 <header class="bar">
   <button type="button" id="homeBtn" class="brand" data-i18n-attr="aria-label:app.home" aria-label="Notation, start screen">Notation</button>
   <span id="docName" class="doc-name" lang=""></span>
@@ -23,6 +25,7 @@
     <button type="button" id="saveAsBtn" data-i18n="bar.saveTo" hidden>Save to…</button>
     <button type="button" id="settingsBtn" data-i18n="bar.settings">Settings</button>
   </nav>
+  <button type="button" id="assistantBtn" class="assistant-button" aria-expanded="false" aria-controls="assistant" data-i18n-attr="aria-label:ai.title;title:ai.title" aria-label="Assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg><span data-i18n="ai.title">Assistant</span></button>
   <span class="language">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.700 4 5.700 4 9s-1 6.300-4 9c-3-2.700-4-5.700-4-9s1-6.300 4-9"/></svg>
     <select id="language" data-i18n-attr="aria-label:bar.language;title:bar.language" aria-label="Language"></select>
@@ -52,7 +55,7 @@
   </div>
 </header>
 
-<div id="notice" class="notice" role="status" hidden><span></span><a id="noticeLink" target="_blank" rel="noopener noreferrer" hidden></a><button type="button" id="noticeAct" hidden></button><button type="button" id="noticeClose" data-i18n-attr="aria-label:app.dismiss" aria-label="Dismiss">✕</button></div>
+<div id="notice" class="notice" hidden><span></span><a id="noticeLink" target="_blank" rel="noopener noreferrer" hidden></a><button type="button" id="noticeAct" hidden></button><button type="button" id="noticeClose" data-i18n-attr="aria-label:app.dismiss" aria-label="Dismiss">✕</button></div>
 
 <main>
   <section id="home">
@@ -81,19 +84,59 @@
     <nav id="toc" data-i18n-attr="aria-label:book.chapters" aria-label="Chapters" lang=""></nav>
   </aside>
   <section id="work" hidden>
+    <h1 id="workTitle" class="unseen" lang="" hidden></h1>
     <textarea id="editor" lang="" spellcheck="false" autocapitalize="off" autocomplete="off" data-i18n-attr="aria-label:ed.label" aria-label="Markdown text" aria-describedby="editorHelp"></textarea>
     <p id="editorHelp" hidden data-i18n="ed.help">Tab indents and Shift+Tab outdents. Press Escape to leave the editor.</p>
-    <div id="preview"><article id="doc" lang=""></article><nav id="pager" class="pager" data-i18n-attr="aria-label:book.pager" aria-label="Previous and next chapter" hidden></nav></div>
+    <div id="preview"><article id="doc" lang="" tabindex="-1"></article><nav id="pager" class="pager" data-i18n-attr="aria-label:book.pager" aria-label="Previous and next chapter" hidden></nav></div>
   </section>
 </main>
 
 <footer id="status" class="statusbar" data-i18n-attr="aria-label:stat.label" aria-label="Document size" hidden><span id="counts"></span><span class="status-hint" data-i18n="stat.hint">Esc leaves the editor</span></footer>
 
+<aside id="assistant" class="assistant" aria-labelledby="aiTitle" hidden>
+  <div class="dialog-head"><h2 id="aiTitle" data-i18n="ai.title">Assistant</h2><button type="button" id="aiClose" data-i18n-attr="aria-label:app.close" aria-label="Close">✕</button></div>
+  <details id="aiSetup">
+    <summary data-i18n="ai.setup">Provider, key and model</summary>
+    <label class="field"><span data-i18n="ai.provider">Provider</span> <select id="aiProvider"></select></label>
+    <div id="aiKeyBox">
+      <label class="field"><span data-i18n="ai.key">Your API key</span> <input type="password" id="aiKey" autocomplete="off" spellcheck="false" aria-describedby="aiKeyPlain"></label>
+      <p id="aiKeyPlain" class="hint"></p>
+      <p class="home-actions"><button type="button" id="aiForget" data-i18n="ai.forget">Forget key</button> <a id="aiKeyLink" target="_blank" rel="noopener noreferrer"></a></p>
+    </div>
+    <label class="field"><span data-i18n="ai.model">Model</span> <select id="aiModel" aria-describedby="aiModelHint"></select></label>
+    <p id="aiModelHint" class="hint" hidden></p>
+    <div id="aiDevice" hidden><p class="hint" data-i18n="ai.devicePlain"></p><button type="button" id="aiDrop" data-i18n="ai.drop" hidden>Delete the downloaded models</button></div>
+  </details>
+  <form id="aiForm">
+    <fieldset class="ai-modes"><legend class="unseen" data-i18n="ai.mode">What to do</legend>
+      <label><input type="radio" name="aiMode" value="ask" checked> <span data-i18n="ai.modeAsk">Ask</span></label>
+      <label><input type="radio" name="aiMode" value="write"> <span data-i18n="ai.modeWrite">Write a document</span></label>
+    </fieldset>
+    <label class="field" for="aiPrompt" data-i18n="ai.question">Your request</label>
+    <textarea id="aiPrompt" rows="4"></textarea>
+    <label id="aiContextRow" class="tick"><input type="checkbox" id="aiContext" checked aria-describedby="aiSize"> <span data-i18n="ai.include">Send the document along</span></label>
+    <p id="aiSize" class="hint size"></p>
+    <label id="aiAgreeRow" class="tick" hidden><input type="checkbox" id="aiAgree"> <span data-i18n="ai.agree">Send it all the same</span></label>
+    <label id="aiSearchRow" class="tick"><input type="checkbox" id="aiSearch" aria-describedby="aiSearchHint"> <span data-i18n="ai.search">Search the web</span> <small id="aiSearchHint" class="hint" data-i18n="ai.searchHint"></small></label>
+    <p class="home-actions"><button type="submit" id="aiSend" class="primary">Ask</button><button type="button" id="aiStop" data-i18n="score.stop" hidden>Stop</button></p>
+  </form>
+  <p id="aiStatus" class="status" hidden></p>
+  <progress id="aiLoad" max="1" value="0" data-i18n-attr="aria-label:ai.loadingLabel" aria-label="Download" hidden></progress>
+  <section id="aiReply" aria-labelledby="aiReplyTitle" hidden>
+    <h3 id="aiReplyTitle" data-i18n="ai.reply">Answer</h3>
+    <div id="aiText" class="ai-text" lang="" tabindex="0" role="group" aria-labelledby="aiReplyTitle"></div>
+    <div id="aiPreview" class="ai-preview" lang="" hidden></div>
+    <div id="aiSources" hidden></div>
+    <div id="aiProblems" class="ai-problems" hidden></div>
+    <div id="aiActions" class="home-actions" role="group" data-i18n-attr="aria-label:ai.actions" aria-label="Use the answer" hidden></div>
+  </section>
+</aside>
+
 <div id="drop" hidden><p data-i18n="home.dropNow">Drop the file to open it</p></div>
 <input type="file" id="picker" hidden>
 <input type="file" id="folderPicker" webkitdirectory hidden>
 
-<dialog id="files" aria-labelledby="filesTitle">
+<dialog id="files" aria-modal="true" aria-labelledby="filesTitle">
   <div class="dialog-head"><h2 id="filesTitle"></h2><button type="button" data-close data-i18n-attr="aria-label:app.close" aria-label="Close">✕</button></div>
   <label id="nameRow" class="field"><span data-i18n="files.name">File name</span> <input type="text" id="saveName" autocomplete="off"></label>
   <div id="places" class="places"></div>
@@ -103,23 +146,23 @@
   <form id="urlForm" class="url">
     <label for="url" data-i18n="url.title">Open from URL</label>
     <div class="copy"><input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://" aria-describedby="urlHint urlStatus"><button type="submit" id="urlGo" data-i18n="url.open">Open link</button></div>
-    <p id="urlStatus" class="status" role="status" hidden></p>
+    <p id="urlStatus" class="status" hidden></p>
     <p id="urlHint" class="hint" data-i18n="url.hint">Paste a link to a Markdown file. An ordinary GitHub file or gist link works too.</p>
     <div id="urlRecent" hidden><h3 data-i18n="url.recent">Recent links</h3><ul id="urlList" class="files"></ul></div>
   </form>
 </dialog>
 
-<dialog id="samples" class="wide" aria-labelledby="samplesTitle">
+<dialog id="samples" aria-modal="true" class="wide" aria-labelledby="samplesTitle">
   <div class="dialog-head"><h2 id="samplesTitle" data-i18n="samples.title">Samples</h2><button type="button" data-close data-i18n-attr="aria-label:app.close" aria-label="Close">✕</button></div>
   <p class="hint" data-i18n="samples.intro">Each one opens as an ordinary document that you can play, change and save.</p>
-  <p id="samplesStatus" class="status" role="status" hidden></p>
+  <p id="samplesStatus" class="status" hidden></p>
   <div class="gallery">
     <div id="sampleTabs" role="tablist" aria-orientation="vertical" data-i18n-attr="aria-label:samples.categories" aria-label="Categories"></div>
     <div id="samplePanel" role="tabpanel"><ul id="sampleList" class="pieces"></ul></div>
   </div>
 </dialog>
 
-<dialog id="settings" aria-labelledby="settingsTitle">
+<dialog id="settings" aria-modal="true" aria-labelledby="settingsTitle">
   <div class="dialog-head"><h2 id="settingsTitle" data-i18n="set.title">Settings</h2><button type="button" data-close data-i18n-attr="aria-label:app.close" aria-label="Close">✕</button></div>
   <p data-i18n="set.intro">Connect your own Google Drive or Dropbox.</p>
   <div class="field">

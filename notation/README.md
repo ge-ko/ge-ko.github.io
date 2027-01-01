@@ -14,6 +14,12 @@ music with playback. No build step and no server: serve the folder as it is.
 | `player.js` | Plans the notes, loops, metronome and count-in on the audio clock, and says where the music is |
 | `effects.js` | Reverb, echo, tone and compressor, their presets, and the output that every score shares |
 | `views.js` | Guitar neck and tablature, chords and words, waveform |
+| `assistant.js` | The assistant's providers: what is sent, how answers are read, keys, size limits |
+| `assist-panel.js` | The assistant's panel, and putting an answer into the document |
+| `abccheck.js` | Whether a piece of ABC is sound; an answer must pass before it is inserted |
+| `device-worker.js` | The small model of “On this device”, away from the page |
+| `live.js` | Messages for screen readers |
+| `test.html`, `test.js` | The self-check |
 | `picker.js` | The searchable instrument list, and panels that open under a button |
 | `piano.js` | The piano keyboard and falling-notes views |
 | `audio.js` | AudioContext, and the soundfont's notes, downloaded and decoded |
@@ -59,6 +65,45 @@ then the files, in Google's own picker. Their IDs are kept with the book in the 
 save is tried once more. If someone changed it, nothing is overwritten and the app offers to save under a new name.
 
 **Safari and Firefox** cannot write to a picked folder: a book opens to read, and saving a chapter downloads it or puts it elsewhere.
+
+## Assistant
+
+The visitor brings a key for OpenAI, Anthropic or Google Gemini, or runs a small model in the page with WebGPU. The app ships no key, and
+calls no provider without one. Keys are in localStorage as `notation.assistant.key.<provider>` and go in a header to their own provider,
+straight from the page. The model list comes from the provider; `fallback` in `assistant.js` is used until then and needs a look
+now and then. “On this device” is switched off (`offered: false` in `assistant.js`) until its library is in `vendor/transformers/`. It loads its engine from `vendor/transformers/` and the weights from `huggingface.co`, after a press on a button that
+says how much that is; the browser keeps them in the cache named `transformers-cache`.
+
+An answer changes nothing by itself. Before it is inserted, every ABC block that would be new in the document goes through
+`abccheck.js`. A block that fails is shown with what is wrong, and nothing is inserted.
+
+`connect-src https:` in the page's security policy already covers the providers' hosts; the worker needs `worker-src 'self'`.
+
+## Keyboard shortcuts
+
+| Keys | What they do |
+| --- | --- |
+| Space | Play or pause |
+| ← → | One bar back or forward; on the view tabs, the next view |
+| ↑ ↓ | Volume, once a score has been used |
+| Esc | Leave full screen, the editor, a panel or a dialog |
+| Ctrl/⌘+S | Save |
+| Ctrl/⌘+Enter | Preview only, and back; in the assistant, send |
+| Alt+Page Up, Alt+Page Down | Previous or next chapter of a book |
+| Ctrl/⌘+B, I, K | Bold, italic, link |
+| Tab, Shift+Tab | Indent or outdent in the editor; Esc first, to move on |
+| Delete | On a loop handle: loop the whole piece again |
+
+## Accessibility
+
+Text is at least 4.5 to 1 and the edges of controls 3 to 1 in both colour schemes; `test.html` measures it. On a touch screen every
+target is at least 44 pixels. With reduced motion the falling notes, the tablature and the seek bar move in steps, not smoothly.
+Messages go through `announce()` in `live.js`: a live region that is hidden and then shown is often not read.
+
+## Testing
+
+Open `test.html` in a browser, on the site or from a local server. It checks the samples, the translations, the example book, the requests to
+each provider (without sending any), the ABC check, seeking and loops, and the colours, and prints a total. It calls no other site.
 
 ## Adding to it
 

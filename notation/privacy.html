@@ -30,16 +30,19 @@
   <h2 data-i18n="priv.kept">What is kept in this browser</h2>
   <ul>
     <li data-i18n-html="priv.kept1"><strong>Sign-in, in localStorage:</strong> the client IDs and API key you paste, the access tokens from Google and Dropbox, Dropbox’s refresh token, the GitHub token you paste with its account and repository names, and the name and email of the connected account. They are not encrypted, so anyone who can use this browser profile, and any other page on this same site, could read them.</li>
+    <li data-i18n-html="priv.kept1a"><strong>Assistant keys, in localStorage:</strong> the API key you paste for each provider, which provider and model you chose. Each key is sent only to its own provider. They are not encrypted either.</li>
     <li data-i18n-html="priv.kept2"><strong>The Recent list, in localStorage:</strong> the name of each document or book and where it is kept, including the full address of links you open.</li>
     <li data-i18n-html="priv.kept3"><strong>A draft of unsaved changes, in localStorage:</strong> the text of a document you have changed but not saved, so that a reload does not lose it. It is removed when you save the document or leave it.</li>
     <li data-i18n-html="priv.kept4"><strong>Your choices, in localStorage:</strong> the interface language, the editor layout, whether the contents of a book are open, whether the two panes scroll together, the view of the scores, whether they follow the music, and the sound effects.</li>
     <li data-i18n-html="priv.kept5"><strong>Access to recent local files and folders, in IndexedDB:</strong> a link to the file or folder. Where the browser cannot keep a link, as in Safari, a copy of the file is kept instead, so that it can be reopened.</li>
+    <li data-i18n-html="priv.kept5a"><strong>The assistant’s small models, in the browser’s cache storage:</strong> the files of a model you downloaded for “On this device”.</li>
     <li data-i18n-html="priv.kept6"><strong>While you sign in, in sessionStorage:</strong> the open document and a one-time sign-in code. They are removed when you come back to the app. A random number that tells this tab’s draft from another’s stays until you close the tab.</li>
   </ul>
 
   <h2 data-i18n="priv.remove">Removing it</h2>
   <ul>
     <li data-i18n-html="priv.remove1"><strong>Disconnect</strong> in Settings removes the stored tokens and account name, and asks the provider to cancel them. <strong>Forget token</strong> does the same for the GitHub token in this browser; delete the token itself on GitHub.</li>
+    <li data-i18n-html="priv.remove1a"><strong>Forget key</strong> and <strong>Delete the downloaded models</strong> in the assistant do the same for its keys and models.</li>
     <li data-i18n-html="priv.remove2"><strong>✕</strong> beside a Recent entry removes that entry and any copy kept with it.</li>
     <li data-i18n-html="priv.remove3">Clearing this site’s data in your browser removes everything listed above. Files in your Drive, your Dropbox or on your device stay until you delete them there.</li>
   </ul>
@@ -49,9 +52,10 @@
     <li data-i18n-html="priv.sites1"><strong>GitHub Pages</strong> serves this app, and the instrument sounds (from <code>paulrosen.github.io</code>) when you press Play.</li>
     <li data-i18n-html="priv.sites2"><strong>Google, Dropbox and GitHub’s API</strong>, only if you connect them. Google’s file picker, including a script from <code>apis.google.com</code>, is loaded only when you choose “Choose any file in Drive…”.</li>
     <li data-i18n-html="priv.sites3"><strong>The site in a link you open</strong> with “Open from URL”. For a gist, the app also asks <code>api.github.com</code> which files it has.</li>
+    <li data-i18n-html="priv.sites3a"><strong>The assistant’s provider</strong> (OpenAI, Anthropic or Google), only if you paste a key. It gets your request and, unless you leave it out, the document or the part you selected. Its own terms decide what it keeps. With “On this device” nothing of that is sent; only the model is downloaded, from <code>huggingface.co</code>.</li>
     <li data-i18n-html="priv.sites4"><strong>Any site a document shows pictures from</strong>, when you open that document.</li>
   </ul>
-  <p data-i18n-html="priv.sites5">As with any website, these can see your IP address, and their own privacy policies apply. Your documents are sent to GitHub only when you save them there, and never to the sites in links or to the picture sites.</p>
+  <p data-i18n-html="priv.sites5">As with any website, these can see your IP address, and their own privacy policies apply. Your documents are sent to GitHub only when you save them there, to the assistant’s provider only when you ask it something with the document included, and never to the sites in links or to the picture sites.</p>
 
   <h2 data-i18n="priv.ask">Questions</h2>
   <p data-i18n-html="priv.ask1">Write to <a href="mailto:gkostov@gmail.com">gkostov@gmail.com</a>.</p>

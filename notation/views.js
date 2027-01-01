@@ -95,7 +95,8 @@ export function placeOnNeck(notes) {
 export class Guitar {
   constructor() {
     this.now = el('p', { className: 'now' });
-    this.neck = el('div', { className: 'neck' });
+    this.neck = el('div', { className: 'neck', tabIndex: 0 }); // it slides sideways on a phone
+    this.neck.setAttribute('role', 'group');
     this.strip = el('canvas', { className: 'tab-strip' });
     this.strip.setAttribute('role', 'img');
     this.hint = el('p', { className: 'hint' });
@@ -103,7 +104,7 @@ export class Guitar {
     this.draw();
   }
   label() {
-    this.svg.setAttribute('aria-label', t('view.neck'));
+    for (const e of [this.svg, this.neck]) e.setAttribute('aria-label', t('view.neck'));
     this.strip.setAttribute('aria-label', t('view.tab'));
     this.hint.textContent = this.single ? '' : t('view.noTab');
     this.hint.hidden = this.single;
@@ -161,7 +162,8 @@ export class Guitar {
   }
 
   // The tablature slides past a line that marks now. `second` is a second in whole notes.
-  slide(pos, second) {
+  // `heard` is the true position when `pos` stands still.
+  slide(pos, second, heard = pos) {
     if (!this.single) return;
     const s = surface(this.strip);
     if (!s) return;
@@ -181,7 +183,7 @@ export class Guitar {
       if (at < -20 || at > width + 20) continue;
       const p = this.places.get(n);
       if (!p) continue;
-      const text = String(p.fret), w = text.length * 9 + 6, lit = pos >= n.from && pos < n.to;
+      const text = String(p.fret), w = text.length * 9 + 6, lit = heard >= n.from && heard < n.to;
       g.fillStyle = css.getPropertyValue(lit ? colourVar(n.colour) : '--bg');
       g.fillRect(at - w / 2, y(p.string) - 9, w, 18);
       g.fillStyle = css.getPropertyValue(lit ? '--on-accent' : '--text');

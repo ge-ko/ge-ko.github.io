@@ -8,11 +8,13 @@ import { recents, remember, forget, getFile, putFile, keyForHandle, claimDraft, 
 import { setUpEditor, setText, counts, isShortcut } from './editor.js';
 import { openLink, parseLink } from './remote.js';
 import { samples, categories } from './samples.js';
+import { setUpAssistant } from './assist-panel.js';
+import { announce } from './live.js';
 import { date, language, languages, number, onLanguage, setLanguage, t, translate } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
 const ui = Object.fromEntries(['homeBtn', 'docName', 'openBtn', 'saveBtn', 'saveAsBtn', 'settingsBtn', 'language', 'workbar', 'modes', 'tools',
-  'syncRow', 'sync', 'notice', 'noticeLink', 'noticeAct', 'noticeClose', 'home', 'recent', 'work', 'editor', 'preview', 'doc', 'status', 'counts', 'drop', 'picker',
+  'syncRow', 'sync', 'notice', 'noticeLink', 'noticeAct', 'noticeClose', 'home', 'recent', 'work', 'workTitle', 'editor', 'preview', 'doc', 'status', 'counts', 'drop', 'picker',
   'files', 'filesTitle', 'nameRow', 'saveName', 'places', 'filesStatus', 'fileList', 'urlForm', 'url', 'urlGo', 'urlStatus', 'urlRecent', 'urlList',
   'bookBar', 'contentsBtn', 'prevBtn', 'nextBtn', 'contents', 'bookTitle', 'bookBy', 'bookSearch', 'searchStatus', 'hits', 'toc', 'pager', 'folderPicker',
   'folderActs', 'githubBox', 'samples', 'samplesStatus', 'sampleTabs', 'samplePanel', 'sampleList', 'settings', 'redirect', 'copyBtn', 'providers'].map((id) => [id, $(id)]));
@@ -49,6 +51,7 @@ function notice(text, { kind = 'info', action, run, link } = {}) {
   ui.notice.hidden = !text;
   ui.notice.dataset.kind = kind;
   ui.notice.firstElementChild.textContent = text || '';
+  announce(text, kind);
   ui.noticeAct.hidden = !action;
   ui.noticeAct.textContent = action || '';
   ui.noticeAct.onclick = run || null;
@@ -100,7 +103,7 @@ const markdown = new Marked({
 let slots = [];
 const keys = new WeakMap(); // a top-level node of the document -> what it was made from
 
-function parse(text) {
+function parse(text, apart = false) {
   fenceTexts = [];
   slugs = new Set();
   const fragment = window.DOMPurify.sanitize(markdown.parse(text), {
@@ -110,7 +113,7 @@ function parse(text) {
   for (const a of fragment.querySelectorAll('a[href]')) {
     if (!a.getAttribute('href').startsWith('#')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
   }
-  if (book) adoptLinks(fragment);
+  if (book && !apart) adoptLinks(fragment);
   for (const table of fragment.querySelectorAll('table')) {
     const box = make('div', { className: 'table' });
     table.replaceWith(box);
@@ -289,6 +292,8 @@ function show(next, { edit = false } = {}) {
   showCounts();
   for (const pane of [document.scrollingElement, ui.editor, ui.preview]) pane.scrollTop = 0;
   driver = null;
+  caretPlaced = false;
+  assistant?.refresh();
 }
 
 function showName() {
@@ -297,6 +302,7 @@ function showName() {
   const at = doc?.source.type === 'book' ? { name: doc.source.path, place: doc.source.book ? placeName(doc.source.book) : t('place.folder') } : doc && { name: doc.name, place: placeName(doc.source) };
   ui.docName.title = doc ? t(doc.dirty ? 'doc.tipDirty' : 'doc.tip', at) : '';
   document.title = doc ? `${name} – Notation` : 'Notation';
+  ui.workTitle.textContent = name || '';
 }
 function showCounts() {
   if (!doc) return;
@@ -342,6 +348,7 @@ function setMode(next) {
   }
   ui.editor.hidden = ui.tools.hidden = ui.status.hidden = next === 'view';
   ui.preview.hidden = next === 'edit';
+  ui.workTitle.hidden = next !== 'edit'; // the document's own heading is out of sight then
   ui.syncRow.hidden = next !== 'split';
   if (next === 'edit') { for (const s of slots) for (const c of s.cards) c?.pause(); } else render({ now: true });
   for (const pane of next === 'view' ? [document.scrollingElement] : [ui.editor, ui.preview]) scrollToPart(pane, place);
@@ -414,6 +421,7 @@ function goHome() {
   ui.home.hidden = false;
   showName();
   drawRecent();
+  assistant.refresh();
 }
 ui.homeBtn.onclick = goHome;
 
@@ -698,7 +706,7 @@ function offerNewName(e) {
 ui.saveBtn.onclick = guard(save);
 ui.saveAsBtn.onclick = () => chooseWhere('save');
 addEventListener('keydown', (e) => {
-  if (!doc) return;
+  if (!doc || e.defaultPrevented) return;
   if (book && e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && (e.key === 'PageUp' || e.key === 'PageDown') && !document.querySelector('dialog[open]')) {
     e.preventDefault();
     return turnPage(e.key === 'PageUp' ? -1 : 1);
@@ -863,6 +871,7 @@ function sayUrl(text, kind = 'info') {
   ui.urlStatus.hidden = !text;
   ui.urlStatus.textContent = text;
   ui.urlStatus.dataset.kind = kind;
+  announce(text, kind);
 }
 function drawLinks() {
   const list = recents().filter((r) => r.type === 'url').slice(0, 5);
@@ -894,6 +903,7 @@ function saySamples(text) {
   ui.samplesStatus.hidden = !text;
   ui.samplesStatus.textContent = text;
   ui.samplesStatus.dataset.kind = 'error';
+  announce(text, 'error');
 }
 function drawSamples() {
   ui.sampleTabs.replaceChildren(...categories.map((c) => {
@@ -1503,7 +1513,54 @@ addEventListener('pageshow', (e) => { if (e.persisted) { leaving = false; sessio
 
 // What sticks below the header needs its height, which changes when it wraps.
 const bar = document.querySelector('.bar');
-new ResizeObserver(() => document.documentElement.style.setProperty('--bar', `${bar.offsetHeight}px`)).observe(bar);
+new ResizeObserver(() => document.documentElement.style.setProperty('--bar', getComputedStyle(bar).position === 'sticky' ? `${bar.offsetHeight}px` : '0px')).observe(bar);
+$('skip').onclick = (e) => {
+  e.preventDefault();
+  const to = !doc ? ui.home : mode === 'edit' ? ui.editor : ui.doc;
+  if (to === ui.home) to.tabIndex = -1;
+  to.focus();
+};
+
+/* ---------- Assistant ---------- */
+
+// Until the caret has been put somewhere, “at the cursor” means at the end.
+let caretPlaced = false;
+ui.editor.addEventListener('focus', () => { caretPlaced = true; });
+const assistant = setUpAssistant({
+  doc() {
+    if (!doc || doc.failed) return null;
+    const { selectionStart: from, selectionEnd: to } = ui.editor, end = doc.text.length;
+    return { text: doc.text, from: caretPlaced ? from : end, to: caretPlaced ? to : end };
+  },
+  put(from, to, text) {
+    commands.replace(from, to, text);
+    if (mode === 'view') { clearTimeout(renderTimer); showCounts(); render({ now: true }); }
+  },
+  open(text) {
+    if (!mayLeave()) return false;
+    const title = text.match(/^#\s+(.+)$/m)?.[1].replace(/[\\/:*?"<>|#`]/g, '').trim().slice(0, 60);
+    show({ name: `${title || t('doc.untitled')}.md`, source: { type: 'new' }, text });
+    changed();
+    return true;
+  },
+  render: showMarkdown,
+});
+// Markdown outside the document, with its music drawn but not playable.
+function showMarkdown(text, box) {
+  const fragment = parse(text, true);
+  for (const e of fragment.querySelectorAll('[id]')) e.removeAttribute('id'); // they may be in the document too
+  for (const a of fragment.querySelectorAll('a[href]:not([target])')) a.removeAttribute('href');
+  for (const img of fragment.querySelectorAll('img')) img.replaceWith(img.alt); // an answer may not make the page call anyone
+  const places = [...fragment.querySelectorAll('div[data-abc]')].filter((e) => e.dataset.abc.startsWith(`${nonce}-`)), texts = [...fenceTexts];
+  box.replaceChildren(fragment);
+  places.forEach((place, i) => {
+    for (const abc of splitTunes(texts[i])) {
+      const staff = make('div', { className: 'staff' });
+      place.append(staff);
+      try { window.ABCJS.renderAbc(staff, abc, { responsive: 'resize', foregroundColor: 'currentColor', staffwidth: 420, paddingleft: 0, paddingright: 0, wrap: { minSpacing: 1.5, maxSpacing: 2.6, preferredMeasuresPerLine: 3 } }); } catch { staff.replaceWith(make('pre', { textContent: abc })); }
+    }
+  });
+}
 
 /* ---------- Language ---------- */
 

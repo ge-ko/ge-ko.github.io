@@ -137,7 +137,7 @@ export function setUpEditor(area, { leave }) {
     e.preventDefault();
     run();
   });
-  return commands;
+  return { ...commands, replace: insert };
 }
 
 // Puts new text in the field, touching only the part that differs, so that the
