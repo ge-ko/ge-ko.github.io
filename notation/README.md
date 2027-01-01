@@ -9,6 +9,7 @@ music with playback. No build step and no server: serve the folder as it is.
 | `editor.js` | What the toolbar and keyboard do to the text |
 | `remote.js` | Open from URL: GitHub and gist links to raw files, and the error messages |
 | `samples.js`, `samples/` | The sample library: a list, and one Markdown file per piece. `samples/book/` is the example book (Open a book → Example book) |
+| `scores/` | Ready-made scores, one Markdown file each, to open with Open from URL or from the repository |
 | `i18n.js` | Every word of the interface, in English and Bulgarian |
 | `score.js` | One score card: staff, transport, seek bar, mixer, highlighting, keyboard, full screen |
 | `player.js` | Plans the notes, loops, metronome and count-in on the audio clock, and says where the music is |
