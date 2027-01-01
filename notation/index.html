@@ -2,72 +2,117 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light dark">
-<!-- Documents are untrusted: only this folder's scripts and Google's file picker run, and only these hosts are called. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://apis.google.com; frame-src https://docs.google.com https://drive.google.com https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src * data: blob:; media-src 'self'; connect-src 'self' https://paulrosen.github.io https://www.googleapis.com https://oauth2.googleapis.com https://api.dropboxapi.com https://content.dropboxapi.com; base-uri 'none'; form-action 'none'">
+<!-- Documents are untrusted: only this folder's scripts and Google's file picker run. connect-src has https: because
+     “Open from URL” reads whatever address the person pastes; scripts, frames and forms stay limited to the named hosts. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://apis.google.com; frame-src https://docs.google.com https://drive.google.com https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src * data: blob:; media-src 'self'; connect-src 'self' https:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Notation</title>
-<meta name="description" content="Open a Markdown file. ABC music blocks become sheet music you can play.">
+<meta name="description" data-i18n-attr="content:app.description" content="Open a Markdown file. ABC music blocks become sheet music you can play.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5fbf'/%3E%3Cellipse cx='13' cy='22' rx='5' ry='3.7' fill='%23fff' transform='rotate(-20 13 22)'/%3E%3Cpath d='M17.5 21V7' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="bar">
-  <button type="button" id="homeBtn" class="brand" aria-label="Notation, start screen">Notation</button>
-  <span id="docName" class="doc-name"></span>
-  <nav class="actions" aria-label="Document">
-    <button type="button" id="openBtn">Open</button>
-    <button type="button" id="editBtn" aria-pressed="false" hidden>Edit</button>
-    <button type="button" id="saveBtn" hidden>Save</button>
-    <button type="button" id="saveAsBtn" hidden>Save to…</button>
-    <button type="button" id="settingsBtn">Settings</button>
+  <button type="button" id="homeBtn" class="brand" data-i18n-attr="aria-label:app.home" aria-label="Notation, start screen">Notation</button>
+  <span id="docName" class="doc-name" lang=""></span>
+  <nav class="actions" data-i18n-attr="aria-label:bar.label" aria-label="Document">
+    <button type="button" id="openBtn" data-i18n="bar.open">Open</button>
+    <button type="button" id="saveBtn" data-i18n="bar.save" hidden>Save</button>
+    <button type="button" id="saveAsBtn" data-i18n="bar.saveTo" hidden>Save to…</button>
+    <button type="button" id="settingsBtn" data-i18n="bar.settings">Settings</button>
   </nav>
+  <span class="language">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.700 4 5.700 4 9s-1 6.300-4 9c-3-2.700-4-5.700-4-9s1-6.300 4-9"/></svg>
+    <select id="language" data-i18n-attr="aria-label:bar.language;title:bar.language" aria-label="Language"></select>
+  </span>
+  <div id="workbar" class="workbar" hidden>
+    <div id="modes" class="segment" role="group" data-i18n-attr="aria-label:mode.label" aria-label="Layout">
+      <button type="button" data-mode="split" data-i18n="mode.split">Split</button>
+      <button type="button" data-mode="edit" data-i18n="mode.edit">Editor only</button>
+      <button type="button" data-mode="view" data-i18n="mode.view" data-i18n-attr="title:mode.viewTip">Preview only</button>
+    </div>
+    <div id="tools" class="tools" role="group" data-i18n-attr="aria-label:ed.tools" aria-label="Insert Markdown">
+      <button type="button" data-cmd="heading" data-i18n-attr="aria-label:ed.heading;title:ed.heading"><b aria-hidden="true">H</b></button>
+      <button type="button" data-cmd="bold" data-i18n-attr="aria-label:ed.bold;title:ed.bold"><b aria-hidden="true">B</b></button>
+      <button type="button" data-cmd="italic" data-i18n-attr="aria-label:ed.italic;title:ed.italic"><i aria-hidden="true">I</i></button>
+      <button type="button" data-cmd="link" data-i18n-attr="aria-label:ed.link;title:ed.link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4.2 4.2 0 0 0-6-6l-1.300 1.300M14 10a4 4 0 0 0-6-.4l-3 3a4.200 4.200 0 0 0 6 6l1.300-1.300"/></svg></button>
+      <button type="button" data-cmd="list" data-i18n-attr="aria-label:ed.list;title:ed.list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3.200"/></svg></button>
+      <button type="button" data-cmd="quote" data-i18n-attr="aria-label:ed.quote;title:ed.quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M10 7h10M10 12h10M10 17h6"/></svg></button>
+      <button type="button" data-cmd="code" data-i18n-attr="aria-label:ed.code;title:ed.code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></button>
+      <button type="button" data-cmd="abc" data-i18n="ed.abc" data-i18n-attr="title:ed.abcTip">♪ ABC block</button>
+    </div>
+    <label id="syncRow" class="sync"><input type="checkbox" id="sync"> <span data-i18n="ed.sync">Scroll together</span></label>
+  </div>
 </header>
 
-<div id="notice" class="notice" role="status" hidden><span></span><button type="button" id="noticeAct" hidden></button><button type="button" id="noticeClose" aria-label="Dismiss">✕</button></div>
+<div id="notice" class="notice" role="status" hidden><span></span><button type="button" id="noticeAct" hidden></button><button type="button" id="noticeClose" data-i18n-attr="aria-label:app.dismiss" aria-label="Dismiss">✕</button></div>
 
 <main>
   <section id="home">
-    <h1>Read music in Markdown</h1>
-    <p class="lead">Open a Markdown file. Every code block tagged <code>abc</code> is drawn as sheet music you can play.</p>
+    <h1 data-i18n="home.title">Read music in Markdown</h1>
+    <p class="lead" data-i18n-html="home.lead">Open a Markdown file. Every code block tagged <code>abc</code> is drawn as sheet music you can play.</p>
     <p class="home-actions">
-      <button type="button" class="primary" data-act="open">Open a file</button>
-      <button type="button" data-act="sample">Open the sample</button>
-      <button type="button" data-act="new">New document</button>
+      <button type="button" class="primary" data-act="open" data-i18n="home.open">Open a file</button>
+      <button type="button" data-act="url" data-i18n="home.url">Open from URL</button>
+      <button type="button" data-act="samples" data-i18n="home.samples">Samples</button>
+      <button type="button" data-act="new" data-i18n="home.new">New document</button>
     </p>
-    <p class="hint drop-hint">You can also drop a file anywhere on this page.</p>
-    <h2>Recent</h2>
+    <p class="hint drop-hint" data-i18n="home.drop">You can also drop a file anywhere on this page.</p>
+    <h2 data-i18n="home.recent">Recent</h2>
     <ul id="recent" class="files"></ul>
-    <footer class="foot"><a href="privacy.html">Privacy</a></footer>
+    <footer class="foot"><a href="privacy.html" data-i18n="app.privacy">Privacy</a></footer>
   </section>
-  <textarea id="editor" hidden spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Markdown text"></textarea>
-  <article id="doc" hidden></article>
+  <section id="work" hidden>
+    <textarea id="editor" lang="" spellcheck="false" autocapitalize="off" autocomplete="off" data-i18n-attr="aria-label:ed.label" aria-label="Markdown text" aria-describedby="editorHelp"></textarea>
+    <p id="editorHelp" hidden data-i18n="ed.help">Tab indents and Shift+Tab outdents. Press Escape to leave the editor.</p>
+    <div id="preview"><article id="doc" lang=""></article></div>
+  </section>
 </main>
 
-<div id="drop" hidden><p>Drop the file to open it</p></div>
+<footer id="status" class="statusbar" data-i18n-attr="aria-label:stat.label" aria-label="Document size" hidden><span id="counts"></span><span class="status-hint" data-i18n="stat.hint">Esc leaves the editor</span></footer>
+
+<div id="drop" hidden><p data-i18n="home.dropNow">Drop the file to open it</p></div>
 <input type="file" id="picker" hidden>
 
 <dialog id="files" aria-labelledby="filesTitle">
-  <div class="dialog-head"><h2 id="filesTitle"></h2><button type="button" data-close aria-label="Close">✕</button></div>
-  <label id="nameRow" class="field">File name <input type="text" id="saveName" autocomplete="off"></label>
+  <div class="dialog-head"><h2 id="filesTitle"></h2><button type="button" data-close data-i18n-attr="aria-label:app.close" aria-label="Close">✕</button></div>
+  <label id="nameRow" class="field"><span data-i18n="files.name">File name</span> <input type="text" id="saveName" autocomplete="off"></label>
   <div id="places" class="places"></div>
   <p id="filesStatus" class="hint" role="status"></p>
   <ul id="fileList" class="files"></ul>
+  <form id="urlForm" class="url">
+    <label for="url" data-i18n="url.title">Open from URL</label>
+    <div class="copy"><input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://" aria-describedby="urlHint urlStatus"><button type="submit" id="urlGo" data-i18n="url.open">Open link</button></div>
+    <p id="urlStatus" class="status" role="status" hidden></p>
+    <p id="urlHint" class="hint" data-i18n="url.hint">Paste a link to a Markdown file. An ordinary GitHub file or gist link works too.</p>
+    <div id="urlRecent" hidden><h3 data-i18n="url.recent">Recent links</h3><ul id="urlList" class="files"></ul></div>
+  </form>
+</dialog>
+
+<dialog id="samples" class="wide" aria-labelledby="samplesTitle">
+  <div class="dialog-head"><h2 id="samplesTitle" data-i18n="samples.title">Samples</h2><button type="button" data-close data-i18n-attr="aria-label:app.close" aria-label="Close">✕</button></div>
+  <p class="hint" data-i18n="samples.intro">Each one opens as an ordinary document that you can play, change and save.</p>
+  <p id="samplesStatus" class="status" role="status" hidden></p>
+  <div class="gallery">
+    <div id="sampleTabs" role="tablist" aria-orientation="vertical" data-i18n-attr="aria-label:samples.categories" aria-label="Categories"></div>
+    <div id="samplePanel" role="tabpanel"><ul id="sampleList" class="pieces"></ul></div>
+  </div>
 </dialog>
 
 <dialog id="settings" aria-labelledby="settingsTitle">
-  <div class="dialog-head"><h2 id="settingsTitle">Settings</h2><button type="button" data-close aria-label="Close">✕</button></div>
-  <p>Connect your own Google Drive or Dropbox. Where an ID is marked “built-in”, just press Connect. Otherwise, or to use an app of your own, register a free app with the provider and paste its ID. The page talks to the provider directly; there is no server in between.</p>
+  <div class="dialog-head"><h2 id="settingsTitle" data-i18n="set.title">Settings</h2><button type="button" data-close data-i18n-attr="aria-label:app.close" aria-label="Close">✕</button></div>
+  <p data-i18n="set.intro">Connect your own Google Drive or Dropbox.</p>
   <div class="field">
-    <label for="redirect">Redirect URI, for the registration</label>
-    <div class="copy"><input id="redirect" type="text" readonly><button type="button" id="copyBtn">Copy</button></div>
+    <label for="redirect" data-i18n="set.redirect">Redirect URI, for the registration</label>
+    <div class="copy"><input id="redirect" type="text" readonly><button type="button" id="copyBtn" data-i18n="set.copy">Copy</button></div>
   </div>
   <div id="providers"></div>
-  <p class="plain"><strong>Where your sign-in is kept.</strong> Client IDs, API keys and access tokens are stored unencrypted in this browser’s localStorage. Anyone who can use this browser profile, and any other page on this same site, could read them. Disconnect removes the tokens. <a href="privacy.html" target="_blank" rel="noopener">Privacy: what is stored, and where</a></p>
+  <p class="plain"><span data-i18n-html="set.privacy"></span> <a href="privacy.html" target="_blank" rel="noopener" data-i18n="set.privacyLink">Privacy: what is stored, and where</a></p>
 </dialog>
 
-<noscript><p class="lead">This app needs JavaScript.</p></noscript>
+<noscript><p class="lead">This app needs JavaScript. <span lang="bg">За това приложение е нужен JavaScript.</span></p></noscript>
 <script src="vendor/marked-18.4.5.umd.js"></script>
 <script src="vendor/dompurify-3.5.3.min.js"></script>
 <script src="vendor/abcjs-basic-6.7.3.min.js"></script>

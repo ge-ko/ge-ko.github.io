@@ -1,9 +1,14 @@
-# Sample: words and music
+# Words and music: first steps
+
+> **Source:** Minuet in G from the *Notebook for Anna Magdalena Bach* (1725), and the “Ode to Joy” theme from
+> Beethoven’s Ninth Symphony (1824). Details are beside each piece below.
+>
+> **Copyright:** public domain (Petzold died in 1733, Beethoven in 1827). The Mutopia edition is public domain too.
 
 This page is an ordinary **Markdown** file. Text, lists, tables and links work as usual, and every
 code block tagged `abc` becomes a score you can *play*.
 
-![A small drawing of a staff with a few notes](sample.svg)
+![A small drawing of a staff with a few notes](samples/first-steps.svg)
 
 ## Things to try
 
@@ -13,12 +18,13 @@ code block tagged `abc` becomes a score you can *play*.
 4. Slow the tempo down:
    - the pitch stays the same
    - the highlight stays with the sound
+5. On a wide screen, press **Split** at the top and change a note in the text. Only that score is drawn again.
 
 > The two pieces are independent. Each has its own tempo, volume and instruments.
 
 ## A minuet for two instruments
 
-This minuet is from the *Notebook for Anna Magdalena Bach* (1725). It was long credited to
+This minuet was long credited to
 J. S. Bach and is now attributed to **Christian Petzold**. The notes follow the public-domain
 [Mutopia edition](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=75). The chord names
 above the staff were added for this sample and are for reading only.

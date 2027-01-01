@@ -1,4 +1,6 @@
 // The shared AudioContext, and a checked download of the soundfont samples.
+import { t } from './i18n.js';
+
 const ABCJS = window.ABCJS;
 
 export const SOUNDFONT = 'https://paulrosen.github.io/midi-js-soundfonts/FluidR3_GM/'; // abcjs's own default
@@ -18,7 +20,7 @@ export function wakeAudio() {
   const running = ctx.state === 'running' ? Promise.resolve() : ctx.resume();
   return Promise.race([
     running.then(() => ctx),
-    new Promise((_, no) => setTimeout(() => no(new Error('The browser did not start audio. Tap Play again.')), 4000)),
+    new Promise((_, no) => setTimeout(() => no(new Error(t('audio.noStart'))), 4000)),
   ]);
 }
 
@@ -30,7 +32,7 @@ function check(url) {
     const timer = setTimeout(() => stop.abort(), 30000);
     const p = fetch(url, { signal: stop.signal }).then(async (r) => {
       if (r.status === 404) return false;
-      if (!r.ok) throw new Error(`the soundfont host answered ${r.status}`);
+      if (!r.ok) throw new Error(t('audio.status', { status: r.status }));
       await r.arrayBuffer(); // now in the HTTP cache, where abcjs picks it up
       return true;
     }).finally(() => clearTimeout(timer));
@@ -56,10 +58,10 @@ export async function loadSamples(names, onProgress) {
         ok = await check(`${SOUNDFONT}${inst}-mp3/${note}.mp3`);
       } catch (e) {
         queue.length = 0;
-        const why = navigator.onLine === false ? 'this device is offline'
-          : e.name === 'AbortError' ? 'the download took too long'
-          : e instanceof TypeError ? 'the network or a content blocker refused it' : e.message;
-        throw new Error(`Could not load the instrument sounds from ${new URL(SOUNDFONT).host}: ${why}. The score still shows, but it cannot play.`);
+        const why = navigator.onLine === false ? t('audio.offline')
+          : e.name === 'AbortError' ? t('audio.slow')
+          : e instanceof TypeError ? t('audio.refused') : e.message;
+        throw new Error(t('audio.failed', { host: new URL(SOUNDFONT).host, why }));
       }
       if (!ok) missing.add(n);
       onProgress(++done, names.length);

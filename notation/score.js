@@ -7,16 +7,23 @@
 import { readVoices, voiceAt, programAt, setVoiceProgram } from './abc.js';
 import { audioSupported, wakeAudio, loadSamples } from './audio.js';
 import { Piano, drawFalling } from './piano.js';
+import { has, language, number, t } from './i18n.js';
 
 const ABCJS = window.ABCJS;
 
+// Group and General MIDI programs; their names are in i18n.js.
 const INSTRUMENTS = [
-  ['Keyboards', [[0, 'Piano'], [4, 'Electric piano'], [6, 'Harpsichord'], [19, 'Organ (church)'], [16, 'Organ (drawbar)'], [21, 'Accordion']]],
-  ['Plucked and mallets', [[24, 'Guitar (nylon)'], [25, 'Guitar (steel)'], [32, 'Bass (acoustic)'], [33, 'Bass (electric)'], [46, 'Harp'], [11, 'Vibraphone'], [12, 'Marimba']]],
-  ['Strings and voices', [[40, 'Violin'], [41, 'Viola'], [42, 'Cello'], [43, 'Double bass'], [48, 'Strings'], [45, 'Pizzicato strings'], [52, 'Choir']]],
-  ['Winds', [[73, 'Flute'], [74, 'Recorder'], [68, 'Oboe'], [71, 'Clarinet'], [70, 'Bassoon'], [65, 'Alto sax'], [56, 'Trumpet'], [57, 'Trombone'], [60, 'French horn']]],
+  ['group.keyboards', [0, 4, 6, 19, 16, 21]],
+  ['group.plucked', [24, 25, 29, 32, 33, 46, 11, 12]],
+  ['group.strings', [40, 41, 42, 43, 48, 45, 52]],
+  ['group.winds', [73, 74, 68, 71, 70, 65, 56, 57, 60]],
 ];
-const KNOWN = new Map(INSTRUMENTS.flatMap(([, list]) => list));
+const DRUMS = 128; // abcjs's number for the percussion channel
+function instrumentName(n) {
+  if (has(`inst.${n}`)) return t(`inst.${n}`);
+  const name = ABCJS.synth.instrumentIndexToName[n].replaceAll('_', ' ');
+  return name[0].toUpperCase() + name.slice(1);
+}
 const COLOURS = 4;
 const CHORDS = 'chords'; // colour of the chord-symbol accompaniment
 
@@ -73,50 +80,74 @@ export class ScoreCard {
 
   build() {
     const id = this.id;
-    this.staff = el('div', { className: 'staff' });
+    this.staff = el('div', { className: 'staff', lang: '' });
     this.piano = new Piano();
 
-    const views = el('div', { className: 'views' });
+    const views = this.views = el('div', { className: 'views' });
     views.setAttribute('role', 'group');
-    views.setAttribute('aria-label', 'View');
-    for (const [key, label] of [['staff', 'Notation'], ['keys', 'Piano keys'], ['both', 'Both'], ['fall', 'Falling notes']]) {
-      const b = el('button', { type: 'button', textContent: label, onclick: () => this.setView(key) });
+    for (const key of ['staff', 'keys', 'both', 'fall']) {
+      const b = el('button', { type: 'button', onclick: () => this.setView(key) });
       b.dataset.view = key;
       views.append(b);
     }
-    this.views = views;
 
-    this.playBtn = el('button', { type: 'button', className: 'primary play', textContent: 'Play', onclick: () => this.toggle() });
-    this.stopBtn = el('button', { type: 'button', textContent: 'Stop', disabled: true, onclick: () => this.stop() });
+    this.playBtn = el('button', { type: 'button', className: 'primary play', onclick: () => this.toggle() });
+    this.stopBtn = el('button', { type: 'button', disabled: true, onclick: () => this.stop() });
     this.time = el('span', { className: 'time' });
 
     this.beat = el('label', { htmlFor: `${id}-bpm` });
     this.bpm = el('input', { type: 'number', id: `${id}-bpm`, min: 20, max: 400, step: 1, inputMode: 'numeric',
       onchange: () => this.setTempo(Number(this.bpm.value)) });
-    const step = (n, label, name) => {
-      const b = el('button', { type: 'button', className: 'step', textContent: label, onclick: () => this.setTempo(this.tempo + n) });
-      b.setAttribute('aria-label', name);
-      return b;
-    };
+    const step = (n, label) => el('button', { type: 'button', className: 'step', textContent: label, onclick: () => this.setTempo(this.tempo + n) });
+    this.slower = step(-5, '−');
+    this.faster = step(5, '+');
     const vol = el('input', { type: 'range', id: `${id}-vol`, min: 0, max: 100, value: this.volume * 100,
       oninput: () => this.setVolume(vol.value / 100) });
+    this.volumeLabel = el('label', { htmlFor: vol.id });
 
     this.voicesBox = el('div', { className: 'voices' });
     this.status = el('p', { className: 'status', hidden: true });
     this.status.setAttribute('role', 'status');
     this.warn = el('p', { className: 'abc-warning', hidden: true });
-    this.source = el('code');
+    this.source = el('code', { lang: '' });
+    this.summary = el('summary');
 
     this.el = el('section', { className: 'score' },
       views,
       this.transport = el('div', { className: 'transport' },
         el('div', { className: 'group' }, this.playBtn, this.stopBtn, this.time),
-        el('div', { className: 'group' }, this.beat, step(-5, '−', 'Slower'), this.bpm, step(5, '+', 'Faster')),
-        el('div', { className: 'group volume' }, el('label', { htmlFor: vol.id, textContent: 'Volume' }), vol)),
+        el('div', { className: 'group' }, this.beat, this.slower, this.bpm, this.faster),
+        el('div', { className: 'group volume' }, this.volumeLabel, vol)),
       this.status, this.voicesBox, this.warn, this.staff, this.piano.el,
-      el('details', { className: 'source' }, el('summary', { textContent: 'Show source' }), el('pre', {}, this.source)));
-    this.el.setAttribute('aria-label', 'Score');
+      el('details', { className: 'source' }, this.summary, el('pre', {}, this.source)));
     this.setView('staff');
+    this.setState('idle');
+  }
+
+  // Every word on the card that does not come from the ABC.
+  label() {
+    this.el.lang = language();
+    const title = this.tune?.metaText.title;
+    this.el.setAttribute('aria-label', typeof title === 'string' && title ? t('score.labelNamed', { title }) : t('score.label'));
+    this.views.setAttribute('aria-label', t('score.view'));
+    for (const b of this.views.children) b.textContent = t(`score.${b.dataset.view}`);
+    this.stopBtn.textContent = t('score.stop');
+    this.slower.setAttribute('aria-label', t('score.slower'));
+    this.faster.setAttribute('aria-label', t('score.faster'));
+    this.volumeLabel.textContent = t('score.volume');
+    this.summary.textContent = t('score.source');
+    this.beat.textContent = t('score.tempo', { beat: beatSymbol(this.beatLength) });
+    this.piano.label();
+  }
+
+  // The interface language changed.
+  relabel() {
+    this.label();
+    this.showWarnings();
+    this.drawVoices();
+    this.setState(this.state);
+    if (this.playable && audioSupported) this.say(this.state === 'playing' ? this.missingNote?.() : '');
+    else this.sayUnplayable();
   }
 
   setView(view) {
@@ -142,12 +173,30 @@ export class ScoreCard {
     if (this.tempo === undefined) {
       const q = this.tune.metaText.tempo;
       this.baseTempo = this.tempo = q?.bpm ? Math.round(q.bpm) : this.naturalBpm();
-      const beat = q?.duration?.[0] ?? this.tune.getBeatLength();
-      this.beat.textContent = `Tempo ${beatSymbol(beat)} =`;
+      this.beatLength = q?.duration?.[0] ?? this.tune.getBeatLength();
       this.bpm.value = this.tempo;
     }
+    this.label();
     this.drawVoices();
     this.showTime();
+  }
+
+  // New text for the same score, as it is being written: keeps the view, the
+  // volume, a tempo the person chose and, if it is playing, the place.
+  update(abc) {
+    const { tempo, baseTempo } = this;
+    this.abc = abc;
+    this.tempo = undefined;
+    this.render();
+    if (tempo !== baseTempo && this.baseTempo === baseTempo) {
+      this.tempo = this.bpm.value = tempo;
+      this.showTime();
+    }
+    if (!this.playable) { this.stop(); return this.sayUnplayable(); }
+    if (this.state !== 'loading') this.say('');
+    this.rebuild();
+    if (this.pos > this.length) this.stop();
+    else if (this.state === 'idle') this.setState('idle'); // clears “Try again”
   }
 
   naturalBpm() { // beats per minute in abcjs's own beat; 120 when the ABC has no usable Q:
@@ -175,18 +224,26 @@ export class ScoreCard {
     // and are matched to the drawn notes by their position in the text.
     this.tune = reflow ? ABCJS.renderAbc(document.createElement('div'), this.abc, { staffwidth: 740 })[0] : this.drawn;
 
-    const warnings = (this.tune.warnings || []).map((w) => new DOMParser().parseFromString(w, 'text/html').body.textContent);
-    this.warn.hidden = !warnings.length;
-    this.warn.textContent = warnings.length ? `The ABC has problems: ${warnings.slice(0, 3).join('; ')}` : '';
+    this.showWarnings();
 
     this.makeSequence();
     this.makeStaffSpans();
     this.playable = this.notes.length > 0;
     this.playBtn.disabled = !this.playable || !audioSupported;
-    if (!this.playable) this.say('There are no notes to play in this block.');
-    else if (!audioSupported) this.say('This browser cannot play audio (no Web Audio support). The score still shows.', 'error');
+    this.sayUnplayable();
     this.lit = new Set();
     if (this.state === 'playing' || this.pos > 0) this.paint();
+  }
+
+  sayUnplayable() {
+    if (!this.playable) this.say(t('score.noNotes'));
+    else if (!audioSupported) this.say(t('score.noAudio'), 'error');
+  }
+
+  showWarnings() {
+    const warnings = (this.tune.warnings || []).map((w) => new DOMParser().parseFromString(w, 'text/html').body.textContent);
+    this.warn.hidden = !warnings.length;
+    this.warn.textContent = warnings.length ? t('score.problems', { list: warnings.slice(0, 3).join('; ') }) : '';
   }
 
   colourOf(voiceId) {
@@ -198,7 +255,9 @@ export class ScoreCard {
   // per voice, nor after an inline [V:]), so the program is set per note here.
   makeSequence() {
     const seq = this.tune.setUpAudio({ defaultQpm: this.naturalBpm() });
+    const swing = this.swing = this.makeSwing();
     this.notes = [];
+    this.drumVoices = new Set();
     for (const track of seq.tracks) {
       // Chord-symbol tracks have no place in the text. A voice track can hold
       // notes of more than one V: when overlays are used, so ask per note.
@@ -208,23 +267,43 @@ export class ScoreCard {
       for (const e of track) {
         if (e.cmd === 'program') { current = e.instrument; continue; }
         if (e.cmd !== 'note') continue;
+        const from = swing(e.start);
+        e.duration = swing(e.start + e.duration) - from;
+        e.start = from;
         if (e.instrument === undefined) e.instrument = current;
         char = e.startChar ?? char;
         const voice = written ? voiceAt(this.info, char) : null;
-        if (written && e.instrument !== 128) e.instrument = programAt(this.info, voice, char); // 128 is percussion
+        const drum = e.instrument === DRUMS;
+        if (drum) this.drumVoices.add(voice);
+        else if (written) e.instrument = programAt(this.info, voice, char);
         if (e.duration > 0 && e.volume > 0) {
-          this.notes.push({ from: e.start, to: e.start + e.duration, pitch: e.pitch, char: e.startChar,
+          this.notes.push({ from: e.start, to: e.start + e.duration, pitch: e.pitch, char: e.startChar, drum,
             colour: voice === null ? CHORDS : this.colourOf(voice) });
         }
       }
     }
     this.sequence = seq;
     this.length = seq.totalDuration;
-    const pitches = this.notes.map((n) => n.pitch);
+    const pitches = this.notes.filter((n) => !n.drum).map((n) => n.pitch); // drums have no key on the piano
     if (pitches.length) {
       const flats = (this.tune.getKeySignature().accidentals || []).some((a) => a.acc === 'flat');
       this.piano.setRange(Math.min(...pitches), Math.max(...pitches), flats);
     }
+  }
+
+  // %%MIDI swing 66: abcjs reads the line but plays it straight. So eighths off the
+  // beat are moved here, to that percentage of the beat, for the sound, the staff
+  // and the keys alike. 50 is straight, 66 is triplet feel; abcjs's own limit is 75.
+  makeSwing() {
+    const percent = Math.min(75, Number(this.abc.match(/^(?:%%|I:)\s*MIDI\s+swing\s+(\d+)/m)?.[1]) || 50);
+    const { num, den } = this.tune.getMeterFraction();
+    if (percent <= 50 || den > 4 || !num) return (time) => time;
+    const late = (percent / 100 - 0.5) / 4;
+    const pickup = this.tune.getPickupLength();
+    return (time) => {
+      const beat = ((time - pickup) / 0.25 + 100) % 1;
+      return Math.abs(beat - 0.5) < 0.01 ? time + late : time;
+    };
   }
 
   // When each engraved note is due, from abcjs's timing events (which unfold
@@ -256,7 +335,7 @@ export class ScoreCard {
       for (const [i, char] of ev.startCharArray.entries()) {
         // No elements: an invisible rest that fills an overlay, not a note.
         if (!ev.elements[i].length || !written.has(char) || !drawn.has(char)) continue;
-        const from = ev.milliseconds / scale;
+        const from = this.swing(ev.milliseconds / scale);
         const hits = (played.get(char) || []).filter((n) => Math.abs(n.from - from) < 0.02);
         const to = hits.length ? Math.max(...hits.map((n) => n.to)) : from + written.get(char);
         this.spans.push({ from, to, ...drawn.get(char), colour: this.colourOf(voiceAt(this.info, char)) });
@@ -268,24 +347,22 @@ export class ScoreCard {
 
   drawVoices() {
     const many = this.info.voices.length > 1;
+    const focused = this.voicesBox.contains(document.activeElement) && document.activeElement.id;
     this.voicesBox.replaceChildren(...this.info.voices.map((v, i) => {
       const id = `${this.id}-v${i}`;
-      const select = el('select', { id, onchange: () => this.setInstrument(v.id, Number(select.value)) });
-      for (const [group, list] of INSTRUMENTS) {
-        const og = el('optgroup', { label: group });
-        for (const [n, name] of list) og.append(new Option(name, n));
-        select.append(og);
-      }
-      if (!KNOWN.has(v.program)) {
-        const name = ABCJS.synth.instrumentIndexToName[v.program].replaceAll('_', ' ');
-        select.prepend(new Option(name[0].toUpperCase() + name.slice(1), v.program));
-      }
-      select.value = String(v.program);
+      const name = v.name || (many ? t('score.voice', { id: v.id }) : t('score.instrument'));
       const swatch = el('span', { className: 'swatch' });
       swatch.dataset.colour = this.colourOf(v.id);
-      return el('div', { className: 'voice' }, swatch,
-        el('label', { htmlFor: id, textContent: v.name || (many ? `Voice ${v.id}` : 'Instrument') }), select);
+      if (this.drumVoices.has(v.id)) return el('div', { className: 'voice' }, swatch, el('span', {}, `${name}: ${instrumentName(DRUMS)}`));
+      const select = el('select', { id, onchange: () => this.setInstrument(v.id, Number(select.value)) });
+      const groups = INSTRUMENTS.some(([, list]) => list.includes(v.program)) ? INSTRUMENTS : [['group.other', [v.program]], ...INSTRUMENTS];
+      for (const [group, list] of groups) {
+        select.append(el('optgroup', { label: t(group) }, ...list.map((n) => new Option(instrumentName(n), n))));
+      }
+      select.value = String(v.program);
+      return el('div', { className: 'voice' }, swatch, el('label', { htmlFor: id, textContent: name }), select);
     }));
+    if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
   }
 
   setInstrument(voiceId, program) {
@@ -354,8 +431,8 @@ export class ScoreCard {
     } catch (e) {
       if (run !== this.run) return;
       this.setState(this.pos > 0 ? 'paused' : 'idle');
-      this.say(e.message || 'The score could not be played.', 'error');
-      this.playBtn.textContent = 'Try again';
+      this.say(e.message || t('score.failed'), 'error');
+      this.playBtn.textContent = t('score.again');
     }
   }
 
@@ -365,7 +442,7 @@ export class ScoreCard {
     const need = new Set();
     for (const track of this.sequence.tracks) for (const e of track) if (e.cmd === 'note') need.add(sampleOf(e));
     const missing = await loadSamples(need, (done, all) => {
-      if (run === this.run) this.say(done < all ? `Loading instruments… ${done} of ${all} sounds` : 'Preparing the sound…');
+      if (run === this.run) this.say(done < all ? t('score.sounds', { done: number(done), all: number(all) }) : t('score.preparing'));
     });
     if (run !== this.run) return null;
 
@@ -376,18 +453,17 @@ export class ScoreCard {
     try {
       await synth.prime();
     } catch {
-      throw new Error('The instrument sounds arrived but could not be prepared. Reload the page to try again.');
+      throw new Error(t('score.notPrepared'));
     }
     const buffer = synth.getAudioBuffer();
-    if (!buffer) throw new Error('There is nothing to play in this score.');
+    if (!buffer) throw new Error(t('score.noNotes'));
     let peak = 0;
     for (let c = 0; c < buffer.numberOfChannels; c++) {
       for (const s of buffer.getChannelData(c)) { const a = s < 0 ? -s : s; if (a > peak) peak = a; }
     }
     if (run !== this.run) return null;
     this.headroom = peak > 0 ? 0.95 / Math.max(peak, 0.95) : 1; // loud mixes would clip
-    this.missingNote = missing.size
-      ? `Some notes are silent: the instrument has no sound for ${[...missing].map((m) => m.split('/')[1]).join(', ')}.` : '';
+    this.missingNote = () => missing.size ? t('score.silent', { notes: [...missing].map((m) => m.split('/')[1]).join(', ') }) : '';
     return buffer;
   }
 
@@ -402,7 +478,7 @@ export class ScoreCard {
     node.onended = () => { if (node === this.node) this.stop(); };
     this.origin = this.ctx.currentTime - at;
     node.start(0, at);
-    this.say(this.missingNote);
+    this.say(this.missingNote());
     this.setState('playing');
     this.reveal();
     const tick = () => {
@@ -454,7 +530,7 @@ export class ScoreCard {
   setState(state) {
     this.state = state;
     this.el.dataset.state = state;
-    this.playBtn.textContent = { idle: 'Play', loading: 'Loading…', playing: 'Pause', paused: 'Play' }[state];
+    this.playBtn.textContent = t({ idle: 'score.play', loading: 'score.loading', playing: 'score.pause', paused: 'score.play' }[state]);
     this.playBtn.setAttribute('aria-busy', String(state === 'loading'));
     this.stopBtn.disabled = state === 'idle';
   }
@@ -485,22 +561,22 @@ export class ScoreCard {
     this.lit = lit;
 
     const keys = new Map();
-    for (const n of this.notes) if (on(n) && (n.colour !== CHORDS || !keys.has(n.pitch))) keys.set(n.pitch, n.colour);
+    for (const n of this.notes) if (!n.drum && on(n) && (n.colour !== CHORDS || !keys.has(n.pitch))) keys.set(n.pitch, n.colour);
     this.piano.show(keys);
     this.fall();
   }
 
   // The falling notes show the next three seconds, whatever the tempo.
   fall() {
-    if (this.el.dataset.view === 'fall' && this.notes) drawFalling(this.piano, this.notes, this.pos, 3 / this.whole());
+    if (this.el.dataset.view === 'fall' && this.notes) drawFalling(this.piano, this.notes.filter((n) => !n.drum), this.pos, 3 / this.whole());
   }
 
   // The keys views do not scroll with the music; just make sure they are on screen.
   reveal() {
     if (!['keys', 'fall'].includes(this.el.dataset.view)) return;
-    const over = this.piano.el.getBoundingClientRect().bottom + 8 - innerHeight;
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (over > 0) scrollBy({ top: over, behavior: calm ? 'auto' : 'smooth' });
+    const view = this.viewport();
+    const over = this.piano.el.getBoundingClientRect().bottom + 8 - view.bottom;
+    if (over > 0) view.scrollBy(over);
   }
 
   // On a new line of music, bring the whole system (every staff of it) into the
@@ -509,13 +585,23 @@ export class ScoreCard {
     const note = lit.values().next().value;
     if (!note || !['staff', 'both'].includes(this.el.dataset.view)) return;
     const box = (note.closest('.abcjs-staff-wrapper') || note).getBoundingClientRect();
-    const header = document.querySelector('.bar')?.offsetHeight || 0;
-    const top = header + this.transport.offsetHeight + 8;
-    const bottom = innerHeight - (this.el.dataset.view === 'both' ? this.piano.el.offsetHeight : 0) - 8;
+    const view = this.viewport();
+    const top = view.top + this.transport.offsetHeight + 8;
+    const bottom = view.bottom - (this.el.dataset.view === 'both' ? this.piano.el.offsetHeight : 0) - 8;
     if (box.top >= top && box.bottom <= bottom) return;
     const spare = Math.max(0, bottom - top - box.height);
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    scrollBy({ top: box.top - top - Math.min(spare, 24), behavior: calm ? 'auto' : 'smooth' });
+    view.scrollBy(box.top - top - Math.min(spare, 24));
+  }
+
+  // What the score scrolls in: the preview pane beside the editor, or the page.
+  viewport() {
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    const pane = this.el.closest('#preview');
+    if (pane && getComputedStyle(pane).overflowY === 'auto') {
+      const { top, bottom } = pane.getBoundingClientRect();
+      return { top, bottom, scrollBy: (y) => pane.scrollBy({ top: y, behavior }) };
+    }
+    return { top: document.querySelector('.bar')?.offsetHeight || 0, bottom: innerHeight, scrollBy: (y) => scrollBy({ top: y, behavior }) };
   }
 }
 
@@ -525,5 +611,5 @@ function beatSymbol(d) {
   if (near(1 / 8)) return '♪';
   if (near(3 / 8)) return '♩.';
   for (const den of [2, 4, 8, 16, 32]) if (near(Math.round(d * den) / den)) return `${Math.round(d * den)}/${den}`;
-  return 'beat';
+  return t('score.beat');
 }

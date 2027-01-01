@@ -1,8 +1,8 @@
 // Cloud storage behind one small interface. To add a provider, write a class
 // with the same methods and add it to `providers` at the bottom.
 //
-//   id, name, idLabel          who it is, and what it calls its client ID
-//   steps(redirectUri)         registration steps, as an array of HTML strings
+//   id, name, idLabel, note    who it is, and what it calls its client ID; their words are in i18n.js
+//   steps()                    registration steps, as an array of HTML strings
 //   configKey                  its built-in client ID's name in config.js
 //   clientId / setClientId(v)  the pasted ID (in localStorage), else the built-in one
 //   connected, account         account is { name, email } or null
@@ -21,6 +21,7 @@
 //   needsApiKey, apiKey / setApiKey(v)   for people who paste their own client ID
 //
 // Everything runs in this page. No client secret is used anywhere.
+import { language, t } from './i18n.js';
 
 const PREFIX = 'notation.';
 const MARKDOWN = /\.(md|markdown|mdown|txt)$/i;
@@ -42,11 +43,14 @@ async function call(name, url, options) {
   try {
     return await fetch(url, options);
   } catch {
-    throw new Error(navigator.onLine === false ? `This device is offline, so ${name} cannot be reached.` : `Could not reach ${name}. Check the connection and try again.`);
+    throw new Error(t(navigator.onLine === false ? 'cloud.offline' : 'cloud.unreachable', { place: name }));
   }
 }
 
 class Provider {
+  get name() { return t(`${this.id}.name`); }
+  get idLabel() { return t(`${this.id}.id`); }
+  get note() { return t(`${this.id}.note`); }
   get builtInId() {
     const v = window.NOTATION_CONFIG?.[this.configKey];
     return typeof v === 'string' ? v.trim() : '';
@@ -73,7 +77,7 @@ class Provider {
     location.assign(`${authUrl}?${new URLSearchParams({ client_id: this.clientId, redirect_uri: redirectUri, state, ...params })}`);
   }
   requireClientId() {
-    if (!this.clientId) throw new Error(`Paste the ${this.idLabel} for ${this.name} first.`);
+    if (!this.clientId) throw new Error(t('cloud.pasteFirst', { id: this.idLabel, place: this.name }));
   }
 }
 
@@ -84,8 +88,7 @@ class Provider {
 let pickerLibrary = null;
 function loadPicker() {
   pickerLibrary ??= new Promise((yes, no) => {
-    const fail = () => no(new Error(navigator.onLine === false ? 'This device is offline, so Google’s file picker cannot be loaded.'
-      : 'Google’s file picker could not be loaded. Check the connection, or whether a content blocker stops apis.google.com, and try again.'));
+    const fail = () => no(new Error(t(navigator.onLine === false ? 'google.pickerOffline' : 'google.pickerBlocked')));
     setTimeout(fail, 20000); // does nothing once the picker is there
     const script = document.createElement('script');
     script.src = 'https://apis.google.com/js/api.js';
@@ -108,13 +111,10 @@ const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
 
 class GoogleDrive extends Provider {
   id = 'google';
-  name = 'Google Drive';
-  idLabel = 'Client ID';
   configKey = 'googleClientId';
   placeholder = '1234567890-abc123.apps.googleusercontent.com';
-  note = 'Google signs you in for about an hour at a time, then asks you to tap “Sign in again”. You can open any file in your Drive by picking it with “Choose any file in Drive…”. A file you pick becomes visible to this app, like the files it created; it cannot see the rest of your Drive.';
-  listLabel = 'Files this app saved or opened in Google Drive';
-  pickLabel = 'Choose any file in Drive…';
+  get listLabel() { return t('google.list'); }
+  get pickLabel() { return t('google.pick'); }
 
   // The picker's API key and app ID (the project number, which also starts every
   // client ID) must come from the same project as the client ID in use.
@@ -123,20 +123,7 @@ class GoogleDrive extends Provider {
   setApiKey(v) { store('apikey.google', v.trim() || null); }
   get appId() { return (!this.pastedId && window.NOTATION_CONFIG?.googleAppId) || this.clientId.match(/^\d+/)?.[0] || ''; }
 
-  steps() {
-    return [
-      'Open <a href="https://console.cloud.google.com/projectcreate">Google Cloud Console</a> and create a project (any name).',
-      'Open <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com">Google Drive API</a> for that project and press <b>Enable</b>.',
-      'Do the same for the <a href="https://console.cloud.google.com/apis/library/picker.googleapis.com">Google Picker API</a>, which lets you choose any file in your Drive.',
-      'Open <a href="https://console.cloud.google.com/auth/overview">Google Auth Platform</a>, press <b>Get started</b>, fill in an app name and your email, and choose <b>External</b>.',
-      'Under <b>Data Access</b>, add the scope <code>https://www.googleapis.com/auth/drive.file</code>.',
-      'Under <b>Audience</b>, either add your own Google address as a test user, or press <b>Publish app</b>.',
-      'Under <b>Clients</b>, press <b>Create client</b> and choose the type <b>Web application</b>.',
-      'Under <b>Authorized redirect URIs</b>, add the redirect URI shown above, exactly, with the final slash.',
-      'Press <b>Create</b>, copy the <b>Client ID</b> and paste it here. Leave the client secret where it is: this app never needs it.',
-      `Open <a href="https://console.cloud.google.com/apis/credentials">Credentials</a> in the same project, press <b>Create credentials</b> and choose <b>API key</b>. Under <b>Application restrictions</b> choose <b>Websites</b> and add both <code>${location.origin}/*</code> and <code>https://docs.google.com/*</code>. Under <b>API restrictions</b> allow the <b>Google Picker API</b> and the <b>Google Drive API</b>. Paste the key into <b>API key</b>, which appears here once you use your own Client ID.`,
-    ];
-  }
+  steps() { return Array.from({ length: 10 }, (_, i) => t(`google.step${i + 1}`, { origin: location.origin })); }
 
   async connect() {
     this.requireClientId();
@@ -149,8 +136,8 @@ class GoogleDrive extends Provider {
 
   async finish(params) {
     const access = params.get('access_token');
-    if (!access) throw new Error('Google did not return an access token.');
-    if (!(params.get('scope') || '').split(' ').includes(DRIVE_SCOPE)) throw new Error('Google Drive access was not granted, so nothing was connected.');
+    if (!access) throw new Error(t('google.noToken'));
+    if (!(params.get('scope') || '').split(' ').includes(DRIVE_SCOPE)) throw new Error(t('google.notGranted'));
     this.token = { access, expires: Date.now() + Number(params.get('expires_in') || 3600) * 1000 };
     try {
       const { user } = await this.json('https://www.googleapis.com/drive/v3/about?fields=user(displayName,emailAddress)');
@@ -168,10 +155,10 @@ class GoogleDrive extends Provider {
     if (access) await fetch('https://oauth2.googleapis.com/revoke', { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ token: access }) }).catch(() => {});
   }
 
-  signInAgain() { return new NeedsSignIn(this, 'The Google sign-in has run out (it lasts about an hour). Your text is safe here.'); }
+  signInAgain() { return new NeedsSignIn(this, t('google.expired')); }
   freshAccess() {
     const token = this.token;
-    if (!token) throw new NeedsSignIn(this, 'Google Drive is not connected.');
+    if (!token) throw new NeedsSignIn(this, t('cloud.notConnected', { place: this.name }));
     if (Date.now() > token.expires - 30000) throw this.signInAgain();
     return token.access;
   }
@@ -181,8 +168,8 @@ class GoogleDrive extends Provider {
     if (r.status === 401) throw this.signInAgain();
     if (!r.ok) {
       const body = await r.json().catch(() => null);
-      if (r.status === 404) throw new Error('Google Drive has no such file, or this app may not see it.');
-      throw new Error(`Google Drive answered: ${body?.error?.message || r.status}`);
+      if (r.status === 404) throw new Error(t('google.noFile'));
+      throw new Error(t('cloud.answered', { place: this.name, problem: body?.error?.message || r.status }));
     }
     return r;
   }
@@ -205,8 +192,7 @@ class GoogleDrive extends Provider {
   async pick(ready) {
     this.freshAccess(); // before anything is fetched from Google
     if (!this.apiKey) {
-      throw new Error(this.pastedId ? 'You use your own Google client ID, so choosing any file also needs an API key from your own Google Cloud project. Paste it in Settings, under Google Drive.'
-        : 'Google’s file picker is not set up: config.js has no googleApiKey.');
+      throw new Error(t(this.pastedId ? 'google.ownKey' : 'google.noKey'));
     }
     const picker = await loadPicker();
     const access = this.freshAccess();
@@ -216,10 +202,10 @@ class GoogleDrive extends Provider {
     // Checked here and not with a filter, because Drive is inconsistent about
     // the type of uploaded Markdown.
     if (/^application\/vnd\.google-apps\./.test(file.mimeType)) {
-      throw new Error(`“${file.name}” is a Google Docs, Sheets or similar file, which this app cannot read. In Google Docs, use File → Download → Markdown, then open that file.`);
+      throw new Error(t('google.isDoc', { name: file.name }));
     }
-    if (!MARKDOWN.test(file.name)) throw new Error(`“${file.name}” was not opened: this app reads only .md, .markdown and .txt files.`);
-    if (Number(file.sizeBytes) > 5e6) throw new Error(`“${file.name}” is larger than 5 MB, so it was not opened.`);
+    if (!MARKDOWN.test(file.name)) throw new Error(t('google.wrongType', { name: file.name }));
+    if (Number(file.sizeBytes) > 5e6) throw new Error(t('open.tooBig', { name: file.name }));
     return { id: file.id, name: file.name };
   }
   showPicker(picker, access) {
@@ -236,12 +222,13 @@ class GoogleDrive extends Provider {
         .setOAuthToken(access)
         .setDeveloperKey(this.apiKey)
         .setAppId(this.appId)
-        .setTitle('Choose a Markdown or text file')
+        .setTitle(t('google.pickTitle'))
+        .setLocale(language())
         .setSize(Math.min(innerWidth - 24, 1051), Math.min(innerHeight - 24, 650))
         .setCallback((data) => {
           if (data.action === picker.Action.PICKED) yes(data.docs[0]);
           else if (data.action === picker.Action.CANCEL) yes(null);
-          else if (data.action === picker.Action.ERROR) no(new Error('Google’s file picker reported an error. Try again in a moment.'));
+          else if (data.action === picker.Action.ERROR) no(new Error(t('google.pickerError')));
         })
         .build();
       dialog.setVisible(true);
@@ -270,8 +257,8 @@ class GoogleDrive extends Provider {
   async save(id, text, rev) {
     // The file may be one this app did not create: keep its type, and it may be read-only.
     const now = await this.meta(id);
-    if (now.capabilities?.canEdit === false) throw new Error(`You may read “${now.name}” in Google Drive but not change it. Use “Save to…” to keep your version as a new file.`);
-    if (rev && now.headRevisionId !== rev) throw new Conflict('This file was changed in Google Drive after you opened it.');
+    if (now.capabilities?.canEdit === false) throw new Error(t('google.readOnly', { name: now.name }));
+    if (rev && now.headRevisionId !== rev) throw new Conflict(t('google.changed'));
     const type = now.mimeType || 'text/markdown';
     const f = await this.json(`https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(id)}?uploadType=media&fields=id,name,headRevisionId`,
       { method: 'PATCH', headers: { 'Content-Type': /^text\/[^;]+$/.test(type) ? `${type}; charset=UTF-8` : type }, body: text });
@@ -283,22 +270,10 @@ class GoogleDrive extends Provider {
 
 class Dropbox extends Provider {
   id = 'dropbox';
-  name = 'Dropbox';
-  idLabel = 'App key';
   configKey = 'dropboxAppKey';
   placeholder = 'abc123def456ghi';
-  note = 'You stay signed in until you disconnect. This app sees only its own folder, Apps / (your app’s name).';
 
-  steps() {
-    return [
-      'Open the <a href="https://www.dropbox.com/developers/apps/create">Dropbox App Console</a> and choose <b>Scoped access</b>.',
-      'Choose <b>App folder</b>, give the app a name, and press <b>Create app</b>.',
-      'On the <b>Permissions</b> tab tick <code>files.metadata.read</code>, <code>files.content.read</code> and <code>files.content.write</code>, then press <b>Submit</b>. Do this before connecting.',
-      'On the <b>Settings</b> tab, under <b>OAuth 2 → Redirect URIs</b>, add the redirect URI shown above, exactly, with the final slash.',
-      'On the same tab, leave <b>Allow public clients (Implicit Grant &amp; PKCE)</b> on <b>Allow</b>.',
-      'Copy the <b>App key</b> and paste it here. Leave the app secret where it is: this app never needs it.',
-    ];
-  }
+  steps() { return Array.from({ length: 6 }, (_, i) => t(`dropbox.step${i + 1}`)); }
 
   async connect() {
     this.requireClientId();
@@ -311,9 +286,9 @@ class Dropbox extends Provider {
   }
 
   async finish(params, { verifier }) {
-    const t = await this.tokenRequest({ grant_type: 'authorization_code', code: params.get('code'), code_verifier: verifier, redirect_uri: redirectUri });
-    this.token = { access: t.access_token, refresh: t.refresh_token, expires: Date.now() + t.expires_in * 1000,
-      account: { name: `account ${t.account_id || t.uid || ''}`.trim(), email: '' } };
+    const got = await this.tokenRequest({ grant_type: 'authorization_code', code: params.get('code'), code_verifier: verifier, redirect_uri: redirectUri });
+    this.token = { access: got.access_token, refresh: got.refresh_token, expires: Date.now() + got.expires_in * 1000,
+      account: { name: t('dropbox.account', { id: got.account_id || got.uid || '' }).trim(), email: '' } };
     try { // the name needs account_info.read, which Dropbox may leave out of the token
       const me = await (await this.request('https://api.dropboxapi.com/2/users/get_current_account', { method: 'POST' })).json();
       this.token = { ...this.token, account: { name: me.name.display_name, email: me.email } };
@@ -324,7 +299,7 @@ class Dropbox extends Provider {
     const r = await call(this.name, 'https://api.dropboxapi.com/oauth2/token', { method: 'POST', body: new URLSearchParams({ client_id: this.clientId, ...fields }) });
     const body = await r.json().catch(() => ({}));
     if (!r.ok) {
-      const e = new Error(`Dropbox refused the sign-in: ${body.error_description || body.error || r.status}`);
+      const e = new Error(t('dropbox.refused', { problem: body.error_description || body.error || r.status }));
       e.code = body.error;
       throw e;
     }
@@ -335,11 +310,11 @@ class Dropbox extends Provider {
     this.refreshing ??= (async () => {
       const token = this.token;
       try {
-        const t = await this.tokenRequest({ grant_type: 'refresh_token', refresh_token: token.refresh });
-        this.token = { ...token, access: t.access_token, expires: Date.now() + t.expires_in * 1000 };
+        const got = await this.tokenRequest({ grant_type: 'refresh_token', refresh_token: token.refresh });
+        this.token = { ...token, access: got.access_token, expires: Date.now() + got.expires_in * 1000 };
       } catch (e) {
         if (e.code !== 'invalid_grant') throw e;
-        throw new NeedsSignIn(this, 'Dropbox no longer accepts this sign-in. Your text is safe here.');
+        throw new NeedsSignIn(this, t('dropbox.expired'));
       }
     })().finally(() => { this.refreshing = null; });
     return this.refreshing;
@@ -353,7 +328,7 @@ class Dropbox extends Provider {
   }
 
   async request(url, options = {}, retried = false) {
-    if (!this.token) throw new NeedsSignIn(this, 'Dropbox is not connected.');
+    if (!this.token) throw new NeedsSignIn(this, t('cloud.notConnected', { place: this.name }));
     if (Date.now() > this.token.expires - 60000) await this.refresh();
     const r = await call(this.name, url, { ...options, headers: { ...options.headers, Authorization: `Bearer ${this.token.access}` } });
     if (r.status === 401 && !retried) {
@@ -364,10 +339,10 @@ class Dropbox extends Provider {
       const text = await r.text();
       let summary = text;
       try { summary = JSON.parse(text).error_summary || text; } catch { /* plain text */ }
-      if (/conflict/.test(summary)) throw new Conflict('Dropbox already has a different version of this file.');
-      if (/not_found/.test(summary)) throw new Error('Dropbox has no such file any more.');
-      if (/missing_scope/.test(summary)) throw new Error('This Dropbox app lacks a permission. Tick the three permissions listed in Settings, then disconnect and connect again.');
-      throw new Error(`Dropbox answered: ${summary.slice(0, 200)}`);
+      if (/conflict/.test(summary)) throw new Conflict(t('dropbox.changed'));
+      if (/not_found/.test(summary)) throw new Error(t('dropbox.noFile'));
+      if (/missing_scope/.test(summary)) throw new Error(t('dropbox.noScope'));
+      throw new Error(t('cloud.answered', { place: this.name, problem: summary.slice(0, 200) }));
     }
     return r;
   }
@@ -419,11 +394,11 @@ export async function finishSignIn() {
   history.replaceState(null, '', redirectUri); // codes and tokens leave the address bar first
   const saved = JSON.parse(sessionStorage.getItem(`${PREFIX}oauth`) || 'null');
   sessionStorage.removeItem(`${PREFIX}oauth`);
-  if (!saved || saved.state !== params.get('state')) throw new Error('That sign-in did not start in this tab, so it was ignored. Try Connect again.');
+  if (!saved || saved.state !== params.get('state')) throw new Error(t('cloud.otherTab'));
   const provider = providerById(saved.provider);
   if (params.has('error')) {
-    throw new Error(params.get('error') === 'access_denied' ? `${provider.name} was not connected: access was declined.`
-      : `${provider.name} was not connected: ${params.get('error_description') || params.get('error')}`);
+    throw new Error(params.get('error') === 'access_denied' ? t('cloud.declined', { place: provider.name })
+      : t('cloud.failed', { place: provider.name, problem: params.get('error_description') || params.get('error') }));
   }
   await provider.finish(params, saved);
   return provider;

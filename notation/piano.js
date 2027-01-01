@@ -1,5 +1,7 @@
 // A piano keyboard drawn as SVG that lights the keys it is told to, and the
 // falling notes above it, which land on those keys.
+import { t } from './i18n.js';
+
 const NS = 'http://www.w3.org/2000/svg';
 const SHARP = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
 const FLAT = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
@@ -21,11 +23,16 @@ export class Piano {
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'falling';
     this.canvas.setAttribute('role', 'img');
-    this.canvas.setAttribute('aria-label', 'Notes falling towards the keys');
     this.el.append(this.now, this.box);
     this.keys = new Map();
     this.flats = false;
     this.show(new Map());
+    this.label();
+  }
+
+  label() {
+    this.canvas.setAttribute('aria-label', t('score.falling'));
+    this.box.querySelector('svg')?.setAttribute('aria-label', t('score.keyboard'));
   }
 
   // Whole octaves, C to B, that cover the piece; never fewer than two.
@@ -40,7 +47,7 @@ export class Piano {
     this.keys.clear();
     this.lanes = new Map(); // pitch -> [left, width], as fractions of the keyboard
     const whites = ((to - from + 1) / 12) * 7;
-    const svg = make('svg', { viewBox: `0 0 ${whites * W} ${H}`, role: 'img', 'aria-label': 'Piano keyboard' });
+    const svg = make('svg', { viewBox: `0 0 ${whites * W} ${H}`, role: 'img' });
     svg.style.maxWidth = this.canvas.style.maxWidth = `${whites * 34}px`;
     const blacks = make('g', {});
     let x = 0;
@@ -61,6 +68,7 @@ export class Piano {
     }
     svg.append(blacks);
     this.box.replaceChildren(this.canvas, svg);
+    this.label();
   }
 
   // active: Map of MIDI pitch -> colour index

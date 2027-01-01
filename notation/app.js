@@ -1,22 +1,28 @@
 import { findAbcFences, replaceFence, splitTunes } from './abc.js';
 import { ScoreCard } from './score.js';
 import { providers, providerById, finishSignIn, redirectUri, NeedsSignIn, Conflict } from './providers.js';
-import { recents, remember, forget, getFile, putFile, keyForHandle } from './store.js';
+import { recents, remember, forget, getFile, putFile, keyForHandle, claimDraft, keepDraft, dropDraft, choice, keepChoice } from './store.js';
+import { setUpEditor, setText, counts, isShortcut } from './editor.js';
+import { openLink, parseLink } from './remote.js';
+import { samples, categories } from './samples.js';
+import { date, language, languages, number, onLanguage, setLanguage, t, translate } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
-const ui = Object.fromEntries(['homeBtn', 'docName', 'openBtn', 'editBtn', 'saveBtn', 'saveAsBtn', 'settingsBtn', 'notice', 'noticeAct',
-  'noticeClose', 'home', 'recent', 'editor', 'doc', 'drop', 'picker', 'files', 'filesTitle', 'nameRow', 'saveName', 'places', 'filesStatus',
-  'fileList', 'settings', 'redirect', 'copyBtn', 'providers'].map((id) => [id, $(id)]));
-const DRAFT = 'notation.draft';
+const ui = Object.fromEntries(['homeBtn', 'docName', 'openBtn', 'saveBtn', 'saveAsBtn', 'settingsBtn', 'language', 'workbar', 'modes', 'tools',
+  'syncRow', 'sync', 'notice', 'noticeAct', 'noticeClose', 'home', 'recent', 'work', 'editor', 'preview', 'doc', 'status', 'counts', 'drop', 'picker',
+  'files', 'filesTitle', 'nameRow', 'saveName', 'places', 'filesStatus', 'fileList', 'urlForm', 'url', 'urlGo', 'urlStatus', 'urlRecent', 'urlList',
+  'samples', 'samplesStatus', 'sampleTabs', 'samplePanel', 'sampleList', 'settings', 'redirect', 'copyBtn', 'providers'].map((id) => [id, $(id)]));
+const DRAFT = 'notation.draft'; // in sessionStorage, only while signing in
 
 // { name, text, eol, dirty, source: { type, id, rev, key } }
-// type: file (with a handle) | copy (kept in this browser) | google | dropbox | sample | new
+// type: file (with a handle) | copy (kept in this browser) | google | dropbox | url | sample | new
 let doc = null;
-let cards = [];
 let leaving = false;
 
-const PLACES = { file: 'This device', copy: 'Copy kept in this browser', sample: 'Sample' };
-const placeName = (type) => PLACES[type] || providerById(type)?.name || type;
+const placeName = ({ type, id }) => {
+  if (type === 'url') { try { return new URL(id).host; } catch { return id; } }
+  return providerById(type)?.name || t(`place.${type}`);
+};
 
 function make(tag, props = {}, ...kids) {
   const e = Object.assign(document.createElement(tag), props);
@@ -43,24 +49,25 @@ function report(e) {
   if (e?.name === 'AbortError') return; // the person closed a picker
   if (e instanceof NeedsSignIn) {
     closeDialogs(); // a modal would cover the message
-    notice(e.message, { kind: 'error', action: 'Sign in again', run: () => connect(e.provider) });
+    notice(e.message, { kind: 'error', action: t('app.signInAgain'), run: () => connect(e.provider) });
     return;
   }
-  notice(e?.message || 'Something went wrong.', { kind: 'error' });
+  notice(e?.message || t('app.wrong'), { kind: 'error' });
 }
 const guard = (fn) => (...args) => Promise.resolve().then(() => fn(...args)).catch(report);
-function closeDialogs() { for (const d of [ui.files, ui.settings]) if (d.open) d.close(); }
+function closeDialogs() { for (const d of [ui.files, ui.samples, ui.settings]) if (d.open) d.close(); }
 
 /* ---------- Markdown ---------- */
 
 const { Marked } = window.marked;
-let fenceCount = 0;
+const nonce = crypto.randomUUID(); // so that HTML in a document cannot pose as one of our slots
+let fenceTexts = [];
 let slugs = new Set();
 const markdown = new Marked({
   gfm: true,
   renderer: {
     code({ text, lang }) {
-      if (/^abc(\s|$)/i.test(lang || '')) return `<div data-abc="${fenceCount++}"></div>`;
+      if (/^abc(\s|$)/i.test(lang || '')) return `<div data-abc="${nonce}-${fenceTexts.push(text) - 1}"></div>`;
       return false;
     },
     heading({ tokens, depth }) {
@@ -74,52 +81,164 @@ const markdown = new Marked({
   },
 });
 
-function render() {
-  for (const c of cards) c.destroy();
-  cards = [];
-  fenceCount = 0;
+// The rendered document. Every ABC fence has a slot, { el, fence, drawn, want, cards, timer },
+// that outlives a re-render: its cards are redrawn only when the fence's own text changes.
+let slots = [];
+const keys = new WeakMap(); // a top-level node of the document -> what it was made from
+
+function parse(text) {
+  fenceTexts = [];
   slugs = new Set();
-  const fragment = window.DOMPurify.sanitize(markdown.parse(doc.text), {
+  const fragment = window.DOMPurify.sanitize(markdown.parse(text), {
     RETURN_DOM_FRAGMENT: true, SANITIZE_NAMED_PROPS: true,
     FORBID_TAGS: ['style', 'form', 'button', 'textarea', 'select', 'dialog'], FORBID_ATTR: ['style'],
   });
   for (const a of fragment.querySelectorAll('a[href]')) {
     if (!a.getAttribute('href').startsWith('#')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
   }
-  for (const t of fragment.querySelectorAll('table')) {
+  for (const table of fragment.querySelectorAll('table')) {
     const box = make('div', { className: 'table' });
-    t.replaceWith(box);
-    box.append(t);
+    table.replaceWith(box);
+    box.append(table);
   }
-  const slots = [...fragment.querySelectorAll('div[data-abc]')];
-  ui.doc.replaceChildren(fragment);
+  return fragment;
+}
 
-  const fences = findAbcFences(doc.text);
-  slots.forEach((slot, n) => {
-    const fence = fences[n];
-    if (!fence) return;
-    const tunes = splitTunes(fence.content);
-    tunes.forEach((abc, i) => {
-      const holder = make('div');
-      slot.append(holder);
-      try {
-        const card = new ScoreCard(abc, {
-          onChange(next) {
-            tunes[i] = next;
-            doc.text = replaceFence(doc.text, n, tunes.join(''));
-            markDirty();
-          },
-        });
-        cards.push(card);
-        holder.replaceWith(card.el);
-        card.draw(); // now that it has a width
-      } catch (e) {
-        console.warn('ABC block could not be drawn', e);
-        holder.replaceWith(make('div', { className: 'score' },
-          make('p', { className: 'status', textContent: 'This ABC block could not be drawn. Its text is below.' }), make('pre', { textContent: abc })));
-      }
-    });
+// Each rendered fence with its number and text in the source. The two readers can
+// differ on odd input (a fence inside an HTML comment), so they are matched by text.
+function locateFences() {
+  const found = findAbcFences(doc.text);
+  const plain = (s) => s.replace(/\s+/g, ' ').trim();
+  let from = 0;
+  return fenceTexts.map((text) => {
+    const at = found.findIndex((f, i) => i >= from && plain(f.content) === plain(text));
+    if (at < 0) return { fence: -1, text };
+    from = at + 1;
+    return { fence: at, text: found[at].content };
   });
+}
+
+// Changed scores are drawn at once when a document opens, and a little later while typing.
+function render({ now = false } = {}) {
+  clearTimeout(renderTimer);
+  renderTimer = null;
+  const fragment = parse(doc.text);
+  const wanted = locateFences();
+
+  // Same text first, then whatever is left, in order: that is a fence being edited.
+  const spare = new Set(slots);
+  const next = wanted.map(({ text }) => {
+    const same = [...spare].find((s) => s.want === text);
+    spare.delete(same);
+    return same;
+  });
+  next.forEach((slot, i) => {
+    if (slot) return;
+    const [left] = spare;
+    spare.delete(left);
+    next[i] = left || { el: make('div'), drawn: null, want: null, cards: [] };
+  });
+  for (const s of spare) dropSlot(s);
+  slots = next;
+
+  const places = [...fragment.querySelectorAll('div[data-abc]')].filter((e) => e.dataset.abc.startsWith(`${nonce}-`));
+  const tops = new Map();
+  for (const place of places) {
+    const { el } = slots[Number(place.dataset.abc.slice(nonce.length + 1))];
+    if (place.parentNode === fragment) tops.set(place, el);
+    else {
+      let top = place;
+      while (top.parentNode !== fragment) top = top.parentNode;
+      tops.set(top, null); // holds a score further in: always put in afresh
+      place.replaceWith(el);
+    }
+  }
+  const fresh = [...fragment.childNodes].map((node) => {
+    const el = tops.get(node);
+    if (el) { keys.set(el, el); return el; }
+    keys.set(node, tops.has(node) ? {} : node.outerHTML ?? `text ${node.nodeValue}`);
+    return node;
+  });
+  replaceChanged(ui.doc, fresh);
+
+  slots.forEach((slot, i) => {
+    slot.fence = wanted[i].fence;
+    const { text } = wanted[i];
+    if (text === slot.drawn) { clearTimeout(slot.timer); slot.want = text; return; }
+    if (text === slot.want && !now) return; // already on its way
+    clearTimeout(slot.timer);
+    slot.want = text;
+    if (now) drawSlot(slot); else slot.timer = setTimeout(() => drawSlot(slot), SCORE_WAIT - PREVIEW_WAIT);
+  });
+}
+
+// Keeps the nodes at both ends that did not change, so that pictures do not
+// load again and scores stay where they are.
+function replaceChanged(parent, fresh) {
+  const old = [...parent.childNodes];
+  const same = (a, b) => a === b || keys.get(a) === keys.get(b);
+  let from = 0, end = 0;
+  const most = Math.min(old.length, fresh.length);
+  while (from < most && same(old[from], fresh[from])) from++;
+  while (end < most - from && same(old[old.length - 1 - end], fresh[fresh.length - 1 - end])) end++;
+  const anchor = end ? old[old.length - end] : null;
+  const middle = fresh.slice(from, fresh.length - end);
+  for (const node of old.slice(from, old.length - end)) if (!middle.includes(node)) node.remove();
+  for (const node of middle) parent.insertBefore(node, anchor);
+}
+
+function dropSlot(slot) {
+  clearTimeout(slot.timer);
+  for (const c of slot.cards) c?.destroy();
+  slot.cards = [];
+  slot.el.remove();
+}
+function clearDocument() {
+  clearTimeout(renderTimer);
+  renderTimer = null;
+  for (const s of slots) dropSlot(s);
+  slots = [];
+  ui.doc.replaceChildren();
+}
+
+function drawSlot(slot) {
+  if (!doc || mode === 'edit') return; // drawn when the preview comes back
+  const text = slot.drawn = slot.want;
+  const before = slot.tunes || [];
+  const tunes = slot.tunes = splitTunes(text);
+  const keep = slot.cards.length === tunes.length;
+  if (!keep) {
+    for (const c of slot.cards) c?.destroy();
+    slot.cards = tunes.map(() => null);
+    slot.el.replaceChildren(...tunes.map(() => make('div')));
+  }
+  tunes.forEach((abc, i) => {
+    if (keep && abc === before[i]) return;
+    const shown = slot.el.children[i];
+    try {
+      if (slot.cards[i]) return slot.cards[i].update(abc);
+      const card = new ScoreCard(abc, { onChange: (abcNow) => scoreChanged(slot, i, abcNow) });
+      slot.cards[i] = card;
+      shown.replaceWith(card.el);
+      card.draw(); // now that it has a width
+    } catch (e) {
+      console.warn('ABC block could not be drawn', e);
+      slot.cards[i]?.destroy();
+      slot.cards[i] = null;
+      slot.el.children[i].replaceWith(make('div', { className: 'score bad', lang: language() },
+        make('p', { className: 'status', textContent: t('doc.badBlock') }), make('pre', { textContent: abc, lang: '' })));
+    }
+  });
+}
+
+// Someone chose another instrument on a card, which rewrites its ABC.
+function scoreChanged(slot, i, abc) {
+  if (findAbcFences(doc.text)[slot.fence]?.content !== slot.drawn) return render({ now: true }); // newer text was just typed
+  slot.tunes[i] = abc;
+  slot.drawn = slot.want = slot.tunes.join('');
+  doc.text = replaceFence(doc.text, slot.fence, slot.drawn);
+  setText(ui.editor, doc.text);
+  changed();
 }
 
 ui.doc.addEventListener('click', (e) => {
@@ -135,44 +254,136 @@ ui.doc.addEventListener('click', (e) => {
 
 function show(next, { edit = false } = {}) {
   const eol = /\r\n/.test(next.text) ? '\r\n' : '\n';
+  clearDocument();
+  clearTimeout(draftTimer);
+  dropDraft(); // the last document was saved, or given up
   doc = { dirty: false, eol, ...next, text: next.text.replace(/^\ufeff/, '').replace(/\r\n?/g, '\n') };
   ui.home.hidden = true;
-  for (const b of [ui.editBtn, ui.saveBtn, ui.saveAsBtn]) b.hidden = false;
-  setEditing(edit);
+  for (const e of [ui.work, ui.workbar, ui.saveBtn, ui.saveAsBtn]) e.hidden = false;
+  ui.editor.value = doc.text;
+  ui.editor.setSelectionRange(0, 0);
+  const usual = modes[width()];
+  setMode(edit && usual === 'view' ? (narrow.matches ? 'edit' : 'split') : usual);
   showName();
-  scrollTo(0, 0);
+  showCounts();
+  for (const pane of [document.scrollingElement, ui.editor, ui.preview]) pane.scrollTop = 0;
+  driver = null;
 }
 
 function showName() {
   ui.docName.textContent = doc ? `${doc.dirty ? '• ' : ''}${doc.name}` : '';
-  ui.docName.title = doc ? `${doc.name} (${placeName(doc.source.type)})${doc.dirty ? ', not saved' : ''}` : '';
+  ui.docName.title = doc ? t(doc.dirty ? 'doc.tipDirty' : 'doc.tip', { name: doc.name, place: placeName(doc.source) }) : '';
   document.title = doc ? `${doc.name} – Notation` : 'Notation';
 }
-function markDirty() { doc.dirty = true; showName(); }
-
-function setEditing(on) {
-  ui.editBtn.setAttribute('aria-pressed', String(on));
-  ui.editBtn.textContent = on ? 'Done' : 'Edit';
-  ui.editor.hidden = !on;
-  ui.doc.hidden = on;
-  if (on) {
-    for (const c of cards) c.pause();
-    ui.editor.value = doc.text;
-  } else render();
+function showCounts() {
+  if (!doc) return;
+  const n = counts(doc.text, findAbcFences(doc.text).length);
+  ui.counts.textContent = t('stat.counts', { lines: number(n.lines), words: number(n.words), blocks: number(n.blocks) });
 }
-ui.editBtn.onclick = () => setEditing(ui.editor.hidden);
-ui.editor.oninput = () => { doc.text = ui.editor.value; if (!doc.dirty) markDirty(); };
 
-const mayLeave = () => !doc?.dirty || confirm(`“${doc.name}” has changes that are not saved. Leave it anyway?`);
+// The text is no longer what was saved. A copy goes to this browser, in case the page goes away.
+let draftTimer = null;
+function changed() {
+  if (!doc.dirty) { doc.dirty = true; showName(); }
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(keepDraftNow, 300);
+}
+function keepDraftNow() {
+  clearTimeout(draftTimer);
+  draftTimer = null;
+  if (!doc?.dirty || keepDraft(doc) || doc.warned) return;
+  doc.warned = true;
+  notice(t('doc.noDraft'), { kind: 'error' });
+}
+addEventListener('pagehide', () => { if (draftTimer) keepDraftNow(); });
+
+/* ---------- Editor and preview ---------- */
+
+const PREVIEW_WAIT = 200; // ms after the last key
+const SCORE_WAIT = 500;
+const narrow = matchMedia('(max-width: 48rem)');
+const width = () => narrow.matches ? 'narrow' : 'wide';
+// Split is for wide screens; a phone shows one pane at a time and starts with the music.
+const modes = { wide: 'split', narrow: 'view', ...choice('layout', {}) };
+let mode = 'view';
+let renderTimer = null;
+
+function setMode(next) {
+  if (next === 'split' && narrow.matches) next = 'view';
+  const place = doc && ui.work.dataset.mode ? scrollPart(mode === 'view' ? document.scrollingElement : mode === 'edit' ? ui.editor : driver || ui.editor) : 0;
+  mode = next;
+  ui.work.dataset.mode = document.body.dataset.mode = next;
+  for (const b of ui.modes.children) {
+    b.hidden = b.dataset.mode === 'split' && narrow.matches;
+    b.setAttribute('aria-pressed', String(b.dataset.mode === next));
+  }
+  ui.editor.hidden = ui.tools.hidden = ui.status.hidden = next === 'view';
+  ui.preview.hidden = next === 'edit';
+  ui.syncRow.hidden = next !== 'split';
+  if (next === 'edit') { for (const s of slots) for (const c of s.cards) c?.pause(); } else render({ now: true });
+  for (const pane of next === 'view' ? [document.scrollingElement] : [ui.editor, ui.preview]) scrollToPart(pane, place);
+}
+function chooseMode(next) {
+  modes[width()] = next;
+  keepChoice('layout', modes);
+  setMode(next);
+}
+let beforeView = null;
+function toggleView() {
+  if (mode !== 'view') { beforeView = mode; chooseMode('view'); return ui.modes.querySelector('[data-mode=view]').focus(); }
+  chooseMode(beforeView && !(beforeView === 'split' && narrow.matches) ? beforeView : narrow.matches ? 'edit' : 'split');
+  ui.editor.focus();
+}
+ui.modes.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) chooseMode(b.dataset.mode); });
+narrow.addEventListener('change', () => {
+  if (doc) setMode(narrow.matches && document.activeElement === ui.editor ? 'edit' : modes[width()]);
+});
+
+const commands = setUpEditor(ui.editor, { leave: () => ui.modes.querySelector('[aria-pressed=true]').focus() });
+ui.tools.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) commands[b.dataset.cmd](); });
+// Keeps the caret, and on a phone the keyboard, while a tool is pressed.
+ui.tools.addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
+ui.editor.addEventListener('input', () => {
+  doc.text = ui.editor.value;
+  changed();
+  clearTimeout(renderTimer);
+  renderTimer = setTimeout(() => { showCounts(); if (mode !== 'edit') render(); }, PREVIEW_WAIT);
+});
+
+// The pane that the person is using leads and the other follows, each by the
+// share of its own length. Only the leader is listened to, so they never fight.
+let driver = null;
+const scrollPart = (e) => e.scrollTop / Math.max(1, e.scrollHeight - e.clientHeight);
+const scrollToPart = (e, part) => { e.scrollTop = part * (e.scrollHeight - e.clientHeight); };
+let frame = 0;
+for (const [pane, other] of [[ui.editor, ui.preview], [ui.preview, ui.editor]]) {
+  for (const type of ['pointerdown', 'wheel', 'touchstart', 'keydown', 'focusin']) pane.addEventListener(type, () => { driver = pane; }, { passive: true });
+  pane.addEventListener('scroll', () => {
+    driver ||= pane;
+    if (driver !== pane || mode !== 'split' || !ui.sync.checked) return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => scrollToPart(other, scrollPart(pane)));
+  }, { passive: true });
+}
+ui.sync.checked = choice('sync', true);
+ui.sync.onchange = () => {
+  keepChoice('sync', ui.sync.checked);
+  if (ui.sync.checked) scrollToPart(driver === ui.preview ? ui.editor : ui.preview, scrollPart(driver || ui.editor));
+};
+
+/* ---------- Leaving ---------- */
+
+const mayLeave = () => !doc?.dirty || confirm(t('doc.leave', { name: doc.name }));
 
 function goHome() {
   if (!mayLeave()) return;
-  for (const c of cards) c.destroy();
-  cards = [];
+  clearDocument();
+  clearTimeout(draftTimer);
+  dropDraft();
   doc = null;
-  ui.doc.replaceChildren();
-  ui.doc.hidden = ui.editor.hidden = true;
-  for (const b of [ui.editBtn, ui.saveBtn, ui.saveAsBtn]) b.hidden = true;
+  for (const e of [ui.work, ui.workbar, ui.status, ui.saveBtn, ui.saveAsBtn]) e.hidden = true;
+  delete document.body.dataset.mode;
+  delete ui.work.dataset.mode;
   ui.home.hidden = false;
   showName();
   drawRecent();
@@ -183,22 +394,33 @@ addEventListener('beforeunload', (e) => { if (doc?.dirty && !leaving) e.preventD
 
 /* ---------- Opening ---------- */
 
-async function openSample() {
-  const r = await fetch('sample.md').catch(() => null);
-  if (!r?.ok) throw new Error('The sample could not be loaded. Check the connection.');
-  show({ name: 'sample.md', text: await r.text(), source: { type: 'sample' } });
-  remember({ key: 'sample', type: 'sample', name: 'sample.md' });
+async function openSample(id) {
+  const name = `${id}.md`;
+  const r = await fetch(`samples/${name}`).catch(() => null);
+  if (!r?.ok) throw new Error(t('samples.failed'));
+  const text = await r.text();
+  closeDialogs();
+  show({ name, text, source: { type: 'sample', id } });
+  remember({ key: `sample:${id}`, type: 'sample', id, name });
 }
 
 function newDocument() {
-  show({ name: 'untitled.md', source: { type: 'new' },
-    text: '# Untitled\n\n```abc\nX:1\nT:A scale\nM:4/4\nL:1/4\nQ:1/4=100\nK:C\nC D E F | G A B c |]\n```\n' }, { edit: true });
+  show({ name: `${t('doc.untitled')}.md`, source: { type: 'new' }, text: t('doc.template') }, { edit: true });
+  ui.editor.focus();
+}
+
+async function openFromLink(input) {
+  const f = await openLink(input);
+  if (!mayLeave()) return;
+  closeDialogs();
+  show({ name: f.name, text: f.text, source: { type: 'url', id: f.url } });
+  remember({ key: `url:${f.url}`, type: 'url', id: f.url, name: f.name });
 }
 
 async function readText(file) {
-  if (file.size > 5e6) throw new Error(`“${file.name}” is larger than 5 MB, so it was not opened.`);
+  if (file.size > 5e6) throw new Error(t('open.tooBig', { name: file.name }));
   const text = await file.text();
-  if (text.includes('\0')) throw new Error(`“${file.name}” is not a text file.`);
+  if (text.includes('\0')) throw new Error(t('open.notText', { name: file.name }));
   return text;
 }
 
@@ -234,44 +456,54 @@ ui.picker.onchange = guard(async () => {
 
 async function openFromCloud(provider, id) {
   const f = await provider.open(id);
-  if (f.text.includes('\0')) throw new Error(`“${f.name}” is not a text file.`);
+  if (f.text.includes('\0')) throw new Error(t('open.notText', { name: f.name }));
   closeDialogs();
   show({ name: f.name, text: f.text, source: { type: provider.id, id: f.id, rev: f.rev } });
   remember({ key: `${provider.id}:${f.id}`, type: provider.id, id: f.id, name: f.name });
 }
 
 async function openRecent(r) {
+  if (r.type === 'url') { // asks about unsaved changes itself, once the link has answered
+    notice(t('open.opening', { name: r.name }));
+    await openFromLink(r.id);
+    return notice('');
+  }
   if (!mayLeave()) return;
-  if (r.type === 'sample') return openSample();
+  if (r.type === 'sample') return openSample(r.id || 'first-steps'); // entries from before the library have no id
   if (r.type === 'file') {
     const kept = await getFile(r.key);
-    if (!kept?.handle) throw new Error(`This browser no longer has access to “${r.name}”. Open it again with Open.`);
-    if (await kept.handle.requestPermission({ mode: 'read' }) !== 'granted') throw new Error(`Permission to read “${r.name}” was not given.`);
+    if (!kept?.handle) throw new Error(t('open.lostAccess', { name: r.name }));
+    if (await kept.handle.requestPermission({ mode: 'read' }) !== 'granted') throw new Error(t('open.noRead', { name: r.name }));
     return openHandle(kept.handle, r.key).catch((e) => {
-      throw e.name === 'NotFoundError' ? new Error(`“${r.name}” has been moved or deleted.`) : e;
+      throw e.name === 'NotFoundError' ? new Error(t('open.moved', { name: r.name })) : e;
     });
   }
   if (r.type === 'copy') {
     const kept = await getFile(r.key);
-    if (kept?.text === undefined) throw new Error(`The copy of “${r.name}” is gone from this browser.`);
+    if (kept?.text === undefined) throw new Error(t('open.copyGone', { name: r.name }));
     show({ name: r.name, text: kept.text, source: { type: 'copy', key: r.key } });
     return remember(r);
   }
-  notice(`Opening “${r.name}”…`);
+  notice(t('open.opening', { name: r.name }));
   await openFromCloud(providerById(r.type), r.id);
   notice('');
 }
 
+// Recent entries as rows with a button to forget each; `again` redraws the list.
+function recentRows(list, run, again) {
+  return list.map((r) => {
+    const drop = make('button', { type: 'button', className: 'quiet', textContent: '✕', onclick: () => { forget(r.key); again(); } });
+    drop.setAttribute('aria-label', t('home.forget', { name: r.name }));
+    return make('li', {}, fileButton(r.name, placeName(r), run(r)), drop);
+  });
+}
 function drawRecent() {
   const list = recents();
-  ui.recent.replaceChildren(...(list.length ? list.map((r) => {
-    const drop = make('button', { type: 'button', className: 'quiet', textContent: '✕', onclick: () => { forget(r.key); drawRecent(); } });
-    drop.setAttribute('aria-label', `Remove ${r.name} from the list`);
-    return make('li', {}, fileButton(r.name, placeName(r.type), guard(() => openRecent(r))), drop);
-  }) : [make('li', { className: 'hint', textContent: 'Documents you open will be listed here.' })]));
+  ui.recent.replaceChildren(...(list.length ? recentRows(list, (r) => guard(() => openRecent(r)), drawRecent)
+    : [make('li', { className: 'hint', textContent: t('home.none') })]));
 }
 function fileButton(name, detail, onclick) {
-  return make('button', { type: 'button', className: 'file', onclick }, make('span', { textContent: name }), make('small', { textContent: detail }));
+  return make('button', { type: 'button', className: 'file', onclick }, make('span', { textContent: name, lang: '' }), make('small', { textContent: detail }));
 }
 
 /* ---------- Drag and drop ---------- */
@@ -293,7 +525,7 @@ addEventListener('drop', (e) => {
     if (!file || !mayLeave()) return;
     closeDialogs();
     const handle = await Promise.resolve(asking).catch(() => null);
-    if (handle?.kind === 'directory') throw new Error('That is a folder. Drop a single Markdown file.');
+    if (handle?.kind === 'directory') throw new Error(t('open.folder'));
     await (handle ? openHandle(handle) : openPlainFile(file));
   })();
 });
@@ -305,7 +537,11 @@ const output = () => doc.eol === '\r\n' ? doc.text.replace(/\n/g, '\r\n') : doc.
 // Text typed while a save is on its way must still count as unsaved.
 function saved(current, text, message) {
   if (doc === current) {
-    if (current.text === text) current.dirty = false;
+    if (current.text === text) {
+      current.dirty = false;
+      clearTimeout(draftTimer);
+      dropDraft();
+    } else changed(); // the draft now belongs to the saved file
     showName();
   }
   notice(message);
@@ -316,9 +552,9 @@ async function save() {
   if (source.type === 'file') {
     const kept = await getFile(source.key);
     if (kept?.handle) {
-      if (await kept.handle.requestPermission({ mode: 'readwrite' }) !== 'granted') throw new Error('Permission to write the file was not given. Use “Save to…” for a copy.');
+      if (await kept.handle.requestPermission({ mode: 'readwrite' }) !== 'granted') throw new Error(t('save.noWrite'));
       await writeHandle(kept.handle);
-      return saved(current, text, `Saved “${current.name}”.`);
+      return saved(current, text, t('save.saved', { name: current.name }));
     }
   }
   if (source.type === 'copy') {
@@ -327,18 +563,18 @@ async function save() {
   }
   const provider = providerById(source.type);
   if (!provider) return chooseWhere('save');
-  notice(`Saving to ${provider.name}…`);
+  notice(t('save.savingTo', { place: provider.name }));
   let done;
   try {
     done = await provider.save(source.id, output(), source.rev);
   } catch (e) {
     if (!(e instanceof Conflict)) throw e;
     notice('');
-    if (!confirm(`${e.message} Replace it with your version?`)) return notice('Not saved. Use “Save to…” to keep your version under another name.', { kind: 'error' });
+    if (!confirm(t('save.replace', { problem: e.message }))) return notice(t('save.kept'), { kind: 'error' });
     done = await provider.save(source.id, output(), null);
   }
   source.rev = done.rev;
-  saved(current, text, `Saved to ${provider.name}.`);
+  saved(current, text, t('save.savedTo', { place: provider.name }));
 }
 
 async function writeHandle(handle) {
@@ -354,7 +590,7 @@ function download(name = doc.name) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
-  saved(doc, doc.text, 'This browser cannot write back to the file, so a copy was downloaded.');
+  saved(doc, doc.text, t('save.downloaded'));
 }
 
 async function saveToDevice(name) {
@@ -368,32 +604,37 @@ async function saveToDevice(name) {
   current.source = { type: 'file', key };
   current.name = handle.name;
   remember({ key, type: 'file', name: handle.name });
-  saved(current, text, `Saved “${handle.name}”.`);
+  saved(current, text, t('save.saved', { name: handle.name }));
 }
 
 async function saveToCloud(provider, name) {
   const current = doc, text = doc.text;
-  ui.filesStatus.textContent = `Saving to ${provider.name}…`;
+  ui.filesStatus.textContent = t('save.savingTo', { place: provider.name });
   let f;
   try {
     f = await provider.create(name, output());
   } catch (e) {
-    if (e instanceof Conflict) throw new Error(`${provider.name} already has a file called “${name}”. Choose another name.`);
+    if (e instanceof Conflict) throw new Error(t('save.taken', { place: provider.name, name }));
     throw e;
   }
   closeDialogs();
   current.source = { type: provider.id, id: f.id, rev: f.rev };
   current.name = f.name;
   remember({ key: `${provider.id}:${f.id}`, type: provider.id, id: f.id, name: f.name });
-  saved(current, text, `Saved to ${provider.name}.`);
+  saved(current, text, t('save.savedTo', { place: provider.name }));
 }
 
 ui.saveBtn.onclick = guard(save);
 ui.saveAsBtn.onclick = () => chooseWhere('save');
 addEventListener('keydown', (e) => {
-  if (!(e.ctrlKey || e.metaKey) || e.altKey || e.key.toLowerCase() !== 's' || !doc) return;
-  e.preventDefault();
-  guard(save)();
+  if (!doc) return;
+  if (isShortcut(e, 's')) {
+    e.preventDefault();
+    if (!document.querySelector('dialog[open]')) guard(save)();
+  } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.altKey && !document.querySelector('dialog[open]')) {
+    e.preventDefault();
+    toggleView();
+  }
 });
 
 /* ---------- The Open / Save dialog ---------- */
@@ -401,13 +642,16 @@ addEventListener('keydown', (e) => {
 function chooseWhere(mode) {
   const saving = mode === 'save';
   listing++; // whatever an earlier dialog was waiting for is no longer wanted
-  ui.filesTitle.textContent = saving ? 'Save to' : 'Open from';
+  ui.filesTitle.textContent = t(saving ? 'files.saveTo' : 'files.openFrom');
   ui.nameRow.hidden = !saving;
+  ui.urlForm.hidden = saving;
+  sayUrl('');
+  drawLinks();
   if (saving) ui.saveName.value = doc.name;
   ui.filesStatus.textContent = '';
   ui.fileList.replaceChildren();
   const name = () => {
-    const n = ui.saveName.value.trim() || 'untitled';
+    const n = ui.saveName.value.trim() || t('doc.untitled');
     return /\.[A-Za-z0-9]+$/.test(n) ? n : `${n}.md`;
   };
   // Errors belong in the dialog while it is open.
@@ -419,16 +663,17 @@ function chooseWhere(mode) {
     }
   };
   ui.places.replaceChildren(
-    make('button', { type: 'button', textContent: 'This device', onclick: step(() => {
+    make('button', { type: 'button', textContent: t('place.file'), onclick: step(() => {
       if (saving) return saveToDevice(name());
       if (mayLeave()) return openFromDevice();
     }) }),
-    ...providers.flatMap((p) => [make('button', { type: 'button', textContent: p.connected ? p.name : `${p.name} (set up)`,
+    ...providers.flatMap((p) => [make('button', { type: 'button', textContent: p.connected ? p.name : t('files.setUp', { place: p.name }),
       onclick: step(() => {
         if (!p.connected) { ui.files.close(); return openSettings(); }
         return saving ? saveToCloud(p, name()) : listCloud(p, step);
       }) }),
-    ...(!saving && p.pick && p.connected ? [make('button', { type: 'button', textContent: p.pickLabel, onclick: step(() => pickFromCloud(p)) })] : [])]));
+    ...(!saving && p.pick && p.connected ? [make('button', { type: 'button', textContent: p.pickLabel, onclick: step(() => pickFromCloud(p)) })] : [])]),
+    ...(saving ? [] : [make('button', { type: 'button', textContent: t('home.samples'), onclick: () => { ui.files.close(); openSamples(); } })]));
   if (!ui.files.open) ui.files.showModal();
 }
 
@@ -436,26 +681,26 @@ let listing = 0;
 async function listCloud(provider, step) {
   const turn = ++listing;
   ui.fileList.replaceChildren();
-  ui.filesStatus.textContent = `Looking in ${provider.name}…`;
+  ui.filesStatus.textContent = t('files.looking', { place: provider.name });
   const files = await provider.list();
   if (turn !== listing) return;
-  ui.filesStatus.textContent = files.length ? `${provider.listLabel || provider.name}:`
-    : `No Markdown files in ${provider.name} yet. This list has only the app’s own files; ${provider.pick ? `use “${provider.pickLabel}” to open another, or ` : 'use '}“Save to…” to put one there.`;
+  ui.filesStatus.textContent = files.length ? t('files.heading', { place: provider.listLabel || provider.name })
+    : t(provider.pick ? 'files.nonePick' : 'files.none', { place: provider.name, pick: provider.pickLabel });
   ui.fileList.replaceChildren(...files.map((f) => make('li', {},
-    fileButton(f.name, new Date(f.modified).toLocaleString(), step(async () => { if (mayLeave()) await openFromCloud(provider, f.id); })))));
+    fileButton(f.name, date(f.modified), step(async () => { if (mayLeave()) await openFromCloud(provider, f.id); })))));
 }
 
 async function pickFromCloud(provider) {
   const turn = ++listing;
   ui.fileList.replaceChildren();
-  ui.filesStatus.textContent = `Opening the ${provider.name} file picker…`;
+  ui.filesStatus.textContent = t('files.picker', { place: provider.name });
   const file = await provider.pick(() => {
     if (turn !== listing || !ui.files.open) return false;
     ui.files.close(); // a modal would cover the picker
     return true;
   });
   if (!file || !mayLeave()) return;
-  notice(`Opening “${file.name}”…`);
+  notice(t('open.opening', { name: file.name }));
   await openFromCloud(provider, file.id);
   notice('');
 }
@@ -464,11 +709,82 @@ ui.openBtn.onclick = () => chooseWhere('open');
 ui.home.addEventListener('click', guard(async (e) => {
   const act = e.target.closest('[data-act]')?.dataset.act;
   if (act === 'open') return providers.some((p) => p.connected) ? chooseWhere('open') : openFromDevice();
-  if (act === 'sample') return openSample();
+  if (act === 'url') { chooseWhere('open'); return ui.url.focus(); }
+  if (act === 'samples') return openSamples();
   if (act === 'new') return newDocument();
 }));
 
-for (const d of [ui.files, ui.settings]) {
+/* ---------- Open from URL ---------- */
+
+function sayUrl(text, kind = 'info') {
+  ui.urlStatus.hidden = !text;
+  ui.urlStatus.textContent = text;
+  ui.urlStatus.dataset.kind = kind;
+}
+function drawLinks() {
+  const list = recents().filter((r) => r.type === 'url').slice(0, 5);
+  ui.urlRecent.hidden = !list.length;
+  ui.urlList.replaceChildren(...recentRows(list, (r) => () => { ui.url.value = r.id; return readLink(); }, () => { drawLinks(); drawRecent(); }));
+}
+let reading = 0;
+async function readLink() {
+  const turn = ++reading;
+  try {
+    sayUrl(t('url.reading', { host: parseLink(ui.url.value).host }));
+    await openFromLink(ui.url.value);
+    if (turn === reading) { sayUrl(''); ui.url.value = ''; }
+  } catch (e) {
+    if (turn === reading) sayUrl(e.message, 'error');
+  }
+}
+ui.urlForm.addEventListener('submit', (e) => { e.preventDefault(); readLink(); });
+
+/* ---------- Samples ---------- */
+
+let category = categories[0];
+function openSamples() {
+  saySamples('');
+  drawSamples();
+  if (!ui.samples.open) ui.samples.showModal();
+}
+function saySamples(text) {
+  ui.samplesStatus.hidden = !text;
+  ui.samplesStatus.textContent = text;
+  ui.samplesStatus.dataset.kind = 'error';
+}
+function drawSamples() {
+  ui.sampleTabs.replaceChildren(...categories.map((c) => {
+    const tab = make('button', { type: 'button', id: `tab-${c}`, textContent: t(`cat.${c}`), tabIndex: c === category ? 0 : -1, onclick: () => pickCategory(c) });
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-selected', String(c === category));
+    tab.setAttribute('aria-controls', 'samplePanel');
+    return tab;
+  }));
+  ui.samplePanel.setAttribute('aria-labelledby', `tab-${category}`);
+  ui.sampleList.replaceChildren(...samples.filter((s) => s.category === category).map(({ id, key }) => make('li', {},
+    make('button', { type: 'button', className: 'piece', onclick: async () => {
+      if (!mayLeave()) return;
+      try { await openSample(id); } catch (e) { saySamples(e.message); }
+    } },
+    make('strong', { textContent: t(`s.${id}.title`) }), ' ',
+    make('small', { textContent: `${t(`s.${id}.by`)} · ${t(`key.${key}`)}` }), ' ',
+    make('span', { textContent: t(`s.${id}.note`) })))));
+}
+function pickCategory(c, focus = true) {
+  category = c;
+  saySamples('');
+  drawSamples();
+  if (focus) $(`tab-${c}`).focus();
+}
+ui.sampleTabs.addEventListener('keydown', (e) => {
+  const at = categories.indexOf(category), n = categories.length;
+  const to = { ArrowDown: at + 1, ArrowRight: at + 1, ArrowUp: at - 1, ArrowLeft: at - 1, Home: 0, End: n - 1 }[e.key];
+  if (to === undefined) return;
+  e.preventDefault();
+  pickCategory(categories[(to + n) % n]);
+});
+
+for (const d of [ui.files, ui.samples, ui.settings]) {
   d.querySelector('[data-close]').onclick = () => d.close();
   d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
 }
@@ -483,24 +799,25 @@ ui.settingsBtn.onclick = openSettings;
 ui.redirect.value = redirectUri;
 ui.copyBtn.onclick = async () => {
   try { await navigator.clipboard.writeText(redirectUri); } catch { ui.redirect.select(); document.execCommand('copy'); }
-  ui.copyBtn.textContent = 'Copied';
-  setTimeout(() => { ui.copyBtn.textContent = 'Copy'; }, 1500);
+  ui.copyBtn.textContent = t('set.copied');
+  setTimeout(() => { ui.copyBtn.textContent = t('set.copy'); }, 1500);
 };
 
 function drawSettings() {
   ui.providers.replaceChildren(...providers.map((p) => {
     const input = make('input', { type: 'text', value: p.clientId, placeholder: p.placeholder, autocomplete: 'off', spellcheck: false });
-    const builtIn = make('small', { className: 'built-in', textContent: 'built-in' });
+    const builtIn = make('small', { className: 'built-in', textContent: t('set.builtIn') });
     const key = p.setApiKey && make('input', { type: 'text', value: p.needsApiKey ? p.apiKey : '', autocomplete: 'off', spellcheck: false,
       oninput: () => p.setApiKey(key.value) });
-    const keyField = key ? make('div', {}, make('label', { className: 'field' }, 'API key ', key),
-      make('p', { className: 'hint', textContent: `You are using your own ${p.idLabel}, so “${p.pickLabel}” also needs an API key from your own project. The last step below says how to get one. Everything else works without it.` })) : '';
+    const keyField = key ? make('div', {}, make('label', { className: 'field' }, `${t('set.apiKey')} `, key),
+      make('p', { className: 'hint', textContent: t('set.apiKeyHint', { id: p.idLabel, pick: p.pickLabel }) })) : '';
     const status = make('p', { className: 'account' });
     const button = make('button', { type: 'button' });
     const refresh = () => {
       const who = p.account ? [p.account.name, p.account.email && `(${p.account.email})`].filter(Boolean).join(' ') : '';
-      status.textContent = p.connected ? `Connected as ${who}` : 'Not connected';
-      button.textContent = p.connected ? 'Disconnect' : 'Connect';
+      status.textContent = p.connected ? t('set.connectedAs', { who }) : t('set.notConnected');
+      button.setAttribute('aria-label', `${t(p.connected ? 'set.disconnect' : 'set.connect')}: ${p.name}`);
+      button.textContent = t(p.connected ? 'set.disconnect' : 'set.connect');
       button.className = p.connected ? '' : 'primary';
       button.disabled = !p.connected && !p.clientId;
       builtIn.hidden = !p.usesBuiltIn;
@@ -523,9 +840,9 @@ function drawSettings() {
     };
     refresh();
     const steps = make('ol');
-    steps.innerHTML = p.steps().map((s) => `<li>${s}</li>`).join(''); // fixed text from providers.js
+    steps.innerHTML = p.steps().map((s) => `<li>${s}</li>`).join(''); // fixed text from i18n.js
     for (const a of steps.querySelectorAll('a')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-    const details = make('details', { open: !p.clientId }, make('summary', { textContent: `How to get the ${p.idLabel}` }), steps);
+    const details = make('details', { open: !p.clientId }, make('summary', { textContent: t('set.howTo', { id: p.idLabel }) }), steps);
     return make('section', { className: 'provider' }, make('h3', { textContent: p.name }),
       make('label', { className: 'field' }, `${p.idLabel} `, builtIn, input), keyField,
       make('div', { className: 'connect' }, status, button), make('p', { className: 'hint', textContent: p.note }), details);
@@ -549,21 +866,39 @@ addEventListener('pageshow', (e) => { if (e.persisted) { leaving = false; sessio
 const bar = document.querySelector('.bar');
 new ResizeObserver(() => document.documentElement.style.setProperty('--bar', `${bar.offsetHeight}px`)).observe(bar);
 
+/* ---------- Language ---------- */
+
+ui.language.append(...Object.entries(languages).map(([code, name]) => make('option', { value: code, textContent: name, lang: code })));
+ui.language.value = language();
+ui.language.onchange = () => setLanguage(ui.language.value);
+onLanguage(() => {
+  notice(''); // whatever it said is in the other language
+  showName();
+  showCounts();
+  drawRecent();
+  for (const s of slots) for (const c of s.cards) c?.relabel();
+  for (const e of ui.doc.querySelectorAll('.score.bad')) { e.lang = language(); e.firstElementChild.textContent = t('doc.badBlock'); }
+});
+translate();
+
 /* ---------- Start ---------- */
 
 async function start() {
   drawRecent();
   const back = /[?&#]state=/.test(location.search + location.hash);
-  const draft = sessionStorage.getItem(DRAFT);
+  const aside = sessionStorage.getItem(DRAFT);
   sessionStorage.removeItem(DRAFT);
-  if (draft) {
-    const { dirty, eol, ...kept } = JSON.parse(draft);
+  const left = await claimDraft();
+  const draft = aside ? JSON.parse(aside) : left && { ...left, dirty: true };
+  if (draft && !doc) {
+    const { dirty, eol, warned, ...kept } = draft;
     show(kept);
-    Object.assign(doc, { dirty, eol });
-    showName();
+    doc.eol = eol;
+    if (dirty) { changed(); keepDraftNow(); }
+    if (!aside) notice(t('doc.restored', { name: doc.name }));
   }
   if (!back) return;
   const provider = await finishSignIn();
-  if (provider) notice(`Connected to ${provider.name}.`);
+  if (provider) notice(t('set.connectedTo', { place: provider.name }));
 }
 guard(start)();
