@@ -101,12 +101,12 @@ w: Ми- ла Ро- ди- но, ти си зе- мен рай _
 [V:4] C,6 | C,6 | D,6 | C,6 |
 [V:5] [Gce]2 d2 c3/2 d/2 | [Gce]6 | [DFd]2 c2 B A | [EGc]2 [Gce]4 |
 [V:6] [C,,C,]4 [G,,G,]2 | [C,,C,]6 | [D,,D,]4 [A,,A,]2 | [C,,C,]6 |
-[V:1] d2 c2 B A | ^G3/2 A/2 ^G2 F2 | E2 F3/2 E/2 ^G2 | [M:2/4] A B c d |
-w: твой- та ху- бост, твой- та пре- лест, ах, те ня- мат край
-[V:2] F2 F2 F F | B,6 | B,2 B,3/2 B,/2 B,2 | [M:2/4] E E E E |
+[V:1] d2 c2 B A | ^G2 A2 ^G F | E2 F2 E3/2 ^G/2 | [M:2/4] A B c d |
+w: твой- та ху- бост, твой- та пре- лест, ах, те ня- мат край, Ро- ди- но
+[V:2] F2 F2 F F | B,6 | B,2 B,2 B,3/2 B,/2 | [M:2/4] E E E E |
 [V:3] A,6 | ^G,6 | ^G,6 | [M:2/4] A, A, A, A, |
-[V:4] D,6 | E,6 | E,2 F,3/2 E,/2 E,2 | [M:2/4] A,, A,, A,, A,, |
-[V:5] [DFd]2 c2 B A | [B,E^G]3/2 A/2 ^G2 F2 | [B,E]2 [A,F]3/2 E/2 [B,E^G]2 | [M:2/4] [CA] B c d |
+[V:4] D,6 | E,6 | E,2 F,2 E,3/2 E,/2 | [M:2/4] A,, A,, A,, A,, |
+[V:5] [DFd]2 c2 B A | [B,E^G]2 A2 ^G F | [B,E]2 [A,F]2 [B,E]3/2 [B,E^G]/2 | [M:2/4] [CA] B c d |
 [V:6] [D,,D,]4 [A,,A,]2 | [A,,A,]4 [F,,F,]2 | [E,,E,]2 [F,,F,]2 [E,,E,]2 | [M:2/4] [A,,A,]4 |
 [V:1] [M:3/4] e2 d2 c3/2 d/2 | e6 | d2 c2 B A | c2 e4 |
 w: Ми- ла Ро- ди- но, ти си зе- мен рай _
@@ -115,12 +115,12 @@ w: Ми- ла Ро- ди- но, ти си зе- мен рай _
 [V:4] [M:3/4] C,6 | C,6 | D,6 | C,6 |
 [V:5] [M:3/4] [Gce]2 d2 c3/2 d/2 | [Gce]6 | [DFd]2 c2 B A | [EGc]2 [Gce]4 |
 [V:6] [M:3/4] [C,,C,]4 [G,,G,]2 | [C,,C,]6 | [D,,D,]4 [A,,A,]2 | [C,,C,]6 |
-[V:1] d2 c2 B A | ^G3/2 A/2 ^G2 F2 | E2 F3/2 E/2 ^G2 | A6 |]
+[V:1] d2 c2 B A | ^G2 A2 ^G F | E2 F2 E3/2 ^G/2 | A6 |]
 w: твой- та ху- бост, твой- та пре- лест, ах, те ня- мат край
-[V:2] F2 F2 F F | B,6 | B,2 B,3/2 B,/2 B,2 | C6 |]
+[V:2] F2 F2 F F | B,6 | B,2 B,2 B,3/2 B,/2 | C6 |]
 [V:3] A,6 | ^G,6 | ^G,6 | A,6 |]
-[V:4] D,6 | E,6 | E,2 F,3/2 E,/2 E,2 | A,,6 |]
-[V:5] [DFd]2 c2 B A | [B,E^G]3/2 A/2 ^G2 F2 | [B,E]2 [A,F]3/2 E/2 [B,E^G]2 | [CEA]6 |]
+[V:4] D,6 | E,6 | E,2 F,2 E,3/2 E,/2 | A,,6 |]
+[V:5] [DFd]2 c2 B A | [B,E^G]2 A2 ^G F | [B,E]2 [A,F]2 [B,E]3/2 [B,E^G]/2 | [CEA]6 |]
 [V:6] [D,,D,]4 [A,,A,]2 | [A,,A,]4 [F,,F,]2 | [E,,E,]2 [F,,F,]2 [E,,E,]2 | [A,,A,]6 |]
 ```
 
@@ -140,11 +140,11 @@ Q:1/4=66
 K:Am
 V:1 clef=treble
 E2 A2 A B | c3/2 B/2 A4 | E2 A2 A B | c3/2 B/2 A4 |
-E2 A2 A B | d3/2 c/2 B2 A2 | ^G3/2 A/2 ^G2 F2 | E3/2 ^G/2 A z2 z |
+E2 A2 A B | d3/2 c/2 B2 A2 | ^G3/2 A/2 ^G2 F2 | E3/2 ^G/2 A B c d |
 e2 d2 c3/2 d/2 | e6 | d2 c2 B A | c2 e4 |
-d2 c2 B A | ^G3/2 A/2 ^G2 F2 | E2 F3/2 E/2 ^G2 | [M:2/4] A B c d |
+d2 c2 B A | ^G2 A2 ^G F | E2 F2 E3/2 ^G/2 | [M:2/4] A B c d |
 [M:3/4] e2 d2 c3/2 d/2 | e6 | d2 c2 B A | c2 e4 |
-d2 c2 B A | ^G3/2 A/2 ^G2 F2 | E2 F3/2 E/2 ^G2 | A6 |]
+d2 c2 B A | ^G2 A2 ^G F | E2 F2 E3/2 ^G/2 | A6 |]
 ```
 
 ## Sources
@@ -191,9 +191,17 @@ d2 c2 B A | ^G3/2 A/2 ^G2 F2 | E2 F3/2 E/2 ^G2 | A6 |]
 - **The "Родино" lead-in.** The 1964 print prints the word "Родино" under the last three
   eighth notes of the verse, right after "пламеней,". Those three notes are now written in
   every voice: B–C–D rising in the soprano into the chorus's E, over the E major chord the
-  print's piano holds there. The scan is coarse at that spot, so the pitches are read from the
-  print's note shapes and from the harmony it writes under them; a sharper photo of that one
-  bar would settle them.
+  print's piano holds there. The print does the same at the chorus's first ending, where the
+  2/4 bar reads "край, Ро-ди-но," and only the second ending, under the repeat sign, is "край"
+  alone; the same four notes carry that wording here now. The scan is coarse at the verse spot,
+  so the pitches are read from the print's note shapes and from the harmony it writes under
+  them; a sharper photo of that one bar would settle them.
+- **Rhythm at "твойта прелест" and "ах, те нямат".** The print and the Cantorion engraving put
+  the short notes at the end of these two bars, not at the start: "твой-та пре-лест" is quarter,
+  quarter, two eighths (G♯–A–G♯–F), the same shape as "твой-та ху-бост" before it, and
+  "ня-мат" is a dotted eighth and a sixteenth on the leading tone. An earlier version of this
+  file had the dotted pair on the first syllable of each bar, which is what made them sound
+  clipped; both passes of the chorus, the piano doubling and the flute now follow the print.
 - **Hearing the bass.** Each voice carries a `%%MIDI program` (choir for the four choir voices,
   piano for the two piano voices) and a `%%MIDI vol`: 88 soprano, 72 alto, 82 tenor, 118 bass,
   and 76/68 for the piano. The bass is deliberately the loudest choir voice so it comes through
@@ -233,4 +241,3 @@ There are two blocks: the choir-and-piano score, then the solo flute. Paste each
 as it is. In the first, `%%score [(1 2) (3 4)] {5 6}` puts soprano and alto on one staff and
 tenor and bass on the next (opposite stems), with the piano's two staves under one brace, as
 on the printed page.
-
