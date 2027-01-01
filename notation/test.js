@@ -214,7 +214,7 @@ await part('Voices in the ABC', () => {
   check('a voice becomes a drum kit, and back', setVoiceDrums(abc, '2').includes('%%MIDI channel 10') && clearVoiceDrums(setVoiceDrums(abc, '2'), '2') === abc);
 });
 
-await part('Seeking, loops and the clock', () => {
+await part('Seeking, loops and the clock', async () => {
   bench.style.width = '800px';
   const card = new ScoreCard(splitTunes(findAbcFences(pieces.get('korobeiniki'))[0].content)[0], { onChange() {} });
   bench.append(card.el);
@@ -245,6 +245,16 @@ await part('Seeking, loops and the clock', () => {
   same('the count-in is one bar, with the accent first', card.leadIn(0).map((c) => [c.before, c.accent]), [[1, true], [0.75, false], [0.5, false], [0.25, false]]);
   card.setTempo(66);
   check('half the tempo is twice the time', near(card.whole(), 60 / 66 * 4));
+  // No sound was ever started on this page, so the audio clock stands still.
+  for (const [name, go] of [['a jump', () => card.seek(3)], ['another tempo', () => card.replay()], ['the first note', () => card.start(true)]]) {
+    card.player = { set() {}, stop() {}, destroy() {} };
+    card.pos = 2;
+    card.setState(name === 'the first note' ? 'loading' : 'playing');
+    await go();
+    await new Promise((done) => setTimeout(done, 50));
+    check(`${name} while the sound is blocked: back to Play, with a message`, card.state === 'paused' && card.playBtn.textContent === t('score.play') && card.status.textContent !== '' && !card.status.hidden, [card.state, card.status.textContent]);
+  }
+  card.player = null;
   card.destroy();
   card.el.remove();
 

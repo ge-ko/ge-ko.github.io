@@ -50,7 +50,12 @@ Google Drive access uses only the `drive.file` scope: the app sees the files it 
 person picks with Google's Picker, which is loaded from `apis.google.com` when first asked for. The Picker's
 API key is restricted by website, so the page's `no-referrer` policy is relaxed while the Picker is open.
 
-Instrument samples come from `https://paulrosen.github.io/midi-js-soundfonts/` at play time.
+Instrument samples come from `https://paulrosen.github.io/midi-js-soundfonts/`, for the scores of the open document, after the first tap or key on the page
+(not with the browser's data saver on).
+
+iOS can stop an AudioContext at any time, above all during a long download. So `wakeAudio()` runs inside the tap and plays one silent
+sample there, and a score enters `playing` only through `start()` in `score.js`, which first sees the audio clock move. If it does not,
+the card goes back to Play and says so; the next tap gets a new context.
 A new cloud host must also be added to the Content-Security-Policy in `index.html`.
 
 ## Books

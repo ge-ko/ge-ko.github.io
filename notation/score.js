@@ -5,7 +5,7 @@
 // abcjs: its timing events for the staff and its note sequence, the same one that is
 // played, for everything else.
 import { readVoices, voiceAt, programAt, setVoiceProgram, setVoiceDrums, clearVoiceDrums } from './abc.js';
-import { audioSupported, wakeAudio, loadSounds } from './audio.js';
+import { Blocked, audioRuns, audioSupported, confirmAudio, wakeAudio, loadSounds } from './audio.js';
 import { effects, PRESETS, RANGES } from './effects.js';
 import { Piano, drawFalling } from './piano.js';
 import { partId, partName, showPartNames } from './parts.js';
@@ -32,6 +32,23 @@ const signed = (n) => n > 0 ? `+${number(n)}` : number(n).replace('-', '−');
 const calm = matchMedia('(prefers-reduced-motion: reduce)'); // then nothing slides: see still()
 let uid = 0;
 const cards = new Set();
+
+// The sounds of the document come before anyone presses Play, so that the music starts soon
+// after the tap. But not before the first tap or key on the page: reading alone loads nothing.
+let touched = false, fetchTimer;
+function fetchAhead(wait = 1200) {
+  clearTimeout(fetchTimer);
+  if (!touched || !audioSupported || navigator.connection?.saveData) return;
+  fetchTimer = setTimeout(() => {
+    // What goes wrong here is told when Play is pressed.
+    loadSounds(new Set([...cards].flatMap((c) => c.notes.map(soundOf))), () => {}).catch(() => {});
+  }, wait);
+}
+for (const type of ['pointerdown', 'keydown']) {
+  document.addEventListener(type, () => { touched = true; fetchAhead(150); }, { once: true, capture: true, passive: true });
+}
+const soundOf = (n) => `${ABCJS.synth.instrumentIndexToName[n.instrument]}/${ABCJS.synth.pitchToNoteName[n.pitch]}`;
+
 let latest = null; // the card that was used last; the keyboard goes to it
 
 export class ScoreCard {
@@ -161,15 +178,15 @@ export class ScoreCard {
     this.el = el('section', { className: 'score' },
       views,
       this.transport = el('div', { className: 'transport' },
-        el('div', { className: 'group' }, this.playBtn, this.stopBtn, this.time, this.count),
+        el('div', { className: 'group main' }, this.playBtn, this.stopBtn, this.time, this.count),
         this.loopGroup = el('div', { className: 'group' }, this.loopBtn, this.aBtn, this.bBtn, this.noAB),
         el('div', { className: 'group options' }, this.clickBtn, this.countBtn, this.followBtn, el('span', { className: 'anchor' }, this.helpBtn)),
         el('div', { className: 'group zen-group' }, this.zenBtn),
-        this.seekBox),
+        this.seekBox, this.status),
       el('div', { className: 'knobs' },
         el('div', { className: 'group tempo' }, this.beat, this.tempoBar, this.bpm, this.tapBtn, this.tempoBack),
         el('div', { className: 'group volume' }, this.volumeLabel, this.volumeBar)),
-      this.status, this.mixer, this.fx, this.warn,
+      this.mixer, this.fx, this.warn,
       this.panel = el('div', { className: 'view-panel', id: `${id}-panel` }, this.legend = el('ul', { className: 'legend', hidden: true }), this.staff, this.piano.el, this.guitar.el, this.words.el, this.scope.el),
       el('details', { className: 'source' }, this.summary, el('pre', {}, this.source)));
     this.loopGroup.setAttribute('role', 'group');
@@ -357,6 +374,7 @@ export class ScoreCard {
     this.playable = this.notes.length > 0;
     this.playBtn.disabled = !this.playable || !audioSupported;
     this.sayUnplayable();
+    fetchAhead();
     this.lit = new Set();
     this.hear();
     this.paint();
@@ -751,9 +769,10 @@ export class ScoreCard {
       if (this.pos >= this.length - 1e-6) this.pos = 0;
       const { from, to } = this.loopRange() || {};
       if (to !== undefined && (this.pos < from - 1e-6 || this.pos >= to - 1e-6)) this.pos = from;
-      this.sound(this.countIn);
+      await this.start(this.countIn);
     } catch (e) {
       if (run !== this.run) return;
+      if (e instanceof Blocked) return this.blocked(e);
       this.setState(this.pos > 0 ? 'paused' : 'idle');
       this.say(e.message || t('score.failed'), 'error');
       this.playBtn.textContent = t('score.again');
@@ -762,8 +781,8 @@ export class ScoreCard {
 
   // Gets the sounds the notes need and hands both to the player. False when overtaken.
   async prepare(run) {
-    const { pitchToNoteName, instrumentIndexToName } = ABCJS.synth;
-    const notes = this.notes.map((n) => ({ from: n.from, to: n.stop, volume: n.volume, cents: n.cents, voice: n.voice, sound: `${instrumentIndexToName[n.instrument]}/${pitchToNoteName[n.pitch]}` }));
+    const { pitchToNoteName } = ABCJS.synth;
+    const notes = this.notes.map((n) => ({ from: n.from, to: n.stop, volume: n.volume, cents: n.cents, voice: n.voice, sound: soundOf(n) }));
     const missing = await loadSounds(new Set(notes.map((n) => n.sound)), (done, all) => {
       if (run === this.run) this.say(done < all ? t('score.sounds', { done: number(done), all: number(all) }) : t('score.preparing'), 'info', true);
     });
@@ -772,6 +791,7 @@ export class ScoreCard {
       const [instrument, note] = m.split('/');
       return instrument === 'percussion' ? drumName(Number(Object.keys(pitchToNoteName).find((p) => pitchToNoteName[p] === note))) : note;
     }).join(', ') }) : '';
+    if (this.player && this.player.ctx !== this.ctx) { this.player.destroy(); this.player = null; } // see wakeAudio()
     this.player ||= new Player(this.ctx, () => this.stop());
     this.player.set({ notes, clicks: this.clicks, length: this.length, whole: this.whole() });
     return true;
@@ -785,7 +805,7 @@ export class ScoreCard {
     try {
       if (!await this.prepare(run)) return;
       this.capture();
-      this.sound();
+      await this.start();
     } catch (e) {
       if (run !== this.run) return;
       this.pause();
@@ -796,7 +816,28 @@ export class ScoreCard {
   replay() {
     if (this.state !== 'playing') return;
     this.player.set({ whole: this.whole() });
-    this.sound();
+    this.start();
+  }
+
+  // The only way into `playing`, for the music, the count-in and the metronome alike.
+  // First it makes sure that the audio clock runs: a stopped one would leave a Pause button
+  // over a time that stands still. While the music plays this takes no time at all.
+  async start(countIn = false) {
+    if (this.state === 'playing' && audioRuns()) return this.sound(countIn);
+    const run = this.state === 'playing' ? ++this.run : this.run;
+    if (this.state === 'playing') { this.silence(); this.setState('loading'); }
+    const runs = await confirmAudio();
+    if (run !== this.run) return;
+    if (runs) this.sound(countIn); else this.blocked();
+  }
+  // No sound, so no playing: back to Play, at the same place, and say what to do.
+  blocked(why = new Blocked()) {
+    this.run++;
+    this.silence();
+    this.setState(this.pos > 0 ? 'paused' : 'idle');
+    this.paint();
+    this.showTime(true);
+    this.say(why.message, 'error');
   }
 
   sound(countIn = false) {
@@ -810,14 +851,26 @@ export class ScoreCard {
     this.sendVolume();
     if (starting) { this.reveal(); this.follow(true); }
     const turn = this.ticking = {};
+    let clock = -1, moved = performance.now();
     const tick = () => {
       if (turn !== this.ticking || !player.on) return;
+      // A call, or the phone itself, can stop the audio clock in the middle.
+      const now = performance.now();
+      if (player.ctx.currentTime !== clock) { clock = player.ctx.currentTime; moved = now; }
+      else if (now - moved > 700) { this.capture(); return this.restart(); }
       this.capture();
       this.paint();
       this.showTime();
       requestAnimationFrame(tick);
     };
     tick();
+  }
+
+  // The clock has stopped: go on from here if it can be started again, else say so.
+  restart() {
+    this.silence();
+    this.setState('loading');
+    return this.start();
   }
 
   // Asks the player where the music is.
@@ -863,7 +916,7 @@ export class ScoreCard {
   seek(pos) {
     this.pos = Math.min(Math.max(0, pos), this.length);
     this.line = undefined;
-    if (this.state === 'playing') this.sound();
+    if (this.state === 'playing') this.start();
     else if (this.state !== 'loading') this.setState(this.pos > 0 ? 'paused' : 'idle');
     this.paint();
     this.showTime(true);
