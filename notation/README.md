@@ -20,6 +20,7 @@ music with playback. No build step and no server: serve the folder as it is.
 | `device-worker.js` | The small model of “On this device”, away from the page |
 | `live.js` | Messages for screen readers |
 | `test.html`, `test.js` | The self-check |
+| `parts.js` | Common voice names in the language of the interface, for show only; the score keeps its own |
 | `picker.js` | The searchable instrument list, and panels that open under a button |
 | `piano.js` | The piano keyboard and falling-notes views |
 | `audio.js` | AudioContext, and the soundfont's notes, downloaded and decoded |
@@ -93,6 +94,11 @@ An answer changes nothing by itself. Before it is inserted, every ABC block that
 | Ctrl/⌘+B, I, K | Bold, italic, link |
 | Tab, Shift+Tab | Indent or outdent in the editor; Esc first, to move on |
 | Delete | On a loop handle: loop the whole piece again |
+
+## Names of voices
+
+A `name="Right hand"` in the ABC is shown in the language of the interface, if it is one of the `part.…` texts in `i18n.js` (a number may follow,
+as in “Violin 2”). Any other name is shown as written. The document is never changed. To add a name, add a `part.…` line in both languages.
 
 ## Accessibility
 

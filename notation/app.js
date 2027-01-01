@@ -10,6 +10,7 @@ import { openLink, parseLink } from './remote.js';
 import { samples, categories } from './samples.js';
 import { setUpAssistant } from './assist-panel.js';
 import { announce } from './live.js';
+import { showPartNames } from './parts.js';
 import { date, language, languages, number, onLanguage, setLanguage, t, translate } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
@@ -1557,7 +1558,7 @@ function showMarkdown(text, box) {
     for (const abc of splitTunes(texts[i])) {
       const staff = make('div', { className: 'staff' });
       place.append(staff);
-      try { window.ABCJS.renderAbc(staff, abc, { responsive: 'resize', foregroundColor: 'currentColor', staffwidth: 420, paddingleft: 0, paddingright: 0, wrap: { minSpacing: 1.5, maxSpacing: 2.6, preferredMeasuresPerLine: 3 } }); } catch { staff.replaceWith(make('pre', { textContent: abc })); }
+      try { window.ABCJS.renderAbc(staff, abc, { responsive: 'resize', foregroundColor: 'currentColor', afterParsing: showPartNames, staffwidth: 420, paddingleft: 0, paddingright: 0, wrap: { minSpacing: 1.5, maxSpacing: 2.6, preferredMeasuresPerLine: 3 } }); } catch { staff.replaceWith(make('pre', { textContent: abc })); }
     }
   });
 }

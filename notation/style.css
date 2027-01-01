@@ -312,6 +312,8 @@ kbd { font: inherit; font-size: .85rem; padding: .1rem .5rem; border: 1px solid 
 body[data-zen] { overflow: hidden; }
 .zen .staff, .zen .words, .zen .guitar { max-width: 70rem; margin-inline: auto; }
 .zen .scope, .zen .falling { height: 60vh; }
+.legend { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin: 0 0 .5rem; padding: 0; list-style: none; font-size: .9rem; color: var(--muted); } .legend li { display: flex; align-items: center; gap: .4rem; margin: 0; }
+.legend[hidden], .score:is([data-view=staff], [data-view=words], [data-view=wave]) .legend { display: none; }
 .swatch { flex: none; width: .8rem; height: .8rem; border-radius: 50%; background: var(--c0); }
 .swatch[data-colour="1"] { background: var(--c1); } .swatch[data-colour="2"] { background: var(--c2); } .swatch[data-colour="3"] { background: var(--c3); } .swatch[data-colour=chords] { background: var(--chords); }
 .status, .abc-warning { margin: .8rem 0 0; padding: .5rem .8rem; border-radius: 8px; background: var(--panel); font-size: .95rem; }

@@ -7,6 +7,7 @@ import { askService, events, forgetKey, keepKey, keyOf, question, instructions, 
 import { Book, readContents, resolveLink, splitFrontMatter } from './books.js';
 import { openFolder } from './folders.js';
 import { dictionaries, gaps, has, language, setLanguage, t, translate } from './i18n.js';
+import { partId, partName } from './parts.js';
 import { Player } from './player.js';
 import { rawAddress } from './remote.js';
 import { samples } from './samples.js';
@@ -77,7 +78,7 @@ await part('Interface languages', async () => {
       .concat([...doc.querySelectorAll('[data-i18n-html]')].map((e) => e.dataset.i18nHtml), [...doc.querySelectorAll('[data-i18n-attr]')].flatMap((e) => e.dataset.i18nAttr.split(';').map((p) => p.split(':')[1])));
     same(`${page}: each of its ${ids.length} marked texts is in the dictionary`, ids.filter((id) => !(id in dictionaries.en)), []);
   }
-  const files = ['app.js', 'assist-panel.js', 'assistant.js', 'audio.js', 'editor.js', 'folders.js', 'github.js', 'picker.js', 'piano.js', 'privacy.js', 'providers.js', 'remote.js', 'score.js', 'views.js'];
+  const files = ['app.js', 'parts.js', 'assist-panel.js', 'assistant.js', 'audio.js', 'editor.js', 'folders.js', 'github.js', 'picker.js', 'piano.js', 'privacy.js', 'providers.js', 'remote.js', 'score.js', 'views.js'];
   const used = new Set();
   for (const f of files) for (const m of (await text(f)).matchAll(/\bt\('([a-z]+(?:\.[\w-]+)+)'/g)) used.add(m[1]);
   same(`each of ${used.size} texts that the code asks for is in the dictionary`, [...used].filter((id) => !(id in dictionaries.en)), []);
@@ -86,6 +87,35 @@ await part('Interface languages', async () => {
   check('switching to Bulgarian takes effect', t('score.play') === dictionaries.bg['score.play'] && document.documentElement.lang === 'bg');
   setLanguage('en');
   check('and back to English', t('score.play') === 'Play');
+  setLanguage(was);
+});
+
+await part('Names of voices', async () => {
+  const names = new Map(), was = language();
+  const book = ['index.md', 'first-tune.md', 'voices/two-voices.md', 'voices/round.md', 'your-own-book.md'];
+  const texts = [...[...pieces].map(([id, md]) => [id, md]), ...await Promise.all(book.map(async (p) => [`book/${p}`, await text(`samples/book/${p}`)]))];
+  for (const [id, md] of texts) for (const f of findAbcFences(md)) for (const abc of splitTunes(f.content)) for (const v of readVoices(abc).voices) if (v.name) names.set(v.name, id);
+  setLanguage('bg');
+  check(`the samples name their voices (${names.size} names)`, names.size > 20);
+  same('every voice name in the samples has a Bulgarian one', [...names].filter(([n]) => !partId(n) || /[a-z]/i.test(partName(n))).map(([n, id]) => `${n} (${id})`), []);
+  same('a known name, in any case and with a number', ['Right hand', 'left HAND', 'Violin 2'].map(partName), ['Дясна ръка', 'Лява ръка', 'Цигулка 2']);
+  same('an unknown name stays as written', ['Maria', 'Right hand man', 'Гласът', ''].map(partName), ['Maria', 'Right hand man', 'Гласът', '']);
+  const abc = 'X:1\nT:T\nM:4/4\nL:1/4\n%%score {1 | 2}\nV:1 name="Right hand"\nV:2 clef=bass name="Maria"\nK:C\nV:1\nCDEF|\nV:2\nC,4|';
+  const card = new ScoreCard(abc, { onChange() {} });
+  bench.style.width = '800px';
+  bench.append(card.el);
+  card.draw();
+  const shown = () => [...card.staff.querySelectorAll('.abcjs-voice-name')].map((e) => e.textContent.trim());
+  const rows = () => [...card.el.querySelectorAll('.voice-name > span:nth-child(2)')].map((e) => e.textContent);
+  const legend = () => [...card.legend.children].map((e) => e.textContent);
+  same('beside the staves, in the mixer and in the legend', [shown(), rows(), legend()], Array(3).fill(['Дясна ръка', 'Maria']));
+  check('on the instrument button', card.el.querySelector('.voice .anchor button').getAttribute('aria-label').includes('Дясна ръка'));
+  check('the ABC itself is untouched', card.abc === abc);
+  setLanguage('en');
+  card.relabel();
+  same('back to the author’s words in English', [shown(), rows(), legend()], Array(3).fill(['Right hand', 'Maria']));
+  card.destroy();
+  card.el.remove();
   setLanguage(was);
 });
 

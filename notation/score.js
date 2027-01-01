@@ -8,6 +8,7 @@ import { readVoices, voiceAt, programAt, setVoiceProgram, setVoiceDrums, clearVo
 import { audioSupported, wakeAudio, loadSounds } from './audio.js';
 import { effects, PRESETS, RANGES } from './effects.js';
 import { Piano, drawFalling } from './piano.js';
+import { partId, partName, showPartNames } from './parts.js';
 import { DRUMS, closePanel, drumName, instrumentButton, instrumentName, openPanel } from './picker.js';
 import { Player } from './player.js';
 import { choice, keepChoice } from './store.js';
@@ -169,7 +170,7 @@ export class ScoreCard {
         el('div', { className: 'group tempo' }, this.beat, this.tempoBar, this.bpm, this.tapBtn, this.tempoBack),
         el('div', { className: 'group volume' }, this.volumeLabel, this.volumeBar)),
       this.status, this.mixer, this.fx, this.warn,
-      this.panel = el('div', { className: 'view-panel', id: `${id}-panel` }, this.staff, this.piano.el, this.guitar.el, this.words.el, this.scope.el),
+      this.panel = el('div', { className: 'view-panel', id: `${id}-panel` }, this.legend = el('ul', { className: 'legend', hidden: true }), this.staff, this.piano.el, this.guitar.el, this.words.el, this.scope.el),
       el('details', { className: 'source' }, this.summary, el('pre', {}, this.source)));
     this.loopGroup.setAttribute('role', 'group');
     this.panel.setAttribute('role', 'tabpanel');
@@ -223,6 +224,7 @@ export class ScoreCard {
   relabel() {
     closePanel();
     this.label();
+    if (this.drawn && this.info.voices.some((v) => partId(v.name))) this.draw(); // the names beside the staves
     this.showWarnings();
     this.drawVoices();
     this.fxBox.replaceChildren();
@@ -335,7 +337,7 @@ export class ScoreCard {
   draw() {
     const width = Math.floor(this.staff.clientWidth || this.staff.parentElement?.clientWidth || 700);
     this.renderedWidth = width;
-    const options = { add_classes: true, responsive: 'resize', foregroundColor: 'currentColor',
+    const options = { add_classes: true, responsive: 'resize', foregroundColor: 'currentColor', afterParsing: showPartNames,
       paddingleft: 0, paddingright: 0, paddingtop: 6, paddingbottom: 6 };
     const reflow = width < 640;
     if (reflow) { // re-flow the bars instead of shrinking the notes
@@ -587,9 +589,17 @@ export class ScoreCard {
     const many = this.info.voices.length > 1;
     const focused = this.voicesBox.contains(document.activeElement) && document.activeElement.id;
     const rows = this.info.voices.map((v, i) => ({ voice: v.id, key: `v${i}`, colour: this.colourOf(v.id),
-      name: v.name || (many ? t('score.voice', { id: v.id }) : t('score.instrument')), program: this.drums.has(v.id) ? DRUMS : v.program }));
+      name: partName(v.name) || (many ? t('score.voice', { id: v.id }) : t('score.instrument')), program: this.drums.has(v.id) ? DRUMS : v.program }));
     if (this.hasChords) rows.push({ voice: CHORDS, key: 'chords', colour: CHORDS, name: t('mix.accompaniment') });
     this.voicesBox.replaceChildren(...rows.map((r) => this.voiceRow(r)));
+    // Which colour is whose, for the views where the staves are out of sight.
+    this.legend.hidden = rows.length < 2;
+    this.legend.setAttribute('aria-label', t('mix.legend'));
+    this.legend.replaceChildren(...rows.map(({ colour, name }) => {
+      const swatch = el('span', { className: 'swatch' });
+      swatch.dataset.colour = colour;
+      return el('li', {}, swatch, name);
+    }));
     if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
   }
   voiceRow({ voice, key, colour, name, program }) {
