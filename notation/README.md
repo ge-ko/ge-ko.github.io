@@ -72,7 +72,8 @@ save is tried once more. If someone changed it, nothing is overwritten and the a
 The visitor brings a key for OpenAI, Anthropic or Google Gemini, or runs a small model in the page with WebGPU. The app ships no key, and
 calls no provider without one. Keys are in localStorage as `notation.assistant.key.<provider>` and go in a header to their own provider,
 straight from the page. The model list comes from the provider; `fallback` in `assistant.js` is used until then and needs a look
-now and then. “On this device” is switched off (`offered: false` in `assistant.js`) until its library is in `vendor/transformers/`. It loads its engine from `vendor/transformers/` and the weights from `huggingface.co`, after a press on a button that
+now and then. “On this device” is shown but switched off (`offered: false` in `assistant.js`): GitHub's secret scanning refused its library, transformers.js 4.4.0,
+and that block is not to be overridden. To switch it on, put a library that passes, and the ONNX engine, in `vendor/transformers/` and take the line out. It then loads its engine from `vendor/transformers/` and the weights from `huggingface.co`, after a press on a button that
 says how much that is; the browser keeps them in the cache named `transformers-cache`.
 
 An answer changes nothing by itself. Before it is inserted, every ABC block that would be new in the document goes through

@@ -97,7 +97,8 @@
   <div class="dialog-head"><h2 id="aiTitle" data-i18n="ai.title">Assistant</h2><button type="button" id="aiClose" data-i18n-attr="aria-label:app.close" aria-label="Close">✕</button></div>
   <details id="aiSetup">
     <summary data-i18n="ai.setup">Provider, key and model</summary>
-    <label class="field"><span data-i18n="ai.provider">Provider</span> <select id="aiProvider"></select></label>
+    <label class="field"><span data-i18n="ai.provider">Provider</span> <select id="aiProvider" aria-describedby="aiDeviceOff"></select></label>
+    <p id="aiDeviceOff" class="hint" data-i18n="ai.deviceOff" hidden></p>
     <div id="aiKeyBox">
       <label class="field"><span data-i18n="ai.key">Your API key</span> <input type="password" id="aiKey" autocomplete="off" spellcheck="false" aria-describedby="aiKeyPlain"></label>
       <p id="aiKeyPlain" class="hint"></p>

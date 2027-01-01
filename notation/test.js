@@ -92,6 +92,9 @@ await part('Interface languages', async () => {
 
 await part('Names of voices', async () => {
   const names = new Map(), was = language();
+  const ids = [...new Set(Object.values(dictionaries).flatMap((d) => Object.keys(d)))].filter((id) => id.startsWith('part.'));
+  check(`there are names to translate (${ids.length})`, ids.length >= 70);
+  same('every part.* text has a Bulgarian one, in Cyrillic letters only', ids.filter((id) => !/^[а-яё .-]+$/i.test(dictionaries.bg[id] || '')), []);
   const book = ['index.md', 'first-tune.md', 'voices/two-voices.md', 'voices/round.md', 'your-own-book.md'];
   const texts = [...[...pieces].map(([id, md]) => [id, md]), ...await Promise.all(book.map(async (p) => [`book/${p}`, await text(`samples/book/${p}`)]))];
   for (const [id, md] of texts) for (const f of findAbcFences(md)) for (const abc of splitTunes(f.content)) for (const v of readVoices(abc).voices) if (v.name) names.set(v.name, id);

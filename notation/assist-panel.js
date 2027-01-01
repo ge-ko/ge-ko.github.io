@@ -19,7 +19,7 @@ const megabytes = (bytes) => t('ai.megabytes', { n: number(Math.round(bytes / 1e
 // render(text, box), which shows Markdown; put(from, to, text), which changes the
 // document; open(text), which opens a new one and resolves to false when it did not.
 export function setUpAssistant(app) {
-  const ui = Object.fromEntries(['assistant', 'assistantBtn', 'aiClose', 'aiSetup', 'aiProvider', 'aiKeyBox', 'aiKey', 'aiForget', 'aiKeyPlain', 'aiKeyLink', 'aiModel', 'aiModelHint', 'aiDevice', 'aiDrop',
+  const ui = Object.fromEntries(['assistant', 'assistantBtn', 'aiClose', 'aiSetup', 'aiProvider', 'aiDeviceOff', 'aiKeyBox', 'aiKey', 'aiForget', 'aiKeyPlain', 'aiKeyLink', 'aiModel', 'aiModelHint', 'aiDevice', 'aiDrop',
     'aiForm', 'aiPrompt', 'aiContext', 'aiContextRow', 'aiSize', 'aiAgree', 'aiAgreeRow', 'aiSearch', 'aiSearchRow', 'aiSend', 'aiStop', 'aiStatus', 'aiLoad',
     'aiReply', 'aiText', 'aiPreview', 'aiSources', 'aiActions', 'aiProblems'].map((id) => [id, $(id)]));
   const modes = [...document.querySelectorAll('[name=aiMode]')];
@@ -43,7 +43,8 @@ export function setUpAssistant(app) {
 
   function drawSetup() {
     const s = services[provider];
-    ui.aiProvider.replaceChildren(...Object.entries(services).filter(([, p]) => p.offered !== false).map(([id, p]) => new Option(p.name || t('ai.onDevice'), id)));
+    ui.aiProvider.replaceChildren(...Object.entries(services).map(([id, p]) => Object.assign(new Option(p.name || t('ai.onDevice'), id), { disabled: p.offered === false })));
+    ui.aiDeviceOff.hidden = services.device.offered !== false;
     ui.aiProvider.value = provider;
     ui.aiKeyBox.hidden = Boolean(s.device);
     ui.aiDevice.hidden = !s.device;
