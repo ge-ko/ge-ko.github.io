@@ -31,8 +31,10 @@ const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart
 const signed = (n) => n > 0 ? `+${number(n)}` : number(n).replace('-', '−');
 // The player's buttons: the usual shapes, and the name for those who do not see them.
 const ICONS = {
-  play: 'M7 4.5v15l12.5-7.5z', pause: 'M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z', stop: 'M6 6h12v12H6z',
-  start: 'M5 5h2.6v14H5zM19 5v14L8.6 12z', back: 'M12 5.5v13L3.5 12zM20.5 5.5v13L12 12z', forward: 'M12 5.5v13l8.5-6.5zM3.5 5.5v13L12 12z',
+  play: 'M7 4.5v15l12.5-7.5z', pause: 'M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z', start: 'M5 5h2.6v14H5zM19 5v14L8.6 12z',
+  settings: 'M4 5.2h6.3a2.5 2.5 0 0 1 4.8 0H20v1.7h-4.9a2.5 2.5 0 0 1-4.8 0H4zM4 11.2h1.3a2.5 2.5 0 0 1 4.8 0H20v1.7h-9.9a2.5 2.5 0 0 1-4.8 0H4zM4 17.2h9.3a2.5 2.5 0 0 1 4.8 0H20v1.7h-1.9a2.5 2.5 0 0 1-4.8 0H4z',
+  close: 'M6.2 4.9 12 10.7l5.8-5.8 1.3 1.3L13.3 12l5.8 5.8-1.3 1.3L12 13.3l-5.8 5.8-1.3-1.3L10.7 12 4.9 6.2z',
+  volume: 'M4 9v6h3.8L13 19.5v-15L7.8 9zM15 8.4v1.9a2 2 0 0 1 0 3.4v1.9a3.8 3.8 0 0 0 0-7.2z',
   loading: 'M5 10.2a1.8 1.8 0 1 0 .01 0zM12 10.2a1.8 1.8 0 1 0 .01 0zM19 10.2a1.8 1.8 0 1 0 .01 0z',
 };
 function face(button, icon, name) {
@@ -104,6 +106,9 @@ export class ScoreCard {
       this.drawView();
     });
     for (const e of [this.piano.el, this.guitar.el, this.scope.el]) this.panelSizer.observe(e);
+    // The open settings are pinned right below the player.
+    this.barSizer = new ResizeObserver(() => this.el.style.setProperty('--player', `${this.transport.offsetHeight}px`));
+    this.barSizer.observe(this.transport);
     this.unlisten = effects.listen(() => this.showEffects());
   }
 
@@ -113,6 +118,7 @@ export class ScoreCard {
     this.player?.destroy();
     this.resizer.disconnect();
     this.panelSizer.disconnect();
+    this.barSizer.disconnect();
     this.scheme.removeEventListener('change', this.repaint);
     this.unlisten();
     clearTimeout(this.tempoTimer);
@@ -153,9 +159,10 @@ export class ScoreCard {
 
     this.playBtn = button({ className: 'icon primary play' }, () => this.toggle());
     this.startBtn = button({ className: 'icon' }, () => this.toStart());
-    this.backBtn = button({ className: 'icon bar-step' }, () => this.step(-1));
-    this.forwardBtn = button({ className: 'icon bar-step' }, () => this.step(1));
-    this.stopBtn = button({ className: 'icon', disabled: true }, () => this.stop());
+    this.settingsBtn = button({ className: 'icon settings-button' }, () => this.openSettings(this.settings.hidden));
+    this.settingsBtn.setAttribute('aria-controls', `${id}-settings`);
+    this.settingsBtn.setAttribute('aria-expanded', 'false');
+    this.zenOut = button({ className: 'icon', hidden: true }, () => this.setZen(false));
     this.time = el('span', { className: 'time' });
     this.count = el('span', { className: 'count', hidden: true });
     this.count.setAttribute('aria-hidden', 'true');
@@ -198,21 +205,32 @@ export class ScoreCard {
     this.source = el('code', { lang: '' });
     this.summary = el('summary');
 
+    // In sight all the time: two buttons, the place in the piece, the volume, and the way to the rest.
+    // The rest is folded away, so that the staff comes right after.
     this.el = el('section', { className: 'score' },
-      views,
       this.transport = el('div', { className: 'transport' },
-        el('div', { className: 'group main' }, this.startBtn, this.backBtn, this.playBtn, this.forwardBtn, this.stopBtn, this.time, this.count),
-        this.loopGroup = el('div', { className: 'group' }, this.loopBtn, this.aBtn, this.bBtn, this.noAB),
-        el('div', { className: 'group options' }, this.clickBtn, this.countBtn, this.followBtn, el('span', { className: 'anchor' }, this.helpBtn)),
-        el('div', { className: 'group zen-group' }, this.zenBtn),
-        this.seekBox, this.status),
-      el('div', { className: 'knobs' },
-        el('div', { className: 'group tempo' }, this.beat, this.tempoBar, this.bpm, this.tapBtn, this.tempoBack),
-        el('div', { className: 'group volume' }, this.volumeLabel, this.volumeBar), this.allBox),
-      this.mixer, this.fx, this.warn,
+        el('div', { className: 'group main' }, this.startBtn, this.playBtn, this.count),
+        this.seekBox, this.time,
+        el('div', { className: 'group volume' }, this.volumeLabel, this.volumeBar),
+        this.settingsBtn, this.zenOut, this.status),
+      this.settings = el('div', { className: 'settings', id: `${id}-settings`, hidden: true },
+        views,
+        el('div', { className: 'knobs' },
+          el('div', { className: 'group tempo' }, this.beat, this.tempoBar, this.bpm, this.tapBtn, this.tempoBack), this.allBox,
+          el('div', { className: 'group options' }, this.clickBtn, this.countBtn, this.followBtn, this.zenBtn, el('span', { className: 'anchor' }, this.helpBtn)),
+          this.loopGroup = el('div', { className: 'group loop' }, this.loopBtn, this.aBtn, this.bBtn, this.noAB, this.lane)),
+        this.mixer, this.fx),
+      this.warn,
       this.panel = el('div', { className: 'view-panel', id: `${id}-panel` }, this.legend = el('ul', { className: 'legend', hidden: true }), this.staff, this.piano.el, this.guitar.el, this.words.el, this.scope.el),
       el('details', { className: 'source' }, this.summary, el('pre', {}, this.source)));
     this.loopGroup.setAttribute('role', 'group');
+    this.settings.setAttribute('role', 'group');
+    // Escape folds the settings again, unless something open in them takes it first.
+    this.el.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || e.defaultPrevented || this.settings.hidden) return;
+      e.preventDefault();
+      this.openSettings(false);
+    });
     this.panel.setAttribute('role', 'tabpanel');
     for (const type of ['pointerdown', 'focusin']) this.el.addEventListener(type, () => { latest = this; });
     const view = choice('view', 'staff');
@@ -230,10 +248,10 @@ export class ScoreCard {
     this.el.setAttribute('aria-label', typeof title === 'string' && title ? t('score.labelNamed', { title }) : t('score.label'));
     name(this.views, 'score.view');
     for (const b of this.views.children) b.textContent = t(`score.${b.dataset.view}`);
-    face(this.stopBtn, 'stop', t('score.stop'));
     face(this.startBtn, 'start', t('play.toStart'));
-    face(this.backBtn, 'back', t('play.barBack'));
-    face(this.forwardBtn, 'forward', t('play.barForward'));
+    face(this.settingsBtn, 'settings', t('play.settings'));
+    face(this.zenOut, 'close', t('play.leaveZen'));
+    name(this.settings, 'play.settings');
     this.loopBtn.textContent = t('play.loop');
     name(this.loopGroup, 'play.loopGroup');
     tip(this.aBtn, 'play.markA');
@@ -250,7 +268,7 @@ export class ScoreCard {
     name(this.handleB, 'play.loopEnd');
     this.lane.title = t('play.laneTip');
     this.laneText.textContent = t('play.lane');
-    this.volumeLabel.textContent = t('score.volume');
+    face(this.volumeLabel, 'volume', t('score.volume'));
     this.summary.textContent = t('score.source');
     this.mixSummary.textContent = t('mix.title');
     this.resetBtn.textContent = t('mix.reset');
@@ -385,6 +403,13 @@ export class ScoreCard {
     const reflow = width < 640;
     if (reflow) { // re-flow the bars instead of shrinking the notes
       options.staffwidth = Math.max(300, width);
+      // Smaller words above the staff: they fit, and the music comes sooner. A score's own fonts stay.
+      options.format = this.smallWords(options.staffwidth);
+      options.afterParsing = (tune) => {
+        showPartNames(tune);
+        // Less empty paper between the player and the first staff, unless the score asks for it.
+        tune.formatting = { staffsep: 24, musicspace: 0, composerspace: 2, subtitlespace: 0, titlespace: 0, ...tune.formatting };
+      };
       options.wrap = { minSpacing: 1.5, maxSpacing: 2.6, preferredMeasuresPerLine: 3 };
     } else options.staffwidth = Math.min(860, width) - 20;
     this.drawn = ABCJS.renderAbc(this.staff, this.abc, options)[0];
@@ -419,6 +444,19 @@ export class ScoreCard {
 
   colourOf(voiceId) {
     return Math.max(0, this.info.voices.findIndex((v) => v.id === voiceId)) % COLOURS;
+  }
+
+  // Font sizes at which the words above the staff fit the width, for abcjs, in points.
+  smallWords(width) {
+    const pen = document.createElement('canvas').getContext('2d');
+    const titles = [...this.abc.matchAll(/^T:(.*)$/gm)].map((m) => m[1].trim());
+    const fit = (size, texts) => {
+      pen.font = '100px "Times New Roman"';
+      const widest = Math.max(1, ...texts.map((text) => pen.measureText(text).width)) / 100 * 4 / 3; // per point
+      return Math.max(8, Math.min(size, Math.floor(width * 0.97 / widest * 2) / 2));
+    };
+    const sizes = { titlefont: fit(17, titles.slice(0, 1)), subtitlefont: fit(12, titles.slice(1)), composerfont: 11 };
+    return Object.fromEntries(Object.entries(sizes).filter(([name]) => !this.abc.includes(`%%${name}`)).map(([name, size]) => [name, `"Times New Roman" ${size}`]));
   }
 
   // The notes abcjs would play, each with the instrument its voice calls for and the
@@ -984,11 +1022,10 @@ export class ScoreCard {
     this.el.dataset.state = state;
     face(this.playBtn, { loading: 'loading', playing: 'pause' }[state] || 'play', t({ idle: 'score.play', loading: 'score.loading', playing: 'score.pause', paused: 'score.play' }[state]));
     this.playBtn.setAttribute('aria-busy', String(state === 'loading'));
-    // At the start there is nowhere to go back to. A button that goes dim hands the focus on.
-    const still = state === 'idle', away = [this.stopBtn, this.startBtn, this.backBtn];
-    if (still && away.includes(document.activeElement)) this.playBtn.focus({ preventScroll: true });
-    for (const b of away) b.disabled = still;
-    this.forwardBtn.disabled = this.playable === false;
+    // At the start there is nowhere to go back to. The button goes dim and hands the focus on.
+    const still = state === 'idle';
+    if (still && document.activeElement === this.startBtn) this.playBtn.focus({ preventScroll: true });
+    this.startBtn.disabled = still;
   }
 
   /* ---------- Seek bar and loop ---------- */
@@ -1003,7 +1040,7 @@ export class ScoreCard {
       return e;
     };
     this.track = slider('track');
-    this.track.append(this.fill = el('div', { className: 'fill' }), this.knob = el('div', { className: 'knob' }));
+    this.track.append(this.loopMark = el('div', { className: 'loop-mark', hidden: true }), this.fill = el('div', { className: 'fill' }), this.knob = el('div', { className: 'knob' }));
     this.handleA = slider('handle');
     this.handleB = slider('handle');
     this.handleA.textContent = 'A';
@@ -1011,10 +1048,10 @@ export class ScoreCard {
     this.range = el('div', { className: 'range', hidden: true });
     this.lane = el('div', { className: 'lane' }, this.laneText = el('span', { className: 'lane-text' }), this.range, this.handleA, this.handleB);
     this.laneText.setAttribute('aria-hidden', 'true');
-    this.seekBox = el('div', { className: 'seek' }, this.lane, this.track);
+    this.seekBox = el('div', { className: 'seek' }, this.track);
 
-    const at = (e) => {
-      const box = this.track.getBoundingClientRect();
+    const at = (e, on = this.track) => {
+      const box = on.getBoundingClientRect();
       return Math.min(1, Math.max(0, (e.clientX - box.left) / box.width)) * this.length;
     };
     // move(e) while the pointer is down, done(e) at the end, or null when it was taken away
@@ -1038,10 +1075,10 @@ export class ScoreCard {
     drag(this.lane, (e) => {
       const before = this.loop, grabbed = e.target === this.handleA ? 'from' : e.target === this.handleB ? 'to' : null;
       const now = this.loopRange(true);
-      const fixed = grabbed === 'from' ? now.to - 1e-3 : grabbed === 'to' ? now.from : at(e);
+      const fixed = grabbed === 'from' ? now.to - 1e-3 : grabbed === 'to' ? now.from : at(e, this.lane);
       return {
         move: (m) => {
-          const [low, high] = [fixed, at(m)].sort((a, b) => a - b);
+          const [low, high] = [fixed, at(m, this.lane)].sort((a, b) => a - b);
           this.loop = { on: true, from: this.barAt(low).from, to: this.barAt(high).to };
           this.showLoop();
         },
@@ -1098,8 +1135,12 @@ export class ScoreCard {
     const share = (pos) => `${pos / (this.length || 1) * 100}%`;
     this.range.hidden = !shown;
     this.laneText.hidden = shown;
-    this.range.style.left = share(r.from);
-    this.range.style.width = share(r.to - r.from);
+    // The seek bar shows the loop too, since the settings may be folded.
+    this.loopMark.hidden = !shown || !this.loop.on;
+    for (const e of [this.range, this.loopMark]) {
+      e.style.left = share(r.from);
+      e.style.width = share(r.to - r.from);
+    }
     for (const [handle, pos] of [[this.handleA, r.from], [this.handleB, r.to]]) {
       handle.hidden = !shown;
       handle.style.left = share(pos);
@@ -1212,6 +1253,14 @@ export class ScoreCard {
   }
 
   // The views that do not scroll with the music: just make sure they are on screen.
+  openSettings(open) {
+    closePanel();
+    if (!open && this.settings.contains(document.activeElement)) this.settingsBtn.focus({ preventScroll: true });
+    this.settings.hidden = !open;
+    this.settings.scrollTop = 0;
+    this.settingsBtn.setAttribute('aria-expanded', String(open));
+  }
+
   reveal() {
     const shown = { keys: this.piano.el, fall: this.piano.el, guitar: this.guitar.el, wave: this.scope.el }[this.el.dataset.view];
     if (!shown || !this.following) return;
@@ -1229,7 +1278,7 @@ export class ScoreCard {
     if (!at) return;
     const box = (at.closest('.abcjs-staff-wrapper') || at).getBoundingClientRect();
     const port = this.viewport();
-    const top = port.top + this.transport.offsetHeight + 8;
+    const top = port.top + this.transport.offsetHeight + this.settings.offsetHeight + 8;
     const bottom = port.bottom - (view === 'both' ? this.piano.el.offsetHeight : 0) - 8;
     if (box.top >= top && box.bottom <= bottom) return;
     const spare = Math.max(0, bottom - top - box.height);
@@ -1270,7 +1319,9 @@ export class ScoreCard {
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     }
     this.zenBtn.textContent = t(on ? 'play.leaveZen' : 'play.zen');
-    if (on) { this.el.scrollTop = 0; this.zenBtn.focus(); } else if (this.el.isConnected) { this.zenBtn.focus({ preventScroll: true }); this.el.scrollIntoView({ block: 'nearest' }); }
+    this.zenOut.hidden = !on;
+    this.openSettings(false);
+    if (on) { this.el.scrollTop = 0; this.zenOut.focus(); } else if (this.el.isConnected) { this.settingsBtn.focus({ preventScroll: true }); this.el.scrollIntoView({ block: 'nearest' }); }
   }
 }
 

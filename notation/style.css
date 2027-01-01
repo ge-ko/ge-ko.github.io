@@ -15,7 +15,7 @@
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar, 3.7rem) + .8rem); }
 /* What the Tab key reaches must not end up under the pinned transport. */
-html:has(.score[data-state=playing]), #preview:has(.score[data-state=playing]) { scroll-padding-top: calc(var(--stick, var(--bar, 3.7rem)) + 9rem); }
+html:has(.score), #preview:has(.score) { scroll-padding-top: calc(var(--stick, var(--bar, 3.7rem)) + 7rem); }
 body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 a { color: var(--accent); }
 code, pre, textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
@@ -209,7 +209,7 @@ dialog .pieces li { margin: 0; }
 .score:not([data-view=staff], [data-view=both]) .staff { height: 0 !important; padding: 0 !important; overflow: hidden; visibility: hidden; }
 .score:is([data-view=staff], [data-view=guitar], [data-view=words], [data-view=wave]) .piano,
 .score:not([data-view=guitar]) .guitar, .score:not([data-view=words]) .words, .score:not([data-view=wave]) .wave { display: none; }
-.staff { color: var(--text); margin-top: .8rem; }
+.staff { color: var(--text); margin-top: .4rem; }
 .staff svg { max-width: 100%; }
 [data-on="0"] { --lit: var(--c0); } [data-on="1"] { --lit: var(--c1); } [data-on="2"] { --lit: var(--c2); }
 [data-on="3"] { --lit: var(--c3); } [data-on=chords] { --lit: var(--chords); }
@@ -231,8 +231,12 @@ dialog .pieces li { margin: 0; }
 .key[data-on] rect { fill: var(--lit); }
 .key[data-on] text { display: block; fill: var(--on-accent); }
 
-.transport { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.2rem; }
-.score:is([data-state=playing], .zen) .transport { position: sticky; top: var(--stick, var(--bar, 3.7rem)); z-index: 3; background: var(--bg); padding: .4rem 0; }
+/* The player stays in sight whether it plays or not; the staff runs underneath. */
+.transport { position: sticky; top: var(--stick, var(--bar, 3.7rem)); z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .7rem; padding: .35rem 0; background: var(--bg); }
+.score:not(.zen) .transport { box-shadow: 0 1px 0 var(--line); }
+.settings { position: sticky; top: calc(var(--stick, var(--bar, 3.7rem)) + var(--player, 4rem)); z-index: 2; max-height: min(34rem, 62vh); overflow: auto; overscroll-behavior: contain; padding: .7rem .2rem .8rem; background: var(--bg); border-bottom: 1px solid var(--edge); box-shadow: 0 10px 18px -12px rgb(0 0 0 / .4); }
+.settings button { white-space: nowrap; } .settings .options { flex-wrap: wrap; }
+.settings-button[aria-expanded=true] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 .score[data-view=both]:not([data-state=idle]) .piano { position: sticky; bottom: 0; z-index: 2; margin-bottom: 0; padding-bottom: max(.6rem, env(safe-area-inset-bottom)); }
 /* Not padding: abcjs sizes the staff with its own padding-bottom. */
 .score[data-view=both]:not([data-state=idle]) .staff { margin-bottom: var(--panel-height, 12rem); }
@@ -241,7 +245,8 @@ dialog .pieces li { margin: 0; }
 .time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .92rem; }
 .step { width: 2.6rem; padding: 0; }
 .group input[type=number] { width: 4.6rem; text-align: center; }
-.volume input { width: 8rem; min-height: 2.4rem; accent-color: var(--accent); }
+.volume label { display: flex; color: var(--muted); } .volume svg { width: 22px; height: 22px; fill: currentColor; }
+.volume input { width: 7rem; min-height: 2.4rem; accent-color: var(--accent); }
 .knobs { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: .6rem; }
 .tempo { flex-wrap: wrap; } .tempo input[type=range] { width: 9rem; min-height: 2.4rem; }
 .score input[type=range] { accent-color: var(--accent); min-height: 2.2rem; }
@@ -255,13 +260,15 @@ dialog .pieces li { margin: 0; }
 .icon:active:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); transform: scale(.92); } .icon.play:active:not(:disabled) { background: var(--text); color: var(--bg); }
 .icon:disabled { opacity: 1; border-color: var(--line); color: var(--line); }
 .icon[aria-busy=true] svg { animation: wait 1s ease-in-out infinite alternate; } @keyframes wait { from { opacity: .35; } }
-.transport .time { margin-left: .3rem; white-space: nowrap; }
+.transport .time { white-space: nowrap; }
 .transport .status { flex: 1 0 100%; margin: 0; }
 .count { min-width: 2.2rem; text-align: center; font-weight: 700; font-size: 1.5rem; line-height: 1; color: var(--accent); }
 .anchor { position: relative; display: inline-flex; }
 
 /* The seek bar, with the lane for loops above it */
-.seek { flex: 1 0 100%; padding: 0 .5rem; touch-action: none; user-select: none; -webkit-user-select: none; }
+.loop { flex-wrap: wrap; flex: 1 1 100%; } .loop .lane { flex: 1 1 14rem; margin-inline: .8rem; touch-action: none; user-select: none; -webkit-user-select: none; }
+.loop-mark { position: absolute; top: 50%; height: 1.1rem; margin-top: -.55rem; border: 2px solid var(--accent); border-radius: 4px; }
+.seek { flex: 1 1 12rem; padding: 0 .6rem; touch-action: none; user-select: none; -webkit-user-select: none; }
 .lane { position: relative; height: 1.5rem; cursor: crosshair; }
 .lane-text { position: absolute; inset: 0; font-size: .78rem; line-height: 1.5rem; color: var(--muted); text-align: center; pointer-events: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; border: 1px dashed var(--edge); border-radius: 6px 6px 0 0; }
 .range { position: absolute; inset-block: 0; background: color-mix(in srgb, var(--accent) 22%, transparent); pointer-events: none; }
@@ -321,7 +328,7 @@ kbd { font: inherit; font-size: .85rem; padding: .1rem .5rem; border: 1px solid 
 
 /* Only the score: it covers the page, with its transport on top. */
 .score.zen { --stick: 0px; position: fixed; inset: 0; z-index: 50; margin: 0; padding: 0 max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); border: 0; border-radius: 0; overflow: auto; background: var(--bg); }
-.zen :is(.views, .knobs, .mixer, .effects, .source, .abc-warning) { display: none; }
+.zen :is(.source, .abc-warning) { display: none; }
 body[data-zen] { overflow: hidden; }
 .zen .staff, .zen .words, .zen .guitar { max-width: 70rem; margin-inline: auto; }
 .zen .scope, .zen .falling { height: 60vh; }
@@ -370,12 +377,11 @@ dialog ol { padding-left: 1.3rem; } dialog li { margin: .4rem 0; }
   #bookBar button { min-width: 2.4rem; justify-content: center; }
   .gallery { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: .5rem; }
   #sampleTabs { flex-direction: row; overflow-x: auto; }
-  .score[data-state=playing] .transport :is(.options, .zen-group) { display: none; } /* room for the music */
-  body:has(.score[data-state=playing]) { --bar: 0px; } body:has(.score[data-state=playing]) .bar { position: static; }
-  .score[data-state=playing] .lane:not(:has(.handle:not([hidden]))) { display: none; }
-  .score.zen .transport .zen-group { display: flex; } .score.zen .transport .options { display: none; }
-  .transport .main { order: -2; flex: 1 0 auto; } .transport .status { order: -1; } /* next to Play, where it is seen */
-  .transport { gap: .4rem .6rem; } .transport button { padding: .2rem .5rem; } .transport .main { gap: .25rem; } .transport .time { font-size: .85rem; margin-left: .15rem; } .main:has(.count:not([hidden])) .time { display: none; }
+  /* The top of the screen belongs to the player. The page's own bar scrolls away. */
+  html:has(body[data-mode=view] .score) { --bar: 0px !important; } body[data-mode=view]:has(.score) .bar { position: static; }
+  /* First row: the buttons and the volume. Second: the place in the piece. */
+  .transport .volume { flex: 1 1 4.6rem; min-width: 0; } .transport .volume input { flex-basis: 2.5rem; } .transport .volume input { min-width: 3rem; } .transport .seek { order: 1; flex: 1 1 60%; } .transport .time { order: 2; } .transport .status { order: 3; }
+  .transport { gap: 0 .6rem; } .settings button { padding: .2rem .5rem; } .transport .main { gap: .5rem; } .transport .time { font-size: .85rem; }
   .volume input, .tempo input[type=range] { flex: 1 1 4rem; width: auto; min-width: 4rem; } .tempo input[type=number] { width: 4rem; padding-inline: .3rem; } .knobs .group { flex: 1 1 100%; }
   .voice-name { flex-basis: 100%; } .voice label { flex: 1 1 100%; } .voice label span { flex: 0 0 6.5rem; } .voice input[type=range] { flex: 1; width: auto; } .mix-transpose { flex: 0 1 auto !important; } .mix-transpose span { flex: none !important; }
   .views button { padding: .3rem .5rem; font-size: .82rem; }
@@ -395,12 +401,10 @@ dialog ol { padding-left: 1.3rem; } dialog li { margin: .4rem 0; }
   .fx fieldset { flex-basis: 100%; padding-inline: .5rem; } .fx label { grid-template-columns: 6rem minmax(0, 1fr) 3.2rem; }
   .voice label span { flex-basis: 5.2rem; }
 }
-/* No room for all five: a tap on the seek bar or the staff moves by bars there. */
-@media (max-width: 21.5rem) { .transport .bar-step { display: none; } }
 /* On a low screen, or a zoomed one, the bars scroll away with the page. */
 @media (max-height: 30rem) {
   .bar { position: static; } .notice { top: 0; }
-  .score:not(.zen) .transport, .score:not(.zen) .piano { position: static !important; } .score[data-view=both]:not([data-state=idle]) .staff { margin-bottom: 0; }
+  .score:not(.zen) .piano { position: static !important; } .score[data-view=both]:not([data-state=idle]) .staff { margin-bottom: 0; }
 }
 /* Fingers need 44 pixels. */
 @media (pointer: coarse) {
@@ -425,3 +429,5 @@ dialog ol { padding-left: 1.3rem; } dialog li { margin: .4rem 0; }
   .picker-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: max(.8rem, env(safe-area-inset-bottom)); }
   .picker-panel .option-list { max-height: none; overflow: visible; } .family { top: -1px !important; }
 }
+/* So low that the player would take half of it */
+@media (max-height: 17rem) { .score:not(.zen) :is(.transport, .settings) { position: static; } }

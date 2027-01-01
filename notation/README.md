@@ -103,7 +103,9 @@ An answer changes nothing by itself. Before it is inserted, every ABC block that
 | Tab, Shift+Tab | Indent or outdent in the editor; Esc first, to move on |
 | Delete | On a loop handle: loop the whole piece again |
 
-The player's buttons are inline SVG shapes from `ICONS` in `score.js`; `face()` sets the shape and the name together.
+In sight are only back to the start, play, the seek bar, the volume and the settings button; the rest is in `.settings`, folded at first.
+That bar is pinned to the top, playing or not. On a phone the page's own bar scrolls away for it.
+The buttons are inline SVG shapes from `ICONS` in `score.js`; `face()` sets the shape and the name together.
 
 ## Instruments
 

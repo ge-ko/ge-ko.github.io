@@ -267,12 +267,13 @@ await part('Seeking, loops and the clock', async () => {
   card.draw();
   same('Korobeiniki: 17 bars with the repeat, each a whole note', [card.bars.length, card.length, card.bars.every((b, i) => near(b.from, i) && near(b.to, i + 1))], [17, 17, true]);
   same('the bar at a position', [0, 0.99, 1, 16.5].map((p) => card.barAt(p).from), [0, 0, 1, 16]);
-  const names = () => [card.startBtn, card.backBtn, card.playBtn, card.forwardBtn, card.stopBtn].map((b) => b.getAttribute('aria-label'));
+  const names = () => [...card.transport.querySelectorAll('button')].filter((b) => !b.hidden).map((b) => b.getAttribute('aria-label'));
   const was = language(), said = {};
   for (const code of ['en', 'bg']) { setLanguage(code); card.relabel(); said[code] = names(); }
   setLanguage(was);
   card.relabel();
-  same('the icon buttons have names', said, { en: ['Back to the start', 'One bar back', 'Play', 'One bar forward', 'Stop'], bg: ['В началото', 'Един такт назад', 'Пускане', 'Един такт напред', 'Стоп'] });
+  same('the player has three buttons, with names', said, { en: ['Back to the start', 'Play', 'Playback settings'], bg: ['В началото', 'Пускане', 'Настройки на изпълнението'] });
+  check('everything else is folded away at first, and opens', card.settings.hidden && (card.settingsBtn.click(), !card.settings.hidden) && (card.settingsBtn.click(), card.settings.hidden));
   card.seek(5);
   card.startBtn.click();
   check('“back to the start” goes there in one press', card.pos === 0 && card.state === 'idle' && card.startBtn.disabled && !card.playBtn.disabled);
