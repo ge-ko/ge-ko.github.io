@@ -10,10 +10,14 @@ music with playback. No build step and no server: serve the folder as it is.
 | `remote.js` | Open from URL: GitHub and gist links to raw files, and the error messages |
 | `samples.js`, `samples/` | The sample library: a list, and one Markdown file per piece. `samples/book/` is the example book (Open a book → Example book) |
 | `i18n.js` | Every word of the interface, in English and Bulgarian |
-| `score.js` | One score card: staff, transport, instruments, highlighting |
+| `score.js` | One score card: staff, transport, seek bar, mixer, highlighting, keyboard, full screen |
+| `player.js` | Plans the notes, loops, metronome and count-in on the audio clock, and says where the music is |
+| `effects.js` | Reverb, echo, tone and compressor, their presets, and the output that every score shares |
+| `views.js` | Guitar neck and tablature, chords and words, waveform |
+| `picker.js` | The searchable instrument list, and panels that open under a button |
 | `piano.js` | The piano keyboard and falling-notes views |
-| `audio.js` | AudioContext and checked soundfont downloads |
-| `abc.js` | Text only: find ABC fences, read and rewrite `%%MIDI program` per voice |
+| `audio.js` | AudioContext, and the soundfont's notes, downloaded and decoded |
+| `abc.js` | Text only: find ABC fences, read and rewrite `%%MIDI program` and the drum channel per voice |
 | `providers.js` | Google Drive and Dropbox behind one interface; add more here |
 | `github.js` | Documents in a GitHub repository, with a personal access token |
 | `folders.js` | One interface to a folder on the device, GitHub, Drive or Dropbox; books use it |
@@ -23,8 +27,12 @@ music with playback. No build step and no server: serve the folder as it is.
 | `store.js` | The Recent list, drafts of unsaved text, and remembered choices |
 | `vendor/` | marked, DOMPurify and abcjs, pinned |
 
-Playback has one clock. abcjs renders the audio into a buffer, and the staff highlight and piano keys
-are looked up from that buffer's position on the AudioContext clock.
+Playback has one clock, the AudioContext's. abcjs works out the notes; `player.js` starts each one a little ahead of time
+through its voice's own volume and pan. The staff, keys and other views ask it for the position on every frame. It carries the
+audio clock on the page's smoother one, so that they do not jitter. Positions are in whole notes, so a new tempo moves nothing.
+
+An instrument chosen in the mixer is written into the ABC. Volume, pan, mute, solo and transpose are not: they last as long as
+the document is open. With neutral effects, or bypassed, the sound takes a straight path that adds nothing and no delay.
 
 Sign-in: Dropbox uses the authorization code flow with PKCE and refresh tokens. Google's token endpoint
 wants a client secret from web clients even with PKCE, so Drive uses Google's browser token flow, which

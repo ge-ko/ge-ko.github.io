@@ -71,15 +71,16 @@ export class Piano {
     this.label();
   }
 
-  // active: Map of MIDI pitch -> colour index
-  show(active) {
+  // active: Map of MIDI pitch -> colour index; drums: names of the drums that sound
+  show(active, drums = []) {
     for (const [p, g] of this.keys) {
       const c = active.get(p);
       if (g.dataset.on === (c === undefined ? undefined : String(c))) continue;
       if (c === undefined) delete g.dataset.on; else g.dataset.on = c;
     }
     const names = [...active.keys()].sort((a, b) => a - b).map((p) => noteName(p, this.flats));
-    this.now.textContent = names.length ? names.join('  ') : '–';
+    const text = [...names, ...drums].join('  ') || '–';
+    if (text !== this.shown) this.now.textContent = this.shown = text;
   }
 }
 

@@ -208,3 +208,30 @@ export function setVoiceProgram(abc, id, value) {
   if (v.anchor.type === 'inline') return put(v.anchor.at, 0, `[I:MIDI program ${value}]`);
   return put(v.anchor.at, 0, `\n%%MIDI program ${value}`);
 }
+
+/* ---------- Drums ---------- */
+
+const CHANNEL = /^(?:%%|I:)\s*MIDI\s+channel\s+10\s*$/;
+
+// Returns new ABC in which voice `id` is a drum kit: MIDI channel 10 from its first note.
+export function setVoiceDrums(abc, id) {
+  const v = readVoices(abc).voices.find((x) => x.id === id);
+  if (!v) return abc;
+  const at = v.firstMusic;
+  const alone = at === 0 || abc[at - 1] === '\n';
+  return abc.slice(0, at) + (alone ? '%%MIDI channel 10\n' : '[I:MIDI channel 10]') + abc.slice(at);
+}
+
+// Returns new ABC in which voice `id` is no longer on the drum channel.
+export function clearVoiceDrums(abc, id) {
+  const info = readVoices(abc);
+  const single = info.voices.length === 1;
+  let pos = 0;
+  return abc.split('\n').flatMap((line) => {
+    const at = pos;
+    pos += line.length + 1;
+    const mine = at < info.kLineStart ? single : voiceAt(info, at) === id;
+    if (CHANNEL.test(line)) return mine ? [] : [line];
+    return [line.replace(/\[I:\s*MIDI\s+channel\s+10\s*\]/g, (field, i) => voiceAt(info, at + i) === id ? '' : field)];
+  }).join('\n');
+}

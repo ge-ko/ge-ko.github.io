@@ -1,4 +1,4 @@
-// The shared AudioContext, and a checked download of the soundfont samples.
+// The shared AudioContext, and the sounds of the soundfont, downloaded and decoded.
 import { t } from './i18n.js';
 
 const ABCJS = window.ABCJS;
@@ -24,49 +24,54 @@ export function wakeAudio() {
   ]);
 }
 
-const checked = new Map(); // url -> Promise<boolean>, true when the sample exists
+// Decoded sounds by key, `instrument/note`. null: the soundfont has no such note.
+const sounds = new Map();
+const coming = new Map(); // key -> Promise
+export const sound = (key) => sounds.get(key);
 
-function check(url) {
-  if (!checked.has(url)) {
+function fetchSound(key) {
+  if (!coming.has(key)) {
+    const [instrument, note] = key.split('/');
     const stop = new AbortController();
     const timer = setTimeout(() => stop.abort(), 30000);
-    const p = fetch(url, { signal: stop.signal }).then(async (r) => {
-      if (r.status === 404) return false;
+    coming.set(key, fetch(`${SOUNDFONT}${instrument}-mp3/${note}.mp3`, { signal: stop.signal }).then(async (r) => {
+      if (r.status === 404) return sounds.set(key, null);
       if (!r.ok) throw new Error(t('audio.status', { status: r.status }));
-      await r.arrayBuffer(); // now in the HTTP cache, where abcjs picks it up
-      return true;
-    }).finally(() => clearTimeout(timer));
-    p.catch(() => checked.delete(url)); // so that Try again really tries again
-    checked.set(url, p);
+      const data = await r.arrayBuffer();
+      const buffer = await ctx.decodeAudioData(data).catch(() => { throw new Unreadable(t('score.notPrepared')); });
+      let peak = 0;
+      for (let c = 0; c < buffer.numberOfChannels; c++) {
+        const d = buffer.getChannelData(c);
+        for (let i = 0; i < d.length; i += 3) { const a = d[i] < 0 ? -d[i] : d[i]; if (a > peak) peak = a; }
+      }
+      return sounds.set(key, { buffer, peak });
+    }).finally(() => { clearTimeout(timer); coming.delete(key); })); // a failure is not remembered, so Try again really does
   }
-  return checked.get(url);
+  return coming.get(key);
 }
+class Unreadable extends Error {}
 
-// abcjs remembers a failed download for as long as the page lives and only logs
-// it. So fetch everything here first: failures get a message and can be retried.
-// Resolves to the set of "instrument/note" samples the soundfont lacks.
-export async function loadSamples(names, onProgress) {
-  const missing = new Set();
-  const queue = [...names];
+// Gets every sound in `keys` ready, after wakeAudio(). Resolves to the set of those
+// that the soundfont lacks.
+export async function loadSounds(keys, onProgress) {
+  const queue = [...keys].filter((k) => !sounds.has(k)), all = queue.length;
   let done = 0;
-  onProgress(0, names.length);
+  if (all) onProgress(0, all);
   const worker = async () => {
-    for (let n; (n = queue.pop()); ) {
-      const [inst, note] = n.split('/');
-      let ok;
+    for (let key; (key = queue.pop()); ) {
       try {
-        ok = await check(`${SOUNDFONT}${inst}-mp3/${note}.mp3`);
+        await fetchSound(key);
       } catch (e) {
         queue.length = 0;
+        if (e instanceof Unreadable) throw e;
         const why = navigator.onLine === false ? t('audio.offline')
           : e.name === 'AbortError' ? t('audio.slow')
           : e instanceof TypeError ? t('audio.refused') : e.message;
         throw new Error(t('audio.failed', { host: new URL(SOUNDFONT).host, why }));
       }
-      if (!ok) missing.add(n);
-      onProgress(++done, names.length);
+      onProgress(++done, all);
     }
   };
   await Promise.all(Array.from({ length: 10 }, worker));
-  return missing;
+  return new Set([...keys].filter((k) => sounds.get(k) === null));
 }

@@ -6,8 +6,8 @@
 //   data-i18n-attr="title:id;aria-label:id"
 //
 // To add a string, add its id to every dictionary below. To add a language, add a
-// dictionary and its own name to `languages`. Instrument names (`inst.` + the General
-// MIDI number, `inst.128` for drums) may be left out of English: abcjs knows them.
+// dictionary and its own name to `languages`. Instruments are `inst.` + the General MIDI
+// number, and single drums `drum.` + their key.
 
 const en = {
   'app.description': 'Open a Markdown file. ABC music blocks become sheet music you can play.',
@@ -358,8 +358,6 @@ const en = {
   'score.again': 'Try again',
   'score.tempo': 'Tempo {beat} =',
   'score.beat': 'beat',
-  'score.slower': 'Slower',
-  'score.faster': 'Faster',
   'score.volume': 'Volume',
   'score.source': 'Show source',
   'score.problems': 'The ABC has problems: {list}',
@@ -374,6 +372,101 @@ const en = {
   'score.instrument': 'Instrument',
   'score.keyboard': 'Piano keyboard',
   'score.falling': 'Notes falling towards the keys',
+  'score.guitar': 'Guitar',
+  'score.words': 'Chords and lyrics',
+  'score.wave': 'Waveform',
+  'play.loop': 'Loop',
+  'play.loopGroup': 'Loop',
+  'play.markA': 'Start the loop at this bar',
+  'play.markB': 'End the loop after this bar',
+  'play.clearAB': 'Loop the whole piece again',
+  'play.loopStart': 'Start of the loop',
+  'play.loopEnd': 'End of the loop',
+  'play.lane': 'Drag here to loop some bars',
+  'play.laneTip': 'Drag to choose the bars to loop',
+  'play.metronome': 'Metronome',
+  'play.countIn': 'Count-in',
+  'play.follow': 'Follow',
+  'play.followTip': 'Scroll along with the music',
+  'play.zen': 'Full screen',
+  'play.leaveZen': 'Leave full screen',
+  'play.help': 'Keyboard shortcuts',
+  'play.seek': 'Position in the piece',
+  'play.place': '{time} of {total}, bar {bar}',
+  'play.tempoBar': 'Tempo',
+  'play.tap': 'Tap',
+  'play.tapTip': 'Tap in time to set the tempo',
+  'play.tempoBack': 'Back to {bpm}',
+  'key.space': 'Space',
+  'help.space': 'Play or pause',
+  'help.seek': 'One bar back or forward',
+  'help.volume': 'Louder or quieter',
+  'help.escape': 'Leave full screen',
+  'help.note': 'They work when you are not typing in a field. Up and down scroll the page until you have used a score.',
+  'mix.title': 'Instruments and mixer',
+  'mix.reset': 'Reset to the score’s own settings',
+  'mix.find': 'Search instruments',
+  'mix.noneFound': 'No instrument by that name.',
+  'mix.accompaniment': 'Chord accompaniment',
+  'mix.volume': 'Volume',
+  'mix.pan': 'Pan',
+  'mix.left': '{percent}% left',
+  'mix.right': '{percent}% right',
+  'mix.centre': 'centre',
+  'mix.mute': 'Mute',
+  'mix.solo': 'Solo',
+  'mix.transpose': 'Transpose',
+  'mix.transposeLong': 'Transpose, in semitones',
+  'fx.title': 'Sound effects',
+  'fx.preset': 'Preset',
+  'fx.preset.dry': 'Dry',
+  'fx.preset.room': 'Room',
+  'fx.preset.hall': 'Hall',
+  'fx.preset.church': 'Church',
+  'fx.preset.club': 'Club',
+  'fx.preset.mine': 'My own',
+  'fx.bypass': 'Bypass',
+  'fx.bypassTip': 'Hear the sound without effects, to compare',
+  'fx.reverbTitle': 'Reverb',
+  'fx.reverb': 'Amount',
+  'fx.size': 'Size',
+  'fx.delayTitle': 'Echo',
+  'fx.delay': 'Amount',
+  'fx.time': 'Time',
+  'fx.feedback': 'Repeats',
+  'fx.toneTitle': 'Tone',
+  'fx.bass': 'Bass',
+  'fx.treble': 'Treble',
+  'fx.compress': 'Even out loudness',
+  'fx.compressTip': 'A compressor: holds back the loudest moments',
+  'fx.seconds': '{n} s',
+  'fx.decibels': '{n} dB',
+  'view.neck': 'Guitar fretboard',
+  'view.tab': 'Guitar tablature',
+  'view.noTab': 'Tablature appears when there is a single line of melody. To see it for one voice, mute the others.',
+  'view.offNeck': 'no free string: {notes}',
+  'view.chordsFound': 'This score has no chord symbols, so the chords are worked out from the notes.',
+  'view.noWords': 'It has no lyrics; each box is a bar.',
+  'view.noChords': 'There are no chords or words to show here.',
+  'view.scope': 'Live waveform of the sound',
+  'drum.other': 'Drum {pitch}',
+  'gm.0': 'Piano',
+  'gm.1': 'Chromatic percussion',
+  'gm.2': 'Organ',
+  'gm.3': 'Guitar',
+  'gm.4': 'Bass',
+  'gm.5': 'Strings',
+  'gm.6': 'Ensemble',
+  'gm.7': 'Brass',
+  'gm.8': 'Reed',
+  'gm.9': 'Pipe',
+  'gm.10': 'Synth lead',
+  'gm.11': 'Synth pad',
+  'gm.12': 'Synth effects',
+  'gm.13': 'Ethnic',
+  'gm.14': 'Percussive',
+  'gm.15': 'Sound effects',
+  'gm.drums': 'Drums',
   'audio.noStart': 'The browser did not start audio. Tap Play again.',
   'audio.failed': 'Could not load the instrument sounds from {host}: {why}. The score still shows, but it cannot play.',
   'audio.offline': 'this device is offline',
@@ -381,16 +474,6 @@ const en = {
   'audio.refused': 'the network or a content blocker refused it',
   'audio.status': 'the soundfont host answered {status}',
 
-  'group.keyboards': 'Keyboards',
-  'group.plucked': 'Plucked and mallets',
-  'group.strings': 'Strings and voices',
-  'group.winds': 'Winds',
-  'group.other': 'In this score',
-  'inst.0': 'Piano', 'inst.4': 'Electric piano', 'inst.6': 'Harpsichord', 'inst.19': 'Organ (church)', 'inst.16': 'Organ (drawbar)', 'inst.21': 'Accordion',
-  'inst.24': 'Guitar (nylon)', 'inst.25': 'Guitar (steel)', 'inst.29': 'Guitar (overdriven)', 'inst.32': 'Bass (acoustic)', 'inst.33': 'Bass (electric)', 'inst.46': 'Harp', 'inst.11': 'Vibraphone', 'inst.12': 'Marimba',
-  'inst.40': 'Violin', 'inst.41': 'Viola', 'inst.42': 'Cello', 'inst.43': 'Double bass', 'inst.48': 'Strings', 'inst.45': 'Pizzicato strings', 'inst.52': 'Choir',
-  'inst.73': 'Flute', 'inst.74': 'Recorder', 'inst.68': 'Oboe', 'inst.71': 'Clarinet', 'inst.70': 'Bassoon', 'inst.65': 'Alto sax', 'inst.56': 'Trumpet', 'inst.57': 'Trombone', 'inst.60': 'French horn',
-  'inst.128': 'Drum kit',
 
   'priv.title': 'Privacy – Notation',
   'priv.back': '← Notation',
@@ -407,7 +490,7 @@ const en = {
   'priv.kept1': '<strong>Sign-in, in localStorage:</strong> the client IDs and API key you paste, the access tokens from Google and Dropbox, Dropbox’s refresh token, the GitHub token you paste with its account and repository names, and the name and email of the connected account. They are not encrypted, so anyone who can use this browser profile, and any other page on this same site, could read them.',
   'priv.kept2': '<strong>The Recent list, in localStorage:</strong> the name of each document or book and where it is kept, including the full address of links you open.',
   'priv.kept3': '<strong>A draft of unsaved changes, in localStorage:</strong> the text of a document you have changed but not saved, so that a reload does not lose it. It is removed when you save the document or leave it.',
-  'priv.kept4': '<strong>Your choices, in localStorage:</strong> the interface language, the editor layout, whether the contents of a book are open, and whether the two panes scroll together.',
+  'priv.kept4': '<strong>Your choices, in localStorage:</strong> the interface language, the editor layout, whether the contents of a book are open, whether the two panes scroll together, the view of the scores, whether they follow the music, and the sound effects.',
   'priv.kept5': '<strong>Access to recent local files and folders, in IndexedDB:</strong> a link to the file or folder. Where the browser cannot keep a link, as in Safari, a copy of the file is kept instead, so that it can be reopened.',
   'priv.kept6': '<strong>While you sign in, in sessionStorage:</strong> the open document and a one-time sign-in code. They are removed when you come back to the app. A random number that tells this tab’s draft from another’s stays until you close the tab.',
   'priv.remove': 'Removing it',
@@ -774,8 +857,6 @@ const bg = {
   'score.again': 'Нов опит',
   'score.tempo': 'Темпо {beat} =',
   'score.beat': 'време',
-  'score.slower': 'По-бавно',
-  'score.faster': 'По-бързо',
   'score.volume': 'Сила на звука',
   'score.source': 'Показване на ABC текста',
   'score.problems': 'Има проблеми в ABC текста: {list}',
@@ -790,6 +871,101 @@ const bg = {
   'score.instrument': 'Инструмент',
   'score.keyboard': 'Клавиатура на пиано',
   'score.falling': 'Ноти, падащи към клавишите',
+  'score.guitar': 'Китара',
+  'score.words': 'Акорди и текст',
+  'score.wave': 'Звукова вълна',
+  'play.loop': 'Повторение',
+  'play.loopGroup': 'Повторение',
+  'play.markA': 'Повторението започва от този такт',
+  'play.markB': 'Повторението завършва с този такт',
+  'play.clearAB': 'Отново да се повтаря цялата пиеса',
+  'play.loopStart': 'Начало на повторението',
+  'play.loopEnd': 'Край на повторението',
+  'play.lane': 'Плъзнете тук, за да повтаряте избрани тактове',
+  'play.laneTip': 'Плъзнете, за да изберете кои тактове да се повтарят',
+  'play.metronome': 'Метроном',
+  'play.countIn': 'Отброяване',
+  'play.follow': 'Следване',
+  'play.followTip': 'Превъртане заедно с музиката',
+  'play.zen': 'Цял екран',
+  'play.leaveZen': 'Изход от цял екран',
+  'play.help': 'Клавишни комбинации',
+  'play.seek': 'Място в пиесата',
+  'play.place': '{time} от {total}, такт {bar}',
+  'play.tempoBar': 'Темпо',
+  'play.tap': 'Потупване',
+  'play.tapTip': 'Потупвайте в ритъм, за да зададете темпото',
+  'play.tempoBack': 'Връщане на {bpm}',
+  'key.space': 'Интервал',
+  'help.space': 'Пускане или пауза',
+  'help.seek': 'Един такт назад или напред',
+  'help.volume': 'По-силно или по-тихо',
+  'help.escape': 'Изход от цял екран',
+  'help.note': 'Работят, когато не пишете в поле. Стрелките нагоре и надолу превъртат страницата, докато не използвате някоя партитура.',
+  'mix.title': 'Инструменти и миксер',
+  'mix.reset': 'Връщане към настройките на партитурата',
+  'mix.find': 'Търсене на инструмент',
+  'mix.noneFound': 'Няма инструмент с такова име.',
+  'mix.accompaniment': 'Съпровод по акордите',
+  'mix.volume': 'Сила',
+  'mix.pan': 'Панорама',
+  'mix.left': '{percent}% наляво',
+  'mix.right': '{percent}% надясно',
+  'mix.centre': 'в средата',
+  'mix.mute': 'Без звук',
+  'mix.solo': 'Соло',
+  'mix.transpose': 'Транспониране',
+  'mix.transposeLong': 'Транспониране в полутонове',
+  'fx.title': 'Звукови ефекти',
+  'fx.preset': 'Готова настройка',
+  'fx.preset.dry': 'Без ефекти',
+  'fx.preset.room': 'Стая',
+  'fx.preset.hall': 'Зала',
+  'fx.preset.church': 'Църква',
+  'fx.preset.club': 'Клуб',
+  'fx.preset.mine': 'Моя настройка',
+  'fx.bypass': 'Изключване за сравнение',
+  'fx.bypassTip': 'Чуйте звука без ефектите, за да сравните',
+  'fx.reverbTitle': 'Реверберация',
+  'fx.reverb': 'Количество',
+  'fx.size': 'Големина',
+  'fx.delayTitle': 'Ехо',
+  'fx.delay': 'Количество',
+  'fx.time': 'Време',
+  'fx.feedback': 'Повторения',
+  'fx.toneTitle': 'Тон',
+  'fx.bass': 'Баси',
+  'fx.treble': 'Високи',
+  'fx.compress': 'Изравняване на силата',
+  'fx.compressTip': 'Компресор: сдържа най-силните моменти',
+  'fx.seconds': '{n} сек',
+  'fx.decibels': '{n} dB',
+  'view.neck': 'Гриф на китара',
+  'view.tab': 'Китарна табулатура',
+  'view.noTab': 'Табулатурата се показва, когато мелодията е едногласна. За да я видите за един глас, заглушете останалите.',
+  'view.offNeck': 'няма свободна струна: {notes}',
+  'view.chordsFound': 'В тази партитура няма акордови означения, затова акордите са определени по нотите.',
+  'view.noWords': 'Няма текст; всяко поле е един такт.',
+  'view.noChords': 'Тук няма акорди или текст за показване.',
+  'view.scope': 'Звуковата вълна в реално време',
+  'drum.other': 'Ударен {pitch}',
+  'gm.0': 'Пиана',
+  'gm.1': 'Ударни с определен тон',
+  'gm.2': 'Органи',
+  'gm.3': 'Китари',
+  'gm.4': 'Баси',
+  'gm.5': 'Струнни',
+  'gm.6': 'Ансамбли',
+  'gm.7': 'Медни духови',
+  'gm.8': 'Дървени духови с платък',
+  'gm.9': 'Флейти',
+  'gm.10': 'Синтезатор: соло',
+  'gm.11': 'Синтезатор: пад',
+  'gm.12': 'Синтезатор: ефекти',
+  'gm.13': 'Етнически',
+  'gm.14': 'Ударни',
+  'gm.15': 'Звукови ефекти',
+  'gm.drums': 'Барабани',
   'audio.noStart': 'Браузърът не пусна звука. Натиснете отново „Пускане“.',
   'audio.failed': 'Звуците на инструментите не могат да се заредят от {host}: {why}. Нотите се виждат, но не могат да прозвучат.',
   'audio.offline': 'устройството не е свързано с интернет',
@@ -797,11 +973,6 @@ const bg = {
   'audio.refused': 'мрежата или програма за блокиране на съдържание отказа връзката',
   'audio.status': 'сайтът със звуците върна грешка {status}',
 
-  'group.keyboards': 'Клавишни',
-  'group.plucked': 'Дърпащи и ударни с определен тон',
-  'group.strings': 'Лъкови и гласове',
-  'group.winds': 'Духови',
-  'group.other': 'В тази партитура',
 
   'priv.title': 'Поверителност – Notation',
   'priv.back': '← Notation',
@@ -818,7 +989,7 @@ const bg = {
   'priv.kept1': '<strong>Данни за вход, в localStorage:</strong> идентификаторите и API ключът, които поставяте, кодовете за достъп от Google и Dropbox, кодът на Dropbox за подновяване на достъпа, кодът за GitHub, който поставяте, с имената на профила и хранилището, както и името и имейлът на свързания профил. Те не са криптирани, затова може да ги прочете всеки, който използва този профил в браузъра, както и всяка друга страница на същия сайт.',
   'priv.kept2': '<strong>Списъкът „Последно отваряни“, в localStorage:</strong> името на всеки документ или книга и мястото, където се намира, включително пълните адреси на връзките, които отваряте.',
   'priv.kept3': '<strong>Чернова на незапазените промени, в localStorage:</strong> текстът на документ, който сте променили, но не сте запазили, за да не се загуби при презареждане. Черновата се изтрива, когато запазите документа или го затворите.',
-  'priv.kept4': '<strong>Вашите предпочитания, в localStorage:</strong> езикът на интерфейса, изгледът на редактора, дали е отворено съдържанието на книгата и дали двете части се превъртат заедно.',
+  'priv.kept4': '<strong>Вашите предпочитания, в localStorage:</strong> езикът на интерфейса, изгледът на редактора, дали е отворено съдържанието на книгата, дали двете части се превъртат заедно, изгледът на партитурите, дали следват музиката и звуковите ефекти.',
   'priv.kept5': '<strong>Достъп до последно отваряните локални файлове и папки, в IndexedDB:</strong> препратка към файла или папката. Когато браузърът не може да пази препратка, както е при Safari, вместо нея се пази копие на файла, за да може да се отвори отново.',
   'priv.kept6': '<strong>Докато влизате в профил, в sessionStorage:</strong> отвореният документ и еднократен код за влизане. Те се изтриват, щом се върнете в приложението. Случаен номер, който различава черновата на този раздел от тези на другите, остава, докато затворите раздела.',
   'priv.remove': 'Как да изтриете тези данни',
@@ -836,8 +1007,26 @@ const bg = {
   'priv.updated': 'Последна промяна: {date}',
 };
 
-// General MIDI instruments 0 to 127, then the drum kit.
-`Пиано|Светло пиано|Електрически роял|Хонки-тонк пиано|Електрическо пиано|Електрическо пиано 2|Клавесин|Клавинет
+// General MIDI: the 128 instruments, then the drum kit; the drums are keys 35 to 81.
+const names = (words, kind, from, list) => list.split(/[|\n]/).forEach((name, i) => { words[`${kind}.${from + i}`] = name; });
+names(en, 'inst', 0, `Acoustic grand piano|Bright acoustic piano|Electric grand piano|Honky-tonk piano|Electric piano|Electric piano 2|Harpsichord|Clavinet
+Celesta|Glockenspiel|Music box|Vibraphone|Marimba|Xylophone|Tubular bells|Dulcimer
+Drawbar organ|Percussive organ|Rock organ|Church organ|Reed organ|Accordion|Harmonica|Tango accordion
+Guitar (nylon)|Guitar (steel)|Guitar (jazz)|Guitar (clean electric)|Guitar (muted)|Guitar (overdriven)|Guitar (distortion)|Guitar harmonics
+Bass (acoustic)|Bass (electric)|Bass (picked)|Fretless bass|Slap bass 1|Slap bass 2|Synth bass 1|Synth bass 2
+Violin|Viola|Cello|Double bass|Tremolo strings|Pizzicato strings|Harp|Timpani
+Strings|Slow strings|Synth strings 1|Synth strings 2|Choir|Voice oohs|Synth choir|Orchestra hit
+Trumpet|Trombone|Tuba|Muted trumpet|French horn|Brass section|Synth brass 1|Synth brass 2
+Soprano sax|Alto sax|Tenor sax|Baritone sax|Oboe|English horn|Bassoon|Clarinet
+Piccolo|Flute|Recorder|Pan flute|Blown bottle|Shakuhachi|Whistle|Ocarina
+Lead 1 (square)|Lead 2 (sawtooth)|Lead 3 (calliope)|Lead 4 (chiff)|Lead 5 (charang)|Lead 6 (voice)|Lead 7 (fifths)|Lead 8 (bass and lead)
+Pad 1 (new age)|Pad 2 (warm)|Pad 3 (polysynth)|Pad 4 (choir)|Pad 5 (bowed)|Pad 6 (metallic)|Pad 7 (halo)|Pad 8 (sweep)
+Effect 1 (rain)|Effect 2 (soundtrack)|Effect 3 (crystal)|Effect 4 (atmosphere)|Effect 5 (brightness)|Effect 6 (goblins)|Effect 7 (echoes)|Effect 8 (sci-fi)
+Sitar|Banjo|Shamisen|Koto|Kalimba|Bagpipe|Fiddle|Shanai
+Tinkle bell|Agogo|Steel drums|Woodblock|Taiko drum|Melodic tom|Synth drum|Reverse cymbal
+Guitar fret noise|Breath noise|Seashore|Bird tweet|Telephone ring|Helicopter|Applause|Gunshot
+Drum kit`);
+names(bg, 'inst', 0, `Пиано|Светло пиано|Електрически роял|Хонки-тонк пиано|Електрическо пиано|Електрическо пиано 2|Клавесин|Клавинет
 Челеста|Камбанки|Музикална кутия|Вибрафон|Маримба|Ксилофон|Тръбни камбани|Дулцимер
 Орган (хамонд)|Орган (перкусивен)|Рок орган|Орган (църковен)|Хармониум|Акордеон|Хармоника|Бандонеон
 Китара (класическа)|Китара (акустична)|Китара (джаз)|Китара (електрическа)|Китара (приглушена)|Китара (овърдрайв)|Китара (дисторшън)|Китарни флажолети
@@ -853,7 +1042,9 @@ const bg = {
 Ситар|Банджо|Шамисен|Кото|Калимба|Гайда|Фидел|Шенай
 Звънчета|Агого|Стийл дръм|Дървено блокче|Тайко|Мелодичен том|Синтезаторен барабан|Обърнат чинел
 Шум от прагчета|Дихание|Морски прибой|Птича песен|Телефонен звън|Хеликоптер|Аплодисменти|Изстрел
-Барабани`.split(/[|\n]/).forEach((name, n) => { bg[`inst.${n}`] = name; });
+Барабани`);
+names(en, 'drum', 35, `Bass drum 2|Bass drum|Rim click|Snare drum|Hand clap|Electric snare|Low floor tom|Closed hi-hat|High floor tom|Pedal hi-hat|Low tom|Open hi-hat|Low-mid tom|High-mid tom|Crash cymbal|High tom|Ride cymbal|Chinese cymbal|Ride bell|Tambourine|Splash cymbal|Cowbell|Crash cymbal 2|Vibraslap|Ride cymbal 2|High bongo|Low bongo|Muted high conga|Open high conga|Low conga|High timbale|Low timbale|High agogo|Low agogo|Cabasa|Maracas|Short whistle|Long whistle|Short guiro|Long guiro|Claves|High woodblock|Low woodblock|Muted cuica|Open cuica|Muted triangle|Open triangle`);
+names(bg, 'drum', 35, `Голям барабан 2|Голям барабан|Удар по обръча|Малък барабан|Пляскане|Електронен малък барабан|Нисък флор том|Затворен хайхет|Висок флор том|Хайхет с педал|Нисък том|Отворен хайхет|Среден нисък том|Среден висок том|Краш чинел|Висок том|Райд чинел|Китайски чинел|Камбана на райда|Дайре|Сплаш чинел|Хлопка|Краш чинел 2|Вибраслап|Райд чинел 2|Високо бонго|Ниско бонго|Приглушена висока конга|Отворена висока конга|Ниска конга|Висока тимбала|Ниска тимбала|Високо агого|Ниско агого|Кабаса|Маракаси|Кратка свирка|Дълга свирка|Кратко гуиро|Дълго гуиро|Клавес|Високо дървено блокче|Ниско дървено блокче|Приглушена куика|Отворена куика|Приглушен триъгълник|Отворен триъгълник`);
 
 const dictionaries = { en, bg };
 export const languages = { en: 'English', bg: 'Български' };
@@ -871,6 +1062,7 @@ let current = first();
 
 export const language = () => current;
 export const has = (id) => id in dictionaries[current];
+export const nameIn = (code, id) => dictionaries[code][id] ?? '';
 
 const mod = /Mac|iP(hone|ad|od)/.test(navigator.platform) ? '⌘' : 'Ctrl';
 export function t(id, values = {}) {
@@ -908,8 +1100,8 @@ export function setLanguage(code) {
 
 // For checks: ids that one language has and another lacks.
 export function gaps() {
-  const wanted = Object.keys(en).filter((id) => !id.startsWith('inst.'));
+  const wanted = Object.keys(en);
   return Object.entries(dictionaries).flatMap(([code, words]) => [
     ...wanted.filter((id) => !words[id]).map((id) => `${code} lacks ${id}`),
-    ...Object.keys(words).filter((id) => !(id in en) && !id.startsWith('inst.')).map((id) => `en lacks ${id}`)]);
+    ...Object.keys(words).filter((id) => !(id in en)).map((id) => `en lacks ${id}`)]);
 }
