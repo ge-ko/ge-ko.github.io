@@ -214,6 +214,7 @@ dialog .pieces li { margin: 0; }
 [data-on="0"] { --lit: var(--c0); } [data-on="1"] { --lit: var(--c1); } [data-on="2"] { --lit: var(--c2); }
 [data-on="3"] { --lit: var(--c3); } [data-on=chords] { --lit: var(--chords); }
 .staff [data-on], .staff [data-on] * { fill: var(--lit); stroke: var(--lit); }
+.glow { fill-opacity: .3; stroke: none; pointer-events: none; }
 .staff text[data-on], .staff [data-on] text, .staff [data-on] tspan { stroke: none; }
 
 .piano { display: flex; align-items: center; gap: .8rem; margin: .4rem 0 .8rem; padding: .6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
@@ -279,9 +280,12 @@ dialog .pieces li { margin: 0; }
 .mixer-foot { margin: .5rem 0 0; } .mixer-foot button { font-size: .88rem; min-height: 2.4rem; }
 .pick { min-height: 2.3rem; padding: .2rem .7rem; text-align: left; font-size: .92rem; } .pick::after { content: " ▾"; color: var(--muted); }
 .panel { position: absolute; top: calc(100% + 4px); z-index: 5; width: min(21rem, calc(100vw - 1.5rem)); padding: .7rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); box-shadow: 0 8px 28px rgb(0 0 0 / .22); }
-.picker-panel input { width: 100%; }
-.option-list { max-height: min(20rem, 50vh); overflow-y: auto; overscroll-behavior: contain; margin-top: .5rem; }
-.family { padding: .5rem .5rem .2rem; font-size: .8rem; font-weight: 700; color: var(--muted); }
+.picker-panel { width: min(27rem, calc(100vw - 1.5rem)); outline: none; } .picker-panel input { width: 100%; }
+.picker-head { display: flex; align-items: center; gap: .5rem; } .picker-head h2 { flex: 1; min-width: 0; margin: 0 !important; line-height: 1.3; font-size: 1.05rem; overflow-wrap: anywhere; } .picker-head button { padding: .2rem .7rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; } .chip { border-radius: 99px; padding: .3rem .8rem; } .chip[aria-pressed=true] { background: var(--accent); color: var(--on-accent); }
+.chips-title { flex: 1 0 100%; color: var(--muted); font-size: .88rem; } .apply-to { padding-bottom: .6rem; border-bottom: 1px solid var(--line); } .copy-voice { margin-bottom: .5rem; }
+.option-list { max-height: min(14rem, 34vh); overflow-y: auto; overscroll-behavior: contain; margin-top: .5rem; }
+.family { position: sticky; top: 0; z-index: 1; background: var(--bg); padding: .5rem .5rem .2rem; font-size: .85rem; font-weight: 700; color: var(--muted); }
 .option { padding: .4rem .6rem; border-radius: 6px; cursor: pointer; line-height: 1.3; } .option small { color: var(--muted); }
 .option:hover { background: var(--panel); } .option.active { background: var(--panel); outline: 2px solid var(--accent); outline-offset: -2px; } .option[aria-selected=true] span { color: var(--accent); font-weight: 600; }
 .help-panel { max-height: min(28rem, 70vh); overflow-y: auto; } .help-panel h2 { margin: 0 0 .2rem; font-size: 1rem; } .help-panel h3 { margin: .7rem 0 .3rem; font-size: .9rem; color: var(--muted); } .help-panel dl { display: grid; grid-template-columns: auto 1fr; gap: .4rem .9rem; margin: 0; } .help-panel dd { margin: 0; }
@@ -359,6 +363,8 @@ dialog ol { padding-left: 1.3rem; } dialog li { margin: .4rem 0; }
   .gallery { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: .5rem; }
   #sampleTabs { flex-direction: row; overflow-x: auto; }
   .score[data-state=playing] .transport :is(.options, .zen-group) { display: none; } /* room for the music */
+  body:has(.score[data-state=playing]) { --bar: 0px; } body:has(.score[data-state=playing]) .bar { position: static; }
+  .score[data-state=playing] .lane:not(:has(.handle:not([hidden]))) { display: none; }
   .score.zen .transport .zen-group { display: flex; } .score.zen .transport .options { display: none; }
   .transport .main { order: -2; flex: 1 0 auto; } .transport .status { order: -1; } /* next to Play, where it is seen */
   .transport { gap: .4rem .6rem; } .transport button { padding: .2rem .5rem; } .transport .play { min-width: 5.4rem; }
@@ -402,4 +408,10 @@ dialog ol { padding-left: 1.3rem; } dialog li { margin: .4rem 0; }
 @media (forced-colors: active) {
   button[aria-pressed=true], [aria-selected=true], [aria-current], [data-now] { outline: 2px solid Highlight; outline-offset: -3px; }
   .fill, .knob, .handle, .swatch, .dot circle { forced-color-adjust: none; }
+}
+/* On a phone the instruments are a sheet at the bottom: the score stays in sight above it. */
+@media (max-width: 48rem) {
+  .picker-panel { position: fixed; inset: auto 0 var(--keyboard, 0px) 0 !important; z-index: 30; width: 100%; max-height: min(60vh, calc(var(--room, 100vh) - 1rem)); display: flex; flex-direction: column; padding: .5rem .8rem 0; border-radius: 16px 16px 0 0; border-width: 1px 0 0; box-shadow: 0 -8px 28px rgb(0 0 0 / .3); }
+  .picker-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: max(.8rem, env(safe-area-inset-bottom)); }
+  .picker-panel .option-list { max-height: none; overflow: visible; } .family { top: -1px !important; }
 }

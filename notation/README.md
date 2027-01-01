@@ -102,6 +102,12 @@ An answer changes nothing by itself. Before it is inserted, every ABC block that
 | Tab, Shift+Tab | Indent or outdent in the editor; Esc first, to move on |
 | Delete | On a loop handle: loop the whole piece again |
 
+## Instruments
+
+`%%MIDI program N` in the score decides, per voice or for all; N counts from 0 (0 piano, 52 Choir Aahs). A voice without one is given
+an instrument by its name in `programByName()` in `abc.js`: a choir for soprano, alto, tenor, choir and the like (bass only next to those), else the piano.
+The Instruments button sets a whole group at once; the groups are the brackets and braces of `%%score`.
+
 ## Names of voices
 
 A `name="Right hand"` in the ABC is shown in the language of the interface, if it is one of the `part.…` texts in `i18n.js` (a number may follow,

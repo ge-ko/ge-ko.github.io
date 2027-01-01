@@ -1,7 +1,7 @@
 // The self-check behind test.html. Every check is one line with a name; the names are for
 // whoever works on the app, so they are in English only. Nothing here calls another site:
 // the page's security policy would stop it, and `fetch` is watched as well.
-import { findAbcFences, splitTunes, readVoices, setVoiceProgram, setVoiceDrums, clearVoiceDrums } from './abc.js';
+import { findAbcFences, splitTunes, readVoices, programByName, voiceGroups, setVoiceProgram, setVoiceDrums, clearVoiceDrums } from './abc.js';
 import { checkMarkdown, checkTune } from './abccheck.js';
 import { askService, events, forgetKey, keepKey, keyOf, question, instructions, roughTokens, services, weigh } from './assistant.js';
 import { Book, readContents, resolveLink, splitFrontMatter } from './books.js';
@@ -212,6 +212,34 @@ await part('Voices in the ABC', () => {
   same('instruments are read per voice', programs(abc), [0, 42]);
   same('and written per voice', programs(setVoiceProgram(setVoiceProgram(abc, '1', 73), '2', 32)), [73, 32]);
   check('a voice becomes a drum kit, and back', setVoiceDrums(abc, '2').includes('%%MIDI channel 10') && clearVoiceDrums(setVoiceDrums(abc, '2'), '2') === abc);
+});
+
+await part('Instruments: what the score says, else the name', () => {
+  const choir = ['Soprano', 'Alto', 'Tenor', 'Bass'], of = (...names) => names.map((n) => programByName(n, choir));
+  same('voices of a choir sing (52, Choir Aahs, counted from 0)', of('Soprano', 'Alto 2', 'TENOR', 'Bass', 'Choir high', 'Low voice', 'Сопран', 'Алт', 'Тенор', 'Бас', 'Хор', 'Глас 1', 'Висок глас'), Array(13).fill(52));
+  same('piano, hands and keys are a piano', of('Piano', 'Right hand', 'Left hand', 'Keys', 'Пиано', 'Дясна ръка', 'Лява ръка', ''), Array(8).fill(0));
+  same('instruments with a singer’s word in the name are not a choir', of('Alto sax', 'Tenor trombone', 'Bass guitar', 'Alto recorder', 'Бас китара'), Array(5).fill(0));
+  same('a bass without singers is not a choir', programByName('Bass', ['Piano', 'Sax', 'Bass']), 0);
+  const abc = 'X:1\nT:T\nM:4/4\nL:1/4\n%%score [(1 2) (3 4)] {5 6}\nV:1 name="Soprano"\nV:2 name="Alto"\nV:3 clef=bass name="Tenor"\nV:4 clef=bass name="Bass"\nV:5 name="Right hand"\nV:6 clef=bass name="Left hand"\nK:C\n'
+    + '[V:1] cccc|\n[V:2] EEEE|\n[V:3] C,C,C,C,|\n[V:4] C,,4|\n[V:5] [CEG]4|\n[V:6] C,,4|';
+  const heard = (text) => {
+    const card = new ScoreCard(text, { onChange() {} });
+    const out = {};
+    for (const n of card.notes) (out[n.voice] ||= new Set()).add(n.instrument);
+    card.destroy();
+    return Object.entries(out).map(([v, set]) => `${v}:${[...set]}`).join(' ');
+  };
+  same('heard, by name alone', heard(abc), '1:52 2:52 3:52 4:52 5:0 6:0');
+  const given = abc.replace('V:1 name="Soprano"', 'V:1 name="Soprano"\n%%MIDI program 73').replace('V:5 name="Right hand"', 'V:5 name="Right hand"\n%%MIDI program 19').replace('[V:2] E', '[V:2] [I:MIDI program 0] E');
+  same('a program in the score wins, a piano for a singer too', heard(given), '1:73 2:0 3:52 4:52 5:19 6:0');
+  same('one program for all voices wins as well', heard(abc.replace('%%score', '%%MIDI program 40\n%%score')), '1:40 2:40 3:40 4:40 5:40 6:40');
+  same('groups of the score', [voiceGroups(abc), voiceGroups('%%score 1 2'), voiceGroups('%%staves [S A T B]')], [[['1', '2', '3', '4'], ['5', '6']], [], [['S', 'A', 'T', 'B']]]);
+  let changes = 0, last;
+  const plain = abc.replace(/ name="[^"]*"/g, '');
+  const card = new ScoreCard(plain, { onChange(text) { changes++; last = text; } });
+  card.setInstruments(['1', '2', '3', '4'], 52);
+  same('a whole choir in one change, and the others stay', [changes, readVoices(last).voices.map((v) => v.program)], [1, [52, 52, 52, 52, 0, 0]]);
+  card.destroy();
 });
 
 await part('Seeking, loops and the clock', async () => {

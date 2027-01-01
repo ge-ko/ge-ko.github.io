@@ -60,6 +60,26 @@ export function splitTunes(content) {
 
 const PROGRAM = /MIDI\s+program\s+(\d+)(?:[ \t]+(\d+))?/;
 
+// General MIDI numbers as %%MIDI program writes them, from 0.
+const PIANO = 0, CHOIR = 52;
+const SINGERS = ['soprano', 'mezzo', 'alto', 'tenor', 'tenore', 'baritone', 'choir', 'chorus', 'voice', 'voices', 'vocal', 'vocals', 'singer', 'singers', 'canto', 'satb', 'high', 'low',
+  'сопран', 'мецосопран', 'мецо', 'алт', 'тенор', 'баритон', 'хор', 'глас', 'гласове', 'вокал', 'вокали', 'певец', 'певица', 'висок', 'нисък', 'високи', 'ниски'];
+const BASSES = ['bass', 'basso', 'бас']; // a singer among singers, else most likely an instrument
+const ASIDE = ['solo', 'part', 'i', 'ii', 'iii', 'iv', 'first', 'second', 'third', 'fourth', 'upper', 'lower', 'соло', 'партия', 'първи', 'втори', 'трети', 'четвърти', 'горен', 'долен'];
+// The instrument of a voice that names none: a choir for the voices of a choir, else the
+// piano. Every word has to fit, so “Alto sax” and “Bass guitar” are not taken for singers.
+export function programByName(name, names = []) {
+  const words = (s) => s.toLowerCase().match(/[\p{L}]+/gu) || [];
+  const sings = (s, more = []) => words(s).every((w) => SINGERS.includes(w) || ASIDE.includes(w) || more.includes(w)) && words(s).some((w) => SINGERS.includes(w) || more.includes(w));
+  return sings(name) || (sings(name, BASSES) && names.some((n) => sings(n))) ? CHOIR : PIANO;
+}
+
+// The voices that %%score or %%staves puts in one bracket or brace, as lists of ids: [[1, 2, 3, 4], [5, 6]].
+export function voiceGroups(abc) {
+  const line = abc.match(/^%%\s*(?:score|staves)\s+(.*)$/m)?.[1] || '';
+  return [...line.matchAll(/\[([^\]]*)\]|\{([^}]*)\}/g)].map((m) => (m[1] ?? m[2]).match(/[^\s(){}[\]|*]+/g) || []).filter((g) => g.length > 1);
+}
+
 // Walks the ABC once. Returns the voices in order of appearance, and enough
 // position information to say which voice and which program any character has.
 export function readVoices(abc) {
@@ -175,7 +195,8 @@ export function readVoices(abc) {
     v.common = common;
     const early = v.programs.filter((p) => p.at < v.firstMusic).pop();
     v.governing = early || v.header || (list.length === 1 ? common : null);
-    v.program = (early || v.header || common || { value: 0 }).value;
+    v.explicit = Boolean(early || v.header || common);
+    v.program = (early || v.header || common)?.value ?? programByName(v.name, list.map((x) => x.name));
   }
   return { voices: list, spans, kLineStart, kLineEnd };
 }

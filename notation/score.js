@@ -4,7 +4,7 @@
 // card asks it where the music is on every frame. Which notes sound there comes from
 // abcjs: its timing events for the staff and its note sequence, the same one that is
 // played, for everything else.
-import { readVoices, voiceAt, programAt, setVoiceProgram, setVoiceDrums, clearVoiceDrums } from './abc.js';
+import { readVoices, voiceAt, voiceGroups, programAt, setVoiceProgram, setVoiceDrums, clearVoiceDrums } from './abc.js';
 import { Blocked, audioRuns, audioSupported, confirmAudio, wakeAudio, loadSounds } from './audio.js';
 import { effects, PRESETS, RANGES } from './effects.js';
 import { Piano, drawFalling } from './piano.js';
@@ -148,7 +148,7 @@ export class ScoreCard {
     this.zenBtn = button({ className: 'zen-button' }, () => this.setZen(!this.zen));
     this.helpBtn = button({ className: 'step', textContent: '?' }, () => this.help());
     this.helpBtn.setAttribute('aria-expanded', 'false');
-    this.following = choice('follow', matchMedia('(min-width: 48.01rem)').matches);
+    this.following = choice('follow', true);
 
     this.buildSeek();
 
@@ -161,6 +161,7 @@ export class ScoreCard {
     this.volumeBar = el('input', { type: 'range', id: `${id}-vol`, min: 0, max: 100, value: this.volume * 100,
       oninput: () => this.setVolume(this.volumeBar.value / 100) });
     this.volumeLabel = el('label', { htmlFor: this.volumeBar.id });
+    this.allBox = el('div', { className: 'group anchor all-voices' }); // the instruments, many voices at a time
 
     this.voicesBox = el('div', { className: 'voices' });
     this.mixSummary = el('summary');
@@ -185,7 +186,7 @@ export class ScoreCard {
         this.seekBox, this.status),
       el('div', { className: 'knobs' },
         el('div', { className: 'group tempo' }, this.beat, this.tempoBar, this.bpm, this.tapBtn, this.tempoBack),
-        el('div', { className: 'group volume' }, this.volumeLabel, this.volumeBar)),
+        el('div', { className: 'group volume' }, this.volumeLabel, this.volumeBar), this.allBox),
       this.mixer, this.fx, this.warn,
       this.panel = el('div', { className: 'view-panel', id: `${id}-panel` }, this.legend = el('ul', { className: 'legend', hidden: true }), this.staff, this.piano.el, this.guitar.el, this.words.el, this.scope.el),
       el('details', { className: 'source' }, this.summary, el('pre', {}, this.source)));
@@ -609,7 +610,16 @@ export class ScoreCard {
     const rows = this.info.voices.map((v, i) => ({ voice: v.id, key: `v${i}`, colour: this.colourOf(v.id),
       name: partName(v.name) || (many ? t('score.voice', { id: v.id }) : t('score.instrument')), program: this.drums.has(v.id) ? DRUMS : v.program }));
     if (this.hasChords) rows.push({ voice: CHORDS, key: 'chords', colour: CHORDS, name: t('mix.accompaniment') });
-    this.voicesBox.replaceChildren(...rows.map((r) => this.voiceRow(r)));
+    // The voices one choice of instrument can be for: a bracket of the score, or all of them.
+    // Drums stay drums then.
+    const pitched = rows.filter((r) => r.program !== undefined && r.program !== DRUMS);
+    const several = (label, some) => ({ label, voices: some.map((r) => r.voice), several: true, current: some.every((r) => r.program === some[0].program) ? some[0].program : undefined });
+    const groups = voiceGroups(this.abc).map((ids) => pitched.filter((r) => ids.includes(r.voice))).filter((g) => g.length > 1 && g.length < pitched.length);
+    this.targets = [...groups.map((g) => several(`${g[0].name} – ${g.at(-1).name}`, g)), ...(pitched.length > 1 ? [several(t('mix.allVoices'), pitched)] : [])];
+    const choose = (voices, n) => this.setInstruments(voices, n);
+    const single = rows[0]?.program === undefined ? [] : [{ label: rows[0].name, voices: [rows[0].voice], current: rows[0].program }];
+    this.allBox.replaceChildren(instrumentButton({ id: `${this.id}-all`, text: t('mix.instruments'), label: t('mix.instruments'), targets: this.targets.length ? this.targets : single, choose }));
+    this.voicesBox.replaceChildren(...rows.map((r, i) => this.voiceRow(r, i && rows[0].program !== DRUMS && r.program !== rows[0].program ? rows[0] : null)));
     // Which colour is whose, for the views where the staves are out of sight.
     this.legend.hidden = rows.length < 2;
     this.legend.setAttribute('aria-label', t('mix.legend'));
@@ -620,7 +630,8 @@ export class ScoreCard {
     }));
     if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
   }
-  voiceRow({ voice, key, colour, name, program }) {
+  // first: the first voice, when this one could take over its instrument
+  voiceRow({ voice, key, colour, name, program }, first) {
     const id = `${this.id}-${key}`, now = this.mixOf(voice);
     const swatch = el('span', { className: 'swatch' });
     swatch.dataset.colour = colour;
@@ -651,7 +662,9 @@ export class ScoreCard {
     shift.setAttribute('aria-label', `${name}: ${t('mix.transposeLong')}`);
     const row = el('div', { className: 'voice' },
       el('div', { className: 'voice-name' }, swatch, el('span', { textContent: name }),
-        program === undefined ? '' : el('span', { className: 'anchor' }, instrumentButton({ id, current: program, label: name, choose: (n) => this.setInstrument(voice, n) }))),
+        program === undefined ? '' : el('span', { className: 'anchor' }, instrumentButton({ id, text: instrumentName(program), label: name,
+          targets: [{ label: name, voices: [voice], current: program }, ...this.targets], copy: first && { label: t('mix.copyFrom', { name: first.name, instrument: instrumentName(first.program) }), program: first.program },
+          choose: (voices, n) => this.setInstruments(voices, n) }))),
       slider('volume', 0, 100, Math.round(now.volume * 100), (v) => `${number(v)}%`, (v) => this.setMix(voice, { volume: v / 100 })),
       slider('pan', -100, 100, Math.round(now.pan * 100), side, (v) => this.setMix(voice, { pan: v / 100 })),
       el('label', { className: 'mix-transpose' }, el('span', { textContent: t('mix.transpose') }), shift),
@@ -662,10 +675,16 @@ export class ScoreCard {
     return row;
   }
 
-  setInstrument(voiceId, program) {
-    const wasDrums = this.drums.has(voiceId);
-    if (wasDrums) this.abc = clearVoiceDrums(this.abc, voiceId);
-    this.abc = program === DRUMS ? setVoiceDrums(this.abc, voiceId) : setVoiceProgram(this.abc, voiceId, program);
+  // Writes the instrument into the ABC, for one voice or several, as one change.
+  setInstruments(voices, program) {
+    const before = this.abc;
+    for (const voice of voices) {
+      const now = readVoices(this.abc).voices.find((v) => v.id === voice), drums = this.drums.has(voice);
+      if (!now || (drums ? program === DRUMS : now.explicit && now.program === program)) continue;
+      if (drums) this.abc = clearVoiceDrums(this.abc, voice);
+      this.abc = program === DRUMS ? setVoiceDrums(this.abc, voice) : setVoiceProgram(this.abc, voice, program);
+    }
+    if (this.abc === before) return;
     this.render();
     this.onChange(this.abc);
     this.refresh();
@@ -1075,6 +1094,35 @@ export class ScoreCard {
 
   /* ---------- Showing the music ---------- */
 
+  // Colours something on the staff, or takes that back. The colour goes on the shapes
+  // themselves, since each has a fill of its own, and a patch of the same colour goes behind
+  // them, so that a thin note can be found on a phone in the sun.
+  light(e, colour) {
+    const shapes = e.matches('path, polygon, polyline, rect, circle, ellipse, text') ? [e] : e.querySelectorAll('path, polygon, polyline, rect, circle, ellipse, text');
+    if (colour === null) {
+      delete e.dataset.on;
+      for (const s of shapes) for (const p of ['fill', 'stroke', 'stroke-width']) s.style.removeProperty(p);
+      e.glow?.remove();
+      return;
+    }
+    const paint = `var(--${colour === CHORDS ? CHORDS : `c${colour}`})`;
+    e.dataset.on = colour;
+    for (const s of shapes) {
+      s.style.setProperty('fill', paint, 'important');
+      if (s.localName === 'text') continue;
+      s.style.setProperty('stroke', paint, 'important');
+      s.style.setProperty('stroke-width', '1.2', 'important');
+    }
+    if (!e.glow) {
+      const box = e.getBBox(), by = 5;
+      if (!box.width && !box.height) return;
+      e.glow = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      for (const [k, v] of Object.entries({ class: 'glow', x: box.x - by, y: box.y - by, width: box.width + 2 * by, height: box.height + 2 * by, rx: 5 })) e.glow.setAttribute(k, v);
+      e.glow.style.fill = paint;
+    }
+    e.before(e.glow);
+  }
+
   // Light what sounds at this.pos, on the staff and in the view that is open.
   paint() {
     if (!this.heard) return;
@@ -1088,9 +1136,9 @@ export class ScoreCard {
     for (const s of this.spans) {
       if (!on(s)) continue;
       line = s.line;
-      for (const e of s.els) { lit.add(e); if (!this.lit.has(e)) e.dataset.on = s.colour; }
+      for (const e of s.els) { lit.add(e); if (!this.lit.has(e)) this.light(e, s.colour); }
     }
-    for (const e of this.lit) if (!lit.has(e)) delete e.dataset.on;
+    for (const e of this.lit) if (!lit.has(e)) this.light(e, null);
     this.lit = lit;
 
     const view = this.el.dataset.view;
@@ -1164,7 +1212,8 @@ export class ScoreCard {
       const { top, bottom } = pane.getBoundingClientRect();
       return { top, bottom, scrollBy: (y) => pane.scrollBy({ top: y, behavior }) };
     }
-    return { top: document.querySelector('.bar')?.offsetHeight || 0, bottom: innerHeight, scrollBy: (y) => scrollBy({ top: y, behavior }) };
+    const bar = document.querySelector('.bar'), pinned = bar && getComputedStyle(bar).position === 'sticky';
+    return { top: pinned ? bar.offsetHeight : 0, bottom: innerHeight, scrollBy: (y) => scrollBy({ top: y, behavior }) };
   }
 
   /* ---------- Only the score ---------- */
