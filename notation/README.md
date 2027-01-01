@@ -102,6 +102,8 @@ An answer changes nothing by itself. Before it is inserted, every ABC block that
 | Tab, Shift+Tab | Indent or outdent in the editor; Esc first, to move on |
 | Delete | On a loop handle: loop the whole piece again |
 
+The player's buttons are inline SVG shapes from `ICONS` in `score.js`; `face()` sets the shape and the name together.
+
 ## Instruments
 
 `%%MIDI program N` in the score decides, per voice or for all; N counts from 0 (0 piano, 52 Choir Aahs). A voice without one is given

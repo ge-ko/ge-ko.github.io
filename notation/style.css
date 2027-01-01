@@ -248,6 +248,14 @@ dialog .pieces li { margin: 0; }
 .transport button, .knobs button { min-height: 2.4rem; padding: .25rem .65rem; font-size: .88rem; }
 .transport .play { font-size: .95rem; min-width: 6.5rem; }
 .transport .step { padding: 0; }
+.transport .main { flex-wrap: nowrap; gap: .35rem; }
+.transport .icon { display: grid; place-items: center; flex: none; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; }
+.transport .icon.play { width: 52px; min-width: 52px; height: 52px; min-height: 52px; }
+.icon svg { width: 24px; height: 24px; fill: currentColor; pointer-events: none; } .icon.play svg { width: 30px; height: 30px; }
+.icon:active:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); transform: scale(.92); } .icon.play:active:not(:disabled) { background: var(--text); color: var(--bg); }
+.icon:disabled { opacity: 1; border-color: var(--line); color: var(--line); }
+.icon[aria-busy=true] svg { animation: wait 1s ease-in-out infinite alternate; } @keyframes wait { from { opacity: .35; } }
+.transport .time { margin-left: .3rem; white-space: nowrap; }
 .transport .status { flex: 1 0 100%; margin: 0; }
 .count { min-width: 2.2rem; text-align: center; font-weight: 700; font-size: 1.5rem; line-height: 1; color: var(--accent); }
 .anchor { position: relative; display: inline-flex; }
@@ -367,7 +375,7 @@ dialog ol { padding-left: 1.3rem; } dialog li { margin: .4rem 0; }
   .score[data-state=playing] .lane:not(:has(.handle:not([hidden]))) { display: none; }
   .score.zen .transport .zen-group { display: flex; } .score.zen .transport .options { display: none; }
   .transport .main { order: -2; flex: 1 0 auto; } .transport .status { order: -1; } /* next to Play, where it is seen */
-  .transport { gap: .4rem .6rem; } .transport button { padding: .2rem .5rem; } .transport .play { min-width: 5.4rem; }
+  .transport { gap: .4rem .6rem; } .transport button { padding: .2rem .5rem; } .transport .main { gap: .25rem; } .transport .time { font-size: .85rem; margin-left: .15rem; } .main:has(.count:not([hidden])) .time { display: none; }
   .volume input, .tempo input[type=range] { flex: 1 1 4rem; width: auto; min-width: 4rem; } .tempo input[type=number] { width: 4rem; padding-inline: .3rem; } .knobs .group { flex: 1 1 100%; }
   .voice-name { flex-basis: 100%; } .voice label { flex: 1 1 100%; } .voice label span { flex: 0 0 6.5rem; } .voice input[type=range] { flex: 1; width: auto; } .mix-transpose { flex: 0 1 auto !important; } .mix-transpose span { flex: none !important; }
   .views button { padding: .3rem .5rem; font-size: .82rem; }
@@ -387,6 +395,8 @@ dialog ol { padding-left: 1.3rem; } dialog li { margin: .4rem 0; }
   .fx fieldset { flex-basis: 100%; padding-inline: .5rem; } .fx label { grid-template-columns: 6rem minmax(0, 1fr) 3.2rem; }
   .voice label span { flex-basis: 5.2rem; }
 }
+/* No room for all five: a tap on the seek bar or the staff moves by bars there. */
+@media (max-width: 21.5rem) { .transport .bar-step { display: none; } }
 /* On a low screen, or a zoomed one, the bars scroll away with the page. */
 @media (max-height: 30rem) {
   .bar { position: static; } .notice { top: 0; }

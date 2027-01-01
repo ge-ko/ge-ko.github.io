@@ -29,6 +29,25 @@ const el = (tag, props = {}, ...kids) => {
 };
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const signed = (n) => n > 0 ? `+${number(n)}` : number(n).replace('-', '−');
+// The player's buttons: the usual shapes, and the name for those who do not see them.
+const ICONS = {
+  play: 'M7 4.5v15l12.5-7.5z', pause: 'M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z', stop: 'M6 6h12v12H6z',
+  start: 'M5 5h2.6v14H5zM19 5v14L8.6 12z', back: 'M12 5.5v13L3.5 12zM20.5 5.5v13L12 12z', forward: 'M12 5.5v13l8.5-6.5zM3.5 5.5v13L12 12z',
+  loading: 'M5 10.2a1.8 1.8 0 1 0 .01 0zM12 10.2a1.8 1.8 0 1 0 .01 0zM19 10.2a1.8 1.8 0 1 0 .01 0z',
+};
+function face(button, icon, name) {
+  if (button.dataset.icon !== icon) {
+    button.dataset.icon = icon;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    path.setAttribute('d', ICONS[icon]);
+    svg.append(path);
+    button.replaceChildren(svg, el('span', { className: 'unseen' }));
+  }
+  button.lastChild.textContent = button.title = name;
+  button.setAttribute('aria-label', name);
+}
 const calm = matchMedia('(prefers-reduced-motion: reduce)'); // then nothing slides: see still()
 let uid = 0;
 const cards = new Set();
@@ -132,8 +151,11 @@ export class ScoreCard {
       next.focus();
     });
 
-    this.playBtn = button({ className: 'primary play' }, () => this.toggle());
-    this.stopBtn = button({ disabled: true }, () => this.stop());
+    this.playBtn = button({ className: 'icon primary play' }, () => this.toggle());
+    this.startBtn = button({ className: 'icon' }, () => this.toStart());
+    this.backBtn = button({ className: 'icon bar-step' }, () => this.step(-1));
+    this.forwardBtn = button({ className: 'icon bar-step' }, () => this.step(1));
+    this.stopBtn = button({ className: 'icon', disabled: true }, () => this.stop());
     this.time = el('span', { className: 'time' });
     this.count = el('span', { className: 'count', hidden: true });
     this.count.setAttribute('aria-hidden', 'true');
@@ -179,7 +201,7 @@ export class ScoreCard {
     this.el = el('section', { className: 'score' },
       views,
       this.transport = el('div', { className: 'transport' },
-        el('div', { className: 'group main' }, this.playBtn, this.stopBtn, this.time, this.count),
+        el('div', { className: 'group main' }, this.startBtn, this.backBtn, this.playBtn, this.forwardBtn, this.stopBtn, this.time, this.count),
         this.loopGroup = el('div', { className: 'group' }, this.loopBtn, this.aBtn, this.bBtn, this.noAB),
         el('div', { className: 'group options' }, this.clickBtn, this.countBtn, this.followBtn, el('span', { className: 'anchor' }, this.helpBtn)),
         el('div', { className: 'group zen-group' }, this.zenBtn),
@@ -208,7 +230,10 @@ export class ScoreCard {
     this.el.setAttribute('aria-label', typeof title === 'string' && title ? t('score.labelNamed', { title }) : t('score.label'));
     name(this.views, 'score.view');
     for (const b of this.views.children) b.textContent = t(`score.${b.dataset.view}`);
-    this.stopBtn.textContent = t('score.stop');
+    face(this.stopBtn, 'stop', t('score.stop'));
+    face(this.startBtn, 'start', t('play.toStart'));
+    face(this.backBtn, 'back', t('play.barBack'));
+    face(this.forwardBtn, 'forward', t('play.barForward'));
     this.loopBtn.textContent = t('play.loop');
     name(this.loopGroup, 'play.loopGroup');
     tip(this.aBtn, 'play.markA');
@@ -794,7 +819,7 @@ export class ScoreCard {
       if (e instanceof Blocked) return this.blocked(e);
       this.setState(this.pos > 0 ? 'paused' : 'idle');
       this.say(e.message || t('score.failed'), 'error');
-      this.playBtn.textContent = t('score.again');
+      face(this.playBtn, 'play', t('score.again'));
     }
   }
 
@@ -941,6 +966,8 @@ export class ScoreCard {
     this.showTime(true);
     this.follow(true);
   }
+  // Plays on from the start if it was playing.
+  toStart() { this.seek(0); }
   // A bar back or forward. Going back from well inside a bar returns to its start.
   step(by) {
     this.capture();
@@ -953,9 +980,13 @@ export class ScoreCard {
   setState(state) {
     this.state = state;
     this.el.dataset.state = state;
-    this.playBtn.textContent = t({ idle: 'score.play', loading: 'score.loading', playing: 'score.pause', paused: 'score.play' }[state]);
+    face(this.playBtn, { loading: 'loading', playing: 'pause' }[state] || 'play', t({ idle: 'score.play', loading: 'score.loading', playing: 'score.pause', paused: 'score.play' }[state]));
     this.playBtn.setAttribute('aria-busy', String(state === 'loading'));
-    this.stopBtn.disabled = state === 'idle';
+    // At the start there is nowhere to go back to. A button that goes dim hands the focus on.
+    const still = state === 'idle', away = [this.stopBtn, this.startBtn, this.backBtn];
+    if (still && away.includes(document.activeElement)) this.playBtn.focus({ preventScroll: true });
+    for (const b of away) b.disabled = still;
+    this.forwardBtn.disabled = this.playable === false;
   }
 
   /* ---------- Seek bar and loop ---------- */

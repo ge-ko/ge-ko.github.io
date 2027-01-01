@@ -249,6 +249,15 @@ await part('Seeking, loops and the clock', async () => {
   card.draw();
   same('Korobeiniki: 17 bars with the repeat, each a whole note', [card.bars.length, card.length, card.bars.every((b, i) => near(b.from, i) && near(b.to, i + 1))], [17, 17, true]);
   same('the bar at a position', [0, 0.99, 1, 16.5].map((p) => card.barAt(p).from), [0, 0, 1, 16]);
+  const names = () => [card.startBtn, card.backBtn, card.playBtn, card.forwardBtn, card.stopBtn].map((b) => b.getAttribute('aria-label'));
+  const was = language(), said = {};
+  for (const code of ['en', 'bg']) { setLanguage(code); card.relabel(); said[code] = names(); }
+  setLanguage(was);
+  card.relabel();
+  same('the icon buttons have names', said, { en: ['Back to the start', 'One bar back', 'Play', 'One bar forward', 'Stop'], bg: ['В началото', 'Един такт назад', 'Пускане', 'Един такт напред', 'Стоп'] });
+  card.seek(5);
+  card.startBtn.click();
+  check('“back to the start” goes there in one press', card.pos === 0 && card.state === 'idle' && card.startBtn.disabled && !card.playBtn.disabled);
   card.seek(8.5);
   check('seeking sets the position and the time', near(card.pos, 8.5) && card.time.textContent.startsWith('0:15') && card.state === 'paused', card.time.textContent);
   card.seek(99);
