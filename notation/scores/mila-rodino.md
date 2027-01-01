@@ -127,7 +127,9 @@ w: твой- та ху- бост, твой- та пре- лест, ах, те н
 ## Solo flute
 
 The same tune on one staff, without words, for flute. Same key (A minor) and tempo as the
-score above, so it can be played with the choir and piano as they stand.
+score above, so it can be played with the choir and piano as they stand. Its one voice
+carries `%%MIDI program 73`, the flute, so the part plays as a flute rather than as the
+default piano.
 
 ```abc
 X:2
@@ -139,6 +141,7 @@ L:1/8
 Q:1/4=66
 K:Am
 V:1 clef=treble
+%%MIDI program 73
 E2 A2 A B | c3/2 B/2 A4 | E2 A2 A B | c3/2 B/2 A4 |
 E2 A2 A B | d3/2 c/2 B2 A2 | ^G3/2 A/2 ^G2 F2 | E3/2 ^G/2 A B c d |
 e2 d2 c3/2 d/2 | e6 | d2 c2 B A | c2 e4 |
@@ -239,7 +242,8 @@ four choir voices and 0 (Acoustic Grand) for the piano, with a `%%MIDI vol` on e
 puts the bass forward. abcjs turns those into a program change and per-note velocities; a
 player that passes them through unchanged gets the balance the score asks for.
 
-There are two blocks: the choir-and-piano score, then the solo flute. Paste each ```abc block
+There are two blocks: the choir-and-piano score, then the solo flute, whose single voice
+declares `%%MIDI program 73` (Flute) so it opens on a flute. Paste each ```abc block
 as it is. In the first, `%%score [(1 2) (3 4)] {5 6}` puts soprano and alto on one staff and
 tenor and bass on the next (opposite stems), with the piano's two staves under one brace, as
 on the printed page.
