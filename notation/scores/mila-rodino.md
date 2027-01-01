@@ -1,6 +1,6 @@
 # Мила Родино — Mila Rodino
 ### Химн на Република България — Bulgarian national anthem
-#### Choir (high and low voices), piano (melody and bass), and solo flute
+#### Four-part choir (S.A. / T.B.) and piano, with a solo flute line
 
 Music and text: Цветан Радославов Хаджиденков (1885), in the redaction approved by
 Указ № 534, Държавен вестник бр. 71, 8 September 1964.
@@ -9,11 +9,12 @@ Music and text: Цветан Радославов Хаджиденков (1885),
 G♯ leading tone is written as an accidental each time). The full anthem is the verse once,
 then the chorus twice — written out in full below.
 
-**The four staves, as on the printed page.** The top staff is the choir's high voice (the
-print's С.А. staff) with the words as they are official today. The second staff is the
-choir's low voice (the print's Т.Б. staff): in the 1964 score the low choir sings the same
-tune an octave and a fifth below the high voice, and that is what is written here. Under
-them is the piano on two staves: the right hand plays the melody with the chord of the
+**The staves, as on the printed page.** The top staff is the choir's treble staff carrying
+two voices: soprano, stems up, with the words as they are official today, and alto, stems
+down, beneath it. The second staff is the choir's bass staff, again with two voices: tenor
+stems up, bass stems down. In the 1964 score the lower voices double the tune an octave and
+a fifth below the soprano; the bass line here follows that, the tenor sits above it. Under
+the choir is the piano on two staves: the right hand plays the melody with the chord of the
 moment beneath it, the left hand the bass in octaves.
 
 ## Lyrics
@@ -37,47 +38,61 @@ moment beneath it, the left hand the bass in octaves.
 ```abc
 X:1
 T:Мила Родино (Mila Rodino)
-T:Химн на Република България — choir and piano
+T:Химн на Република България — four-part choir and piano
 C:Цветан Радославов Хаджиденков, 1885
 M:3/4
 L:1/8
 Q:1/4=66
 K:Am
-%%score [1 2] {3 4}
+%%score [(1 2) (3 4)] {5 6}
 V:1 clef=treble
-V:2 clef=bass
-V:3 clef=treble
-V:4 clef=bass
+V:2 clef=treble stem=down
+V:3 clef=bass
+V:4 clef=bass stem=down
+V:5 clef=treble
+V:6 clef=bass
 [V:1] E2 A2 A B | c3/2 B/2 A4 | E2 A2 A B | c3/2 B/2 A4 |
 w: Гор- да Ста- ра пла- ни- на, до ней Ду- на- ва си- ней,
-[V:2] A,,2 D,2 D, E, | F,3/2 E,/2 D,4 | A,,2 D,2 D, E, | F,3/2 E,/2 D,4 |
-[V:3] [A,CE]2 A2 A B | [EAc]3/2 B/2 A4 | [A,CE]2 A2 A B | [EAc]3/2 B/2 A4 |
-[V:4] [A,,A,]6 | [A,,A,]6 | [A,,A,]6 | [A,,A,]6 |
+[V:2] C2 C2 E C | E6 | C2 C2 E C | E6 |
+[V:3] A,2 A,2 A, A, | A,6 | A,2 A,2 A, A, | A,6 |
+[V:4] A,,6 | A,,6 | A,,6 | A,,6 |
+[V:5] [A,CE]2 A2 A B | [EAc]3/2 B/2 A4 | [A,CE]2 A2 A B | [EAc]3/2 B/2 A4 |
+[V:6] [A,,A,]6 | [A,,A,]6 | [A,,A,]6 | [A,,A,]6 |
 [V:1] E2 A2 A B | d3/2 c/2 B2 A2 | ^G3/2 A/2 ^G2 F2 | E3/2 ^G/2 A z2 z |
 w: слън- це Тра- ки- я ог- ря- ва, над Пи- ри- на пла- ме- ней.
-[V:2] A,,2 D,2 D, E, | G,3/2 F,/2 E,2 D,2 | ^C,3/2 D,/2 ^C,2 B,,2 | A,,3/2 ^C,/2 D, z2 z |
-[V:3] [A,CE]2 A2 A B | [DFd]3/2 c/2 B2 A2 | [B,E^G]3/2 A/2 ^G2 F2 | [B,E]3/2 ^G/2 A z2 z |
-[V:4] [A,,A,]6 | [D,,D,]4 [A,,A,]2 | [E,,E,]6 | [E,,E,]4 [A,,A,]2 |
+[V:2] C2 C2 E C | F6 | B,6 | E3/2 B/2 C z2 z |
+[V:3] A,2 A,2 A, A, | A,6 | ^G,6 | B,3/2 B,/2 A, z2 z |
+[V:4] A,,6 | D,6 | E,6 | E,3/2 E,/2 A,, z2 z |
+[V:5] [A,CE]2 A2 A B | [DFd]3/2 c/2 B2 A2 | [B,E^G]3/2 A/2 ^G2 F2 | [B,E]3/2 ^G/2 A z2 z |
+[V:6] [A,,A,]6 | [D,,D,]4 [A,,A,]2 | [E,,E,]6 | [E,,E,]4 [A,,A,]2 |
 [V:1] "Припев" e2 d2 c3/2 d/2 | e6 | d2 c2 B A | c2 e4 |
 w: Ми- ла Ро- ди- но, ти си зе- мен рай _
-[V:2] A,2 G,2 F,3/2 G,/2 | A,6 | G,2 F,2 E, D, | F,2 A,4 |
-[V:3] [Gce]2 d2 c3/2 d/2 | [Gce]6 | [DFd]2 c2 B A | [EGc]2 [Gce]4 |
-[V:4] [C,,C,]4 [G,,G,]2 | [C,,C,]6 | [D,,D,]4 [A,,A,]2 | [C,,C,]6 |
+[V:2] G2 G2 G3/2 G/2 | G6 | F2 F2 F F | G2 G4 |
+[V:3] E,6 | E,6 | A,6 | E,6 |
+[V:4] C,6 | C,6 | D,6 | C,6 |
+[V:5] [Gce]2 d2 c3/2 d/2 | [Gce]6 | [DFd]2 c2 B A | [EGc]2 [Gce]4 |
+[V:6] [C,,C,]4 [G,,G,]2 | [C,,C,]6 | [D,,D,]4 [A,,A,]2 | [C,,C,]6 |
 [V:1] d2 c2 B A | ^G3/2 A/2 ^G2 F2 | E2 F3/2 E/2 ^G2 | [M:2/4] A B c d |
 w: твой- та ху- бост, твой- та пре- лест, ах, те ня- мат край
-[V:2] G,2 F,2 E, D, | ^C,3/2 D,/2 ^C,2 B,,2 | A,,2 B,,3/2 A,,/2 ^C,2 | [M:2/4] D, E, F, G, |
-[V:3] [DFd]2 c2 B A | [B,E^G]3/2 A/2 ^G2 F2 | [B,E]2 [A,F]3/2 E/2 [B,E^G]2 | [M:2/4] [CA] B c d |
-[V:4] [D,,D,]4 [A,,A,]2 | [A,,A,]4 [F,,F,]2 | [E,,E,]2 [F,,F,]2 [E,,E,]2 | [M:2/4] [A,,A,]4 |
+[V:2] F2 F2 F F | B,6 | B,2 B,3/2 B,/2 B,2 | [M:2/4] E E E E |
+[V:3] A,6 | ^G,6 | ^G,6 | [M:2/4] A, A, A, A, |
+[V:4] D,6 | E,6 | E,2 F,3/2 E,/2 E,2 | [M:2/4] A,, A,, A,, A,, |
+[V:5] [DFd]2 c2 B A | [B,E^G]3/2 A/2 ^G2 F2 | [B,E]2 [A,F]3/2 E/2 [B,E^G]2 | [M:2/4] [CA] B c d |
+[V:6] [D,,D,]4 [A,,A,]2 | [A,,A,]4 [F,,F,]2 | [E,,E,]2 [F,,F,]2 [E,,E,]2 | [M:2/4] [A,,A,]4 |
 [V:1] [M:3/4] e2 d2 c3/2 d/2 | e6 | d2 c2 B A | c2 e4 |
 w: Ми- ла Ро- ди- но, ти си зе- мен рай _
-[V:2] [M:3/4] A,2 G,2 F,3/2 G,/2 | A,6 | G,2 F,2 E, D, | F,2 A,4 |
-[V:3] [M:3/4] [Gce]2 d2 c3/2 d/2 | [Gce]6 | [DFd]2 c2 B A | [EGc]2 [Gce]4 |
-[V:4] [M:3/4] [C,,C,]4 [G,,G,]2 | [C,,C,]6 | [D,,D,]4 [A,,A,]2 | [C,,C,]6 |
+[V:2] [M:3/4] G2 G2 G3/2 G/2 | G6 | F2 F2 F F | G2 G4 |
+[V:3] [M:3/4] E,6 | E,6 | A,6 | E,6 |
+[V:4] [M:3/4] C,6 | C,6 | D,6 | C,6 |
+[V:5] [M:3/4] [Gce]2 d2 c3/2 d/2 | [Gce]6 | [DFd]2 c2 B A | [EGc]2 [Gce]4 |
+[V:6] [M:3/4] [C,,C,]4 [G,,G,]2 | [C,,C,]6 | [D,,D,]4 [A,,A,]2 | [C,,C,]6 |
 [V:1] d2 c2 B A | ^G3/2 A/2 ^G2 F2 | E2 F3/2 E/2 ^G2 | A6 |]
 w: твой- та ху- бост, твой- та пре- лест, ах, те ня- мат край
-[V:2] G,2 F,2 E, D, | ^C,3/2 D,/2 ^C,2 B,,2 | A,,2 B,,3/2 A,,/2 ^C,2 | A,6 |]
-[V:3] [DFd]2 c2 B A | [B,E^G]3/2 A/2 ^G2 F2 | [B,E]2 [A,F]3/2 E/2 [B,E^G]2 | [CEA]6 |]
-[V:4] [D,,D,]4 [A,,A,]2 | [A,,A,]4 [F,,F,]2 | [E,,E,]2 [F,,F,]2 [E,,E,]2 | [A,,A,]6 |]
+[V:2] F2 F2 F F | B,6 | B,2 B,3/2 B,/2 B,2 | C6 |]
+[V:3] A,6 | ^G,6 | ^G,6 | A,6 |]
+[V:4] D,6 | E,6 | E,2 F,3/2 E,/2 E,2 | A,,6 |]
+[V:5] [DFd]2 c2 B A | [B,E^G]3/2 A/2 ^G2 F2 | [B,E]2 [A,F]3/2 E/2 [B,E^G]2 | [CEA]6 |]
+[V:6] [D,,D,]4 [A,,A,]2 | [A,,A,]4 [F,,F,]2 | [E,,E,]2 [F,,F,]2 [E,,E,]2 | [A,,A,]6 |]
 ```
 
 ## Solo flute
@@ -134,12 +149,16 @@ d2 c2 B A | ^G3/2 A/2 ^G2 F2 | E2 F3/2 E/2 ^G2 | A6 |]
 - **Melody (choir high).** All the notes and rhythms of the tune were read note by note from
   the engraving above and checked against the 1964 page: the same line, the same 2/4 bar
   under "край", the same accidentals. The words are the official current wording.
-- **Choir low voice.** The print's Т.Б. staff carries one line, and it is the tune an octave
-  and a fifth below the С.А. staff — that is clear in the chorus ("Мила Родино" reads
-  A–G–F–G–A under E–D–C–D–E) and at the ending, where the low voice lands on A. In the verse
-  the scan does not resolve every note of the Т.Б. staff, so the low voice there follows the
-  same doubling of the tune. If you want that line note for note as printed, a sharper photo
-  of just the two choir staves would let me correct it.
+- **The four choir voices.** The print carries two voices on each choir staff, stems up and
+  stems down. Two of them are read from it: the soprano note for note, and the bass as the
+  tune an octave and a fifth below, which is what the lower staff gives in the chorus
+  ("Мила Родино" reads A–G–F–G–A under E–D–C–D–E) and at the ending, where it lands on A.
+  The alto and the tenor cannot be read from the available scans, so they are written here
+  rather than copied: the alto a third or a sixth under the soprano, the tenor a third above
+  the bass, both filled from the chords the print's piano plays (A minor, D minor, C, E, G).
+  They are singable and the harmony is the print's, but they are a reconstruction, not a
+  transcription. A sharper copy of just the two choir staves would let me replace them with
+  what is actually printed.
 - **The Cantorion voice-and-piano edition** carries one vocal line and a treble-clef piano
   reduction, with no choir staff. It confirms the melody, the 2/4 bar under "край" and the
   chorus written twice, and it says nothing about the low choir line. It also prints a second
@@ -167,6 +186,7 @@ d2 c2 B A | ^G3/2 A/2 ^G2 F2 | E2 F3/2 E/2 ^G2 | A6 |]
 ## For the notation app
 
 There are two blocks: the choir-and-piano score, then the solo flute. Paste each ```abc block
-as it is. In the first, `%%score [1 2] {3 4}` keeps the two choir staves bracketed together and
-the piano's two staves under one brace, as on the printed page.
+as it is. In the first, `%%score [(1 2) (3 4)] {5 6}` puts soprano and alto on one staff and
+tenor and bass on the next (opposite stems), with the piano's two staves under one brace, as
+on the printed page.
 
