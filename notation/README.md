@@ -108,6 +108,8 @@ The player's buttons are inline SVG shapes from `ICONS` in `score.js`; `face()` 
 
 `%%MIDI program N` in the score decides, per voice or for all; N counts from 0 (0 piano, 52 Choir Aahs). A voice without one is given
 an instrument by its name in `programByName()` in `abc.js`: a choir for soprano, alto, tenor, choir and the like (bass only next to those), else the piano.
+`%%MIDI vol N` is the velocity of a voice, from there on, until the next one or a dynamic; abcjs itself would use it for a single note
+(`readVelocities()` in `abc.js`). The player turns velocity into gain the same way for all voices, and its one overall gain keeps their balance.
 The Instruments button sets a whole group at once; the groups are the brackets and braces of `%%score`.
 
 ## Names of voices

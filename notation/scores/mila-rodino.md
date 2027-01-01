@@ -33,6 +33,23 @@ moment beneath it, the left hand the bass in octaves.
 > твойта хубост, твойта прелест,
 > ах, те нямат край.
 
+**The "Родино" before the chorus.** The choir does not go straight from "пламеней" to "Мила
+Родино". The 1964 print puts the word "Родино" under the last three notes of the verse, and
+the chorus only then begins — "…пламеней, Родино | Мила Родино, ти си земен рай". Those three
+notes were missing from this transcription; they are now written in.
+
+## Performances
+
+- **US Navy Band, instrumental** (public domain, direct audio, 2:00):
+  https://upload.wikimedia.org/wikipedia/commons/c/ca/Bulgarian_national_anthem%2C_performed_by_the_US_Navy_Band.mp3
+- **Recording on Wikimedia Commons** (public domain, direct audio, 1:27):
+  https://upload.wikimedia.org/wikipedia/commons/9/9c/Mila_Rodino.ogg
+- **YouTube — "Химн на Р. България"** (1:34): https://www.youtube.com/watch?v=n7QwMkE-sws
+- **YouTube — "Мила Родино — Химн на Република България"** (1:27):
+  https://www.youtube.com/watch?v=B2BwwYP6RsQ
+- **Народно събрание**, the anthem page with the constitutional text:
+  https://www.parliament.bg/bg/22
+
 ## ABC notation
 
 ```abc
@@ -46,11 +63,23 @@ Q:1/4=66
 K:Am
 %%score [(1 2) (3 4)] {5 6}
 V:1 clef=treble
+%%MIDI program 52
+%%MIDI vol 88
 V:2 clef=treble stem=down
+%%MIDI program 52
+%%MIDI vol 72
 V:3 clef=bass
+%%MIDI program 52
+%%MIDI vol 82
 V:4 clef=bass stem=down
+%%MIDI program 52
+%%MIDI vol 118
 V:5 clef=treble
+%%MIDI program 0
+%%MIDI vol 76
 V:6 clef=bass
+%%MIDI program 0
+%%MIDI vol 68
 [V:1] E2 A2 A B | c3/2 B/2 A4 | E2 A2 A B | c3/2 B/2 A4 |
 w: Гор- да Ста- ра пла- ни- на, до ней Ду- на- ва си- ней,
 [V:2] C2 C2 E C | E6 | C2 C2 E C | E6 |
@@ -58,13 +87,13 @@ w: Гор- да Ста- ра пла- ни- на, до ней Ду- на- ва с
 [V:4] A,,6 | A,,6 | A,,6 | A,,6 |
 [V:5] [A,CE]2 A2 A B | [EAc]3/2 B/2 A4 | [A,CE]2 A2 A B | [EAc]3/2 B/2 A4 |
 [V:6] [A,,A,]6 | [A,,A,]6 | [A,,A,]6 | [A,,A,]6 |
-[V:1] E2 A2 A B | d3/2 c/2 B2 A2 | ^G3/2 A/2 ^G2 F2 | E3/2 ^G/2 A z2 z |
-w: слън- це Тра- ки- я ог- ря- ва, над Пи- ри- на пла- ме- ней.
-[V:2] C2 C2 E C | F6 | B,6 | E3/2 B/2 C z2 z |
-[V:3] A,2 A,2 A, A, | A,6 | ^G,6 | B,3/2 B,/2 A, z2 z |
-[V:4] A,,6 | D,6 | E,6 | E,3/2 E,/2 A,, z2 z |
-[V:5] [A,CE]2 A2 A B | [DFd]3/2 c/2 B2 A2 | [B,E^G]3/2 A/2 ^G2 F2 | [B,E]3/2 ^G/2 A z2 z |
-[V:6] [A,,A,]6 | [D,,D,]4 [A,,A,]2 | [E,,E,]6 | [E,,E,]4 [A,,A,]2 |
+[V:1] E2 A2 A B | d3/2 c/2 B2 A2 | ^G3/2 A/2 ^G2 F2 | E3/2 ^G/2 A B c d |
+w: слън- це Тра- ки- я ог- ря- ва, над Пи- ри- на пла- ме- ней, Ро- ди- но
+[V:2] C2 C2 E C | F6 | B,6 | C3/2 B,/2 C B, B, B, |
+[V:3] A,2 A,2 A, A, | A,6 | ^G,6 | B,3/2 B,/2 A, G, G, G, |
+[V:4] A,,6 | D,6 | E,6 | E,3/2 E,/2 A,, E,, E,, E,, |
+[V:5] [A,CE]2 A2 A B | [DFd]3/2 c/2 B2 A2 | [B,E^G]3/2 A/2 ^G2 F2 | [B,E]3/2 ^G/2 A [B,E]3 |
+[V:6] [A,,A,]6 | [D,,D,]4 [A,,A,]2 | [E,,E,]6 | [E,,E,]6 |
 [V:1] "Припев" e2 d2 c3/2 d/2 | e6 | d2 c2 B A | c2 e4 |
 w: Ми- ла Ро- ди- но, ти си зе- мен рай _
 [V:2] G2 G2 G3/2 G/2 | G6 | F2 F2 F F | G2 G4 |
@@ -159,6 +188,16 @@ d2 c2 B A | ^G3/2 A/2 ^G2 F2 | E2 F3/2 E/2 ^G2 | A6 |]
   They are singable and the harmony is the print's, but they are a reconstruction, not a
   transcription. A sharper copy of just the two choir staves would let me replace them with
   what is actually printed.
+- **The "Родино" lead-in.** The 1964 print prints the word "Родино" under the last three
+  eighth notes of the verse, right after "пламеней,". Those three notes are now written in
+  every voice: B–C–D rising in the soprano into the chorus's E, over the E major chord the
+  print's piano holds there. The scan is coarse at that spot, so the pitches are read from the
+  print's note shapes and from the harmony it writes under them; a sharper photo of that one
+  bar would settle them.
+- **Hearing the bass.** Each voice carries a `%%MIDI program` (choir for the four choir voices,
+  piano for the two piano voices) and a `%%MIDI vol`: 88 soprano, 72 alto, 82 tenor, 118 bass,
+  and 76/68 for the piano. The bass is deliberately the loudest choir voice so it comes through
+  in playback.
 - **The Cantorion voice-and-piano edition** carries one vocal line and a treble-clef piano
   reduction, with no choir staff. It confirms the melody, the 2/4 bar under "край" and the
   chorus written twice, and it says nothing about the low choir line. It also prints a second
@@ -184,6 +223,11 @@ d2 c2 B A | ^G3/2 A/2 ^G2 F2 | E2 F3/2 E/2 ^G2 | A6 |]
   adds a reading of the verse's Т.Б. staff that the print does not already give.
 
 ## For the notation app
+
+The first block carries per-voice playback settings: `%%MIDI program` 52 (Choir Aahs) for the
+four choir voices and 0 (Acoustic Grand) for the piano, with a `%%MIDI vol` on each voice that
+puts the bass forward. abcjs turns those into a program change and per-note velocities; a
+player that passes them through unchanged gets the balance the score asks for.
 
 There are two blocks: the choir-and-piano score, then the solo flute. Paste each ```abc block
 as it is. In the first, `%%score [(1 2) (3 4)] {5 6}` puts soprano and alto on one staff and

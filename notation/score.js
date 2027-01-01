@@ -4,7 +4,7 @@
 // card asks it where the music is on every frame. Which notes sound there comes from
 // abcjs: its timing events for the staff and its note sequence, the same one that is
 // played, for everything else.
-import { readVoices, voiceAt, voiceGroups, programAt, setVoiceProgram, setVoiceDrums, clearVoiceDrums } from './abc.js';
+import { readVoices, readVelocities, voiceAt, voiceGroups, programAt, setVoiceProgram, setVoiceDrums, clearVoiceDrums } from './abc.js';
 import { Blocked, audioRuns, audioSupported, confirmAudio, wakeAudio, loadSounds } from './audio.js';
 import { effects, PRESETS, RANGES } from './effects.js';
 import { Piano, drawFalling } from './piano.js';
@@ -430,6 +430,7 @@ export class ScoreCard {
     this.notes = [];
     this.drums = new Map(); // voice -> the drums it uses
     this.hasChords = false;
+    const velocityAt = readVelocities(this.abc, this.info);
     for (const track of seq.tracks) {
       // Chord-symbol tracks have no place in the text. A voice track can hold
       // notes of more than one V: when overlays are used, so ask per note.
@@ -445,11 +446,12 @@ export class ScoreCard {
         const drum = instrument === DRUMS;
         if (!drum && written) instrument = programAt(this.info, voice, char);
         if (drum) this.drums.set(voice, (this.drums.get(voice) || new Set()).add(e.pitch));
-        if (!(e.duration > 0) || !(e.volume > 0)) continue;
+        const volume = (written ? velocityAt(voice, char) : null) ?? e.volume;
+        if (!(e.duration > 0) || !(volume > 0)) continue;
         if (!written) this.hasChords = true;
         const from = swing(e.start), to = swing(e.start + e.duration);
         const pitch = drum ? e.pitch : Math.min(127, Math.max(0, e.pitch + this.mixOf(voice).transpose));
-        this.notes.push({ from, to, stop: to - Math.min(e.gap || 0, (to - from) * 2 / 3), pitch, instrument, volume: e.volume, cents: e.cents || 0, char: e.startChar, drum, voice,
+        this.notes.push({ from, to, stop: to - Math.min(e.gap || 0, (to - from) * 2 / 3), pitch, instrument, volume, cents: e.cents || 0, char: e.startChar, drum, voice,
           colour: written ? this.colourOf(voice) : CHORDS });
       }
     }

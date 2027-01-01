@@ -216,6 +216,41 @@ export function programAt(info, id, char) {
   return value;
 }
 
+// %%MIDI vol, the velocity of a voice. abcjs uses it for one note only and then goes back to
+// its own 105, 95 and 85; here it holds, as the line is meant, until the next one, or until
+// the music says something else about loudness: a dynamic such as !p!, or %%MIDI beat.
+// Returns at(id, char): the velocity for a note written there, or null for abcjs's own.
+export function readVelocities(abc, info) {
+  const first = new Map(), marks = []; // in the header: voice or null -> velocity; in the body: { id, at, value }
+  let pos = 0, current = null;
+  const value = (s) => s.match(/^\s*MIDI\s+vol\s+(\d+)/i)?.[1];
+  for (const line of abc.split('\n')) {
+    const start = pos, directive = line.match(/^(?:%%|I:)(.*)$/);
+    pos += line.length + 1;
+    if (start < info.kLineStart) {
+      current = line.match(/^V:\s*([^\s\]]+)/)?.[1] ?? current;
+      const v = directive && value(directive[1]);
+      if (v) first.set(current, Math.min(127, Number(v)));
+      continue;
+    }
+    const mark = (at, v) => marks.push({ id: voiceAt(info, at), at, value: v });
+    if (directive) {
+      const v = value(directive[1]);
+      if (v) mark(start, Math.min(127, Number(v)));
+      else if (/^\s*MIDI\s+beat\s/i.test(directive[1])) mark(start, null);
+    } else if (!/^%|^[A-Za-z+]:/.test(line)) {
+      for (const m of line.replace(/%.*$/, '').matchAll(/\[I:([^\]]*)\]|[!+](?:p{1,4}|mp|mf|f{1,4}|sfz|[<>]\(|crescendo\(|diminuendo\()[!+]/g)) {
+        const v = m[1] === undefined ? null : value(m[1]);
+        if (v !== undefined) mark(start + m.index, v === null ? null : Math.min(127, Number(v)));
+      }
+    }
+  }
+  return (id, char) => {
+    const last = marks.findLast((m) => m.id === id && m.at <= char);
+    return last ? last.value : first.get(id) ?? first.get(null) ?? null;
+  };
+}
+
 // Returns new ABC in which voice `id` starts on program `value`.
 export function setVoiceProgram(abc, id, value) {
   const info = readVoices(abc);
