@@ -92,8 +92,8 @@ w: слън- це Тра- ки- я ог- ря- ва, над Пи- ри- на п�
 [V:2] C2 C2 E C | F6 | B,6 | C3/2 B,/2 C B, B, B, |
 [V:3] A,2 A,2 A, A, | A,6 | ^G,6 | B,3/2 B,/2 A, G, G, G, |
 [V:4] A,,6 | D,6 | E,6 | E,3/2 E,/2 A,, E,, E,, E,, |
-[V:5] [A,CE]2 A2 A B | [DFd]3/2 c/2 B2 A2 | [B,E^G]3/2 A/2 ^G2 F2 | [B,E]3/2 ^G/2 A [B,E]3 |
-[V:6] [A,,A,]6 | [D,,D,]4 [A,,A,]2 | [E,,E,]6 | [E,,E,]6 |
+[V:5] [A,CE]2 A2 A B | [DFd]3/2 c/2 B2 A2 | [B,E^G]3/2 A/2 ^G2 F2 | [B,E]3/2 ^G/2 A B c d |
+[V:6] [A,,A,]6 | [D,,D,]4 [A,,A,]2 | [E,,E,]6 | [E,,E,]2 [E,,E,]2 [E,,E,]2 |
 [V:1] "Припев" e2 d2 c3/2 d/2 | e6 | d2 c2 B A | c2 e4 |
 w: Ми- ла Ро- ди- но, ти си зе- мен рай _
 [V:2] G2 G2 G3/2 G/2 | G6 | F2 F2 F F | G2 G4 |
@@ -193,9 +193,11 @@ d2 c2 B A | ^G2 A2 ^G F | E2 F2 E3/2 ^G/2 | A6 |]
   every voice: B–C–D rising in the soprano into the chorus's E, over the E major chord the
   print's piano holds there. The print does the same at the chorus's first ending, where the
   2/4 bar reads "край, Ро-ди-но," and only the second ending, under the repeat sign, is "край"
-  alone; the same four notes carry that wording here now. The scan is coarse at the verse spot,
-  so the pitches are read from the print's note shapes and from the harmony it writes under
-  them; a sharper photo of that one bar would settle them.
+  alone; the same four notes carry that wording here now. The print's piano moves through that
+  bar rather than sitting on a chord, so its right hand plays the three lead-in notes with the
+  choir and its left hand keeps the E as three pulses. The scan is coarse at the verse spot, so
+  the pitches are read from the print's note shapes and from the harmony it writes under them; a
+  sharper photo of that one bar would settle them.
 - **Rhythm at "твойта прелест" and "ах, те нямат".** The print and the Cantorion engraving put
   the short notes at the end of these two bars, not at the start: "твой-та пре-лест" is quarter,
   quarter, two eighths (G♯–A–G♯–F), the same shape as "твой-та ху-бост" before it, and
