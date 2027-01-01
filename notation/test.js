@@ -350,6 +350,17 @@ await part('Colours (WCAG AA), light and dark', async () => {
   check('both schemes were read', sets.length >= 2);
 });
 
+await part('Starting up', async () => {
+  const seen = new Set(), todo = ['app.js'];
+  for (let f; (f = todo.pop());) {
+    if (seen.has(f)) continue;
+    seen.add(f);
+    for (const m of (await text(f)).matchAll(/from '\.\/([\w-]+\.js)'/g)) todo.push(m[1]);
+  }
+  const listed = [...(await text('start.js')).match(/FILES = \[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  same('start.js asks for every file of the app, and no other', listed.sort(), [...seen].sort());
+});
+
 await part('This page', () => {
   same('called no other site', asked.filter((u) => new URL(u, location.href).origin !== location.origin), []);
 });

@@ -22,6 +22,7 @@ music with playback. No build step and no server: serve the folder as it is.
 | `live.js` | Messages for screen readers |
 | `test.html`, `test.js` | The self-check |
 | `parts.js` | Common voice names in the language of the interface, for show only; the score keeps its own |
+| `start.js` | Loads the app with its newest files. **A new module has to be added to its list**; `test.html` notices if it is not |
 | `picker.js` | The searchable instrument list, and panels that open under a button |
 | `piano.js` | The piano keyboard and falling-notes views |
 | `audio.js` | AudioContext, and the soundfont's notes, downloaded and decoded |
