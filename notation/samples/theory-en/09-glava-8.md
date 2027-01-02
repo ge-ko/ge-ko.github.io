@@ -186,7 +186,7 @@ M:2/4
 L:1/4
 Q:1/4=80
 K:Am
-"A2"F ^G | A2 |]
+"^A2"F ^G | A2 |]
 ```
 
 In example 192b this augmented second sounds in the melody of the Russian folk song "More, my sea" from Balakirev's collection; the passage is not reprinted here.

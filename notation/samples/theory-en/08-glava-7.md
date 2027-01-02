@@ -570,7 +570,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-C D E F | G _A "A2"B c |]
+C D E F | G _A "^A2"B c |]
 ```
 
 In the book this example is followed by a passage from Schubert's sonata op. 143 for piano, where harmonic major is shown in living music: the lowered sixth degree appears in the melody and in the accompaniment, and then the music returns to natural major and moves off into D minor. The passage is not reprinted here.
