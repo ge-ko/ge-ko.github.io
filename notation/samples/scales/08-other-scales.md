@@ -12,7 +12,7 @@ T:The chromatic scale
 M:4/4
 L:1/4
 K:C
-C ^C D ^D | E F ^F G | ^G A ^B B | c4 |]
+C ^C D ^D | E F ^F G | ^G A ^A B | c4 |]
 ```
 
 ## The whole-tone scale

@@ -17,7 +17,7 @@ K:C
 C D E F | G A B c | c B A G | F E D C |]
 ```
 
-G major, one tone higher in the pattern's first step, so the seventh note has to be raised: F becomes F sharp.
+G major starts a fifth higher than C, and to keep the pattern its seventh note has to be raised: F becomes F sharp.
 
 ```abc
 X:1
@@ -60,4 +60,4 @@ The number of sharps or flats in a key is not random either. It grows by one eac
 
 First, the semitones in the major scale fall between the third and fourth degrees and between the seventh and eighth. Those two places are where the scale leans; play slowly and you will hear it.
 
-Second, the same pattern in a different key is not a different tune. It is the same shape, moved. Once your hand knows C major, G major is that shape with the thumb landing one key to the right.
+Second, the same pattern in a different key is not a different tune. It is the same shape, moved. Once your hand knows C major, G major is that shape started a fifth higher, with one black key in it.

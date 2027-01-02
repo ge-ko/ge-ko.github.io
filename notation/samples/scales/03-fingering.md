@@ -23,12 +23,12 @@ T:C major, left hand
 M:4/4
 L:1/4
 K:C
-"^5"C, "^4"D, "^3"E, "^2"F, | "^1"G, "^3"A, "^2"B, "^1"c | "^1"c "^2"B, "^3"A, "^1"G, | "^2"F, "^3"E, "^4"D, "^5"C, |]
+"^5"C, "^4"D, "^3"E, "^2"F, | "^1"G, "^3"A, "^2"B, "^1"C | "^1"C "^2"B, "^3"A, "^1"G, | "^2"F, "^3"E, "^4"D, "^5"C, |]
 ```
 
 ## The other keys
 
-The fingering for C major works for G, D, A and E major as well, because those keys put the black keys where the same fingers can reach them without a change. F major is different: the thumb plays B flat, and the standard fingering is **1 2 3 4, 1 2 3 4**.
+The fingering for C major works for G, D, A and E major as well, because those keys put the black keys where the same fingers can reach them without a change. F major is different: the fourth finger plays B flat, and the right hand's standard fingering is **1 2 3 4, 1 2 3 4**.
 
 Two rules are worth carrying into every key. The thumb never plays a black key in a scale, and the fourth finger is used only once in an octave, except in the left hand of some flat keys. If you find yourself breaking either rule, the fingering has gone wrong somewhere before it.
 
