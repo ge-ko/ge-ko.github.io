@@ -1,10 +1,9 @@
-# Очи чёрные (Dark Eyes)
+# Очи чёрные
 
-The romance that travelled furthest out of Russia. The words are by Yevhen Hrebinka, the melody is credited to Florian
-Hermann, and by the end of the nineteenth century it was being sung in restaurants from Moscow to Paris. It is a waltz,
-in G minor, and the harmony is written into it.
+Романсът, който стигна най-далеч от Русия. Думите са на Евген Гребинка, мелодията се приписва на Флориан Херман, а до
+края на деветнадесети век се пее в ресторанти от Москва до Париж. Валс е, в сол минор, и хармонията е записана в него.
 
-Play the long notes with tremolo - the tune is a singer's, not a dancer's.
+Свири дългите ноти с тремоло - мелодията е на певец, не на танцьор.
 
 ```abc
 X:1

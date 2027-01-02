@@ -1,9 +1,9 @@
-# Chie e tova momiche
+# Чие е това момиче
 
-"Who is that girl?" - a Bulgarian song in two halves: a slow 6/8 verse, then a 2/4 dance that carries the same tune faster.
-The words ask who the girl in the doorway is, and the answer is the dance.
+"Чие е това момиче?" - българска песен в две половини: бавен куплет в 6/8, после танц в 2/4, който носи същата
+мелодия по-бързо. Думите питат кое е момичето на прага, а отговорът е танцът.
 
-Play the first half singing, the second half with the pick close to the bridge for a sharper sound.
+Свири първата половина с пеене, втората - с перцето по-близо до мостчето за по-остър звук.
 
 ```abc
 X:1

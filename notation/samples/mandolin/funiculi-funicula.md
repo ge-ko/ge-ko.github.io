@@ -1,10 +1,10 @@
-# Funiculi, funicula
+# Фуникули, фуникула
 
-Luigi Denza wrote this in 1880 for the opening of the funicular railway up Vesuvius. It is a tarantella in all but name,
-in 6/8, and it is one of the pieces every mandolin orchestra has in its folder.
+Луиджи Денца я написва през 1880 година за откриването на въжената железница към Везувий. Тя е тарантела по всичко
+освен по име, в 6/8, и е едно от парчетата, които всеки мандолинен оркестър има в папката си.
 
-The chords written as two notes together - the pairs in the last strain - are double stops: play both strings with one
-stroke. If that is too much at first, play the top note only.
+Акордите, записани като две ноти една върху друга - двойките в последната част - са двойни струни: удари и двете
+струни с едно перце. Ако в началото е трудно, свири само горната нота.
 
 ```abc
 X:1

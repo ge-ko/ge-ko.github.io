@@ -1,10 +1,10 @@
-# Kalinka
+# Калинка
 
-Ivan Larionov wrote Kalinka in 1860, and it has been the Russian song everyone knows ever since. It is fast, it is in
-2/4, and the refrain - Kalinka, kalinka, kalinka moya - comes back four times before the verse moves to the pine tree.
+Иван Ларионов я написва през 1860 година и оттогава тя е руската песен, която всички знаят. Бърза е, в 2/4, и
+припевът - Калинка, калинка, калинка моя - се връща четири пъти, преди куплетът да мине към бора.
 
-The tune sits well on a mandolin: the refrain is nearly all on one string, and the verse figure under the pine tree wants
-a light, even pick. The source of this transcription gives no chords, so play it as a single line.
+Мелодията стои добре на мандолина: припевът е почти целият на една струна, а фигурата под бора иска леко и равно
+перце. Източникът на тази транскрипция не дава акорди, затова я свири като една линия.
 
 ```abc
 X:1

@@ -1,9 +1,9 @@
-# Tarantella Napoletana
+# Тарантела Наполетана
 
-The tarantella everyone plays, in A minor and 6/8. It is a dance tune with as many versions as there are players; this one
-is the two strains that almost every version shares.
+Тарантелата, която всички свирят, в ла минор и 6/8. Това е танцова мелодия с толкова версии, колкото са и
+изпълнителите; тук са двете части, които почти всяка версия споделя.
 
-Keep it light: the first strain is nearly all one note repeated, and the tune only arrives in the second.
+Дръж я лека: първата част е почти само една повторена нота, а мелодията идва във втората.
 
 ```abc
 X:1

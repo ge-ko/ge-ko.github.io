@@ -1,10 +1,10 @@
-# Daichovo horo
+# Дайчово хоро
 
-A Bulgarian dance in 9/8, counted 2+2+2+3 - the last beat of the bar is the long one, and the step lands on it. Daichovo is
-one of the commonest horo rhythms in the country, played at weddings and at gatherings where the circle keeps growing.
+Българско хоро в 9/8, което се брои 2+2+2+3 - последният дял от такта е дългият и стъпката пада на него. Дайчово е
+едно от най-разпространените хоро в страната, свири се на сватби и на събирания, където кръгът расте.
 
-Play it plainly and let the rhythm do the work. The three parts here are the ones a dancer needs; a band would go on
-through more.
+Свири го изчистено и остави ритъма да работи. Трите части тук са тези, които са нужни на танцуващите; една група би
+продължила с още.
 
 ```abc
 X:1

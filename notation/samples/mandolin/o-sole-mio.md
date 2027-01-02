@@ -1,9 +1,9 @@
-# O sole mio
+# О соле мио
 
-Eduardo di Capua wrote the tune in 1898 to Giovanni Capurro's words, in Odessa, of all places, and it has been sung in
-Naples ever since. It was never entered for a song contest, whatever the story says.
+Едуардо ди Капуа написва мелодията през 1898 година по думите на Джовани Капурро, в Одеса, и оттогава се пее в
+Неапол. Никога не е участвала в конкурс за песен, каквото и да разказва историята.
 
-The melody sits comfortably in C on a mandolin. The chorus - from "Ma n'atu sole" - is the part everyone knows.
+Мелодията стои удобно в до мажор на мандолина. Припевът - от "Ma n'atu sole" - е частта, която всички знаят.
 
 ```abc
 X:1

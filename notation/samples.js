@@ -21,10 +21,7 @@ export const samples = [
 ];
 // Whole books, opened as books. dir is the folder, title a text in i18n.js.
 export const books = [
-  { id: 'mandolin', dir: 'samples/mandolin/', title: 'book.mandolin' },
   { id: 'anthems', dir: 'samples/anthems/', title: 'book.anthems' },
-  { id: 'solfeggio-ru', dir: 'samples/solfeggio-ru/', title: 'book.solfeggioRu' },
-  { id: 'solfeggio-en', dir: 'samples/solfeggio-en/', title: 'book.solfeggioEn' },
-  { id: 'solfeggio-bg', dir: 'samples/solfeggio-bg/', title: 'book.solfeggioBg' },
+  { id: 'mandolin', dir: 'samples/mandolin/', title: 'book.mandolin' },
 ];
 export const categories = ['books', ...new Set(samples.map((s) => s.category))];

@@ -1,10 +1,10 @@
-# Pravo horo
+# Право хоро
 
-The straight horo: a 6/16 melody, quick and even, over an accompaniment that usually walks in 2/4. In Bulgaria it is the
-rhythm you hear behind a line of dancers holding hands, and it goes on for as long as the line wants it to.
+Правото хоро: мелодия в 6/16, бърза и равна, върху съпровод, който обикновено върви в 2/4. В България това е ритъмът
+зад редицата хванати за ръце и продължава колкото иска редицата.
 
-On a mandolin it is an exercise in even alternate picking - every note the same length, no accents except the ones the
-tune asks for.
+На мандолина това е упражнение по равно редуване на ударите - всяка нота с еднаква дължина, без акценти освен тези,
+които мелодията иска.
 
 ```abc
 X:1

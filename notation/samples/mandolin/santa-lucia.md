@@ -1,10 +1,10 @@
-# Santa Lucia
+# Санта Лучия
 
-Teodoro Cottrau wrote this in Naples in 1850. It is a boat song: the verses describe the bay at night, and the chorus calls
-out to the quarter of Santa Lucia on the harbour. It travelled north and became a Swedish winter song as well, but the tune
-and the words here are the Neapolitan ones.
+Теодоро Котрау я написва в Неапол през 1850 година. Това е лодкарска песен: куплетите описват залива нощем, а
+припевът вика към квартала Санта Лучия на пристанището. Песента тръгва на север и става и шведска зимна песен, но
+мелодията и думите тук са неаполитанските.
 
-Play it slowly and let the long notes ring; the second half of each verse is where the tremolo belongs.
+Свири я бавно и остави дългите ноти да звучат; втората половина на всеки куплет е мястото за тремолото.
 
 ```abc
 X:1
