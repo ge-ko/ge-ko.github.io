@@ -60,7 +60,7 @@ K:Dm
 "M2"C D "M2"E | "M2"G A "M2"B |]
 ```
 
-The names of the degrees stay the same as in major. For precision it is better to call degree VII the natural upper leading tone, as distinct from the leading tone of harmonic minor (§ 81), which rises by a semitone.
+The names of the degrees stay the same as in major. For precision it is better to call degree VII the natural lower leading tone, as distinct from the leading tone of harmonic minor (§ 81), which rises by a semitone.
 
 In natural minor the direction of the tendencies of the degrees that do not belong to the tonic triad is in general the same as in major. The tendencies by a semitone are the sharpest: II–III and VI–V.
 
@@ -186,7 +186,7 @@ M:2/4
 L:1/4
 Q:1/4=80
 K:Am
-"A2"F ^G | A2 |]
+"^A2"F ^G | A2 |]
 ```
 
 In example 192b this augmented second sounds in the melody of the Russian folk song "More, my sea" from Balakirev's collection; the passage is not reprinted here.

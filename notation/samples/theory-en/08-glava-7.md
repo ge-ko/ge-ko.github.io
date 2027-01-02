@@ -95,12 +95,12 @@ Besides the numeral, each degree of a mode has a special name:
 | Degree | Name |
 | --- | --- |
 | I | tonic (T), tonic prime |
-| II | lower leading tone |
+| II | upper leading tone |
 | III | tonic third, mediant |
 | IV | subdominant (S) |
 | V | tonic fifth, dominant (D) |
 | VI | submediant |
-| VII | upper leading tone |
+| VII | lower leading tone |
 
 Most of these names have a harmonic meaning. The tonic, subdominant and dominant are called the **main degrees**, since they serve as the roots of the most important chords (see Chapter IX). The tonic lies in the middle, the dominant a perfect fifth above it and the subdominant a perfect fifth below it:
 
@@ -178,7 +178,7 @@ The sharpness of the tension of unstable degrees differs and depends on two caus
 
 2) on the degree of stability of the resolving sound: the tendency II–I towards the chief supporting sound is stronger than the tendency II–III.
 
-The sharpest, and therefore the most evident, is the tendency of the upper leading tone, VII–I. Compare the semitone tendency B–C with the whole-tone tendency D–C:
+The sharpest, and therefore the most evident, is the tendency of the lower leading tone, VII–I. Compare the semitone tendency B–C with the whole-tone tendency D–C:
 
 ```abc
 X:1
@@ -267,7 +267,7 @@ Repeating this action five more times gives five more sharp keys, the last of wh
 
 A group has formed as a whole, made up of the seven sharp major keys. These keys are arranged by perfect fifths upward, and the sharps are therefore also added by perfect fifths upward, starting from F sharp. It is in this order that the sharps are written at the key.
 
-In each of the sharp keys its last sharp in order belongs to the upper leading tone of that key:
+In each of the sharp keys its last sharp in order belongs to the lower leading tone of that key:
 
 **Sharp major keys**
 
@@ -570,7 +570,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-C D E F | G _A "A2"B c |]
+C D E F | G _A "^A2"B c |]
 ```
 
 In the book this example is followed by a passage from Schubert's sonata op. 143 for piano, where harmonic major is shown in living music: the lowered sixth degree appears in the melody and in the accompaniment, and then the music returns to natural major and moves off into D minor. The passage is not reprinted here.

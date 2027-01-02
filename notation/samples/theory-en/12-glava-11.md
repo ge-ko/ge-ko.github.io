@@ -261,7 +261,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:Am
-A, B, "A2"C ^D | E "A2"F ^G A |]
+A, B, "^A2"C ^D | E "^A2"F ^G A |]
 ```
 
 Let us call the **dominant mode of minor** a mode in which the dominant of one of the kinds of minor serves as the chief support, that is the tonic. The book shows how modes resting on the dominant, C, are formed from F minor of various kinds (example 303).

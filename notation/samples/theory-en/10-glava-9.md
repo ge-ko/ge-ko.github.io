@@ -31,7 +31,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"A4"F B | "d5"B f |]
+"^A4"F B | "d5"B f |]
 ```
 
 To determine in which keys of natural major and minor a given diatonic interval occurs, one can use the circle of fifths. Thus, for example, the third A–C sharp must occur in three pairs of relative keys (there are, according to the table, three major thirds or minor sixths), with no fewer than two sharps (C sharp is the second sharp in order) and no more than four (A in this interval is natural, with no sign, and A sharp is the fifth sharp), namely in D, A and E major and their relative minors.
@@ -75,7 +75,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:Am
-"A2"F ^G | "d7"^G f | "A5"C ^G | "d4"^G c |]
+"^A2"F ^G | "d7"^G f | "^A5"C ^G | "d4"^G c |]
 ```
 
 ```abc
@@ -85,7 +85,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:Am
-"d5"^G d | "A4"D ^G |]
+"d5"^G d | "^A4"D ^G |]
 ```
 
 To find in a given key the intervals formed in the harmonic mode one should turn to the altered degree from which the required interval is formed upward or downward (in major and in minor in different directions). To determine in which keys of harmonic major and minor a given interval occurs, one should take one of the sounds of the interval first as the lowered degree VI of major and determine the key, then take its other sound as the raised degree VII of minor and likewise determine the key.
@@ -97,7 +97,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"A2"_A B | "d7"B _a |]
+"^A2"_A B | "d7"B _a |]
 ```
 
 ## § 85. Stable and unstable intervals
