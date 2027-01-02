@@ -108,13 +108,13 @@ Already in one-bar units the organisation of the sound relations, rhythm among t
 Ascending rhythmic groupings (formulas or figures) have no heavy beat at the beginning and reach towards it as towards a metrical support, as towards a goal. They are therefore often more active than descending ones, which begin from the metrical support.
 
 ```abc
-X:1
 T:An ascending grouping
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-A/B/ c2 d2 e2 |]
+A/B/ | c2 d2 | e4 |]
 ```
 
 ```abc
@@ -148,25 +148,25 @@ C D E F | G4 | A B c d | e4 |]
 2. **Summation** is a succession of two or more structures followed by a longer structure, often equal to their sum: 2+2=4, 1+1=2, 1/2+1/2=1 and so on (see examples 371a and b).
 
 ```abc
-X:1
 T:Summation: 1 plus 1 makes 2
-M:4/4
+X:1
+M:2/4
 L:1/4
 Q:1/4=80
 K:C
-C D | E F | G2 A2 |]
+C D | E F | G2 | A2 |]
 ```
 
 3. **Fragmentation** is a succession of some structure followed by two or more shorter structures, often equal to it in sum: 4=2+2, 2=1+1, 1=1/2+1/2 and so on (see example 85b).
 
 ```abc
-X:1
 T:Fragmentation: 2 into 1 plus 1
-M:4/4
+X:1
+M:2/4
 L:1/4
 Q:1/4=80
 K:C
-C2 D2 | E F | G A |]
+C2 | D2 | E F | G A |]
 ```
 
 ## § 141. Some devices of melodic development. The sequence
@@ -188,13 +188,13 @@ c d e f | c d e f |]
 2. **Ornamented repetition**, that is repetition with new sounds added (Beethoven, sonata op. 31 no. 3, example 366; Rimsky-Korsakov, The Tsar's Bride).
 
 ```abc
-X:1
 T:Ornamented repetition
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-c d e f | c d e g |]
+c d e f | c/d/ d e/f/ f |]
 ```
 
 3. **Sequence**, that is repetition at another pitch. Each statement of the figure repeated in a sequence is called a **link of the sequence**. The first link of the sequence is also called the motive of the sequence (Glinka, Ivan Susanin, example 367).
@@ -224,13 +224,13 @@ c d e f |]
 ```
 
 ```abc
-X:1
 T:The same figure inverted
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-c B, A, G, |]
+c B A G |]
 ```
 
 5. **Augmentation**, that is the repetition of a melody with the sounds lengthened by one and the same number of times, and **diminution**, with the sounds shortened by one and the same number of times (Rimsky-Korsakov, The Tsar's Bride, example 369).
@@ -258,13 +258,13 @@ c d e f c d e f |]
 6. **Stretching of the melodic intervals**, that is replacing them by wider ones, and **compression of the melodic intervals**, that is replacing them by narrower ones (Schubert, "Mein Zuflucht", example 370).
 
 ```abc
-X:1
 T:Stretching of intervals
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-c e g e | c' g e c |]
+c d e d | c e g e |]
 ```
 
 All the devices set out above can be applied separately or in various combinations with one another (inversion plus augmentation, inversion plus diminution, inversion plus diminution plus stretching of intervals, and so on).

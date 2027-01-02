@@ -65,25 +65,25 @@ The names of the degrees stay the same as in major. For precision it is better t
 In natural minor the direction of the pulls of the degrees that do not belong to the tonic triad is in general the same as in major. The pulls by a semitone are the sharpest: II–III and VI–V.
 
 ```abc
-X:1
 T:Pulls by semitone
+X:1
 M:2/4
 L:1/4
 Q:1/4=80
 K:Am
-"II"B "III"C | "VI"F "V"E |]
+"II"B, "III"C | "VI"F "V"E |]
 ```
 
 The pulls II–I and VII–I, directed to the chief support of the mode, the tonic, are however expressed clearly enough.
 
 ```abc
-X:1
 T:Pulls towards the tonic
+X:1
 M:2/4
 L:1/4
 Q:1/4=80
 K:Am
-"II"B "I"A, | "VII"G "I"A, |]
+"II"B, "I"A, | "VII"G, "I"A, |]
 ```
 
 ## § 79. Relative keys
@@ -119,13 +119,13 @@ From the definition and the scheme it is clear that minor is, as it were, built 
 The kinship of relative keys is greatly strengthened by the major third their tonic triads share. This major third becomes the lower one in the tonic triad of major if a minor third is added above it. The same major third becomes the upper one in the tonic triad of minor if a minor third is added below it (example 189):
 
 ```abc
-X:1
 T:A third common to both triads
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-[c e g]4 | [c e a]4 |]
+[c e g]4 | [A c e]4 |]
 ```
 
 ## § 80. Minor keys

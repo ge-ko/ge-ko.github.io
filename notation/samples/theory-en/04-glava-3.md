@@ -215,33 +215,33 @@ K:C
 If a duration is divided into five parts instead of four, a quintuplet is formed; into six parts instead of four, a sextuplet; into seven parts instead of four, a septuplet.
 
 ```abc
-X:1
 T:Quintuplet
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-(5CDEFG (5ABcde |]
+(5:4:5C/2D/2E/2F/2G/2 (5:4:5A/2B/2c/2d/2e/2 |]
 ```
 
 ```abc
-X:1
 T:Sextuplet
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-(6CDEFGA |]
+(6:4:6C/2D/2E/2F/2G/2A/2 |]
 ```
 
 ```abc
-X:1
 T:Septuplet
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-(7CDEFGAB |]
+(7:4:7C/2D/2E/2F/2G/2A/2B/2 |]
 ```
 
 A double triplet (of whose six sounds the first and the fourth are accented) should not be confused with a sextuplet (of whose six sounds the first, the third and the fifth are accented).
@@ -393,13 +393,13 @@ CD EF | GA Bc |]
 ```
 
 ```abc
-X:1
 T:Grouping by beats in 3/4
+X:1
 M:3/4
 L:1/8
 Q:1/4=88
 K:C
-CDE FGA | Bcd EFG |]
+CD EF GA | Bc dE FG |]
 ```
 
 2. If a beat is designated by a duration shorter than a quarter note (an eighth or a sixteenth), tails common to all the beats are used. With one common tail, the second, third and so on may for clarity be separate. A common tail is possible for the whole bar if there are no complex rhythmic divisions.
@@ -566,13 +566,13 @@ Meters in which the number of beats changes throughout a work or a part of it ar
 Such meters may be regularly (periodically) changing, that is with the number of beats changing after equal stretches of time. In such cases the time signature may be designated by two (or three) fractions placed side by side.
 
 ```abc
-X:1
 T:Changing time signature 2/4 and 3/4
+X:1
 M:2/4
-L:1/4
+L:1/8
 Q:1/4=88
 K:C
-CD EF | [M:3/4] GAB cde | [M:2/4] fg ab | [M:3/4] c'2 z2 |]
+CD EF | [M:3/4] GA Bc de | [M:2/4] fg ab | [M:3/4] c'4 z2 |]
 ```
 
 No less often one meets irregularly (non-periodically) changing meters, with the number of beats changing after unequal stretches of time. Changing meters are very characteristic of slow (drawn-out) Russian folk songs and in part of works by Russian composers (more often those close to folk music).
@@ -598,13 +598,13 @@ C D E F |]
 2. If one syllable of the text falls on several (two or more) sounds, the notes corresponding to them follow the general rules of grouping set out in the preceding sections. All the notes falling on one syllable are covered by one common slur.
 
 ```abc
-X:1
 T:One syllable to several sounds
+X:1
 M:2/4
 L:1/8
 Q:1/4=80
 K:C
-(C D E) F |]
+(CD E) F |]
 ```
 
 Grouping in vocalises, sung on a single vowel, follows the general rules.
@@ -646,13 +646,13 @@ C C2 C | D D2 D |]
 Or the three-beat ones, that is those divisible by three (the relation of the parts being mostly 2:1, much more rarely 1:2).
 
 ```abc
-X:1
 T:Three-beat syncopation
-M:2/4
-L:1/8
+X:1
+M:3/4
+L:1/4
 Q:1/4=80
 K:C
-C2 C C | D2 D D |]
+C D2- | D E2 |]
 ```
 
 Syncopations of other structure are also met with (in the relation of the light and heavy beats): 3:1, 4:1, 6:1, 1:3, 1:4, 1:6 and so on.

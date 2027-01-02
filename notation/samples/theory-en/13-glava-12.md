@@ -124,13 +124,13 @@ K:C
 ```
 
 ```abc
-X:1
 T:Aug. 6th resolves outward
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-[_A ^F]2 | [G g]2 |]
+[_A ^f]2 | [G g]2 |]
 ```
 
 ## § 116. The chromatic scale
@@ -142,45 +142,45 @@ The most usual spelling of the chromatic scale rests on the following two rules:
 The following conditions of spelling the chromatic scale result. In major, in upward movement the major seconds are filled by raising degrees; degree VI is not raised, but degree VII is lowered instead (raising degree VI is met all the same sometimes). In downward movement the major seconds are filled by lowering degrees; degree V is not lowered, but degree IV is raised instead.
 
 ```abc
-X:1
 T:Chromatic scale on C, up
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-C ^C D ^D | E F ^F G | ^G A ^A B | c4 |]
+C ^C D ^D | E F ^F G | ^G A _B =B | c4 |]
 ```
 
 ```abc
-X:1
 T:Chromatic scale on C, down
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-c B _B A | _A G _G F | E _E D _D | C4 |]
+c B _B A | _A G ^F =F | E _E D _D | C4 |]
 ```
 
 In minor, in upward movement the spelling of the relative major is used, that is the major seconds are filled by raising degrees, except degree I (raising degree I is, however, met not rarely). In downward movement in minor the spelling of the parallel major is used.
 
 ```abc
-X:1
 T:Chromatic scale on A minor, up
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:Am
-A, ^A, B C | ^C D ^D E | F ^F G ^G | A4 |]
+A, _B, =B, C | ^C D ^D E | F ^F G ^G | A4 |]
 ```
 
 ```abc
-X:1
 T:Chromatic scale on A minor, down
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:Am
-A ^G G ^F | F E _E D | _D C _B, A, |]
+A ^G =G ^F | =F E ^D =D | ^C =C B, _B, | A,4 |]
 ```
 
 ## § 117. The idea of the role of chromaticism in music
@@ -188,13 +188,13 @@ A ^G G ^F | F E _E D | _D C _B, A, |]
 In the chapters devoted to major and minor it was said that in these modes the pulls by a minor second are sharper than those by a major second. The bringing of chromatic degrees into a mode forms sharp pulls, in essence to any degree of the mode. A raised degree pulls by a minor second upward, a lowered one downward.
 
 ```abc
-X:1
 T:Chromatic degrees in C major
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-C ^C D ^D | E F ^F G | ^G A ^A B | c4 |]
+C ^C D ^D | E F ^F G | ^G A _B =B | c4 |]
 ```
 
 In the book example 323 is a scheme of C major with arrows showing the pull of the chromatic degrees; arrows cannot be set in ABC, so the chromatic succession itself is shown.

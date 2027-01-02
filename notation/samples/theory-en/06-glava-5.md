@@ -41,13 +41,13 @@ K:C
 This definition holds for the overwhelming majority of cases. There are, however, chords built on other principles. For example, in Russian folk songs in several parts one sometimes meets a chord built in fourths.
 
 ```abc
-X:1
 T:A chord built in fourths
+X:1
 M:2/4
 L:1/4
 Q:1/4=76
 K:C
-[D,G,c]2 |]
+[D,G,C]2 |]
 ```
 
 In the book itself this case is shown by an excerpt from a folk song in which the voices move and come together into a chord of fourths; the excerpt is not reprinted here, and the fourth chord above is given as a neutral example.
@@ -291,13 +291,13 @@ K:C
 Since every seventh chord has, besides the prime, three further sounds, seventh chords have three inversions: the **six-five chord** (written 5/6, sometimes 6/5), which has the third of the root chord at the bottom; the **four-three chord** (written 3/4, sometimes 4/3), which has its fifth at the bottom; and the **four-two chord** (written 2, sometimes 4/2 or 2/4), which has its seventh at the bottom.
 
 ```abc
-X:1
 T:A seventh chord and its inversions
+X:1
 M:4/4
 L:1/4
 Q:1/4=76
 K:C
-[CEG_B] [EG_Bc] [G_BcE] [_BcEG] |]
+[CEG_B] [EG_Bc] [G_Bce] [_Bceg] |]
 ```
 
 To build a root seventh chord and its inversions on a given sound one needs to know its interval make-up (M3, P5, m7).
@@ -329,25 +329,25 @@ K:C
 To build on a given sound the second inversion, the four-three chord (3/4), the prime is taken a perfect fifth below the given sound. On it too the root dominant seventh is built and inverted into a four-three chord. Let the given sound be G: the prime is C, and the four-three chord sought is G–B flat–C–E.
 
 ```abc
-X:1
 T:Four-three chord on G
+X:1
 M:4/4
 L:1/4
 Q:1/4=76
 K:C
-[CEG_B]2 [G_BcE]2 |]
+[CEG_B]2 [G_Bce]2 |]
 ```
 
 Finally, to build on a given sound the four-two chord (2), the prime is taken a minor seventh below the given sound. The root dominant seventh built on it is inverted into a four-two chord. Let the given sound be B flat: the prime is C, and the four-two chord sought is B flat–C–E–G.
 
 ```abc
-X:1
 T:Four-two chord on B flat
+X:1
 M:4/4
 L:1/4
 Q:1/4=76
 K:C
-[CEG_B]2 [_BcEG]2 |]
+[CEG_B]2 [_Bceg]2 |]
 ```
 
 ## § 55. Diminished, half-diminished and minor seventh chords
@@ -409,13 +409,13 @@ K:C
 So may seventh chords with a diminished third, where the distance between the prime and the third is less than a minor third.
 
 ```abc
-X:1
 T:Seventh chord, diminished third
+X:1
 M:2/4
 L:1/4
 Q:1/4=76
 K:C
-[^G,_BDF]2 |]
+[^G,_B,DF]2 |]
 ```
 
 Here G sharp–B flat is the diminished third: to the ear this chord coincides with a diminished seventh chord, but it is written on different degrees and is therefore analysed differently.

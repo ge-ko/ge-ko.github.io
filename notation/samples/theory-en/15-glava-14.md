@@ -232,23 +232,23 @@ The **short grace note** is an ornament consisting of one or several very short 
 A short grace note of one sound is shown by a small eighth note with its stem and flag crossed diagonally. The stem of the grace note is always written upward. The note is joined by a slur to the following note.
 
 ```abc
-X:1
 T:Short grace note: written
+X:1
 M:none
 L:1/8
 Q:1/4=80
 K:C
-{d}c4 |]
+{/d}c4 |]
 ```
 
 ```abc
-X:1
 T:Short grace note: played
+X:1
 M:none
 L:1/8
 Q:1/4=80
 K:C
-d/c4 |]
+d/c7/2 |]
 ```
 
 A short grace note of two or more sounds is shown by small grouped sixteenth notes with stems upward.
@@ -284,13 +284,13 @@ d2 c2 |]
 If the main sound is shown by a dotted note, the length of this grace note is equal to two thirds of its length.
 
 ```abc
-X:1
 T:Long grace note before a dotted note
+X:1
 M:none
 L:1/8
 Q:1/4=80
 K:C
-{d}c2 c |]
+{d}c3 |]
 ```
 
 The notation of the long grace note went out of use more than a century ago.
@@ -302,23 +302,23 @@ A **mordent** is an ornament consisting of a short auxiliary sound placed betwee
 1. The plain mordent has the upper auxiliary sound. An accidental above the mordent sign refers to that upper auxiliary.
 
 ```abc
-X:1
 T:Mordent: written
+X:1
 M:none
 L:1/8
 Q:1/4=80
 K:C
-!mordent!c4 |]
+!uppermordent!c4 |]
 ```
 
 ```abc
-X:1
 T:Mordent: played
+X:1
 M:none
 L:1/8
 Q:1/4=80
 K:C
-c/d/c2 |]
+c/d/c3 |]
 ```
 
 2. The inverted mordent has the lower auxiliary sound. An accidental below the mordent sign refers to that lower auxiliary.
@@ -386,13 +386,13 @@ K:C
 ```
 
 ```abc
-X:1
 T:Trill: played
+X:1
 M:none
 L:1/16
 Q:1/4=80
 K:C
-c d c d c d c d c2 |]
+c d c d c d c d c d c d c d c2 |]
 ```
 
 Formerly it was often begun directly on the upper auxiliary sound. In old music the trill was sometimes begun on the lower auxiliary sound, which was shown in a special way.
@@ -404,13 +404,13 @@ At the end of a trill the lower auxiliary and the main sound once more are very 
 **Arpeggiato** (or arpeggio) is the rapid taking of the sounds of a chord in succession from the bottom upward. In old music it is mostly played at the expense of the main length of the chord. It is shown by a vertical wavy line to the left of the notes of each chord that is to be played so.
 
 ```abc
-X:1
 T:Arpeggiato: chord and its playing
+X:1
 M:none
 L:1/8
 Q:1/4=80
 K:C
-[CEG]4 | C E G c |]
+!arpeggio![CEGc]4 | C E G c |]
 ```
 
 Besides that, the remark arpeggio can mark the corresponding performance without the wavy line. To stop such performance another remark should be set, non arpeggio.

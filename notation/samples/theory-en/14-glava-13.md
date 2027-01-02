@@ -41,12 +41,12 @@ In the book transposition is shown by Glinka's romance "I would like in a single
 In transposition by a chromatic semitone upward or downward the key signature of the former key must be replaced by the key signature of the key lying that semitone from the original. All the notes stay where they are. The accidentals are replaced in such a way that each of them keeps its raising or lowering meaning.
 
 ```abc
-X:1
 T:C major moved up a semitone
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
-K:Db
+K:C#
 C D E C | D E F D |]
 ```
 
@@ -57,13 +57,13 @@ This method too is designed so that the notes stay where they are. To carry it o
 This method is used for transposing in the course of performance. It is convenient only for those whom reading notes in various clefs does not trouble.
 
 ```abc
-X:1
 T:The same melody in alto clef
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
-K:C clef=alto
-C D E C | D E F D |]
+K:D clef=alto
+D, E, F, D, | E, F, G, E, |]
 ```
 
 ## § 122. The use of transposition
@@ -87,13 +87,13 @@ K:C
 ```
 
 ```abc
-X:1
 T:Horn in F: as it sounds
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:F
-"sounds"F G A F |]
+"sounds"F, G, A, F, |]
 ```
 
 4. Vocal works for voice with accompaniment (romances, songs), having been written for a definite voice (a high one, for example), are often adapted for another (medium, low) voice by transposition into a key convenient for performance. The same is sometimes done with an instrumental work when it is adapted for other means of performance (a piano piece for orchestra, for example, or for a wind instrument with piano) and in its original key it is quite unplayable or awkward to play.

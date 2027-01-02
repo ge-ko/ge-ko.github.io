@@ -83,13 +83,13 @@ C D E F | G _A B c |]
 ```
 
 ```abc
-X:1
 T:Harmonic A minor
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
-K:Am
-A, B, C D | E F ^G A |]
+K:Cm
+C D E F | G A =B c |]
 ```
 
 | harmonic major | harmonic minor |

@@ -25,13 +25,13 @@ K:C
 ```
 
 ```abc
-X:1
 T:Tritones in C major
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"aug.4"F B | "dim.5"B F |]
+"aug.4"F B | "dim.5"B f |]
 ```
 
 To determine in which keys of natural major and minor a given diatonic interval occurs, one can use the circle of fifths. Thus, for example, the third A–C sharp must occur in three pairs of relative keys (there are, according to the table, three major thirds or minor sixths), with no fewer than two sharps (C sharp is the second sharp in order) and no more than four (this interval contains no A sharp, and A sharp is the fifth sharp), namely in D, A and E major and their relative minors.
@@ -69,35 +69,35 @@ In the harmonic modes, compared with the natural ones, there are new intervals: 
 The harmonic modes contain two pairs of mutually inverting chromatic intervals, aug. 2 with dim. 7, and aug. 5 with dim. 4, which are called the **characteristic intervals of the harmonic mode**. To them should be added the second pair of mutually inverting tritones, which the natural modes do not have.
 
 ```abc
-X:1
 T:Characteristic intervals of A minor
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:Am
-"aug.2"F ^G | "dim.7"^G F | "aug.5"C ^G | "dim.4"^G C |]
+"aug.2"F ^G | "dim.7"^G f | "aug.5"C ^G | "dim.4"^G c |]
 ```
 
 ```abc
-X:1
 T:The second tritone of A minor
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:Am
-"dim.5"^G D | "aug.4"D ^G |]
+"dim.5"^G d | "aug.4"D ^G |]
 ```
 
 To find in a given key the intervals formed in the harmonic mode one should turn to the altered degree from which the required interval is formed upward or downward (in major and in minor in different directions). To determine in which keys of harmonic major and minor a given interval occurs, one should take one of the sounds of the interval first as the lowered degree VI of major and determine the key, then take its other sound as the raised degree VII of minor and likewise determine the key.
 
 ```abc
-X:1
 T:Aug. 2nd in C harmonic major
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"aug.2"_A B | "dim.7"B _A |]
+"aug.2"_A B | "dim.7"B _a |]
 ```
 
 ## § 85. Stable and unstable intervals
@@ -119,13 +119,13 @@ K:C
 All the other consonances of the mode, which consist of one stable and one unstable sound or of two unstable sounds, are unstable. They resolve in the simplest way into stable intervals by moving the unstable sound into the nearby stable one:
 
 ```abc
-X:1
 T:Resolution of an unstable sixth
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-[d b]2 | [c c]2 |]
+[d b]2 | [c c']2 |]
 ```
 
 ## § 86. The resolution of dissonances
@@ -147,13 +147,13 @@ K:C
 ```
 
 ```abc
-X:1
 T:Resolution of a seventh
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-[e d]2 | [e c]2 |]
+[e d']2 | [e c']2 |]
 ```
 
 ## § 87. The resolution of augmented and diminished dissonant intervals
@@ -171,13 +171,13 @@ K:Am
 ```
 
 ```abc
-X:1
 T:Resolution of dim. 7 in A minor
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:Am
-[^G F]2 | [A E]2 |]
+[^G f]2 | [A e]2 |]
 ```
 
 Among the augmented and diminished intervals there are some that, besides resolving on the general grounds, often resolve in two directions at once, by the movement of two parts together. Here the widening of the distance after augmented intervals and its narrowing after diminished ones coincides with the resolution of unstable sounds into stable ones. This group includes the augmented second, the diminished seventh, the augmented fourth and the diminished fifth, and also the diminished third and its inversion the augmented sixth (see § 115), which resolve only in two directions.
@@ -193,13 +193,13 @@ K:C
 ```
 
 ```abc
-X:1
 T:Two-way resolution of dim. 5
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-[B F]2 | [C E]2 |]
+[B f]2 | [c e]2 |]
 ```
 
 ## § 88. The idea of rarer types of resolution
@@ -279,13 +279,13 @@ K:C
 The dominant six-five chord resolves into a complete tonic triad, the dominant four-three chord likewise into a complete tonic triad, and the dominant four-two chord into the sixth chord of the tonic triad.
 
 ```abc
-X:1
 T:Inversions of the dominant seventh
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-[B d f g]4 | [d f g b]4 | [f g b d]4 |]
+[B d f g]4 | [d f g b]4 | [f g b d']4 |]
 ```
 
 ## § 93. The leading seventh chords

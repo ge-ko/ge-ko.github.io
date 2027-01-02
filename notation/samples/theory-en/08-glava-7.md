@@ -105,8 +105,8 @@ Besides the numeral, each degree of a mode has a special name:
 Most of these names have a harmonic meaning. The tonic, subdominant and dominant are called the **main degrees**, since they serve as the roots of the most important chords (see Chapter IX). The tonic lies in the middle, the dominant a perfect fifth above it and the subdominant a perfect fifth below it:
 
 ```abc
-X:1
 T:The main degrees
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
@@ -117,13 +117,13 @@ K:C
 The mediant lies between the tonic and the dominant, and the submediant between the tonic and the subdominant:
 
 ```abc
-X:1
 T:Mediant and submediant
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"S"F, "Sm"A "T"C "M"E "D"G |]
+"S"F, "Sm"A, "T"C "M"E "D"G |]
 ```
 
 The leading tones are so called because they pull clearly towards the tonic in musical conditions that favour it. The names "ascending" and "descending" rest on the direction of their pull:
@@ -163,13 +163,13 @@ D C | D E | F E | F G |]
 The other two unstable degrees can resolve by a second in one direction only: VI–V and VII–I.
 
 ```abc
-X:1
 T:Resolution one way
+X:1
 M:2/4
 L:1/4
 Q:1/4=80
 K:C
-A G | B C |]
+A G | B c |]
 ```
 
 The sharpness of the tension of unstable degrees differs and depends on two causes:
@@ -232,8 +232,8 @@ Key signatures are always of one kind: sharps only, or flats only. Keys are acco
 If in the key of C major, which has no key signature, one takes the dominant, that is the sound G, and counts it as the tonic, then F sharp is needed to form the key of G major:
 
 ```abc
-X:1
 T:C major
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
@@ -242,8 +242,8 @@ K:C
 ```
 
 ```abc
-X:1
 T:G major
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
@@ -254,8 +254,8 @@ K:G
 If in turn the dominant of G major, the sound D, is counted as the tonic of D major, then to form that key, besides the F sharp already obtained, C sharp must be introduced:
 
 ```abc
-X:1
 T:D major
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
@@ -360,37 +360,37 @@ C D E F | G A B c |]
 The system of flat keys, compared with the system of sharp keys, is built the opposite way: to form each following key the subdominant of the previous one is taken:
 
 ```abc
-X:1
 T:C major
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"T"C D E F | "S"G A B c |]
+"T"C D E "S"F | G A B c |]
 ```
 
 In the key of C major the subdominant is taken, that is the sound F, and turned into the tonic of F major. B flat is needed for the correct structure of this key:
 
 ```abc
-X:1
 T:F major
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:F
-"T"F G A B | "S"c d e f |]
+"T"F G A "S"B | c d e f |]
 ```
 
 Next the subdominant of F major, the sound B flat, is turned into the tonic of the key of B flat major, into which E flat must be introduced:
 
 ```abc
-X:1
 T:B flat major
+X:1
 M:4/4
 L:1/4
 Q:1/4=80
 K:Bb
-"T"B, C D E | "S"F G A B |]
+"T"B, C D "S"E | F G A B |]
 ```
 
 Repeating the same action five more times gives five more flat keys, the last of which, C flat major, has seven flats.
