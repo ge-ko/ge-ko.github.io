@@ -7,8 +7,8 @@ voices here simply double the line.
 It is very short, and it is played slowly.
 ## The words
 
-May your reign continue for a thousand years,  
-And last for eight thousands of generations,  
+May your reign continue for a thousand years,<br>
+And last for eight thousands of generations,<br>
 Until pebbles turn into boulders and covered in moss.
 
 ```abc

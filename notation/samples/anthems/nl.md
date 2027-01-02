@@ -21,11 +21,11 @@ D4 | G4 G4 A2 B2 c2 A2 | B4 A2 B2 c4 B4 | A2 G2 A4 G4 D4 | G4 G4 A2 B2 c2 A2 | B
 
 The first verse, in the spelling of the oldest surviving text of 1574.
 
-Wilhelmus van Nassouwe  
-Ben ick van Duytschen Bloedt,  
-Den Vaderland ghetrouwe  
-Blijf ick tot inden doet;  
-Een Prince van Orangien  
-Ben ick vry onverveert.  
-Den Coninck van Hispangien  
+Wilhelmus van Nassouwe<br>
+Ben ick van Duytschen Bloedt,<br>
+Den Vaderland ghetrouwe<br>
+Blijf ick tot inden doet;<br>
+Een Prince van Orangien<br>
+Ben ick vry onverveert.<br>
+Den Coninck van Hispangien<br>
 Heb ick altijt gheeert.

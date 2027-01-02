@@ -7,10 +7,10 @@ often printed.
 It is in G and 4/4, and the last line rises to the top of the range.
 ## The words
 
-Transation:  
-Lord, God over yonder, Of all our nations  
-Listen to us gently, With the infinite love  
-May the goodness bear fruit; May your kindness come;  
+Transation:<br>
+Lord, God over yonder, Of all our nations<br>
+Listen to us gently, With the infinite love<br>
+May the goodness bear fruit; May your kindness come;<br>
 Please give protection to Aotearoa
 
 (There are 4 more verses in each language.)

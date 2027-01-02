@@ -10,36 +10,36 @@
 
 Думите са на Пепино Турко, на неаполитански. Три куплета и припев, който се връща след всеки:
 
-Aissera, Nanniné, me ne sagliette,  
-tu saje addò? (Tu saje addò?)  
-Addò 'sto core 'ngrato cchiù dispietto,  
-farme nun pò! (Farme nun pò!)  
-Addó lo fuoco coce, ma se fuje,  
-te lassa sta! (Te lassa sta!)  
-E nun te corre appriesso, nun te struje,  
+Aissera, Nanniné, me ne sagliette,<br>
+tu saje addò? (Tu saje addò?)<br>
+Addò 'sto core 'ngrato cchiù dispietto,<br>
+farme nun pò! (Farme nun pò!)<br>
+Addó lo fuoco coce, ma se fuje,<br>
+te lassa sta! (Te lassa sta!)<br>
+E nun te corre appriesso, nun te struje,<br>
 sulo a guardà! (Sulo a guardà!)
 
-Jamme, jamme 'ncoppa, jamme jà,  
-Jamme, jamme 'ncoppa, jamme jà,  
-funiculì, funiculà, funiculì, funiculà,  
+Jamme, jamme 'ncoppa, jamme jà,<br>
+Jamme, jamme 'ncoppa, jamme jà,<br>
+funiculì, funiculà, funiculì, funiculà,<br>
 'ncoppa, jamme jà, funiculì, funiculà!
 
-Né, jamme da la terra a la montagna,  
-nu passo nc'è! (Nu passo nc'è!)  
-Se vède Francia, Proceta e la Spagna...  
-Io veco a tte! (Io veco a tte!)  
-Tirato co la fune, ditto 'nfatto,  
-'ncielo se va! ('ncielo se va!)  
-Se va comm' 'a lo viento a l'intrasatto,  
+Né, jamme da la terra a la montagna,<br>
+nu passo nc'è! (Nu passo nc'è!)<br>
+Se vède Francia, Proceta e la Spagna...<br>
+Io veco a tte! (Io veco a tte!)<br>
+Tirato co la fune, ditto 'nfatto,<br>
+'ncielo se va! ('ncielo se va!)<br>
+Se va comm' 'a lo viento a l'intrasatto,<br>
 guè, saglie, sà! (Guè, saglie, sà!)
 
-Se n'è sagliuta, oje né, se n'è sagliuta,  
-la capa già! (La capa già!)  
-È gghiuta, po' è turnata, po' è venuta,  
-sta sempe ccà! (Sta sempe ccà!)  
-La capa vota, vota, attuorno, attuorno,  
-attuorno a tte! (Attuorno a tte!)  
-'Sto core canta sempe nu taluorno:  
+Se n'è sagliuta, oje né, se n'è sagliuta,<br>
+la capa già! (La capa già!)<br>
+È gghiuta, po' è turnata, po' è venuta,<br>
+sta sempe ccà! (Sta sempe ccà!)<br>
+La capa vota, vota, attuorno, attuorno,<br>
+attuorno a tte! (Attuorno a tte!)<br>
+'Sto core canta sempe nu taluorno:<br>
 Sposamme, oje né! (Sposamme, oje né!)
 
 ```abc

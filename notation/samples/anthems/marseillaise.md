@@ -84,18 +84,18 @@ z D2 | C4-C > A, B, > G, | F,4 z2 |]
 
 The first verse and the refrain.
 
-Allons enfants de la Patrie,  
-Le jour de gloire est arrivé !  
-Contre nous de la tyrannie  
-L'étendard sanglant est levé,  
-Entendez-vous dans les campagnes  
-Mugir ces féroces soldats ?  
-Ils viennent jusque dans vos bras  
+Allons enfants de la Patrie,<br>
+Le jour de gloire est arrivé !<br>
+Contre nous de la tyrannie<br>
+L'étendard sanglant est levé,<br>
+Entendez-vous dans les campagnes<br>
+Mugir ces féroces soldats ?<br>
+Ils viennent jusque dans vos bras<br>
 Égorger vos fils, vos compagnes !
 
-Refrain :  
-Aux armes, citoyens,  
-Formez vos bataillons,  
-Marchons, marchons !  
-Qu'un sang impur  
+Refrain :<br>
+Aux armes, citoyens,<br>
+Formez vos bataillons,<br>
+Marchons, marchons !<br>
+Qu'un sang impur<br>
 Abreuve nos sillons !

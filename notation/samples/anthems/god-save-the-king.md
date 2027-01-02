@@ -37,10 +37,10 @@ D D D | D>C B, | C C C | C>B, A, | B, (C/2B,/2) (A,/G,/) | B,>C D | E/C/ B, A, |
 
 The first verse. When the monarch is a queen, "King" becomes "Queen" and "him" becomes "her".
 
-God save our gracious King!  
-Long live our noble King!  
-God save the King!  
-Send him victorious,  
-Happy and glorious,  
-Long to reign over us,  
+God save our gracious King!<br>
+Long live our noble King!<br>
+God save the King!<br>
+Send him victorious,<br>
+Happy and glorious,<br>
+Long to reign over us,<br>
 God save the King!

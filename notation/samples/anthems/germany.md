@@ -8,31 +8,31 @@ Haydn built it on a Croatian folk song, which is why it sounds like a hymn and m
 
 Only the third verse is sung now.
 
-Deutschland, Deutschland über alles,  
-Über alles in der Welt,  
-Wenn es stets zum Schutz und Trutze  
-Brüderlich zusammenhält;  
-Von der Maas bis an die Memel,  
-Von der Etsch bis an den Belt:  
-Deutschland, Deutschland über alles,  
+Deutschland, Deutschland über alles,<br>
+Über alles in der Welt,<br>
+Wenn es stets zum Schutz und Trutze<br>
+Brüderlich zusammenhält;<br>
+Von der Maas bis an die Memel,<br>
+Von der Etsch bis an den Belt:<br>
+Deutschland, Deutschland über alles,<br>
 Über alles in der Welt!
 
-Deutsche Frauen, deutsche Treue,  
-Deutscher Wein und deutscher Sang  
-Sollen in der Welt behalten  
-Ihren alten, schönen Klang,  
-Uns zu edler Tat begeistern  
-Unser ganzes Leben lang:  
-Deutsche Frauen, deutsche Treue,  
+Deutsche Frauen, deutsche Treue,<br>
+Deutscher Wein und deutscher Sang<br>
+Sollen in der Welt behalten<br>
+Ihren alten, schönen Klang,<br>
+Uns zu edler Tat begeistern<br>
+Unser ganzes Leben lang:<br>
+Deutsche Frauen, deutsche Treue,<br>
 Deutscher Wein und deutscher Sang!
 
-Einigkeit und Recht und Freiheit  
-Für das deutsche Vaterland.  
-Danach laßt uns alle streben,  
-Brüderlich mit Herz und Hand.  
-Einigkeit und Recht und Freiheit  
-Sind des Glückes Unterpfand.  
-Blüh' im Glanze dieses Glückes,  
+Einigkeit und Recht und Freiheit<br>
+Für das deutsche Vaterland.<br>
+Danach laßt uns alle streben,<br>
+Brüderlich mit Herz und Hand.<br>
+Einigkeit und Recht und Freiheit<br>
+Sind des Glückes Unterpfand.<br>
+Blüh' im Glanze dieses Glückes,<br>
 Blühe deutsches Vaterland.
 
 ```abc

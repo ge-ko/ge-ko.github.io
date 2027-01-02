@@ -21,13 +21,13 @@ A3 B1 c4 c4 | c3 A1 d2 c2 B2 A2 | G3 G1 c6 B2 | B4 A4 z4 | A3 B1 c4 c4 | c3 A1 d
 
 The first verse and the refrain.
 
-Jeszcze Polska nie zginęła,  
-Kiedy my żyjemy.  
-Co nam obca przemoc wzięła,  
+Jeszcze Polska nie zginęła,<br>
+Kiedy my żyjemy.<br>
+Co nam obca przemoc wzięła,<br>
 Szablą odbierzemy.
 
-Refren:  
-Marsz, marsz, Dąbrowski,  
-Z ziemi włoskiej do Polski.  
-Za twoim przewodem  
+Refren:<br>
+Marsz, marsz, Dąbrowski,<br>
+Z ziemi włoskiej do Polski.<br>
+Za twoim przewodem<br>
 Złączym się z narodem.
