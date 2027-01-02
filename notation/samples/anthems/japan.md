@@ -22,13 +22,13 @@ Q:1/4=60
 V:1 clef=treble
 %%MIDI program 73
 [| D C (D E) | (G E) D2 | E G (A G/A/) |
-w: ã ã¿ ãŒ ã‚ˆ ã¯ ã¡ ã‚ˆ ã«
+w: き み が_ よ_ は ち よ に__
 w: ki-mi ga_ yo_ wa chi-yo ni__
 |  d B  A G   |  E G  A2 | d c d2 | E G A G |
-w: ã‚„ ã¡ ã‚ˆ ã« ã• ã– ã‚Œ ã„ ã— ã®
+w: や ち よ に さ ざ れ い し の い わ お と
 w: ya-chi-yo ni sa-za-re i-shi no i-wa-o to
 |  E> G D2 | A c d2 | (c d) (A G) | (A G/E/) D2 |]
-w: ã„ ã‚ ãŠ ã¨ ãª ã‚Š ã¦ ã“ ã‘ ã® ã‚€ ã™ ã¾ ã§
+w: な り て こ け の む_ す_ ま__ で
 w: na-ri-te ko-ke no mu-_su_ ma-__de.
 V:2 clef=bass
 %%MIDI program 32
