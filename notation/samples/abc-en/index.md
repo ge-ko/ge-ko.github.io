@@ -10,7 +10,7 @@ A short course in writing music as text: twelve short chapters, each with exampl
 
 ABC is a way of writing music in plain letters and punctuation. A whole tune is a few lines of text, so it can be written in any editor, mailed, pasted into a chat, kept in a notebook. The app reads it and draws the notes, and plays them.
 
-Every example below is a live score. Press play on any of them, and open **Show ABC text** to see the text that made it.
+Every example below is a live score. Press play on any of them, and press the pencil beside it (on a phone, above it) to see the text that made it.
 
 1. [The first tune](01-first-tune.md)
 2. [The header: X, T, M, L, Q, K](02-header.md)
