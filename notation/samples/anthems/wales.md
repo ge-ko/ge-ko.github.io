@@ -14,7 +14,7 @@ K: C
 Q:1/4=100
 %%score {(1 3) (2 4)}
 V:1 clef=treble
-%%MIDI program 56
+%%MIDI program 19
 C \
 | "C"EDC | GF"C7"E | "F"ccA/B/ | c3 \
 | "C"GEC | CB,C | "D7"EDD | "G7"D2G |

@@ -20,7 +20,7 @@ K: Ddor
 Q:1/4=60
 %%score {(1 3) (2 4)}
 V:1 clef=treble
-%%MIDI program 56
+%%MIDI program 73
 [| D C (D E) | (G E) D2 | E G (A G/A/) |
 w: ã ã¿ ãŒ ã‚ˆ ã¯ ã¡ ã‚ˆ ã«
 w: ki-mi ga_ yo_ wa chi-yo ni__

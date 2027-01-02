@@ -14,7 +14,7 @@ K: A
 Q:1/4=88
 %%score {(1 3) (2 4)}
 V:1 clef=treble
-%%MIDI program 56
+%%MIDI program 19
 E CD \
 | "A"E3 A "E7"B>E | "A"c4 A2 | "D"F>B "A"A2 "E7"G2 | "A"A3 ||
 |: zE2 \

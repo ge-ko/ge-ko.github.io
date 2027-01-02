@@ -13,7 +13,7 @@ L:1/16
 Q:1/4=100
 K:G
 V:1 clef=treble
-%%MIDI program 56
+%%MIDI program 19
 D4 | G4 G4 A2 B2 c2 A2 | B4 A2 B2 c4 B4 | A2 G2 A4 G4 D4 | G4 G4 A2 B2 c2 A2 | B4 A2 B2 c4 B4 | A2 G2 A4 G8 |
 ```
 

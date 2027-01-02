@@ -14,7 +14,7 @@ K: G
 Q:3/8=104
 %%score {(1 3) (2 4)}
 V:1 clef=treble
-%%MIDI program 56
+%%MIDI program 73
 |:"G"G3 "D7"F2A "G"G3 D3 | "D7"ABc B2A "G"B3 G3 \
 | "G"G3 "D7"F2A "G"G3 D3 [1"D7"ABc B2A "G"G3 z3 :|[2 "D7"ABc B2A "G"G3 GFG |]
 |:"D7"A2A D2D A2A D2D | "G"B2c d2e d3 GFG \

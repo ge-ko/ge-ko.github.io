@@ -15,7 +15,7 @@ Q:1/4=76
 K:E
 %%score {(1 3) (2 4)}
 V:1 clef=treble
-%%MIDI program 56
+%%MIDI program 40
 (FG) AB c2 c2 | (=dc) (df) c4 | B2 BB A2 A2 | (GF) (GA) F4 |
 FG (AB) c2 c2 | (=dc) (df) c4 | B2 BB A2 A2 | (GF) (GA) F4 |
 F2 f2 f2 f2 | ef (e=d) c4 | F2 f2 f2 f2 | ef (e=d) c4 |

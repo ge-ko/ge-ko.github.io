@@ -23,7 +23,7 @@ K:Bb
 Q:1/4=84
 %%score {(1 3) (2 4)}
 V:1 clef=treble
-%%MIDI program 56
+%%MIDI program 19
 d|d2BBB2cd|d2cBA2zc|c2AB cAdB|G4F2zF|
 B2BcA2AB|G>F GA F2z|:F|B>A Bc dBed|c4B2 z:|
 V:2 clef=bass
