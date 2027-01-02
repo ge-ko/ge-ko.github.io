@@ -51,3 +51,16 @@ EE | "C"E2 F2 G2 | G4 FE | "G7"D2 E2 F2 | F4 F2 |
 G,2 | "C"C2 C2 CB, | "F"A,2 A,2 "A7"A,2 | "Dm"D2 FE DC | "C"C2 "G7"HB,2 G,G, |
 "C"C3 DEF | HG4 "C"CD | "C"E3 F "G7"D2 | "C"C4 |]
 ```
+
+## The words
+
+The first verse is the one that is sung. Francis Scott Key wrote four.
+
+O say, can you see, by the dawn's early light,
+What so proudly we hailed at the twilight's last gleaming?
+Whose broad stripes and bright stars through the perilous fight,
+O'er the ramparts we watched, were so gallantly streaming?
+And the rockets' red glare, the bombs bursting in air,
+Gave proof through the night that our flag was still there;
+O say does that star-spangled banner yet wave
+O'er the land of the free and the home of the brave?

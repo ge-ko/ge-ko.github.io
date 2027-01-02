@@ -32,3 +32,15 @@ V:4 clef=bass
 G, G, A, | F,>G, A, | B, B, C | B,>A, G, | A, G, F, | G,3 |
 D D D | D>C B, | C C C | C>B, A, | B, (C/2B,/2) (A,/G,/) | B,>C D | E/C/ B, A, | G,3 |]
 ```
+
+## The words
+
+The first verse. When the monarch is a queen, "King" becomes "Queen" and "him" becomes "her".
+
+God save our gracious King!
+Long live our noble King!
+God save the King!
+Send him victorious,
+Happy and glorious,
+Long to reign over us,
+God save the King!
