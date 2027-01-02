@@ -4,6 +4,18 @@ Austria. Music by Wolfgang Amadeus Mozart (attributed) / Johann Holzer.
 
 The tune comes from the public-domain transcription of this anthem on Wikimedia Commons, set here for 4 voices: the tune on the trumpet, the bass under it, the inner harmony on the choir's upper voice and the bass doubled by the choir's lower voice.
 
+## The words
+
+Paula von Preradović's first stanza, in German.
+
+Land der Berge, Land am Strome,<br>
+Land der Äcker, Land der Dome,<br>
+Land der Hämmer, zukunftsreich!<br>
+Heimat großer Töchter und Söhne,<br>
+Volk, begnadet für das Schöne,<br>
+vielgerühmtes Österreich!<br>
+Vielgerühmtes Österreich!
+
 ```abc
 X:1
 T:Land der Berge, Land am Strome (Austria)

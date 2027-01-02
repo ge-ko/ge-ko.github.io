@@ -4,6 +4,34 @@ Canada. Music by Calixa Lavallée.
 
 The tune comes from the public-domain transcription of this anthem on Wikimedia Commons, set here for 4 voices: the tune on the trumpet, the bass under it, the inner harmony on the choir's upper voice and the bass doubled by the choir's lower voice.
 
+## The words
+
+Both the English and the French words are official. The English verse, by Robert Stanley Weir, is the one usually sung first.
+
+O Canada!<br>
+Our home and native land!<br>
+True patriot love in all of us command.<br>
+With glowing hearts we see thee rise,<br>
+The True North strong and free!<br>
+From far and wide, O Canada,<br>
+we stand on guard for thee.<br>
+God keep our land glorious and free!<br>
+O Canada, we stand on guard for thee.<br>
+O Canada, we stand on guard for thee.
+
+And in French, by Adolphe-Basile Routhier:
+
+Ô Canada!<br>
+Terre de nos aïeux,<br>
+ton front est ceint de fleurons glorieux!<br>
+Car ton bras sait porter l'épée,<br>
+il sait porter la croix!<br>
+Ton histoire est une épopée<br>
+des plus brillants exploits.<br>
+Et ta valeur, de foi trempée,<br>
+protégera nos foyers et nos droits.<br>
+Protégera nos foyers et nos droits.
+
 ```abc
 X:1
 T:O Canada (Canada)

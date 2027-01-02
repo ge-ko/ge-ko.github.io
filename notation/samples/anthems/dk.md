@@ -4,6 +4,19 @@ Denmark. Music by Hans Ernst Krøyer.
 
 The tune comes from the public-domain transcription of this anthem on Wikimedia Commons, set here for a single voice: the tune on the trumpet.
 
+## The words
+
+Adam Oehlenschläger's first stanza, in Danish.
+
+Der er et yndigt land,<br>
+det står med brede bøge<br>
+nær salten østerstrand.<br>
+Nær salten østerstrand.<br>
+Det bugter sig i bakke, dal,<br>
+det hedder gamle Danmark<br>
+og det er Frejas sal.<br>
+Og det er Frejas sal.
+
 ```abc
 X:1
 T:Der er et yndigt land (Denmark)

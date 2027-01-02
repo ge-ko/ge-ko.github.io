@@ -4,6 +4,19 @@ Czechia. Music by František Škroup.
 
 The tune comes from the public-domain transcription of this anthem on Wikimedia Commons, set here for a single voice: the tune on the trumpet.
 
+## The words
+
+Josef Kajetán Tyl's first stanza, in Czech.
+
+Kde domov můj, kde domov můj?<br>
+Voda hučí po lučinách,<br>
+bory šumí po skalinách,<br>
+v sadě skví se jara květ,<br>
+zemský ráj to na pohled!<br>
+A to je ta krásná země,<br>
+země česká, domov můj!<br>
+Země česká, domov můj!
+
 ```abc
 X:1
 T:Kde domov můj (Czechia)

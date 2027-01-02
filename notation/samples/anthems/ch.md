@@ -4,6 +4,19 @@ Switzerland. Music by Alberich Zwyssig.
 
 The tune comes from the public-domain transcription of this anthem on Wikimedia Commons, set here for 4 voices: the tune on the trumpet, the bass under it, the inner harmony on the choir's upper voice and the bass doubled by the choir's lower voice.
 
+## The words
+
+Leonhard Widmer's first stanza, in German; the anthem has words in all four Swiss languages.
+
+Trittst im Morgenrot daher,<br>
+seh ich dich im Strahlenmeer,<br>
+dich, du Hocherhabener, Herrlicher!<br>
+Wenn der Alpenfirn sich rötet,<br>
+betet, freie Schweizer, betet,<br>
+eure fromme Seele ahnt...<br>
+Gott im hehren Vaterland!<br>
+Gott, den Herrn im hehren Vaterland!
+
 ```abc
 X:1
 T:Schweizerpsalm (Switzerland)
