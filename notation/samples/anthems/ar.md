@@ -50,7 +50,7 @@ w: _ mos con-se-guir, _ que su-pi-
 c2 B4 A4 G4 F2- | F8-F2 B3 A1 A2- |
 w: _ mos con-se-guir: _ _ co-ro-na-
 A2 G3 F1 F2 E2 E3 D1 D2- | D1 F1 =E1 F1 G1 F1 C2 F2 G2 A2 B2- |
-w: _ dos de glo- _ ria vi-vi- _ _ _ _ _ _ mos, o _ ju-re-
+w: _ dos de glo- _ ria vi-va- _ _ _ _ _ _ mos, o _ ju-re-
 B2 B2 B2 A4 A2 A2 B2- | B2 z4 e6 e2 e2 |
 w: _ mos con glo-ria mo-rir, _ o ju-re-
 d2 c2 B2 F4 A2 A2 B2- | B2 z4 e6 e2 e2 |
@@ -75,5 +75,5 @@ Al gran Pueblo Argentino, salud.
 
 Sean eternos los laureles<br>
 que supimos conseguir:<br>
-coronados de gloria vivimos,<br>
+coronados de gloria vivamos,<br>
 o juremos con gloria morir.
