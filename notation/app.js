@@ -237,6 +237,7 @@ function drawBlocks(fresh) {
     if (ui.doc.children[i] !== v.el) ui.doc.insertBefore(v.el, ui.doc.children[i] || null);
     v.el.dataset.kind = v.kind;
     v.el.dataset.i = i;
+    v.el.id = `blk-${i}`;
     v.slot = v.kind === 'abc' ? slots.find((s) => v.nodes.includes(s.el)) : null;
     const bare = !v.nodes.some((n) => n.nodeType === 1 || n.nodeValue.trim());
     v.note.hidden = !bare;
@@ -331,7 +332,16 @@ ui.doc.addEventListener('click', (e) => {
   try { slug = decodeURIComponent(slug); } catch { /* use as written */ }
   scrollToAnchor(slug);
 });
-const scrollToAnchor = (slug) => document.getElementById(`user-content-${slug}`)?.scrollIntoView();
+const placeOf = (slug) => document.getElementById(`user-content-${slug}`) || (/^blk-\d+$/.test(slug) ? document.getElementById(slug) : null);
+const scrollToAnchor = (slug) => placeOf(slug)?.scrollIntoView();
+// For a link from outside: pictures above the place still load and would push it down, until the person moves the page.
+function landOn(slug) {
+  scrollToAnchor(slug);
+  const stop = new AbortController(), { signal } = stop;
+  for (const img of ui.doc.querySelectorAll('img')) for (const type of ['load', 'error']) img.addEventListener(type, () => scrollToAnchor(slug), { signal });
+  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(type, () => stop.abort(), { signal, capture: true, passive: true });
+  setTimeout(() => stop.abort(), 10000);
+}
 
 /* ---------- The current document ---------- */
 
@@ -394,6 +404,7 @@ narrow.addEventListener('change', () => {
 
 const GUTTER = {
   edit: 'm4 20 1-4L16.500 4.500a2.100 2.100 0 0 1 3 3L8 19z M14.500 6.500l3 3',
+  clip: 'M16.500 7 9 14.500a2 2 0 0 0 3 3l8-8.200a4 4 0 0 0-5.800-5.600l-8 8.200a6 6 0 0 0 8.500 8.500l6.300-6.400',
   up: 'M12 19V5M6 11l6-6 6 6',
   down: 'M12 5v14M6 13l6 6 6-6',
   insert: 'M12 5v14M5 12h14',
@@ -412,12 +423,14 @@ function makeGutter() {
 }
 // Every button says which block it is for; the tip stays short.
 function nameBlocks() {
+  const open = Boolean(publicAddress());
   views.forEach((v, i) => {
     const title = v.kind === 'abc' ? doc.text.slice(v.start, v.end).match(/^T:\s*(.+)$/m)?.[1] : v.nodes.find((n) => /^H[1-6]$/.test(n.tagName))?.textContent;
     v.name = title?.trim() || t(v.front ? 'block.front' : v.kind === 'abc' ? 'block.music' : 'block.text', { n: number(i + 1) });
     v.note.textContent = t(v.front ? 'block.front' : 'block.bare');
     v.note.lang = v.gutter.lang = language();
     v.gutter.setAttribute('aria-label', v.name);
+    v.gutter.querySelector('[data-act=clip]').hidden = !open;
     for (const b of v.gutter.children) {
       const { act } = b.dataset;
       b.title = t(`block.${act}`);
@@ -432,6 +445,7 @@ ui.doc.addEventListener('click', (e) => {
   const button = e.target.closest('.gutter button'), el = button?.closest('.block');
   if (!el) return;
   const { act } = button.dataset, own = editing?.view.el === el;
+  if (act === 'clip') return guard(copyLink)(views.find((v) => v.el === el), button);
   if (act === 'edit' && own) return finishEdit();
   // Closing another editor can change which blocks there are, but not the one that was pressed.
   const view = own ? finishEdit({ focus: false }) : (finishEdit({ focus: false }), views.find((v) => v.el === el));
@@ -452,6 +466,29 @@ ui.doc.addEventListener('click', (e) => {
   const moved = viewAt(at), again = moved.gutter.querySelector(`[data-act=${act}]`);
   (again.disabled ? moved.gutter.firstChild : again).focus({ preventScroll: true });
 });
+
+// The clipper: copies the link to this very place. Its heading is the address; a block without one goes by its number.
+async function copyLink(view, button) {
+  const url = publicAddress();
+  if (!view || !url) return;
+  const first = view.nodes.find((n) => n.nodeType === 1);
+  url.hash = /^H[1-6]$/.test(first?.tagName) ? first.id.replace(/^user-content-/, '') : view.el.id;
+  const done = await navigator.clipboard?.writeText(url.href).then(() => true, () => false) || copyOldWay(url.href);
+  if (document.activeElement === document.body) button.focus({ preventScroll: true });
+  if (!done) return notice(t('block.notCopied', { link: url.href }), { kind: 'error' });
+  button.querySelector('.copied')?.remove();
+  const said = make('span', { className: 'copied', textContent: t('block.copied'), ariaHidden: 'true' });
+  button.append(said);
+  announce(t('block.copied'));
+  setTimeout(() => said.remove(), 1000);
+}
+function copyOldWay(text) {
+  const area = make('textarea', { value: text, readOnly: true });
+  area.style.cssText = 'position:fixed;top:0;opacity:0';
+  document.body.append(area);
+  area.select();
+  try { return document.execCommand('copy'); } catch { return false; } finally { area.remove(); }
+}
 
 /* ---------- Changing the whole text, and taking it back ---------- */
 
@@ -761,6 +798,7 @@ function saved(current, text, message, link) {
       dropDraft();
     } else changed(); // the draft now belongs to the saved file
     showName();
+    if (!editing) nameBlocks(); // a file of one's own has no link to copy
   }
   notice(message, { link });
 }
@@ -1202,12 +1240,12 @@ async function pickDriveBook() {
 }
 
 // Finds the index, asking when it is not clear which file that is.
-async function startBook(folder, name) {
+async function startBook(folder, name, { path, ...where } = {}) {
   const { name: index, names } = await findIndex(folder);
   const begin = async (file) => {
     const opened = await Book.open(folder, file, name);
     closeDialogs();
-    await enterBook(opened);
+    await enterBook(opened, path, where);
   };
   if (index) return begin(index);
   if (!names.length) throw new Error(t('book.noMarkdown', { name }));
@@ -1262,7 +1300,7 @@ async function openChapter(path, { anchor = '', hit = null, entering = false, hi
 function arrive({ anchor, hit }) {
   if (hit || anchor) finishEdit({ focus: false });
   if (hit) showHit(hit);
-  else if (anchor) scrollToAnchor(anchor);
+  else if (anchor) landOn(anchor);
 }
 function turnPage(by) {
   const to = book.neighbour(doc.source.path, by);
@@ -1487,33 +1525,57 @@ async function saveChapter() {
   saved(current, text, t('save.savedTo', { place }), done.link);
 }
 
-/* Links to share: ?book=<id in samples.js> or ?url=<encoded address of a file> */
+/* Links to share: ?book=<id in samples.js>, with &file=<chapter>, or ?sample=<id>, or ?url=<encoded address of a file>; then #<place> */
 
+const withoutSlash = (s) => s?.trim().replace(/\/+$/, '');
 // What the address asks for. A slash at the end, from pasting, is not part of it.
 function sharedLink() {
   const asked = new URLSearchParams(location.search);
-  const entry = books.find((b) => b.id === asked.get('book')?.trim().replace(/\/+$/, ''));
+  let anchor = location.hash.slice(1);
+  try { anchor = decodeURIComponent(anchor); } catch { /* use as written */ }
+  const entry = books.find((b) => b.id === withoutSlash(asked.get('book')));
+  const sample = samples.find((s) => s.id === withoutSlash(asked.get('sample')))?.id;
   const url = asked.get('url')?.trim().replace(/(\.(md|markdown|mdown|txt))\/+$/i, '$1');
-  return entry ? { dir: entry.dir } : url ? { url } : null;
+  if (entry) {
+    const to = resolveLink('', withoutSlash(asked.get('file')) || '');
+    return { dir: entry.dir, path: to?.kind === 'chapter' ? to.path : undefined, anchor };
+  }
+  return sample ? { sample, anchor } : url ? { url, anchor } : null;
 }
 // Is this link's document the one that is open?
 function isShown(link) {
+  if (link?.sample) return doc?.source.type === 'sample' && doc.source.id === link.sample;
   if (!link?.url || doc?.source.type !== 'url') return false;
   try { return parseLink(link.url).href === doc.source.id; } catch { return false; }
 }
-async function openShared(link) {
-  if (link.dir) return mayLeave() && startBook(await openFolder({ type: 'sample', id: link.dir }), 'Notation');
-  notice(t('url.reading', { host: parseLink(link.url).host }));
-  await openFromLink(link.url);
-  notice('');
+async function openShared({ dir, path, sample, url, anchor }) {
+  if (dir) return mayLeave() && startBook(await openFolder({ type: 'sample', id: dir }), 'Notation', { path, anchor });
+  if (sample) { if (!mayLeave()) return; await openSample(sample); } else {
+    notice(t('url.reading', { host: parseLink(url).host }));
+    await openFromLink(url);
+    notice('');
+  }
+  if (isShown({ sample, url })) arrive({ anchor });
 }
-// The address for what is open now: a book of the library by its id, or the link that was followed here.
+// Where anyone can open what is open now, as a URL, or null: a book or a sample of the library, or a followed link.
+// What is on someone's device or in their cloud has no such place.
+function publicAddress() {
+  const { type, id, path, book: desc } = doc?.source || {}, url = new URL(location.pathname, location.origin);
+  const entry = type === 'book' && desc?.type === 'sample' && books.find((b) => b.dir === desc.id);
+  if (entry) { url.searchParams.set('book', entry.id); url.searchParams.set('file', path); }
+  else if (type === 'sample' && samples.some((s) => s.id === id)) url.searchParams.set('sample', id);
+  else if (type === 'url') url.searchParams.set('url', id);
+  else return null;
+  return url;
+}
+// The address for what is open now: a book of the library by its id, with the chapter, or the link that was followed here.
 function address() {
   const url = new URL(location.href), asked = url.searchParams;
   const desc = book?.desc, id = desc?.type === 'sample' && books.find((b) => b.dir === desc.id)?.id;
-  if (asked.has('url') && (book || !isShown(sharedLink()))) asked.delete('url');
-  if (id) asked.set('book', id);
-  else if (asked.has('book')) asked.delete('book');
+  for (const key of ['url', 'sample']) if (asked.has(key) && (book || !isShown(sharedLink()))) asked.delete(key);
+  if (id) asked.set('book', id); else asked.delete('book');
+  if (id && doc?.source.path && doc.source.path !== book.index) asked.set('file', doc.source.path); else asked.delete('file');
+  if (!/[#&]state=/.test(url.hash)) url.hash = ''; // it was for arriving; a sign-in on its way back is left alone
   return url.href;
 }
 function cleanAddress() {
@@ -1533,6 +1595,13 @@ function placeInHistory(how) {
 let settle = null; // set while the page puts the history back itself
 addEventListener('popstate', guard(async (e) => {
   if (settle) { const done = settle; settle = null; return done(); }
+  // A link to another place in what is open already, pasted into the address bar.
+  const same = !e.state && doc && location.hash && sharedLink();
+  if (same && (same.dir ? book?.desc?.id === same.dir && doc.source.path === (same.path || book.index) : isShown(same))) {
+    placed++;
+    if (book) placeInHistory('replace'); else history.replaceState({ n: placed }, '', address());
+    return arrive(same);
+  }
   const to = e.state, n = to?.n || 0;
   if (!to?.book) {
     if (!book) { placed = n; return cleanAddress(); }
@@ -1883,6 +1952,7 @@ async function start() {
     await returnToBook(history.state, false).catch(() => history.replaceState(null, '', address()));
   }
   if (link && !isShown(link)) return openShared(link);
+  if (link?.anchor) arrive(link);
   if (!back) return;
   const provider = await finishSignIn().finally(() => rejoinBook(doc?.source.book));
   if (retry?.book && !doc) await enterBook(await findBook(retry.book, false), retry.path);

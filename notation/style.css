@@ -82,10 +82,11 @@ main { max-width: 54rem; margin: 0 auto; padding: 1.2rem max(1rem, env(safe-area
 /* Blocks. Left of each one is its gutter, shown to the block under the mouse or the one with the focus.
    Where there is no mouse, or no room, it is a row above the block, and always there. */
 .block { position: relative; }
-.gutter button { display: grid; place-items: center; min-width: 0; min-height: 0; width: 1.75rem; height: 1.75rem; padding: 0; border-color: transparent; background: none; color: var(--muted); }
+.gutter button { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; width: 1.75rem; height: 1.75rem; padding: 0; border-color: transparent; background: none; color: var(--muted); }
 .gutter button:hover:not(:disabled) { color: var(--accent); background: var(--panel); }
 .gutter button:disabled { opacity: .3; }
 .gutter svg { width: 1.1rem; height: 1.1rem; } .block-bar .tools svg, .gutter svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.copied { position: absolute; left: calc(100% + .3rem); z-index: 5; padding: .15rem .6rem; border-radius: 6px; background: var(--text); color: var(--bg); font-size: .85rem; line-height: 1.5; white-space: nowrap; pointer-events: none; }
 .block-note { margin: 0; font-size: .85rem; }
 .block-edit { border: 1px solid var(--edge); border-radius: 12px; background: var(--panel); margin: .4rem 0 1rem; }
 .block-bar { display: flex; align-items: center; gap: .4rem; padding: .4rem; border-bottom: 1px solid var(--line); border-radius: 12px 12px 0 0; background: var(--bg); position: sticky; top: var(--bar, 3.7rem); z-index: 3; }
