@@ -7,10 +7,19 @@ It is in B flat, in common time, and the second half is repeated.
 
 ## The words
 
+Both verses are sung. Dybeck wrote them in 1844.
 
+Du gamla, du fria, du fjällhöga nord<br>
+Du tysta, du glädjerika sköna!<br>
+Jag hälsar dig, vänaste land uppå jord,<br>
+Din sol, din himmel, dina ängder gröna.<br>
+Din sol, din himmel, dina ängder gröna.<br>
 
-From Musica Viva - http://www.musicaviva.com
-the Internet center for free sheet music downloads.
+Du tronar på minnen från fornstora da'r,<br>
+då ärat ditt namn flög över jorden.<br>
+Jag vet att du är och du blir vad du var.<br>
+Ja, jag vill leva, jag vill dö i Norden.<br>
+Ja, jag vill leva, jag vill dö i Norden.
 
 ```abc
 X:2946
