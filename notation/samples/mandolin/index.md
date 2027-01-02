@@ -6,7 +6,7 @@ language: en
 
 # Songs for Mandolin
 
-Seven tunes that sit well under a pick: four from the mandolin's own home repertoire in Naples, and three from Bulgaria.
+Nine tunes that sit well under a pick: four from the mandolin's own home repertoire in Naples, three from Bulgaria, and two Russian songs.
 Everything here is traditional or long out of copyright. Each chapter carries the melody with chord symbols over it, so a
 second mandolin, a guitar or a tambura can play along.
 
@@ -17,6 +17,8 @@ second mandolin, a guitar or a tambura can play along.
 5. [Daichovo horo](daichovo-horo.md) - a Bulgarian dance in 9/8
 6. [Pravo horo](pravo-horo.md) - the straight horo, in 6/16
 7. [Chie e tova momiche](chie-e-tova-momice.md) - a Bulgarian song that changes pace
+8. [Kalinka](kalinka.md) - Larionov's song of 1860, fast and bright
+9. [Ochi chornye](ochi-chornye.md) - Dark Eyes, the Russian romance in G minor
 
 ## How to read it
 

@@ -6,19 +6,25 @@ language: en
 
 # National Anthems
 
-Six anthems, each as the melody line people sing, with the words underneath where there are any. All of them are out of
-copyright: the newest tune here was written in 1885.
+Anthems as they are played and sung: a melody, a bass, and the words where the anthem has them. All of them are out of
+copyright.
 
-1. [Mila Rodino](mila-rodino.md) - Bulgaria
+1. [Mila Rodino](mila-rodino.md) - Bulgaria (full four-part choir and piano)
 2. [La Marseillaise](marseillaise.md) - France
 3. [God Save the King](god-save-the-king.md) - the United Kingdom
 4. [The Star-Spangled Banner](star-spangled-banner.md) - the United States
 5. [Il Canto degli Italiani](il-canto-degli-italiani.md) - Italy
 6. [Hatikvah](hatikvah.md) - Israel
 
-## How to read it
+## How each anthem is laid out
 
-Each chapter is one line of melody, no harmony, at the tempo the anthem is normally sung or played. The voice is set to
-program 56, trumpet, which suits an anthem; open **Instrumenti i mikser** under the player to change it.
+Four voices, in the player as four lines you can mix separately:
 
-Bulgaria's full four-part score, with choir and piano, is a separate file in the app: **Mila Rodino - full score**.
+- **Treble instrument** (trumpet) and **treble choir** carry the tune.
+- **Bass instrument** (acoustic bass) and **bass choir** carry the same tune an octave below, which is what fills out the
+  sound under a choir.
+- Where the source gives chords, they sound as a piano under everything and can be muted in the mixer.
+
+Bulgaria's anthem is the full four-part score with piano, exactly as in its own file in the app.
+
+Every voice has its own instrument, volume and pan in **Инструменти и миксер** in the player's settings.

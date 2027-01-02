@@ -12,8 +12,10 @@ C:Words: Francis Scott Key, 1814. Music: John Stafford Smith
 M:3/4
 L:1/8
 Q:1/4=90
-%%MIDI program 56
 K:C
+%%score {(1 3) (2 4)}
+V:1 clef=treble
+%%MIDI program 56
 GE |
 |: "C"C2 E2 G2 | "Am"c4 "E7"ed | "Am"c2 E2 "D7"^F2 | "G"G4 GG |
 "C"e3 d c2 | "G7"B4 AB | "C"c2 c2 G2 | E2 C2 :|
@@ -21,4 +23,31 @@ ee | "C"e2 f2 g2 | g4 fe | "G7"d2 e2 f2 | f4 f2 |
 "C"e3 d c2 | "G7"B4 AB | "Am"c2 E2 "D7"^F2 | "G"G4 |
 G2 | "C"c2 c2 cB | "F"A2 A2 "A7"A2 | "Dm"d2 fe dc | "C"c2 "G7"HB2 GG |
 "C"c3 def | Hg4 "C"cd | "C"e3 f "G7"d2 | "C"c4 |]
+V:2 clef=bass
+%%MIDI program 32
+G,E, |
+|: "C"C,2 E,2 G,2 | "Am"C4 "E7"ED | "Am"C2 E,2 "D7"^F,2 | "G"G,4 G,G, |
+"C"E3 D C2 | "G7"B,4 A,B, | "C"C2 C2 G,2 | E,2 C,2 :|
+EE | "C"E2 F2 G2 | G4 FE | "G7"D2 E2 F2 | F4 F2 |
+"C"E3 D C2 | "G7"B,4 A,B, | "Am"C2 E,2 "D7"^F,2 | "G"G,4 |
+G,2 | "C"C2 C2 CB, | "F"A,2 A,2 "A7"A,2 | "Dm"D2 FE DC | "C"C2 "G7"HB,2 G,G, |
+"C"C3 DEF | HG4 "C"CD | "C"E3 F "G7"D2 | "C"C4 |]
+V:3 clef=treble
+%%MIDI program 52
+GE |
+|: "C"C2 E2 G2 | "Am"c4 "E7"ed | "Am"c2 E2 "D7"^F2 | "G"G4 GG |
+"C"e3 d c2 | "G7"B4 AB | "C"c2 c2 G2 | E2 C2 :|
+ee | "C"e2 f2 g2 | g4 fe | "G7"d2 e2 f2 | f4 f2 |
+"C"e3 d c2 | "G7"B4 AB | "Am"c2 E2 "D7"^F2 | "G"G4 |
+G2 | "C"c2 c2 cB | "F"A2 A2 "A7"A2 | "Dm"d2 fe dc | "C"c2 "G7"HB2 GG |
+"C"c3 def | Hg4 "C"cd | "C"e3 f "G7"d2 | "C"c4 |]
+V:4 clef=bass
+%%MIDI program 52
+G,E, |
+|: "C"C,2 E,2 G,2 | "Am"C4 "E7"ED | "Am"C2 E,2 "D7"^F,2 | "G"G,4 G,G, |
+"C"E3 D C2 | "G7"B,4 A,B, | "C"C2 C2 G,2 | E,2 C,2 :|
+EE | "C"E2 F2 G2 | G4 FE | "G7"D2 E2 F2 | F4 F2 |
+"C"E3 D C2 | "G7"B,4 A,B, | "Am"C2 E,2 "D7"^F,2 | "G"G,4 |
+G,2 | "C"C2 C2 CB, | "F"A,2 A,2 "A7"A,2 | "Dm"D2 FE DC | "C"C2 "G7"HB,2 G,G, |
+"C"C3 DEF | HG4 "C"CD | "C"E3 F "G7"D2 | "C"C4 |]
 ```

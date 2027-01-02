@@ -12,11 +12,34 @@ C:Words: Naftali Herz Imber, 1878. Melody: folk song
 M:4/4
 L:1/8
 Q:1/4=76
-%%MIDI program 56
 K:E
+%%score {(1 3) (2 4)}
+V:1 clef=treble
+%%MIDI program 56
 (FG) AB c2 c2 | (=dc) (df) c4 | B2 BB A2 A2 | (GF) (GA) F4 |
 FG (AB) c2 c2 | (=dc) (df) c4 | B2 BB A2 A2 | (GF) (GA) F4 |
 F2 f2 f2 f2 | ef (e=d) c4 | F2 f2 f2 f2 | ef (e=d) c4 |
 e2 ee A2 A2 | (Bc) (=de) (c2B)A | B2 B2 A2 A3/2A/ | GF (GA) F4 |
 B2 BB A2 A2 | (Bc) (=de) (c2B)A | B2 B2 A2 A3/2A/ | GF (GA) F4 |]
+V:2 clef=bass
+%%MIDI program 32
+(F,G,) A,B, C2 C2 | (=DC) (DF) C4 | B,2 B,B, A,2 A,2 | (G,F,) (G,A,) F,4 |
+F,G, (A,B,) C2 C2 | (=DC) (DF) C4 | B,2 B,B, A,2 A,2 | (G,F,) (G,A,) F,4 |
+F,2 F2 F2 F2 | EF (E=D) C4 | F,2 F2 F2 F2 | EF (E=D) C4 |
+E2 EE A,2 A,2 | (B,C) (=DE) (C2B,)A, | B,2 B,2 A,2 A,3/2A,/ | G,F, (G,A,) F,4 |
+B,2 B,B, A,2 A,2 | (B,C) (=DE) (C2B,)A, | B,2 B,2 A,2 A,3/2A,/ | G,F, (G,A,) F,4 |]
+V:3 clef=treble
+%%MIDI program 52
+(FG) AB c2 c2 | (=dc) (df) c4 | B2 BB A2 A2 | (GF) (GA) F4 |
+FG (AB) c2 c2 | (=dc) (df) c4 | B2 BB A2 A2 | (GF) (GA) F4 |
+F2 f2 f2 f2 | ef (e=d) c4 | F2 f2 f2 f2 | ef (e=d) c4 |
+e2 ee A2 A2 | (Bc) (=de) (c2B)A | B2 B2 A2 A3/2A/ | GF (GA) F4 |
+B2 BB A2 A2 | (Bc) (=de) (c2B)A | B2 B2 A2 A3/2A/ | GF (GA) F4 |]
+V:4 clef=bass
+%%MIDI program 52
+(F,G,) A,B, C2 C2 | (=DC) (DF) C4 | B,2 B,B, A,2 A,2 | (G,F,) (G,A,) F,4 |
+F,G, (A,B,) C2 C2 | (=DC) (DF) C4 | B,2 B,B, A,2 A,2 | (G,F,) (G,A,) F,4 |
+F,2 F2 F2 F2 | EF (E=D) C4 | F,2 F2 F2 F2 | EF (E=D) C4 |
+E2 EE A,2 A,2 | (B,C) (=DE) (C2B,)A, | B,2 B,2 A,2 A,3/2A,/ | G,F, (G,A,) F,4 |
+B,2 B,B, A,2 A,2 | (B,C) (=DE) (C2B,)A, | B,2 B,2 A,2 A,3/2A,/ | G,F, (G,A,) F,4 |]
 ```
