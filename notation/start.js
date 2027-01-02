@@ -7,13 +7,13 @@ const FILES = ['abc.js', 'abccheck.js', 'app.js', 'assist-panel.js', 'assistant.
 const PATIENCE = 4000; // ms; on a slow line the app starts anyway
 
 const read = (file, cache) => fetch(file, { cache }).then((r) => r.ok ? r.text() : null, () => null);
-// The page, its styles and its settings are in use already, so a newer one needs a reload. An address with
-// a question mark is a sign-in on its way back, and is left alone.
+// The page, its styles and its settings are in use already, so a newer one needs a reload. The address of
+// a sign-in on its way back has a state, and is left alone.
 async function outdated(file) {
   const used = await read(file, 'force-cache'), now = await read(file, 'no-cache');
   return used !== null && now !== null && used !== now;
 }
-const asked = Promise.all([...(location.search ? [] : [outdated(location.pathname)]), outdated('style.css'), outdated('config.js'), ...FILES.map((f) => read(f, 'no-cache').then(() => false))]);
+const asked = Promise.all([...(/[?&]state=/.test(location.search) ? [] : [outdated(location.pathname + location.search)]), outdated('style.css'), outdated('config.js'), ...FILES.map((f) => read(f, 'no-cache').then(() => false))]);
 const old = await Promise.race([asked, new Promise((go) => setTimeout(go, PATIENCE, []))]);
 
 const KEY = 'notation.reloaded'; // once only, whatever happens

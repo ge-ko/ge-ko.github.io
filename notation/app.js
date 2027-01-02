@@ -1031,11 +1031,11 @@ function remembered(b) {
 // The browser's history can lead back into a book that was left.
 const openBooks = new Map();
 function leaveBook() {
-  if (!book && !history.state?.book) return;
+  if (!book && !history.state?.book) return cleanAddress();
   book = null;
   drawBook();
   ui.doc.lang = '';
-  history.replaceState({ n: placed }, '');
+  history.replaceState({ n: placed }, '', address());
 }
 
 // Shows a chapter; a chapter that cannot be read shows why, in its place.
@@ -1247,6 +1247,40 @@ async function saveChapter() {
   saved(current, text, t('save.savedTo', { place }), done.link);
 }
 
+/* Links to share: ?book=<id in samples.js> or ?url=<encoded address of a file> */
+
+// What the address asks for. A slash at the end, from pasting, is not part of it.
+function sharedLink() {
+  const asked = new URLSearchParams(location.search);
+  const entry = books.find((b) => b.id === asked.get('book')?.trim().replace(/\/+$/, ''));
+  const url = asked.get('url')?.trim().replace(/(\.(md|markdown|mdown|txt))\/+$/i, '$1');
+  return entry ? { dir: entry.dir } : url ? { url } : null;
+}
+// Is this link's document the one that is open?
+function isShown(link) {
+  if (!link?.url || doc?.source.type !== 'url') return false;
+  try { return parseLink(link.url).href === doc.source.id; } catch { return false; }
+}
+async function openShared(link) {
+  if (link.dir) return mayLeave() && startBook(await openFolder({ type: 'sample', id: link.dir }), 'Notation');
+  notice(t('url.reading', { host: parseLink(link.url).host }));
+  await openFromLink(link.url);
+  notice('');
+}
+// The address for what is open now: a book of the library by its id, or the link that was followed here.
+function address() {
+  const url = new URL(location.href), asked = url.searchParams;
+  const desc = book?.desc, id = desc?.type === 'sample' && books.find((b) => b.dir === desc.id)?.id;
+  if (asked.has('url') && (book || !isShown(sharedLink()))) asked.delete('url');
+  if (id) asked.set('book', id);
+  else if (asked.has('book')) asked.delete('book');
+  return url.href;
+}
+function cleanAddress() {
+  const now = address();
+  if (now !== location.href) history.replaceState(history.state, '', now);
+}
+
 /* Back and forward */
 
 // Every chapter is a place in the browser's history: { n, book, path }, n counting up.
@@ -1254,14 +1288,14 @@ let placed = history.state?.n || 0;
 function placeInHistory(how) {
   if (how === 'push') placed++;
   history.scrollRestoration = 'manual';
-  history[how === 'push' ? 'pushState' : 'replaceState']({ n: placed, book: book.key, path: doc.source.path, desc: book.desc }, '');
+  history[how === 'push' ? 'pushState' : 'replaceState']({ n: placed, book: book.key, path: doc.source.path, desc: book.desc }, '', address());
 }
 let settle = null; // set while the page puts the history back itself
 addEventListener('popstate', guard(async (e) => {
   if (settle) { const done = settle; settle = null; return done(); }
   const to = e.state, n = to?.n || 0;
   if (!to?.book) {
-    if (!book) { placed = n; return; }
+    if (!book) { placed = n; return cleanAddress(); }
     if (!mayLeave()) return stay(n);
     placed = n;
     doc.dirty = false; // just asked
@@ -1597,9 +1631,11 @@ translate();
 async function start() {
   drawRecent();
   const back = /[?&#]state=/.test(location.search + location.hash);
+  // After a reload the chapter or document that was open comes first, and the link only if it asks for another.
+  const link = back || history.state?.book ? null : sharedLink();
   const aside = sessionStorage.getItem(DRAFT);
   sessionStorage.removeItem(DRAFT);
-  const left = await claimDraft();
+  const left = await claimDraft({ others: !link }); // work left in another tab waits for a visit without a link
   const draft = aside ? JSON.parse(aside) : left && { ...left, dirty: true };
   // A chapter that could not be read has no text to put back: it is opened again once signed in.
   const retry = draft?.failed ? draft.source : null;
@@ -1615,8 +1651,9 @@ async function start() {
     if (from && !book && !back) askForBook(from);
     else if (!aside) notice(t('doc.restored', { name: doc.name }));
   } else if (!doc && history.state?.book && !back) {
-    await returnToBook(history.state, false).catch(() => history.replaceState(null, ''));
+    await returnToBook(history.state, false).catch(() => history.replaceState(null, '', address()));
   }
+  if (link && !isShown(link)) return openShared(link);
   if (!back) return;
   const provider = await finishSignIn().finally(() => rejoinBook(doc?.source.book));
   if (retry?.book && !doc) await enterBook(await findBook(retry.book, false), retry.path);

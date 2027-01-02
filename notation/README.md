@@ -59,6 +59,15 @@ sample there, and a score enters `playing` only through `start()` in `score.js`,
 the card goes back to Play and says so; the next tap gets a new context.
 A new cloud host must also be added to the Content-Security-Policy in `index.html`.
 
+## Links to share
+
+Both work from a message on a phone; nothing has to be pressed.
+
+- `https://ge-ko.github.io/notation/?book=anthems` opens a book of the library, by its `id` in `samples.js`. While such a book is
+  open its link is in the address bar, ready to copy. An unknown id shows the start page.
+- `https://ge-ko.github.io/notation/?url=https%3A%2F%2Fexample.com%2Fsong.md` opens a document from an address, as Open from URL does.
+  The address has to be encoded (`encodeURIComponent`).
+
 ## Books
 
 A book is a folder of Markdown files and an index whose links are its contents, in order. The index is the first of `index`,

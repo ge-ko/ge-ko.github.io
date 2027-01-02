@@ -74,8 +74,8 @@ function readDraft(id) {
 }
 
 // Called once at start-up. Resolves to this tab's draft from before a reload, or
-// one from a tab that was closed, or null.
-export async function claimDraft() {
+// one from a tab that was closed (unless others is false), or null.
+export async function claimDraft({ others = true } = {}) {
   try {
     const mine = sessionStorage.getItem(TAB);
     // After a reload the old page may take a moment to let go. A duplicated tab never gets it.
@@ -86,7 +86,7 @@ export async function claimDraft() {
       await hold(tab, 800);
     }
     const own = readDraft(tab);
-    if (own) return own;
+    if (own || !others) return own;
     const left = Object.keys(localStorage).filter((k) => k.startsWith(DRAFT)).map((k) => k.slice(DRAFT.length)).filter((id) => id !== tab)
       .map((id) => ({ id, draft: readDraft(id) })).filter((d) => d.draft).sort((a, b) => b.draft.at - a.draft.at);
     for (const { id, draft } of left) {
