@@ -116,6 +116,14 @@ await part('Names of voices', async () => {
   check('the ABC itself is untouched', card.abc === abc);
   setLanguage('en');
   card.relabel();
+  setLanguage('bg');
+  const inBook = new ScoreCard(abc, { onChange() {}, ownNames: true });
+  bench.append(inBook.el);
+  inBook.draw();
+  same('in a book the names beside the staves stay as written', [...inBook.staff.querySelectorAll('.abcjs-voice-name')].map((e) => e.textContent.trim()), ['Right hand', 'Maria']);
+  inBook.destroy();
+  inBook.el.remove();
+  setLanguage('en');
   same('back to the author’s words in English', [shown(), rows(), legend()], Array(3).fill(['Right hand', 'Maria']));
   card.destroy();
   card.el.remove();
@@ -133,10 +141,11 @@ await part('Books', async () => {
     check(`example book: ${path} opens, and its music is fine`, chapter.text && !checkMarkdown(chapter.text).length, chapter.message || '');
   }
   same('neighbours', [book.neighbour('index.md', -1), book.neighbour('index.md', 1), book.neighbour('your-own-book.md', 1)], [undefined, 'first-tune.md', undefined]);
-  for (const { dir, title } of books) {
+  for (const { dir } of books) {
     const b = await Book.open(await openFolder({ type: 'sample', id: dir }), 'index.md', 'x');
     const wrong = (await Promise.all(b.order.map(async (path) => checkMarkdown((await b.chapter(path)).text).length ? path : null))).filter(Boolean);
-    same(`${t(title)}: ${b.order.length} chapters open, and their music is fine`, [b.order.length > 1, has(title), wrong], [true, true, []]);
+    same(`${b.title}: its own title and language, in the front matter`, [!!b.meta.title, /^(bg|en|ru|zh)$/.test(b.meta.language)], [true, true]);
+    same(`${b.title}: ${b.order.length} chapters open, and their music is fine`, [b.order.length > 1, wrong], [true, []]);
   }
   // On a phone abcjs re-flows the lines, and used to print “element type keySignature” at a change of key or metre.
   const changing = ['X:1\nM:4/4\nL:1/4\nK:F\n%%score (1 2)\nV:1\nCDEF|GABc|\nV:2\nC,D,E,F,|G,A,B,C|\nM:3/4\nV:1\nCDE|FGA|\nV:2\nC,D,E,|F,G,A,|\n'];

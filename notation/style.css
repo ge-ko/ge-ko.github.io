@@ -177,6 +177,8 @@ dialog .pieces li { margin: 0; }
 .piece strong, .piece small, .piece span { display: block; }
 .piece strong { color: var(--accent); font-size: 1.05rem; }
 .piece small { color: var(--muted); font-size: .88rem; margin: .1rem 0 .3rem; }
+.piece.book strong, .piece.book small { display: inline; margin: 0; }
+.piece.book small { margin-left: .35rem; white-space: nowrap; }
 #drop { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; background: color-mix(in srgb, var(--bg) 85%, transparent); outline: 4px dashed var(--accent); outline-offset: -14px; font-size: 1.3rem; pointer-events: none; }
 
 .foot { margin-top: 2.5rem; padding-top: .8rem; border-top: 1px solid var(--line); font-size: .92rem; }

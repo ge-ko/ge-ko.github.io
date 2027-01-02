@@ -73,9 +73,10 @@ const soundOf = (n) => `${ABCJS.synth.instrumentIndexToName[n.instrument]}/${ABC
 let latest = null; // the card that was used last; the keyboard goes to it
 
 export class ScoreCard {
-  constructor(abc, { onChange }) {
+  constructor(abc, { onChange, ownNames = false }) {
     this.abc = this.original = abc;
     this.onChange = onChange;
+    this.ownNames = ownNames; // in a book the names beside the staves stay as written
     this.state = 'idle';  // idle | loading | playing | paused
     this.pos = 0;         // playback position, in whole notes at the opening tempo
     this.volume = 0.8;
@@ -398,7 +399,7 @@ export class ScoreCard {
   draw() {
     const width = Math.floor(this.staff.clientWidth || this.staff.parentElement?.clientWidth || 700);
     this.renderedWidth = width;
-    const options = { add_classes: true, responsive: 'resize', foregroundColor: 'currentColor', afterParsing: (tune) => { showPartNames(tune); placeSignatures(tune); },
+    const options = { add_classes: true, responsive: 'resize', foregroundColor: 'currentColor', afterParsing: (tune) => { if (!this.ownNames) showPartNames(tune); placeSignatures(tune); },
       paddingleft: 0, paddingright: 0, paddingtop: 6, paddingbottom: 6 };
     const reflow = width < 640;
     if (reflow) { // re-flow the bars instead of shrinking the notes
@@ -406,7 +407,7 @@ export class ScoreCard {
       // Smaller words above the staff: they fit, and the music comes sooner. A score's own fonts stay.
       options.format = this.smallWords(options.staffwidth);
       options.afterParsing = (tune) => {
-        showPartNames(tune);
+        if (!this.ownNames) showPartNames(tune);
         placeSignatures(tune);
         ownSignatures(tune);
         // Less empty paper between the player and the first staff, unless the score asks for it.

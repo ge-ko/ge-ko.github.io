@@ -77,7 +77,8 @@ Both work from a message on a phone; nothing has to be pressed.
 
 A book is a folder of Markdown files and an index whose links are its contents, in order. The index is the first of `index`,
 `_index`, `summary`, `contents`, `toc` or `readme` (`.md`); if there is none the app asks. Nested lists nest. An optional `---` block
-at the top of the index gives `title`, `author` and `language`. Chapters are read when first wanted and saved one by one to where they
+at the top of the index gives `title`, `author` and `language`. A title is never translated: the Books list shows it as the
+index has it, with the book's language named in the language of the interface. In a book the names beside the staves stay as written too. Chapters are read when first wanted and saved one by one to where they
 came from. Each chapter is an entry in the browser's history; Alt+Page Up and Alt+Page Down turn the page.
 
 **Google Drive.** A single file opened from Drive becomes a book with its folder when a link in it to another Markdown file is

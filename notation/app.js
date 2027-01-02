@@ -237,7 +237,7 @@ function drawSlot(slot) {
     const shown = slot.el.children[i];
     try {
       if (slot.cards[i]) return slot.cards[i].update(abc);
-      const card = new ScoreCard(abc, { onChange: (abcNow) => scoreChanged(slot, i, abcNow) });
+      const card = new ScoreCard(abc, { ownNames: !!book, onChange: (abcNow) => scoreChanged(slot, i, abcNow) });
       slot.cards[i] = card;
       shown.replaceWith(card.el);
       card.draw(); // now that it has a width
@@ -751,13 +751,16 @@ function chooseWhere(mode) {
     return run();
   });
   const [google, dropbox] = [providerById('google'), providerById('dropbox')];
+  const mandolin = place('', () => mayLeave() && openMandolinBook());
+  mandolin.hidden = true; // until its own title is read
+  if (books) library().then((all) => { mandolin.textContent = all.find((b) => b.id === 'mandolin').title; mandolin.hidden = false; });
   ui.places.replaceChildren(...(books ? [
     place(t('book.deviceFolder'), () => mayLeave() && openDeviceBook()),
     cloud(google, pickDriveBook),
     cloud(dropbox, () => browseDropbox('')),
     cloud(github, () => browseGitHub()),
     place(t('book.example'), () => mayLeave() && openExampleBook()),
-    place(t('book.mandolin'), () => mayLeave() && openMandolinBook()),
+    mandolin,
   ] : [
     place(t('place.file'), () => saving ? saveToDevice(fileName()) : mayLeave() && openFromDevice()),
     ...providers.flatMap((p) => [cloud(p, () => saving ? saveToCloud(p, fileName()) : listCloud(p)),
@@ -917,13 +920,7 @@ function drawSamples() {
   }));
   ui.samplePanel.setAttribute('aria-labelledby', `tab-${category}`);
   if (category === 'books') {
-    ui.sampleList.replaceChildren(...books.map(({ dir, title }) => make('li', {},
-      make('button', { type: 'button', className: 'piece', onclick: async () => {
-        if (!mayLeave()) return;
-        try { await startBook(await openFolder({ type: 'sample', id: dir }), 'Notation'); } catch (e) { saySamples(e.message); }
-      } },
-      make('strong', { textContent: t(title) }), ' ',
-      make('small', { textContent: t('book.tag') })))));
+    drawLibrary();
     return;
   }
   ui.sampleList.replaceChildren(...samples.filter((s) => s.category === category).map(({ id, key }) => make('li', {},
@@ -934,6 +931,33 @@ function drawSamples() {
     make('strong', { textContent: t(`s.${id}.title`) }), ' ',
     make('small', { textContent: `${t(`s.${id}.by`)} · ${t(`key.${key}`)}` }), ' ',
     make('span', { textContent: t(`s.${id}.note`) })))));
+}
+// The library's books, each with the title and language its own index gives. Read once; a failure is not remembered.
+let shelf = null;
+async function library() {
+  const found = await (shelf ||= Promise.all(books.map(async ({ id, dir }) => {
+    try {
+      const b = await Book.open(await openFolder({ type: 'sample', id: dir }), 'index.md', id);
+      return { id, dir, title: b.title, language: b.meta.language };
+    } catch { return { id, dir, title: id, failed: true }; }
+  })));
+  if (found.some((b) => b.failed)) shelf = null;
+  return found;
+}
+// The title stays as it is in the book; the name of the language is the interface's.
+async function drawLibrary() {
+  ui.sampleList.replaceChildren();
+  ui.samplePanel.setAttribute('aria-busy', 'true');
+  const found = await library();
+  ui.samplePanel.removeAttribute('aria-busy');
+  if (category !== 'books') return;
+  ui.sampleList.replaceChildren(...found.map(({ dir, title, language: code }) => make('li', {},
+    make('button', { type: 'button', className: 'piece book', onclick: async () => {
+      if (!mayLeave()) return;
+      try { await startBook(await openFolder({ type: 'sample', id: dir }), 'Notation'); } catch (e) { saySamples(e.message); }
+    } },
+    make('strong', { textContent: title, lang: languageCode(code) }), ' ',
+    make('small', { textContent: languageName(code) })))));
 }
 function pickCategory(c, focus = true) {
   category = c;
@@ -1111,15 +1135,20 @@ ui.contents.addEventListener('keydown', (e) => {
   else { if (narrow.matches) setSidebar(false); ui.contentsBtn.focus(); }
 });
 
+// What a book's front matter says of its language: a code fit for `lang`, and its name in the interface's language.
+function languageCode(code) { return /^[a-z]{2,3}(-[a-z\d]+)*$/i.test(code || '') ? code : ''; }
+function languageName(code) {
+  try { if (languageCode(code)) return new Intl.DisplayNames(language(), { type: 'language' }).of(code); } catch { /* as written */ }
+  return code || '';
+}
+
 function drawBook() {
   ui.bookBar.hidden = ui.pager.hidden = !book;
   drawSidebar();
   if (!book || !doc) return;
   const here = doc.source.path;
   const { author, language: code } = book.meta;
-  const known = /^[a-z]{2,3}(-[a-z\d]+)*$/i.test(code || '') ? code : '';
-  let tongue = code || '';
-  try { if (known) tongue = new Intl.DisplayNames(language(), { type: 'language' }).of(known); } catch { /* as written */ }
+  const known = languageCode(code), tongue = languageName(code);
   ui.doc.lang = ui.toc.lang = ui.bookTitle.lang = ui.hits.lang = known;
   ui.bookTitle.textContent = book.title;
   ui.bookBy.textContent = [author, tongue].filter(Boolean).join(' · ');

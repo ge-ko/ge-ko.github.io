@@ -19,15 +19,16 @@ export const samples = [
   { id: 'handel-lascia', category: 'italian', key: 'D' },
   { id: 'donna-mobile', category: 'italian', key: 'Bb' },
 ];
-// Whole books, opened as books. dir is the folder, title a text in i18n.js.
+// Whole books, opened as books. dir is the folder. The title and language are the book's own,
+// in the front matter of its index.md, so there is nothing to translate here.
 export const books = [
-  { id: 'theory-ru', dir: 'samples/theory-ru/', title: 'book.theoryRu' },
-  { id: 'theory-en', dir: 'samples/theory-en/', title: 'book.theoryEn' },
-  { id: 'theory-zh', dir: 'samples/theory-zh/', title: 'book.theoryZh' },
-  { id: 'theory-bg', dir: 'samples/theory-bg/', title: 'book.theoryBg' },
-  { id: 'abc-en', dir: 'samples/abc-en/', title: 'book.abcEn' },
-  { id: 'abc-bg', dir: 'samples/abc-bg/', title: 'book.abcBg' },
-  { id: 'anthems', dir: 'samples/anthems/', title: 'book.anthems' },
-  { id: 'mandolin', dir: 'samples/mandolin/', title: 'book.mandolin' },
+  { id: 'theory-ru', dir: 'samples/theory-ru/' },
+  { id: 'theory-en', dir: 'samples/theory-en/' },
+  { id: 'theory-zh', dir: 'samples/theory-zh/' },
+  { id: 'theory-bg', dir: 'samples/theory-bg/' },
+  { id: 'abc-en', dir: 'samples/abc-en/' },
+  { id: 'abc-bg', dir: 'samples/abc-bg/' },
+  { id: 'anthems', dir: 'samples/anthems/' },
+  { id: 'mandolin', dir: 'samples/mandolin/' },
 ];
 export const categories = ['books', ...new Set(samples.map((s) => s.category))];
