@@ -23,5 +23,6 @@ export const samples = [
 export const books = [
   { id: 'mandolin', dir: 'samples/mandolin/', title: 'book.mandolin' },
   { id: 'anthems', dir: 'samples/anthems/', title: 'book.anthems' },
+  { id: 'solfeggio', dir: 'samples/solfeggio/', title: 'book.solfeggio' },
 ];
 export const categories = ['books', ...new Set(samples.map((s) => s.category))];
