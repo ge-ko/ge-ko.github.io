@@ -6,7 +6,7 @@ language: en
 
 # National Anthems
 
-Thirteen anthems as they are played and sung: the tune, a bass, the choir, and the words where the anthem has them. All of
+Sixteen anthems as they are played and sung: the tune, a bass, the choir, and the words where the anthem has them. All of
 them are out of copyright.
 
 1. [Mila Rodino](mila-rodino.md) - Bulgaria (the full four-part choir and piano score)
@@ -22,6 +22,9 @@ them are out of copyright.
 11. [Lupang Hinirang](philippines.md) - the Philippines
 12. [Hen Wlad Fy Nhadau](wales.md) - Wales
 13. [Kimi Ga Yo](japan.md) - Japan
+14. [Shche ne vmerla Ukrainy](ukraine.md) - Ukraine
+15. [Himnusz](hungary.md) - Hungary
+16. [Du gamla, du fria](sweden.md) - Sweden
 
 ## How each anthem is laid out
 
