@@ -9,20 +9,20 @@ X:1
 T:Inno e Marcia Pontificale (Vatican)
 C:Charles Gounod
 M:4/4
-L:1/96
+L:1/16
 Q:1/4=100
 K:D
 %%score {(1 3) (2 4)}
 V:1 clef=treble
 %%MIDI program 56
-A48 A36 A12 | d48 G30 z6 G12 | G24 F24 E24 D24 | A36 G12 F48 |
+A8 A6 A2 | d8 G4-G1 z1 G2 | G4 F4 E4 D4 | A6 G2 F8 |
 V:2 clef=bass
 %%MIDI program 32
-D,48 E,36 E,12 | F,48 G,30 z6 G,12 | A,24 A,24 A,24 A,24 | B,24 C24 D48 |
+D,8 E,6 E,2 | F,8 G,4-G,1 z1 G,2 | A,4 A,4 A,4 A,4 | B,4 C4 D8 |
 V:3 clef=treble
 %%MIDI program 52
-[F, D]48 [E, C]48 | [A, D]48 [B, E]48 | [A, C]24 [A, D]24 [G, C]24 [F, A,]24 | [B, D]24 [A, E]24 [A, D]48 |
+[F, D]8 [E, C]8 | [A, D]8 [B, E]8 | [A, C]4 [A, D]4 [G, C]4 [F, A,]4 | [B, D]4 [A, E]4 [A, D]8 |
 V:4 clef=bass
 %%MIDI program 52
-D,,48 E,,36 E,,12 | F,,48 G,,30 z6 G,,12 | A,,24 A,,24 A,,24 A,,24 | B,,24 C,24 D,48 |
+D,,8 E,,6 E,,2 | F,,8 G,,4-G,,1 z1 G,,2 | A,,4 A,,4 A,,4 A,,4 | B,,4 C,4 D,8 |
 ```

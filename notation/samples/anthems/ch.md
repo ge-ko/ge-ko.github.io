@@ -9,20 +9,20 @@ X:1
 T:Schweizerpsalm (Switzerland)
 C:Alberich Zwyssig
 M:3/4
-L:1/96
+L:1/16
 Q:1/4=77
 K:A
 %%score {(1 3) (2 4)}
 V:1 clef=treble
 %%MIDI program 56
-E18 E6 | E24 A24 A18 G6 | G36 z12 E18 E6 | E24 B24 B18 A6 | A72 |
+E3 E1 | E4 A4 A3 G1 | G6 z2 E3 E1 | E4 B4 B3 A1 | A12 |
 V:2 clef=bass
 %%MIDI program 32
-A,18 B,6 | C24 D24 E24 | E,36 z12 G,18 A,6 | B,24 E,24 A,24 | A,,36 z12 F,24 |
+A,3 B,1 | C4 D4 E4 | E,6 z2 G,3 A,1 | B,4 E,4 A,4 | A,,6 z2 F,4 |
 V:3 clef=treble
 %%MIDI program 52
-[A, C]24 | [A,]24 [F, D]24 [C E]24 | [B, E]48 [E, D]24 | [G, B,]24 [D G]48 | [C E]48 [A, F]24 |
+[A, C]4 | [A,]4 [F, D]4 [C E]4 | [B, E]8 [E, D]4 | [G, B,]4 [D G]8 | [C E]8 [A, F]4 |
 V:4 clef=bass
 %%MIDI program 52
-A,,18 B,,6 | C,24 D,24 E,24 | E,,36 z12 G,,18 A,,6 | B,,24 E,,24 A,,24 | A,,,36 z12 F,,24 |
+A,,3 B,,1 | C,4 D,4 E,4 | E,,6 z2 G,,3 A,,1 | B,,4 E,,4 A,,4 | A,,,6 z2 F,,4 |
 ```

@@ -9,10 +9,10 @@ X:1
 T:Marcha Real (Spain)
 C:traditional (Manuel de Espinosa)
 M:4/4
-L:1/96
+L:1/16
 Q:1/4=100
 K:C
 V:1 clef=treble
 %%MIDI program 56
-c24 G24 e24 c12 g12 | f12 e12 d12 c12 c12 B12 A12 G12 | c24 d24 e24 z12 g12 | f12 e12 d12 c12 g48 |
+c4 G4 e4 c2 g2 | f2 e2 d2 c2 c2 B2 A2 G2 | c4 d4 e4 z2 g2 | f2 e2 d2 c2 g8 |
 ```

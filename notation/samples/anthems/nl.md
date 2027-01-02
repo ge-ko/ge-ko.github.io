@@ -9,10 +9,10 @@ X:1
 T:Het Wilhelmus (Netherlands)
 C:traditional (melody before 1574)
 M:4/4
-L:1/96
+L:1/16
 Q:1/4=100
 K:G
 V:1 clef=treble
 %%MIDI program 56
-D24 | G24 G24 A12 B12 c12 A12 | B24 A12 B12 c24 B24 | A12 G12 A24 G24 D24 | G24 G24 A12 B12 c12 A12 | B24 A12 B12 c24 B24 | A12 G12 A24 G48 |
+D4 | G4 G4 A2 B2 c2 A2 | B4 A2 B2 c4 B4 | A2 G2 A4 G4 D4 | G4 G4 A2 B2 c2 A2 | B4 A2 B2 c4 B4 | A2 G2 A4 G8 |
 ```

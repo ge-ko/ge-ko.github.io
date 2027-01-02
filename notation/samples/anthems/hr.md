@@ -9,20 +9,20 @@ X:1
 T:Lijepa naša domovino (Croatia)
 C:Josip Runjanin
 M:4/4
-L:1/96
+L:1/16
 Q:1/4=90
 K:Bb
 %%score {(1 3) (2 4)}
 V:1 clef=treble
 %%MIDI program 56
-d24 d24 d36 c12 | c12 B12 B24 F42 z6 | E12 D12 E12 F12 G42 z6 | F12 E12 D12 E12 F48 |
+d4 d4 d6 c2 | c2 B2 B4 F6-F1 z1 | E2 D2 E2 F2 G6-G1 z1 | F2 E2 D2 E2 F8 |
 V:2 clef=bass
 %%MIDI program 32
-B,48 D48 | E48 B42 z6 | B,48 A,42 z6 | B,48 B,48 |
+B,8 D8 | E8 B6-B1 z1 | B,8 A,6-A,1 z1 | B,8 B,8 |
 V:3 clef=treble
 %%MIDI program 52
-[B, F]48 [A, F]48 | [G, E]24 [G, C]24 [D]48 | [B, C]24 [C D]24 [C E]48 | [C D]24 [B, C]24 [F, D]48 |
+[B, F]8 [A, F]8 | [G, E]4 [G, C]4 [D]8 | [B, C]4 [C D]4 [C E]8 | [C D]4 [B, C]4 [F, D]8 |
 V:4 clef=bass
 %%MIDI program 52
-B,,48 D,48 | E,48 B,42 z6 | B,,48 A,,42 z6 | B,,48 B,,48 |
+B,,8 D,8 | E,8 B,6-B,1 z1 | B,,8 A,,6-A,,1 z1 | B,,8 B,,8 |
 ```

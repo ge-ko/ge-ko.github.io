@@ -9,20 +9,20 @@ X:1
 T:Land der Berge, Land am Strome (Austria)
 C:Wolfgang Amadeus Mozart (attributed) / Johann Holzer
 M:3/4
-L:1/96
+L:1/16
 Q:1/4=110
 K:D
 %%score {(1 3) (2 4)}
 V:1 clef=treble
 %%MIDI program 56
-A48 G24 | F48 G12 A12 | B48 A24 | A12 G12 G36 z12 | G48 F24 | E48 F12 G12 | A48 G24 | G12 F12 F48 |
+A8 G4 | F8 G2 A2 | B8 A4 | A2 G2 G6 z2 | G8 F4 | E8 F2 G2 | A8 G4 | G2 F2 F8 |
 V:2 clef=bass
 %%MIDI program 32
-D,48 D,,24 | D,48 E,12 F,12 | G,48 ^D,24 | E,60 z12 | C,48 D,24 | G,,48 F,,12 E,,12 | C,,48 C,24 | D,72 |
+D,8 D,,4 | D,8 E,2 F,2 | G,8 ^D,4 | E,8-E,2 z2 | C,8 D,4 | G,,8 F,,2 E,,2 | C,,8 C,4 | D,12 |
 V:3 clef=treble
 %%MIDI program 52
-[D F]48 [A, C]24 | [A, D]48 [D F]24 | [B, D]48 [B, F]48 [B, E]48 [A, E]48 [A, D]24 [A, C]48 [D E]24 [A, E]96 [A, D]48 |
+[D F]8 [A, C]4 | [A, D]8 [D F]4 | [B, D]8 [B, F]8 [B, E]8 [A, E]8 [A, D]4 [A, C]8 [D E]4 [A, E]16 [A, D]8 |
 V:4 clef=bass
 %%MIDI program 52
-D,48 D,,24 | D,48 E,12 F,12 | G,48 ^D,24 | E,60 z12 | C,48 D,24 | G,,48 F,,12 E,,12 | C,,48 C,24 | D,72 |
+D,8 D,,4 | D,8 E,2 F,2 | G,8 ^D,4 | E,8-E,2 z2 | C,8 D,4 | G,,8 F,,2 E,,2 | C,,8 C,4 | D,12 |
 ```

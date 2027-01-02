@@ -9,17 +9,17 @@ X:1
 T:Jana Gana Mana (India)
 C:Rabindranath Tagore (arrangement: Herbert Murrill)
 M:4/4
-L:1/96
+L:1/16
 Q:1/4=100
 K:C
 %%score {(1 3) (2 4)}
 V:1 clef=treble
 %%MIDI program 56
-c12 d12 e12 e12 e12 e12 e12 e12 | e24 e12 e12 d12 e12 f24 | e24 e12 e12 d24 d12 d12 | B12 d12 c48 c24 |
+c2 d2 e2 e2 e2 e2 e2 e2 | e4 e2 e2 d2 e2 f4 | e4 e2 e2 d4 d2 d2 | B2 d2 c8 c4 |
 V:2 clef=bass
 %%MIDI program 32
-E,12 D,12 C,48 B,,24 | A,,48 A,12 E,12 D,24 | A,,48 D,48 | G,,24 A,,48 A,,24 |
+E,2 D,2 C,8 B,,4 | A,,8 A,2 E,2 D,4 | A,,8 D,8 | G,,4 A,,8 A,,4 |
 V:3 clef=bass
 %%MIDI program 52
-E,12 D,12 C,48 B,,24 | A,,48 A,12 E,12 D,24 | A,,48 D,48 | G,,24 A,,48 A,,24 |
+E,2 D,2 C,8 B,,4 | A,,8 A,2 E,2 D,4 | A,,8 D,8 | G,,4 A,,8 A,,4 |
 ```

@@ -9,10 +9,10 @@ X:1
 T:Inno Nazionale della Repubblica di San Marino (San Marino)
 C:Federico Consolo
 M:4/4
-L:1/96
+L:1/16
 Q:1/4=100
 K:G
 V:1 clef=treble
 %%MIDI program 56
-d48 B48 | G48 A24 B24 | e48 d48 | A48 B48 | d48 c16 B16 c16 | B48 d48 |
+d8 B8 | G8 A4 B4 | e8 d8 | A8 B8 | d8 c3 B3 c3 | B8 d8 |
 ```

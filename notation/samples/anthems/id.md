@@ -9,10 +9,10 @@ X:1
 T:Indonesia Raya (Indonesia)
 C:Wage Rudolf Supratman
 M:4/4
-L:1/96
+L:1/16
 Q:1/4=96
 K:G
 V:1 clef=treble
 %%MIDI program 56
-B18 c6 | d24 b42 b6 a18 a6 | g24 d36 z12 d18 d6 | e24 d24 c24 B24 | A96 |
+B3 c1 | d4 b6-b1 b1 a3 a1 | g4 d6 z2 d3 d1 | e4 d4 c4 B4 | A16 |
 ```

@@ -9,13 +9,13 @@ X:1
 T:Nad Tatrou sa blýska (Slovakia)
 C:traditional (folk tune “Kopala studienku”)
 M:2/4
-L:1/96
+L:1/16
 Q:1/4=88
 K:Gm
 V:1 clef=treble
 %%MIDI program 56
-G12 A12 B24 | B24 B12 B12 | A12 B12 c12 B12 | A24 G24 | B12 c12 d24 | d24 d12 d12 | c12 d12 e12 d12 | c24 B24 |
+G2 A2 B4 | B4 B2 B2 | A2 B2 c2 B2 | A4 G4 | B2 c2 d4 | d4 d2 d2 | c2 d2 e2 d2 | c4 B4 |
 V:2 clef=treble
 %%MIDI program 52
-[C D]24 [D]24 | [F G]24 [D E]24 | [B, C]24 [A, B,]24 | [D]24 [B,]24 | [F G]24 [B]24 | [A B]24 [F G]24 | [D E]24 [B, C]24 | [F]24 [B,]24 |
+[C D]4 [D]4 | [F G]4 [D E]4 | [B, C]4 [A, B,]4 | [D]4 [B,]4 | [F G]4 [B]4 | [A B]4 [F G]4 | [D E]4 [B, C]4 | [F]4 [B,]4 |
 ```

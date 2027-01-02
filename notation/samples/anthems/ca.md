@@ -9,20 +9,20 @@ X:1
 T:O Canada (Canada)
 C:Calixa Lavallée
 M:4/4
-L:1/96
+L:1/16
 Q:1/4=100
 K:F
 %%score {(1 3) (2 4)}
 V:1 clef=treble
 %%MIDI program 56
-A48 c42 c6 | F72 G24 | A24 B24 c24 d24 | G96 |
+A8 c6-c1 c1 | F12 G4 | A4 B4 c4 d4 | G16 |
 V:2 clef=bass
 %%MIDI program 32
-F,24 F,24 E,24 E,24 | D,24 A,,24 D,24 C,24 | F,24 G,24 A,24 B,24 | C24 G,24 C,24 C,24 |
+F,4 F,4 E,4 E,4 | D,4 A,,4 D,4 C,4 | F,4 G,4 A,4 B,4 | C4 G,4 C,4 C,4 |
 V:3 clef=treble
 %%MIDI program 52
-[C F]24 [F]24 [C G]24 [E G]24 | [A, D]24 [D]24 [A, D]24 [C E]24 | [C F]24 [D G]24 [E A]24 [F B]24 z1 | z72 [C E]24 |
+[C F]4 [F]4 [C G]4 [E G]4 | [A, D]4 [D]4 [A, D]4 [C E]4 | [C F]4 [D G]4 [E A]4 [F B]4 z1 | z12 [C E]4 |
 V:4 clef=bass
 %%MIDI program 52
-F,,24 F,,24 E,,24 E,,24 | D,,24 A,,,24 D,,24 C,,24 | F,,24 G,,24 A,,24 B,,24 | C,24 G,,24 C,,24 C,,24 |
+F,,4 F,,4 E,,4 E,,4 | D,,4 A,,,4 D,,4 C,,4 | F,,4 G,,4 A,,4 B,,4 | C,4 G,,4 C,,4 C,,4 |
 ```

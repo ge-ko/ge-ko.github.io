@@ -9,20 +9,20 @@ X:1
 T:Arrane Ashoonagh Vannin (Isle of Man)
 C:William Henry Gill (after a Manx folk tune)
 M:3/4
-L:1/96
+L:1/16
 Q:1/4=70
 K:Bb
 %%score {(1 3) (2 4)}
 V:1 clef=treble
 %%MIDI program 56
-B18 A6 | B24 F24 B24 | B48 d18 c6 | B24 A24 G24 | F72 |
+B3 A1 | B4 F4 B4 | B8 d3 c1 | B4 A4 G4 | F12 |
 V:2 clef=bass
 %%MIDI program 32
-B,,18 C,6 | D,24 B,,24 E,24 | B,,48 B,,18 C,6 | D,24 E,12 F,12 G,12 A,12 | B,24 A,24 _A,24 |
+B,,3 C,1 | D,4 B,,4 E,4 | B,,8 B,,3 C,1 | D,4 E,2 F,2 G,2 A,2 | B,4 A,4 _A,4 |
 V:3 clef=treble
 %%MIDI program 52
-[F, D]24 | [B, F]24 [B, E]24 [B, G]24 | [D F]48 [B, F]72 [C E]24 [D]24 [C]24 [B,]24 |
+[F, D]4 | [B, F]4 [B, E]4 [B, G]4 | [D F]8 [B, F]12 [C E]4 [D]4 [C]4 [B,]4 |
 V:4 clef=bass
 %%MIDI program 52
-B,,18 C,6 | D,24 B,,24 E,24 | B,,48 B,,18 C,6 | D,24 E,12 F,12 G,12 A,12 | B,24 A,24 _A,24 |
+B,,3 C,1 | D,4 B,,4 E,4 | B,,8 B,,3 C,1 | D,4 E,2 F,2 G,2 A,2 | B,4 A,4 _A,4 |
 ```

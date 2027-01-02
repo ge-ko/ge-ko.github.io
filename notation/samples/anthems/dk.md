@@ -9,10 +9,10 @@ X:1
 T:Der er et yndigt land (Denmark)
 C:Hans Ernst Krøyer
 M:4/4
-L:1/96
+L:1/16
 Q:1/4=95
 K:D
 V:1 clef=treble
 %%MIDI program 56
-D12 | A36 A12 F24 D24 | B48 z36 D12 | d36 d12 c24 B24 | B24 A24 z24 A24 |
+D2 | A6 A2 F4 D4 | B8 z6 D2 | d6 d2 c4 B4 | B4 A4 z4 A4 |
 ```

@@ -9,10 +9,10 @@ X:1
 T:Mazurek Dąbrowskiego (Poland)
 C:traditional (mazurka)
 M:3/4
-L:1/96
+L:1/16
 Q:1/4=116
 K:F
 V:1 clef=treble
 %%MIDI program 56
-A18 B6 c24 c24 | c18 A6 d12 c12 B12 A12 | G18 G6 c36 B12 | B24 A24 z24 | A18 B6 c24 c24 | c18 A6 d12 c12 B12 A12 | G18 G6 c36 E12 | G24 F48 |
+A3 B1 c4 c4 | c3 A1 d2 c2 B2 A2 | G3 G1 c6 B2 | B4 A4 z4 | A3 B1 c4 c4 | c3 A1 d2 c2 B2 A2 | G3 G1 c6 E2 | G4 F8 |
 ```

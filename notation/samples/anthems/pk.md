@@ -9,20 +9,20 @@ X:1
 T:Qaumi Taranah (Pakistan)
 C:Ahmed Ghulamali Chagla
 M:4/4
-L:1/96
+L:1/16
 Q:1/4=95
 K:F
 %%score {(1 3) (2 4)}
 V:1 clef=treble
 %%MIDI program 56
-F24 A18 B6 c24 d18 B6 | c96 | f18 f6 c18 c6 d24 B12 A6 B6 | G96 |
+F4 A3 B1 c4 d3 B1 | c16 | f3 f1 c3 c1 d4 B2 A1 B1 | G16 |
 V:2 clef=bass
 %%MIDI program 32
-F24 D24 C24 B,24 | A,24 G,24 F,24 E,24 | D,24 C,24 B,24 G,24 | C24 B,24 A,24 G,24 |
+F4 D4 C4 B,4 | A,4 G,4 F,4 E,4 | D,4 C,4 B,4 G,4 | C4 B,4 A,4 G,4 |
 V:3 clef=treble
 %%MIDI program 52
-z48 [E,]24 [F,]48 [B,]24 [A,]24 [G,]24 [F,]24 [E,]24 [D,]48 [E,]24 [D,]24 [C,]24 [B,,]24 |
+z8 [E,]4 [F,]8 [B,]4 [A,]4 [G,]4 [F,]4 [E,]4 [D,]8 [E,]4 [D,]4 [C,]4 [B,,]4 |
 V:4 clef=bass
 %%MIDI program 52
-F,24 D,24 C,24 B,,24 | A,,24 G,,24 F,,24 E,,24 | D,,24 C,,24 B,,24 G,,24 | C,24 B,,24 A,,24 G,,24 |
+F,4 D,4 C,4 B,,4 | A,,4 G,,4 F,,4 E,,4 | D,,4 C,,4 B,,4 G,,4 | C,4 B,,4 A,,4 G,,4 |
 ```

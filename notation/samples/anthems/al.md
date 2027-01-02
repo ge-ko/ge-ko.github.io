@@ -9,10 +9,10 @@ X:1
 T:Himni i Flamurit (Albania)
 C:Ciprian Porumbescu
 M:4/4
-L:1/96
+L:1/16
 Q:1/4=96
 K:G
 V:1 clef=treble
 %%MIDI program 56
-D24 | G36 D12 B,12 D12 G18 A6 | B24 G36 G12 F12 G12 | A36 ^G12 A24 d24 | B96 |
+D4 | G6 D2 B,2 D2 G3 A1 | B4 G6 G2 F2 G2 | A6 ^G2 A4 d4 | B16 |
 ```

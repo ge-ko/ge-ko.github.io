@@ -9,17 +9,17 @@ X:1
 T:Himno Nacional Mexicano (Mexico)
 C:Jaime Nunó
 M:4/4
-L:1/96
+L:1/16
 Q:1/4=100
 K:Eb
 %%score {(1 3) (2 4)}
 V:1 clef=treble
 %%MIDI program 56
-E18 G6 | B24 B18 B6 B24 B8 c8 d8 | e48 B24 G18 G6 | F24 G18 G6 A24 B18 B6 | G24 E48 e18 e6 | d24 _d18 _d6 c24 B18 B6 | B24 e72 |
+E3 G1 | B4 B3 B1 B4 B1 c1 z1 d1 | e8 B4 G3 G1 | F4 G3 G1 A4 B3 B1 | G4 E8 e3 e1 | d4 _d3 _d1 c4 B3 B1 | B4 e12 |
 V:2 clef=bass
 %%MIDI program 32
-z24 | E,24 B,,24 E,24 B,,24 | E,24 B,,24 E,24 E,18 G,6 | B,24 B,24 B,,24 B,,18 B,,6 | E,12 E,12 G,12 B,12 E24 C24 | G,24 B,24 F,24 A,24 | E,24 E24 A,48 |
+z4 | E,4 B,,4 E,4 B,,4 | E,4 B,,4 E,4 E,3 G,1 | B,4 B,4 B,,4 B,,3 B,,1 | E,2 E,2 G,2 B,2 E4 C4 | G,4 B,4 F,4 A,4 | E,4 E4 A,8 |
 V:3 clef=bass
 %%MIDI program 52
-z24 | E,,24 B,,,24 E,,24 B,,,24 | E,,24 B,,,24 E,,24 E,,18 G,,6 | B,,24 B,,24 B,,,24 B,,,18 B,,,6 | E,,12 E,,12 G,,12 B,,12 E,24 C,24 | G,,24 B,,24 F,,24 A,,24 | E,,24 E,24 A,,48 |
+z4 | E,,4 B,,,4 E,,4 B,,,4 | E,,4 B,,,4 E,,4 E,,3 G,,1 | B,,4 B,,4 B,,,4 B,,,3 B,,,1 | E,,2 E,,2 G,,2 B,,2 E,4 C,4 | G,,4 B,,4 F,,4 A,,4 | E,,4 E,4 A,,8 |
 ```
