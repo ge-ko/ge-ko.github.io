@@ -6,6 +6,42 @@
 Акордите, записани като две ноти една върху друга - двойките в последната част - са двойни струни: удари и двете
 струни с едно перце. Ако в началото е трудно, свири само горната нота.
 
+## Думите
+
+Думите са на Пепино Турко, на неаполитански. Три куплета и припев, който се връща след всеки:
+
+Aissera, Nanniné, me ne sagliette,
+tu saje addò? (Tu saje addò?)
+Addò 'sto core 'ngrato cchiù dispietto,
+farme nun pò! (Farme nun pò!)
+Addó lo fuoco coce, ma se fuje,
+te lassa sta! (Te lassa sta!)
+E nun te corre appriesso, nun te struje,
+sulo a guardà! (Sulo a guardà!)
+
+Jamme, jamme 'ncoppa, jamme jà,
+Jamme, jamme 'ncoppa, jamme jà,
+funiculì, funiculà, funiculì, funiculà,
+'ncoppa, jamme jà, funiculì, funiculà!
+
+Né, jamme da la terra a la montagna,
+nu passo nc'è! (Nu passo nc'è!)
+Se vède Francia, Proceta e la Spagna...
+Io veco a tte! (Io veco a tte!)
+Tirato co la fune, ditto 'nfatto,
+'ncielo se va! ('ncielo se va!)
+Se va comm' 'a lo viento a l'intrasatto,
+guè, saglie, sà! (Guè, saglie, sà!)
+
+Se n'è sagliuta, oje né, se n'è sagliuta,
+la capa già! (La capa già!)
+È gghiuta, po' è turnata, po' è venuta,
+sta sempe ccà! (Sta sempe ccà!)
+La capa vota, vota, attuorno, attuorno,
+attuorno a tte! (Attuorno a tte!)
+'Sto core canta sempe nu taluorno:
+Sposamme, oje né! (Sposamme, oje né!)
+
 ```abc
 X:1
 T:Funiculi, funicula
