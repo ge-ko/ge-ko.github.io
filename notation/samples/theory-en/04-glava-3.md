@@ -446,7 +446,7 @@ C3 D | E3 F |]
 
 Compound are the meters and time signatures formed by the merging, in succession, of homogeneous simple meters (time signatures) and therefore having more than one accent. The number of accents equals the number of simple meters merged into one compound meter.
 
-The accent of the first of the merged simple meters is stronger than the accents of the simple meters that follow it in the compound meter. The first beat of the whole compound meter is therefore called strong (strong), and the first beats of the simple meters that enter into it are called relatively strong (relatively strong). The presence of one main accent, that is of a strong beat, to two or more simple meters is the reason for their merging into a compound meter.
+The accent of the first of the merged simple meters is stronger than the accents of the simple meters that follow it in the compound meter. The first beat of the whole compound meter is therefore called strong, and the first beats of the simple meters that enter into it are called relatively strong. The presence of one main accent, that is of a strong beat, to two or more simple meters is the reason for their merging into a compound meter.
 Strictly speaking, the relatively strong beats and the degree of their emphasis depend on the rhythmic division, and also on the general speed, that is on the tempo, and on the character of the music.
 
 Compound meters and time signatures are either duple or triple. Compound duple are the meters and time signatures formed by merging only duple simple meters. Of these only the four-beat meter is widely used. The time signature 4/4 is often designated by the sign C, and 4/2 by the sign C with a vertical stroke.

@@ -150,11 +150,11 @@ The example at this place was left unchanged and shows the older reading: the la
 
 ### § 96. The chord made of the unstable sounds
 
-**Was:** for major, "a small leading seventh chord, sounding like a dominant seventh"; for minor, "the same"
+**Was:** for major, "a minor leading-tone seventh chord, sounding like a dominant seventh"; for minor, "the same"
 
-**Now:** for major, "a small leading seventh chord"; for minor, "a seventh chord on degree VII, sounding like a dominant seventh"
+**Now:** for major, "a minor leading-tone seventh chord"; for minor, "a seventh chord on degree VII, sounding like a dominant seventh"
 
-**Why.** Two different statements had been run into one. In C major it is B — D — F — A: minor third, diminished fifth, minor seventh, that is a small leading seventh chord (§ 93), and it does not coincide with a dominant seventh. In A minor it is G — B — D — F: major third, perfect fifth, minor seventh, the structure of a dominant seventh (§ 54); it is the dominant seventh of the relative C major.
+**Why.** Two different statements had been run into one. In C major it is B — D — F — A: minor third, diminished fifth, minor seventh, that is a minor leading-tone seventh chord (§ 93), and it does not coincide with a dominant seventh. In A minor it is G — B — D — F: major third, perfect fifth, minor seventh, the structure of a dominant seventh (§ 54); it is the dominant seventh of the relative C major.
 
 ### § 96. Which third is surrounded by minor seconds
 

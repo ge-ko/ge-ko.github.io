@@ -50,7 +50,7 @@ Natural minor can therefore be obtained from natural major by lowering degrees I
 | There are three stable sounds, degrees I, III and V; I and V make a perfect fifth | There are three stable sounds, degrees I, III and V; I and V make a perfect fifth |
 | Degree III lies a major third from degree I | Degree III lies a minor third from degree I |
 | Together the stable sounds make a major triad (M3 + m3) | Together the stable sounds make a minor triad (m3 + M3) |
-| There are four unstable sounds (degrees II, IV, VI and VII). Together they make a small leading seventh chord | There are four unstable sounds (degrees II, IV, VI and VII). Together they make a seventh chord on degree VII, sounding like a dominant seventh |
+| There are four unstable sounds (degrees II, IV, VI and VII). Together they make a minor leading-tone seventh chord | There are four unstable sounds (degrees II, IV, VI and VII). Together they make a seventh chord on degree VII, sounding like a dominant seventh |
 | Of them two, degrees IV and VII, forming a tritone, surround from outside with minor seconds the lower major third of the tonic triad | Of them two, degrees II and VI, forming a tritone, surround from outside with minor seconds the upper major third of the tonic triad |
 | The remaining distances between unstable and the nearest stable sounds are major seconds | the same |
 | The directions of the tendencies are three upward and three downward, that is two towards each of the sounds of the tonic triad (one from above and one from below) | the same |
@@ -96,15 +96,15 @@ C D E F | G A =B c |]
 | --- | --- |
 | The stable sounds are the same as in natural major | The stable sounds are the same as in natural minor |
 | There are four unstable sounds, as in natural major, and the direction of their tendencies is the same | the same |
-| Together they make the leading-tone seventh chord | the same |
+| Together they make the diminished leading-tone seventh chord | the same |
 | But one of the tendencies, lowered VI – V, is sharper than in natural major, thanks to the minor second between the unstable and the stable sound | But one of the tendencies, raised VII – I, is sharper than in natural minor, thanks to the minor second between the unstable and the stable sound |
-| In harmonic major three unstable sounds resolve by a minor second; together they make the leading-tone seventh chord on degree VII without the third | In harmonic minor three unstable sounds resolve by a minor second; together they make the leading-tone seventh chord on degree VII without the fifth |
+| In harmonic major three unstable sounds resolve by a minor second; together they make the diminished leading-tone seventh chord on degree VII without the third | In harmonic minor three unstable sounds resolve by a minor second; together they make the leading-tone seventh chord on degree VII without the fifth |
 | Degrees III and VII, as in natural major, lie from the tonic at a major third and seventh; degree VI at a minor sixth. The tonic and dominant triads are major | Degrees III and VI, as in natural minor, lie from the tonic at a minor third and sixth; degree VII at a major seventh. The tonic and subdominant triads are minor |
 | The subdominant triad is minor, as in natural and harmonic minor | The dominant triad is major, as in natural and harmonic major |
 
 ```abc
 X:1
-T:The leading-tone seventh
+T:The diminished leading-tone seventh
 M:4/4
 L:1/4
 Q:1/4=80

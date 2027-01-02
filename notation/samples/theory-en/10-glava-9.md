@@ -288,13 +288,13 @@ K:C
 [B d f g]4 | [d f g b]4 | [f g b d']4 |]
 ```
 
-## § 93. The leading seventh chords
+## § 93. The leading-tone seventh chords
 
-**Leading** seventh chords are those built on degree VII of major and of harmonic minor. In natural major the seventh chord on degree VII is called the small leading seventh chord, since its seventh is minor. In harmonic major and harmonic minor the seventh chord on degree VII is called the diminished leading seventh chord, since its seventh is diminished.
+**Leading-tone** seventh chords are those built on degree VII of major and of harmonic minor. In natural major the seventh chord on degree VII is called the minor leading-tone seventh chord, since its seventh is minor. In harmonic major and harmonic minor the seventh chord on degree VII is called the diminished leading-tone seventh chord, since its seventh is diminished.
 
 ```abc
 X:1
-T:Leading seventh chord in C major
+T:Leading-tone seventh chord in C major
 M:4/4
 L:1/4
 Q:1/4=80
@@ -304,7 +304,7 @@ K:C
 
 ```abc
 X:1
-T:Diminished leading seventh in A minor
+T:Diminished leading-tone seventh in A minor
 M:4/4
 L:1/4
 Q:1/4=80
@@ -312,9 +312,9 @@ K:Am
 [^G B d f]4 | [A c e]4 |]
 ```
 
-Like all seventh chords, the leading seventh chords have three inversions.
+Like all seventh chords, the leading-tone seventh chords have three inversions.
 
-Both leading seventh chords resolve into the tonic triad with a doubled third, on the basis of the simplest tendency of the unstable sounds, including the two-way resolution of the tritones and the normal leading of the upper sound of the interval of a seventh a second downward.
+Both leading-tone seventh chords resolve into the tonic triad with a doubled third, on the basis of the simplest tendency of the unstable sounds, including the two-way resolution of the tritones and the normal leading of the upper sound of the interval of a seventh a second downward.
 
 ## § 94. The manifestation of chords in a melody
 
