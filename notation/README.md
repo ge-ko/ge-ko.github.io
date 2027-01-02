@@ -47,8 +47,13 @@ Sign-in: Dropbox uses the authorization code flow with PKCE and refresh tokens. 
 wants a client secret from web clients even with PKCE, so Drive uses Google's browser token flow, which
 lasts about an hour per sign-in.
 
-Google Drive access uses only the `drive.file` scope: the app sees the files it created, and any file the
-person picks with Google's Picker, which is loaded from `apis.google.com` when first asked for. The Picker's
+Google Drive access asks for two scopes. `drive.readonly` reads the whole Drive, so that links between the files of a book can be
+followed; `drive.file` is for saving, and covers the files the app created and those picked with Google's Picker. Someone may refuse
+the first: then only created and picked files are there. Both must be listed under Data Access in the Google Cloud project.
+`drive.readonly` is a restricted scope: until Google has verified the app, people see a warning and at most 100 can connect.
+The access token is in localStorage, which every page on the same origin can read.
+
+The Picker is loaded from `apis.google.com` when first asked for. The Picker's
 API key is restricted by website, so the page's `no-referrer` policy is relaxed while the Picker is open.
 
 Instrument samples come from `https://paulrosen.github.io/midi-js-soundfonts/`, for the scores of the open document, after the first tap or key on the page
@@ -75,8 +80,9 @@ A book is a folder of Markdown files and an index whose links are its contents, 
 at the top of the index gives `title`, `author` and `language`. Chapters are read when first wanted and saved one by one to where they
 came from. Each chapter is an entry in the browser's history; Alt+Page Up and Alt+Page Down turn the page.
 
-**Google Drive.** Under `drive.file`, picking a folder does not let the app see the files in it. So the person picks the folder and
-then the files, in Google's own picker. Their IDs are kept with the book in the Recent list.
+**Google Drive.** A single file opened from Drive becomes a book with its folder when a link in it to another Markdown file is
+followed; the file is found by its name in the same folder. Without `drive.readonly` the app cannot see into a folder, so the
+person picks the files in Google's own picker, and their IDs are kept with the book in the Recent list.
 
 **GitHub conflicts.** When GitHub refuses a save, the file is read again. If it is still the version the text is based on, the
 save is tried once more. If someone changed it, nothing is overwritten and the app offers to save under a new name.

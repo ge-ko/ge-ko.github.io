@@ -106,7 +106,7 @@ export class Book {
   }
   // What it takes to open it again, or null.
   get desc() { return this.folder.desc && { ...this.folder.desc, index: this.index, bookName: this.name }; }
-  get key() { const d = this.folder.desc; return d ? `book:${d.type}:${d.id}:${this.index}` : `book:${this.serial}`; }
+  get key() { const d = this.folder.desc; return d ? `book:${d.type}:${d.id || d.file?.id}:${this.index}` : `book:${this.serial}`; }
 
   // Reads the title and contents again from the index.
   update() {

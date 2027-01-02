@@ -114,7 +114,7 @@ function parse(text, apart = false) {
   for (const a of fragment.querySelectorAll('a[href]')) {
     if (!a.getAttribute('href').startsWith('#')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
   }
-  if (book && !apart) adoptLinks(fragment);
+  if (!apart) { if (book) adoptLinks(fragment); else if (inDrive()) adoptDriveLinks(fragment); }
   for (const table of fragment.querySelectorAll('table')) {
     const box = make('div', { className: 'table' });
     table.replaceWith(box);
@@ -142,7 +142,7 @@ function render({ now = false } = {}) {
   clearTimeout(renderTimer);
   renderTimer = null;
   if (doc.failed) return showFailure();
-  const fragment = parse(book ? splitFrontMatter(doc.text).body : doc.text);
+  const fragment = parse(splitFrontMatter(doc.text).body);
   const wanted = locateFences();
 
   // Same text first, then whatever is left, in order: that is a fence being edited.
@@ -263,7 +263,7 @@ function scoreChanged(slot, i, abc) {
 
 ui.doc.addEventListener('click', (e) => {
   const a = e.target.closest('a[href]');
-  if (book && bookLinks.has(a)) { e.preventDefault(); return followLink(bookLinks.get(a)); }
+  if (bookLinks.has(a) && (book || inDrive())) { e.preventDefault(); return book ? followLink(bookLinks.get(a)) : guard(followFromDrive)(bookLinks.get(a)); }
   if (!a?.getAttribute('href').startsWith('#')) return;
   e.preventDefault();
   let slug = a.getAttribute('href').slice(1);
@@ -490,12 +490,12 @@ ui.picker.onchange = guard(async () => {
   if (ui.picker.files[0]) await openPlainFile(ui.picker.files[0]);
 });
 
-async function openFromCloud(provider, id) {
+async function openFromCloud(provider, id, folder) {
   const f = await provider.open(id);
   if (f.text.includes('\0')) throw new Error(t('open.notText', { name: f.name }));
   closeDialogs();
-  show({ name: f.name, text: f.text, source: { type: provider.id, id: f.id, rev: f.rev } });
-  remember({ key: `${provider.id}:${f.id}`, type: provider.id, id: f.id, name: f.name });
+  show({ name: f.name, text: f.text, source: { type: provider.id, id: f.id, rev: f.rev, folder: f.folder || folder } });
+  remember({ key: `${provider.id}:${f.id}`, type: provider.id, id: f.id, name: f.name, folder: f.folder || folder });
 }
 
 async function openRecent(r) {
@@ -526,7 +526,7 @@ async function openRecent(r) {
     return remember(r);
   }
   notice(t('open.opening', { name: r.name }));
-  await openFromCloud(cloudById(r.type), r.id);
+  await openFromCloud(cloudById(r.type), r.id, r.folder);
   notice('');
 }
 
@@ -853,7 +853,7 @@ async function pickFromCloud(provider) {
   });
   if (!file || !mayLeave()) return;
   notice(t('open.opening', { name: file.name }));
-  await openFromCloud(provider, file.id);
+  await openFromCloud(provider, file.id, file.folder);
   notice('');
 }
 
@@ -1194,6 +1194,39 @@ function followLink(to) {
   if (tab) tab.opener = null;
   book.folder.blob(to.path).then((b) => showFile(b, to.path, tab)).catch((e) => { tab?.close(); report(e); });
 }
+// A single file opened from Drive becomes a book with its folder once a link in it is followed:
+// that finds the other files, and brings Back and the contents.
+const inDrive = () => !book && doc?.source.type === 'google';
+function adoptDriveLinks(fragment) {
+  for (const a of fragment.querySelectorAll('a[href]')) {
+    const to = resolveLink(doc.name, a.getAttribute('href'));
+    if (to?.kind !== 'chapter') continue;
+    bookLinks.set(a, to);
+    a.removeAttribute('target');
+    a.title ||= to.path;
+    a.href = '#';
+  }
+}
+let joining = false;
+async function followFromDrive(to) {
+  if (joining) return;
+  joining = true;
+  try {
+    const current = doc, { id, folder } = doc.source;
+    const opened = await Book.open(await openFolder({ type: 'google', id: folder || '', file: { id, name: doc.name } }), doc.name, doc.name);
+    if (doc !== current || book) return; // something else was opened meanwhile
+    doc.source = { type: 'book', book: opened.desc, path: doc.name, rev: doc.source.rev };
+    book = opened;
+    sidebar = narrow.matches ? false : choice('contents', true);
+    remembered(book);
+    showName();
+    drawBook();
+    placeInHistory('push');
+    render({ now: true });
+  } finally { joining = false; }
+  followLink(to);
+}
+
 // A file from someone's folder opens with this site's address, so only kinds that
 // cannot run scripts are shown; the rest are downloaded.
 const SHOWN = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif', pdf: 'application/pdf',

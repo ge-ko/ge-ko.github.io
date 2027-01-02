@@ -127,7 +127,8 @@ class DropboxFolder {
 
 // desc.id is a folder's ID, and desc.picked the files chosen for this book. Picking
 // a folder does not let the app see into it: under the drive.file scope only files
-// that were picked themselves, or that the app made, are there.
+// that were picked themselves, or that the app made, are there. A book that began with
+// one opened file has that file as desc.file, and no desc.id if Drive did not say where it is.
 class DriveFolder {
   constructor(desc) {
     this.desc = desc;
@@ -144,6 +145,7 @@ class DriveFolder {
     if (this.found.has(path)) return this.found.get(path);
     const parts = path.split('/'), name = parts.pop();
     let at = this.desc.id;
+    if (!parts.length && name === this.desc.file?.name) return this.desc.file.id; // another may have its name
     for (const part of parts) at &&= await this.child(at, part, true);
     // A subfolder itself may be out of sight though the file in it was picked.
     const picked = this.desc.picked.filter((f) => f.name === name);
@@ -154,7 +156,7 @@ class DriveFolder {
   }
   async list(path) {
     if (path) return [];
-    const files = await this.drive.find(`'${this.desc.id}' in parents`);
+    const files = this.desc.id ? await this.drive.find(`'${this.desc.id}' in parents`) : [];
     const names = new Set([...files.filter((f) => f.mimeType !== 'application/vnd.google-apps.folder'), ...this.desc.picked].map((f) => f.name));
     return [...names].map((name) => ({ name, folder: false }));
   }

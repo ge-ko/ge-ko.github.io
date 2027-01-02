@@ -111,13 +111,16 @@ function loadPicker() {
 // uses Google's own flow for pages without a server: the access token comes back
 // in the redirect's fragment. It lasts about an hour and there is no refresh token.
 // https://developers.google.com/identity/protocols/oauth2/javascript-implicit-flow
-const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
+// drive.readonly lets a book's links find the other files of its folder by name. drive.file is what
+// saving uses: it covers the files the app made and those picked in Google's own window.
+const DRIVE_READ = 'https://www.googleapis.com/auth/drive.readonly';
+const DRIVE_FILE = 'https://www.googleapis.com/auth/drive.file';
 
 class GoogleDrive extends Provider {
   id = 'google';
   configKey = 'googleClientId';
   placeholder = '1234567890-abc123.apps.googleusercontent.com';
-  get listLabel() { return t('google.list'); }
+  get listLabel() { return t(this.token?.reads ? 'google.listAll' : 'google.list'); }
   get pickLabel() { return t('google.pick'); }
 
   // The picker's API key and app ID (the project number, which also starts every
@@ -133,7 +136,7 @@ class GoogleDrive extends Provider {
     this.requireClientId();
     const hint = this.account?.email;
     this.leave('https://accounts.google.com/o/oauth2/v2/auth', {
-      response_type: 'token', scope: DRIVE_SCOPE, include_granted_scopes: 'false',
+      response_type: 'token', scope: `${DRIVE_READ} ${DRIVE_FILE}`, include_granted_scopes: 'false',
       ...(hint ? { login_hint: hint } : { prompt: 'select_account' }),
     });
   }
@@ -141,8 +144,10 @@ class GoogleDrive extends Provider {
   async finish(params) {
     const access = params.get('access_token');
     if (!access) throw new Error(t('google.noToken'));
-    if (!(params.get('scope') || '').split(' ').includes(DRIVE_SCOPE)) throw new Error(t('google.notGranted'));
-    this.token = { access, expires: Date.now() + Number(params.get('expires_in') || 3600) * 1000 };
+    const granted = (params.get('scope') || '').split(' ');
+    if (!granted.includes(DRIVE_FILE)) throw new Error(t('google.notGranted'));
+    // Someone may refuse the reading on Google's page. Then only picked files are there, as before.
+    this.token = { access, reads: granted.includes(DRIVE_READ), expires: Date.now() + Number(params.get('expires_in') || 3600) * 1000 };
     try {
       const { user } = await this.json('https://www.googleapis.com/drive/v3/about?fields=user(displayName,emailAddress)');
       this.token = { ...this.token, account: { name: user.displayName, email: user.emailAddress } };
@@ -163,6 +168,7 @@ class GoogleDrive extends Provider {
   freshAccess() {
     const token = this.token;
     if (!token) throw new NeedsSignIn(this, t('cloud.notConnected', { place: this.name }));
+    if (token.reads === undefined) throw new NeedsSignIn(this, t('google.widened')); // from before the app asked to read
     if (Date.now() > token.expires - 30000) throw this.signInAgain();
     return token.access;
   }
@@ -172,6 +178,7 @@ class GoogleDrive extends Provider {
     if (r.status === 401) throw this.signInAgain();
     if (!r.ok) {
       const body = await r.json().catch(() => null);
+      if (r.status === 403 && /NotAuthorized|insufficient/i.test(body?.error?.errors?.[0]?.reason)) throw new Error(t('google.mayNotSave'));
       if (r.status === 404) throw new Missing(t('google.noFile'));
       throw new Error(t('cloud.answered', { place: this.name, problem: body?.error?.message || r.status }));
     }
@@ -179,8 +186,8 @@ class GoogleDrive extends Provider {
   }
   async json(url, options) { return (await this.request(url, options)).json(); }
 
-  // Everything this app may see that matches a Drive query.
-  async find(query) {
+  // What this app may see that matches a Drive query, newest first.
+  async find(query, most = Infinity) {
     const files = [];
     let pageToken = '';
     do {
@@ -189,11 +196,12 @@ class GoogleDrive extends Provider {
       const page = await this.json(`https://www.googleapis.com/drive/v3/files?${q}`);
       files.push(...page.files);
       pageToken = page.nextPageToken;
-    } while (pageToken);
+    } while (pageToken && files.length < most);
     return files;
   }
   async list() {
-    const files = await this.find("mimeType != 'application/vnd.google-apps.folder'");
+    // Drive is inconsistent about the type of Markdown, but it is never a picture or a Google document.
+    const files = await this.find("(mimeType contains 'text/' or mimeType = 'application/octet-stream')", 600);
     return files.filter((f) => MARKDOWN.test(f.name)).map((f) => ({ id: f.id, name: f.name, modified: f.modifiedTime }));
   }
 
@@ -210,7 +218,7 @@ class GoogleDrive extends Provider {
     }
     if (!MARKDOWN.test(file.name)) throw new Error(t('google.wrongType', { name: file.name }));
     if (Number(file.sizeBytes) > 5e6) throw new Error(t('open.tooBig', { name: file.name }));
-    return { id: file.id, name: file.name };
+    return { id: file.id, name: file.name, folder: file.parentId };
   }
   // A folder, for a book. Google does not count this as picking the files in it.
   async pickFolder(ready) {
@@ -218,10 +226,10 @@ class GoogleDrive extends Provider {
       view: new picker.DocsView(picker.ViewId.FOLDERS).setIncludeFolders(true).setSelectFolderEnabled(true).setMode(picker.DocsViewMode.LIST) }));
     return docs ? { id: docs[0].id, name: docs[0].name } : null;
   }
-  // The files in that folder, several at once. Resolves to the Markdown ones.
+  // The files in that folder, or anywhere if it is not known, several at once. Resolves to the Markdown ones.
   async pickFiles(folder, ready) {
     const docs = await this.choose(ready, (picker) => ({ title: t('google.pickFilesTitle'), several: true,
-      view: new picker.DocsView(picker.ViewId.DOCS).setParent(folder).setIncludeFolders(true).setMode(picker.DocsViewMode.LIST) }));
+      view: (folder ? new picker.DocsView(picker.ViewId.DOCS).setParent(folder) : new picker.DocsView(picker.ViewId.DOCS)).setIncludeFolders(true).setMode(picker.DocsViewMode.LIST) }));
     return (docs || []).filter((f) => MARKDOWN.test(f.name)).map((f) => ({ id: f.id, name: f.name }));
   }
   async choose(ready, options) {
@@ -264,12 +272,12 @@ class GoogleDrive extends Provider {
     });
   }
 
-  meta(id) { return this.json(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}?fields=id,name,mimeType,headRevisionId,capabilities/canEdit`); }
+  meta(id) { return this.json(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}?fields=id,name,mimeType,headRevisionId,parents,capabilities/canEdit`); }
 
   async open(id) {
     const meta = await this.meta(id);
     const r = await this.request(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}?alt=media`);
-    return { id, name: meta.name, rev: meta.headRevisionId, text: await r.text() };
+    return { id, name: meta.name, rev: meta.headRevisionId, folder: meta.parents?.[0], text: await r.text() };
   }
   async blob(id) { return (await this.request(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}?alt=media`)).blob(); }
   async create(name, text) {
