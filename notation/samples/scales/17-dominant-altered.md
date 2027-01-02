@@ -12,7 +12,7 @@ T:C Lydian dominant
 M:4/4
 L:1/4
 K:C
-C D E ^F | G A _B C |]
+C D E ^F | G A _B c |]
 ```
 
 ## Phrygian dominant
@@ -25,7 +25,7 @@ T:C Phrygian dominant
 M:4/4
 L:1/4
 K:C
-C _D E F | G _A _B C |]
+C _D E F | G _A _B c |]
 ```
 
 ## Altered scales

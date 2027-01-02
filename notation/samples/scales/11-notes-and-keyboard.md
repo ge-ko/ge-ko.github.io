@@ -20,7 +20,7 @@ T:Middle C and the C an octave above
 M:4/4
 L:1/4
 K:C
-C, D, E, F, | G, A, B, C | c d e f | g a b c |]
+C D E F | G A B c |]
 ```
 
 ## Naming
