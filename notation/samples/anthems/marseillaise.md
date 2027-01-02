@@ -3,7 +3,7 @@
 Rouget de Lisle wrote words and music in Strasbourg in 1792, and the refrain - "Aux armes, citoyens" - is the part
 everyone knows. It became the French anthem in 1795.
 
-This is the tune of the first verse and the refrain, without the words. Play it as a march: even, and not too fast.
+This is the tune of the first verse and the refrain, with the words under the notes. Play it as a march: even, and not too fast.
 
 ```abc
 X:1
@@ -17,19 +17,29 @@ K:F
 V:1 clef=treble
 %%MIDI program 56
 C/ C > C | F2 F2 G2 G2 | c3 A F |
+w: Al-lons en-fants de la Pa-tri-e _
 z/ F/ A > F | D2 B4 G > E | F4 |
+w: Le jour de gloire est ar-ri-vé
 z2 F > G | A2 A2 A2 B > A | A2 G2 |
+w: Con-tre nous de la ty-ran-nie _
 z2 G > A | B2 B2 B2 c > B | A4 |
+w: L'é-ten-dard san-glant est le-vé
 z2 c > c | c2 A > F c2 A > F | C4 |
+w: En-ten-dez-vous dans les cam-pa-gnes
 z3/2 C/ C > E | G4 B2 G > E | G2 F2 |
+w: Mu-gir ces fé-ro-ces sol-dats _
 _E4 | D2 F > F F2 =E > F | G6 |
-z G | _A3 A A A B c | G6 |
-_A G | F3 F F _A G F | F2 E |
-z z2 z3/2 c/ || c4 - c > c A > F | G6 |
-z3/2 c/ | c4 - c > c A > F | G4 - G |
-z C2 | F4 z2 G2 | A4 |
-z4 | B4 c2 d2 | G4 - G |
-z d2 | c4-c > A B > G | F4 z2 |]
+w: Ils vien-nent jus-que dans vos bras
+z G | _A3 A A A B c | G6 | _A G |
+w: É-gor-ger vos fils, vos com-pa-gnes _
+F3 F F _A G F | F2 E | z z2 z3/2 c/ || c4 - c > c A > F |
+w: Aux ar-mes, ci-to-yens For-mez vos ba-tail-lons _ _
+G6 | z3/2 c/ | c4 - c > c A > F | G4 - G |
+w: Mar-chons, mar-chons _ _ _ Qu'un sang
+z C2 | F4 z2 G2 | A4 | z4 | B4 c2 d2 |
+w: im-pur _ A-breu-ve nos
+G4 - G | z d2 | c4-c > A B > G | F4 z2 |]
+w: sil-lons _ _ _ _ _ _ _
 V:2 clef=bass
 %%MIDI program 32
 C,/ C, > C, | F,2 F,2 G,2 G,2 | C3 A, F, |
@@ -39,13 +49,11 @@ z2 G, > A, | B,2 B,2 B,2 C > B, | A,4 |
 z2 C > C | C2 A, > F, C2 A, > F, | C,4 |
 z3/2 C,/ C, > E, | G,4 B,2 G, > E, | G,2 F,2 |
 _E,4 | D,2 F, > F, F,2 =E, > F, | G,6 |
-z G, | _A,3 A, A, A, B, C | G,6 |
-_A, G, | F,3 F, F, _A, G, F, | F,2 E, |
-z z2 z3/2 C/ || C4 - C > C A, > F, | G,6 |
-z3/2 C/ | C4 - C > C A, > F, | G,4 - G, |
-z C,2 | F,4 z2 G,2 | A,4 |
-z4 | B,4 C2 D2 | G,4 - G, |
-z D2 | C4-C > A, B, > G, | F,4 z2 |]
+z G, | _A,3 A, A, A, B, C | G,6 | _A, G, |
+F,3 F, F, _A, G, F, | F,2 E, | z z2 z3/2 C/ || C4 - C > C A, > F, |
+G,6 | z3/2 C/ | C4 - C > C A, > F, | G,4 - G, |
+z C,2 | F,4 z2 G,2 | A,4 | z4 | B,4 C2 D2 |
+G,4 - G, | z D2 | C4-C > A, B, > G, | F,4 z2 |]
 V:3 clef=treble
 %%MIDI program 52
 C/ C > C | F2 F2 G2 G2 | c3 A F |
@@ -55,13 +63,11 @@ z2 G > A | B2 B2 B2 c > B | A4 |
 z2 c > c | c2 A > F c2 A > F | C4 |
 z3/2 C/ C > E | G4 B2 G > E | G2 F2 |
 _E4 | D2 F > F F2 =E > F | G6 |
-z G | _A3 A A A B c | G6 |
-_A G | F3 F F _A G F | F2 E |
-z z2 z3/2 c/ || c4 - c > c A > F | G6 |
-z3/2 c/ | c4 - c > c A > F | G4 - G |
-z C2 | F4 z2 G2 | A4 |
-z4 | B4 c2 d2 | G4 - G |
-z d2 | c4-c > A B > G | F4 z2 |]
+z G | _A3 A A A B c | G6 | _A G |
+F3 F F _A G F | F2 E | z z2 z3/2 c/ || c4 - c > c A > F |
+G6 | z3/2 c/ | c4 - c > c A > F | G4 - G |
+z C2 | F4 z2 G2 | A4 | z4 | B4 c2 d2 |
+G4 - G | z d2 | c4-c > A B > G | F4 z2 |]
 V:4 clef=bass
 %%MIDI program 52
 C,/ C, > C, | F,2 F,2 G,2 G,2 | C3 A, F, |
@@ -71,13 +77,11 @@ z2 G, > A, | B,2 B,2 B,2 C > B, | A,4 |
 z2 C > C | C2 A, > F, C2 A, > F, | C,4 |
 z3/2 C,/ C, > E, | G,4 B,2 G, > E, | G,2 F,2 |
 _E,4 | D,2 F, > F, F,2 =E, > F, | G,6 |
-z G, | _A,3 A, A, A, B, C | G,6 |
-_A, G, | F,3 F, F, _A, G, F, | F,2 E, |
-z z2 z3/2 C/ || C4 - C > C A, > F, | G,6 |
-z3/2 C/ | C4 - C > C A, > F, | G,4 - G, |
-z C,2 | F,4 z2 G,2 | A,4 |
-z4 | B,4 C2 D2 | G,4 - G, |
-z D2 | C4-C > A, B, > G, | F,4 z2 |]
+z G, | _A,3 A, A, A, B, C | G,6 | _A, G, |
+F,3 F, F, _A, G, F, | F,2 E, | z z2 z3/2 C/ || C4 - C > C A, > F, |
+G,6 | z3/2 C/ | C4 - C > C A, > F, | G,4 - G, |
+z C,2 | F,4 z2 G,2 | A,4 | z4 | B,4 C2 D2 |
+G,4 - G, | z D2 | C4-C > A, B, > G, | F,4 z2 |]
 ```
 
 ## The words
