@@ -6,7 +6,7 @@ The tune comes from the public-domain transcription of this anthem on Wikimedia 
 
 ## The words
 
-Tian Han's words, in Chinese, as they are sung.
+Tian Han's words, in Chinese, as they are sung. The text may still be protected in the United States until 2039; in China and in Europe it is free.
 
 起来！不愿做奴隶的人们！<br>
 把我们的血肉，筑成我们新的长城！<br>
