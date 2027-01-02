@@ -432,7 +432,7 @@ addEventListener('beforeunload', (e) => { if (doc?.dirty && !leaving) e.preventD
 
 async function openSample(id) {
   const name = `${id}.md`;
-  const r = await fetch(`samples/${name}`).catch(() => null);
+  const r = await fetch(`samples/${name}`, { cache: 'no-cache' }).catch(() => null);
   if (!r?.ok) throw new Error(t('samples.failed'));
   const text = await r.text();
   closeDialogs();

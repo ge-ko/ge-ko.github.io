@@ -178,7 +178,8 @@ class SampleFolder {
   constructor(desc) { this.desc = desc; }
   async list() { return [{ name: 'index.md', folder: false }]; }
   async get(path) {
-    const r = await fetch(this.desc.id + path.split('/').map(encodeURIComponent).join('/')).catch(() => null);
+    // Asked for afresh: a browser may otherwise show a chapter as it was ten minutes ago.
+    const r = await fetch(this.desc.id + path.split('/').map(encodeURIComponent).join('/'), { cache: 'no-cache' }).catch(() => null);
     if (!r) throw new Error(t('samples.failed'));
     if (!r.ok) throw new Missing(t('book.noFile', { name: path }));
     return r;
