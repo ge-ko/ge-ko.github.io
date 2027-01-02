@@ -228,7 +228,7 @@ A B c d | e f g a | [K:Ab] A B c d | e f g a |]
 
 The **accidental signs** required to form a particular key of natural major are placed at the clef at the start of the staff. Such signs, as is well known ([§ 12](03-glava-2.md#12-the-derived-degrees-of-the-pitch-series-alteration-and-altered-degrees-accidentals)), are called **key signatures**.
 
-Key signatures are always of one kind: sharps only, or flats only. Keys are accordingly divided into sharp keys and flat keys. Sharps and flats at the key are always written in a definite order (see §[§ 70](08-glava-7.md#70-sharp-keys)–72).
+Key signatures are always of one kind: sharps only, or flats only. Keys are accordingly divided into sharp keys and flat keys. Sharps and flats at the key are always written in a definite order (see §[§ 70](08-glava-7.md#70-sharp-keys)–[72](#72-enharmonic-equality-of-keys)).
 
 ## § 70. Sharp keys
 

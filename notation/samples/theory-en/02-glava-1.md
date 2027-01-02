@@ -34,7 +34,7 @@ The musical system and its pitch series are seen most clearly on the piano (upri
 
 The musical system, being generally accepted, is a norm of correct and desirable relations of sounds in pitch. In musical practice, however, only an approximation to this norm is attainable, both in singing and in playing instruments. Each sound of the system, which theoretically ought to correspond to a strictly definite frequency of vibration, corresponds in practice to one of a whole series of frequencies close to one another, which together form a whole band (a "zone").
 
-To ensure the correct construction (manufacture) of musical instruments, and also the performance of music at the correct pitch, an instrument called the tuning fork is used. It is a small two-pronged fork, more rarely a little pipe, from which a sound of a definite standard pitch is drawn, most often a¹ (the a of the first octave, see §[§ 4](02-glava-1.md#4-the-degree-the-principal-degrees-of-the-pitch-series-and-their-names) and 7), for which 440 vibrations a second has been officially established.
+To ensure the correct construction (manufacture) of musical instruments, and also the performance of music at the correct pitch, an instrument called the tuning fork is used. It is a small two-pronged fork, more rarely a little pipe, from which a sound of a definite standard pitch is drawn, most often a¹ (the a of the first octave, see §[§ 4](02-glava-1.md#4-the-degree-the-principal-degrees-of-the-pitch-series-and-their-names) and [7](#7-the-octave-system)), for which 440 vibrations a second has been officially established.
 
 ## § 4. The degree. The principal degrees of the pitch series and their names
 

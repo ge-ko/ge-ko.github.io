@@ -25,7 +25,7 @@ K:C
 ## § 66. 音阶。自然大调。四音列
 
 
-![A piano keyboard with the C major scale marked](img/scale.svg)
+![钢琴键盘，标出 C 大调音阶](img/scale.svg)
 
 调式的音按音高次序从主音到主音排列，称为**音阶**。音阶可以是上行的和下行的。
 

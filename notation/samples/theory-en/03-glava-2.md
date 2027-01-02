@@ -7,7 +7,7 @@ Designating very high and very low sounds requires a large number of ledger line
 ## § 11. Tuning. The idea of equal temperament. The semitone. The whole tone
 
 
-![A piano keyboard: a tone between C and D, a semitone between E and F](img/tones.svg)
+![A piano keyboard: a whole tone from C to D, a semitone from E to F](img/tones.svg)
 
 Tuning is the totality of the constant relations in pitch between the sounds of the musical system.
 

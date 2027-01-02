@@ -58,7 +58,7 @@ The example was not changed: in the first bar it shows a minor sixth, in the sec
 
 **Now:** the caption "Tendency: B to C"
 
-**Why.** A tendency is defined in this same paragraph as an attraction to a stable sound a second away. A second above B lies C: B is the upward leading sound, degree VII, and it tends upward, VII–I (§[§ 67](08-glava-7.md#67-the-notation-and-names-of-the-degrees-of-a-mode) and 68). The word "downward" contradicted this.
+**Why.** A tendency is defined in this same paragraph as an attraction to a stable sound a second away. A second above B lies C: B is the upward leading sound, degree VII, and it tends upward, VII–I (§[§ 67](08-glava-7.md#67-the-notation-and-names-of-the-degrees-of-a-mode) and [68](08-glava-7.md#68-the-properties-of-the-degrees-of-the-major-mode)). The word "downward" contradicted this.
 
 The notes of the example were not changed: C is written below B in them, though by sense it is the nearest C above it.
 
@@ -178,7 +178,7 @@ The example at this place was left unchanged and shows the older reading: the la
 
 **Now:** "less definite in colour (I, II, IV, V)"
 
-**Why.** Parallel major and minor differ in degrees III, VI and VII, while I, II, IV and V have the same pitch (§[§ 96](11-glava-10.md#96-a-comparative-survey-of-natural-major-and-minor) and 99). Degree III, on the contrary, determines the mode most surely, and this same paragraph calls it the most characteristic.
+**Why.** Parallel major and minor differ in degrees III, VI and VII, while I, II, IV and V have the same pitch (§[§ 96](11-glava-10.md#96-a-comparative-survey-of-natural-major-and-minor) and [99](11-glava-10.md#99-brief-general-conclusions)). Degree III, on the contrary, determines the mode most surely, and this same paragraph calls it the most characteristic.
 
 The example at this place was left unchanged and shows the older reading: its melody includes E, degree III of C major.
 

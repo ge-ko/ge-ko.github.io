@@ -7,7 +7,7 @@
 ## § 11. 律制。关于十二平均律的概念。半音。全音
 
 
-![A piano keyboard: a tone between C and D, a semitone between E and F](img/tones.svg)
+![钢琴键盘：C 到 D 是全音，E 到 F 是半音](img/tones.svg)
 
 乐音体系中各音之间固定的音高关系，称为律制。
 

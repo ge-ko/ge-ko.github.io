@@ -97,7 +97,7 @@ C, C | c c' |]
 ## § 7. 八度体系
 
 
-![A piano keyboard with one octave marked](img/keyboard.svg)
+![钢琴键盘，标出一个八度](img/keyboard.svg)
 
 要通观乐音体系的音列，仍然可以借助钢琴键盘，因为它的88个白键和黑键对应于音列的88个声音，并且如上所述几乎完全包括了音列。
 
