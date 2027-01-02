@@ -34,11 +34,11 @@ Q:1/4=84
 V:1 clef=treble
 %%MIDI program 19
 d | d2BBB2cd | d2cBA2zc |
-w: Du gam-la, du fri-a, du fjäll-hö-ga nord _
+w: Du gam-la, du fri-a, du fjäll-hö-ga nord Du
 c2AB cAdB | G4F2zF |
-w: Du tys-ta, du gläd-je-ri-ka skö-na
+w: tys-ta, du gläd-je-ri-ka skö-na Jag
 B2BcA2AB | G>F GA F2z |
-w: Jag häl-sar dig, vä-nas-te land up-på jord
+w: häl-sar _ dig, vä-nas-te land up-på jord
 |: F | B>A Bc dBed | c4B2 z :|
 w: Din sol, din him-mel, di-na äng-der grö-na
 V:2 clef=bass

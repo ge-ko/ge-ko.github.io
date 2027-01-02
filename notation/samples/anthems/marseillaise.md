@@ -25,21 +25,21 @@ w: Con-tre nous de la ty-ran-nie _
 z2 G > A | B2 B2 B2 c > B | A4 |
 w: L'é-ten-dard san-glant est le-vé
 z2 c > c | c2 A > F c2 A > F | C4 |
-w: En-ten-dez-vous dans les cam-pa-gnes
+w: L'é-ten-dard san- _ glant est le-vé
 z3/2 C/ C > E | G4 B2 G > E | G2 F2 |
-w: Mu-gir ces fé-ro-ces sol-dats _
+w: En-ten-dez-vous dans les cam-pa-gnes
 _E4 | D2 F > F F2 =E > F | G6 |
-w: Ils vien-nent jus-que dans vos bras
+w: Mu-gir ces fé-ro-ces sol-dats
 z G | _A3 A A A B c | G6 | _A G |
-w: É-gor-ger vos fils, vos com-pa-gnes _
+w: Ils vien-nent jus-que dans vos bras É-gor-
 F3 F F _A G F | F2 E | z z2 z3/2 c/ || c4 - c > c A > F |
-w: Aux ar-mes, ci-to-yens For-mez vos ba-tail-lons _ _
+w: ger vos fils, vos com- _ pa-gnes Aux ar- _ mes, ci-to-
 G6 | z3/2 c/ | c4 - c > c A > F | G4 - G |
-w: Mar-chons, mar-chons _ _ _ Qu'un sang
+w: yens For-mez _ vos ba-tail-lons _
 z C2 | F4 z2 G2 | A4 | z4 | B4 c2 d2 |
-w: im-pur _ A-breu-ve nos
+w: Mar-chons, mar-chons Qu'un sang im-
 G4 - G | z d2 | c4-c > A B > G | F4 z2 |]
-w: sil-lons _ _ _ _ _ _ _
+w: pur _ A-breu- _ ve nos sil-lons
 V:2 clef=bass
 %%MIDI program 32
 C,/ C, > C, | F,2 F,2 G,2 G,2 | C3 A, F, |

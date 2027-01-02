@@ -47,19 +47,19 @@ Q:1/4=84
 V:1 clef=treble
 %%MIDI program 19
 |: F3  G A2 G2 | B2 A2 GE F2 |
-w: Ein-ig-keit und Recht und Frei-heit
+w: Ei-nig-keit und Recht und Frei- _ heit
+w: Da-nach laßt uns al-le stre- _ ben
 d2 c2   B2 A2 | G2 AF c4 :|
-w: Für das deut-sche Va-ter-land
+w: Für das deut-sche Va-ter- _ land
+w: Brü-der-lich mit Herz und _ Hand
 G2 A2 GE C2 | B2 A2 GE C2 |
-w: Da-nach laßt uns al-le stre-ben
+w: Ei-nig-keit _ und Recht und Frei- _ heit
 c2 B2   A3  A | =B3  B c4 |
-w: Brü-der-lich mit Herz und Hand
+w: Sind des Glü-ckes Un-ter-pfand
 |: f3  e ed c2 | d3  c cB A2 |
-w: Ein-ig-keit und Recht und Frei-heit
-w: Blüh' im Glan-ze die-ses Glü-ckes
+w: Blüh' im Glan- _ ze die-ses Glü- _ ckes
 G3 A/B/ cd BG | F2 AG F4 :|
-w: Sind des Glü-ckes Un-ter-pfand _ _ _
-w: Blü-he deut-sches Va-ter-land _ _ _ _
+w: Blü-he _ deut- _ sches _ Va-ter- _ land
 V:2 clef=bass
 %%MIDI program 32
 |: F,3  G, A,2 G,2 | B,2 A,2 G,E, F,2 |
