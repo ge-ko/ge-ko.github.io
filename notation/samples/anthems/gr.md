@@ -9,13 +9,21 @@ The tune comes from the public-domain transcription of this anthem on Wikimedia 
 Dionysios Solomos wrote the Hymn to Liberty in 1823, in Greek; the anthem is its first stanza.
 
 Σὲ γνωρίζω ἀπὸ τὴν κόψι<br>
+Se gnorizo apo tin kopsi<br>
 τοῦ σπαθιοῦ τὴν τρομερή,<br>
+tou spathiou tin tromeri,<br>
 σὲ γνωρίζω ἀπὸ τὴν ὄψι,<br>
+se gnorizo apo tin opsi,<br>
 ποὺ μὲ βία μετράει τὴ γῆ.<br>
+pou me via metrai ti gi.<br>
 Ἀπ' τὰ κόκκαλα βγαλμένη<br>
+Ap' ta kokkala vgalmeni<br>
 τῶν Ἑλλήνων τὰ ἱερά,<br>
+ton Ellinon ta iera,<br>
 καὶ σὰν πρῶτα ἀνδρειωμένη,<br>
-χαῖρε, ὢ χαῖρε, Ἐλευθεριά!
+ke san prota andreiomeni,<br>
+χαῖρε, ὢ χαῖρε, Ἐλευθεριά!<br>
+chere, o chere, Eleftheria!
 
 ```abc
 X:1

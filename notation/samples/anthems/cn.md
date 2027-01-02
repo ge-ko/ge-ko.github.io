@@ -9,14 +9,23 @@ The tune comes from the public-domain transcription of this anthem on Wikimedia 
 Tian Han's words, in Chinese, as they are sung. The text may still be protected in the United States until 2039; in China and in Europe it is free.
 
 起来！不愿做奴隶的人们！<br>
+Qilai! Buyuan zuo nuli de renmen!<br>
 把我们的血肉，筑成我们新的长城！<br>
+Ba women de xinrou, zhu cheng women xin de Changcheng!<br>
 中华民族到了最危险的时候，<br>
+Zhonghua minzu dao le zui weixian de shihou,<br>
 每个人被迫着发出最后的吼声。<br>
+mei ge ren beipo zhe fachu zuihou de housheng.<br>
 起来！起来！起来！<br>
+Qilai! Qilai! Qilai!<br>
 我们万众一心，<br>
+Women wanzhong yixin,<br>
 冒着敌人的炮火，前进！<br>
+Mao zhe diren de paohuo, qianjin!<br>
 冒着敌人的炮火，前进！<br>
-前进！前进！进！
+Mao zhe diren de paohuo, qianjin!<br>
+前进！前进！进！<br>
+Qianjin! Qianjin! Jin!
 
 ```abc
 X:1

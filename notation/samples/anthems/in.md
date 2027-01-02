@@ -9,12 +9,19 @@ The tune comes from the public-domain transcription of this anthem on Wikimedia 
 Rabindranath Tagore's words, in Bengali, the language he wrote them in.
 
 জনগণমন-অধিনায়ক জয় হে ভারতভাগ্যবিধাতা!<br>
+Jana gana mana adhinayaka jaya he Bharata bhagya vidhata!<br>
 পঞ্জাব সিন্ধু গুজরাট মরাঠা দ্রাবিড় উৎকল বঙ্গ<br>
+Panjaba Sindhu Gujarata Maratha Dravida Utkala Banga<br>
 বিন্ধ্য হিমাচল যমুনা গঙ্গা উচ্ছলজলধিতরঙ্গ<br>
+Vindhya Himachala Yamuna Ganga Uchchhala jaladhi taranga<br>
 তব শুভ নামে জাগে, তব শুভ আশিষ মাগে,<br>
+Taba shubha name jage, taba shubha ashisha mage,<br>
 গাহে তব জয়গাথা।<br>
+Gahe taba jaya gatha.<br>
 জনগণমঙ্গলদায়ক জয় হে ভারতভাগ্যবিধাতা!<br>
-জয় হে, জয় হে, জয় হে, জয় জয় জয় জয় হে॥
+Jana gana mangala dayaka jaya he Bharata bhagya vidhata!<br>
+জয় হে, জয় হে, জয় হে, জয় জয় জয় জয় হে॥<br>
+Jaya he, jaya he, jaya he, jaya jaya jaya jaya he.
 
 ```abc
 X:1

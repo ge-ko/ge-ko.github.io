@@ -34,24 +34,34 @@ V:1 clef=treble
 %%MIDI program 40
 (FG) AB c2 c2 | (=dc) (df) c4 |
 w: כֹּל _ עוֹד בַּ-לֵּ-בָב פְּ- _ נִי- _ מָה
+w: Kol _ od ba-le-vav pe- _ ni- _ ma
 B2 BB A2 A2 | (GF) (GA) F4 |
 w: נֶ-פֶשׁ יְ-הוּ-דִי הוֹ- _ מִ- _ יָּה,‏
+w: ne-fesh ye-hu-di ho- _ mi- _ ya,
 FG (AB) c2 c2 | (=dc) (df) c4 |
 w: וּלְ-פַ-אֲ-תֵי מִזְ-רָח קָ- _ דִי- _ מָה,‏
+w: ul-fa-a-tei miz-rach ka- _ di- _ ma,
 B2 BB A2 A2 | (GF) (GA) F4 |
 w: עַ-יִן לְ-צִ-יּוֹן צוֹ- _ פִ- _ יָּה;‏
+w: a-yin le-tzi-yon tzo- _ fi- _ ya;
 F2 f2 f2 f2 | ef (e=d) c4 |
 w: עוֹד לֹא אָבְ-דָה תִקְ-וָ-תֵ- _ נוּ,‏
+w: od lo av-da tik-va-te- _ nu,
 F2 f2 f2 f2 | ef (e=d) c4 |
 w: הַ-תִּקְ-וָה בַּת שְׁנוֹת אַלְ-פַּ- _ יִם,‏
+w: ha-tik-va bat shnot al-pa- _ yim,
 e2 ee A2 A2 | (Bc) (=de) (c2B)A |
 w: לִהְ-יוֹת עַם חָפְ-שִׁי בְּ- _ אַרְ- _ צֵ- _ נוּ,‏
+w: lih-yot am chof-shi be- _ ar- _ tze- _ nu,
 B2 B2 A2 A3/2A/ | GF (GA) F4 |
 w: אֶ-רֶץ צִ-יּוֹן וִי-רוּ-שָׁ-לַ- _ יִם.‏
+w: e-retz tzi-yon vi-ru-sha-la- _ yim.
 B2 BB A2 A2 | (Bc) (=de) (c2B)A |
 w: לִהְ-יוֹת עַם חָפְ-שִׁי בְּ- _ אַרְ- _ צֵ- _ נוּ,‏
+w: lih-yot am chof-shi be- _ ar- _ tze- _ nu,
 B2 B2 A2 A3/2A/ | GF (GA) F4 |]
 w: אֶ-רֶץ צִ-יּוֹן וִי-רוּ-שָׁ-לַ- _ יִם.‏
+w: e-retz tzi-yon vi-ru-sha-la- _ yim.
 V:2 clef=bass
 %%MIDI program 32
 (F,G,) A,B, C2 C2 | (=DC) (DF) C4 |
