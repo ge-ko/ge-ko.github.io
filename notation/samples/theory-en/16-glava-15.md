@@ -108,8 +108,8 @@ Already in one-bar units the organisation of the sound relations, rhythm among t
 Ascending rhythmic groupings (formulas or figures) have no heavy beat at the beginning and reach towards it as towards a metrical support, as towards a goal. They are therefore often more active than descending ones, which begin from the metrical support.
 
 ```abc
-T:An ascending grouping
 X:1
+T:An ascending grouping
 M:4/4
 L:1/4
 Q:1/4=80
@@ -148,8 +148,8 @@ C D E F | G4 | A B c d | e4 |]
 2. **Summation** is a succession of two or more structures followed by a longer structure, often equal to their sum: 2+2=4, 1+1=2, 1/2+1/2=1 and so on (see examples 371a and b).
 
 ```abc
-T:Summation: 1 plus 1 makes 2
 X:1
+T:Summation: 1 plus 1 makes 2
 M:2/4
 L:1/4
 Q:1/4=80
@@ -160,8 +160,8 @@ C D | E F | G2 | A2 |]
 3. **Fragmentation** is a succession of some structure followed by two or more shorter structures, often equal to it in sum: 4=2+2, 2=1+1, 1=1/2+1/2 and so on (see example 85b).
 
 ```abc
-T:Fragmentation: 2 into 1 plus 1
 X:1
+T:Fragmentation: 2 into 1 plus 1
 M:2/4
 L:1/4
 Q:1/4=80
@@ -188,8 +188,8 @@ c d e f | c d e f |]
 2. **Ornamented repetition**, that is repetition with new sounds added (Beethoven, sonata op. 31 no. 3, example 366; Rimsky-Korsakov, The Tsar's Bride).
 
 ```abc
-T:Ornamented repetition
 X:1
+T:Ornamented repetition
 M:4/4
 L:1/4
 Q:1/4=80
@@ -224,8 +224,8 @@ c d e f |]
 ```
 
 ```abc
-T:The same figure inverted
 X:1
+T:The same figure inverted
 M:4/4
 L:1/4
 Q:1/4=80
@@ -258,8 +258,8 @@ c d e f c d e f |]
 6. **Stretching of the melodic intervals**, that is replacing them by wider ones, and **compression of the melodic intervals**, that is replacing them by narrower ones (Schubert, "Mein Zuflucht", example 370).
 
 ```abc
-T:Stretching of intervals
 X:1
+T:Stretching of intervals
 M:4/4
 L:1/4
 Q:1/4=80

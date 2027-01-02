@@ -41,8 +41,8 @@ In the book transposition is shown by Glinka's romance "I would like in a single
 In transposition by a chromatic semitone upward or downward the key signature of the former key must be replaced by the key signature of the key lying that semitone from the original. All the notes stay where they are. The accidentals are replaced in such a way that each of them keeps its raising or lowering meaning.
 
 ```abc
-T:C major moved up a semitone
 X:1
+T:C major moved up a semitone
 M:4/4
 L:1/4
 Q:1/4=80
@@ -57,8 +57,8 @@ This method too is designed so that the notes stay where they are. To carry it o
 This method is used for transposing in the course of performance. It is convenient only for those whom reading notes in various clefs does not trouble.
 
 ```abc
-T:The same melody in alto clef
 X:1
+T:The same melody in alto clef
 M:4/4
 L:1/4
 Q:1/4=80
@@ -87,8 +87,8 @@ K:C
 ```
 
 ```abc
-T:Horn in F: as it sounds
 X:1
+T:Horn in F: as it sounds
 M:4/4
 L:1/4
 Q:1/4=80

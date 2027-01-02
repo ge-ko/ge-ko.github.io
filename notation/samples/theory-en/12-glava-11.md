@@ -211,7 +211,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"лидийский"F G A B | c d e f | "ионийский"C D E F | G A B c | "миксолидийский"G A B c | d e f g |]
+"Lydian"F G A B | c d e f | "Ionian"C D E F | G A B c | "Mixolydian"G A B c | d e f g |]
 ```
 
 In the book the special modes are shown by passages: the Dorian by Lyadov, op. 15 no. 2, a mazurka; the Phrygian by Rimsky-Korsakov, Mlada; the Lydian by Grieg, op. 72 no. 4, a halling; the Mixolydian by a Russian folk song from Rimsky-Korsakov's collection. The passages are not reprinted here.
@@ -261,7 +261,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:Am
-A, B, "ув.2"C ^D | E "ув.2"F ^G A |]
+A, B, "A2"C ^D | E "A2"F ^G A |]
 ```
 
 Let us call the **dominant mode of minor** a mode in which the dominant of one of the kinds of minor serves as the chief support, that is the tonic. The book shows how modes resting on the dominant, C, are formed from F minor of various kinds (example 303).

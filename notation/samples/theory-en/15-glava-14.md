@@ -232,8 +232,8 @@ The **short grace note** is an ornament consisting of one or several very short 
 A short grace note of one sound is shown by a small eighth note with its stem and flag crossed diagonally. The stem of the grace note is always written upward. The note is joined by a slur to the following note.
 
 ```abc
-T:Short grace note: written
 X:1
+T:Short grace note: written
 M:none
 L:1/8
 Q:1/4=80
@@ -242,8 +242,8 @@ K:C
 ```
 
 ```abc
-T:Short grace note: played
 X:1
+T:Short grace note: played
 M:none
 L:1/8
 Q:1/4=80
@@ -284,8 +284,8 @@ d2 c2 |]
 If the main sound is shown by a dotted note, the length of this grace note is equal to two thirds of its length.
 
 ```abc
-T:Long grace note before a dotted note
 X:1
+T:Long grace note before a dotted note
 M:none
 L:1/8
 Q:1/4=80
@@ -302,8 +302,8 @@ A **mordent** is an ornament consisting of a short auxiliary sound placed betwee
 1. The plain mordent has the upper auxiliary sound. An accidental above the mordent sign refers to that upper auxiliary.
 
 ```abc
-T:Mordent: written
 X:1
+T:Mordent: written
 M:none
 L:1/8
 Q:1/4=80
@@ -312,8 +312,8 @@ K:C
 ```
 
 ```abc
-T:Mordent: played
 X:1
+T:Mordent: played
 M:none
 L:1/8
 Q:1/4=80
@@ -386,8 +386,8 @@ K:C
 ```
 
 ```abc
-T:Trill: played
 X:1
+T:Trill: played
 M:none
 L:1/16
 Q:1/4=80
@@ -404,8 +404,8 @@ At the end of a trill the lower auxiliary and the main sound once more are very 
 **Arpeggiato** (or arpeggio) is the rapid taking of the sounds of a chord in succession from the bottom upward. In old music it is mostly played at the expense of the main length of the chord. It is shown by a vertical wavy line to the left of the notes of each chord that is to be played so.
 
 ```abc
-T:Arpeggiato: chord and its playing
 X:1
+T:Arpeggiato: chord and its playing
 M:none
 L:1/8
 Q:1/4=80

@@ -45,7 +45,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:Am
-"м.2"B C "м.2"D | [A c e]4 |]
+"m2"B C "m2"D | [A c e]4 |]
 ```
 
 The remaining surroundings of the sounds of the tonic triad are major seconds (example 187). In D minor the tonic D is surrounded by C and E, and below the fifth A lies G at a whole tone; above it, at a semitone, lies B flat:
@@ -57,7 +57,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:Dm
-"б.2"C D "б.2"E | "б.2"G A "б.2"B |]
+"M2"C D "M2"E | "M2"G A "M2"B |]
 ```
 
 The names of the degrees stay the same as in major. For precision it is better to call degree VII the natural ascending leading tone, as distinct from the leading tone of harmonic minor (§ 81), which rises by a semitone.
@@ -186,7 +186,7 @@ M:2/4
 L:1/4
 Q:1/4=80
 K:Am
-"ув.2"F ^G | A2 |]
+"A2"F ^G | A2 |]
 ```
 
 In example 192b this augmented second sounds in the melody of the Russian folk song "More, my sea" from Balakirev's collection; the passage is not reprinted here.

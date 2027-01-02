@@ -39,7 +39,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"б.3"E "м.3"_E | "б.6"A "м.6"_A | "б.7"B "м.7"_B |]
+"M3"E "m3"_E | "M6"A "m6"_A | "M7"B "m7"_B |]
 ```
 
 Natural minor can therefore be obtained from natural major by lowering degrees III, VI and VII by a chromatic semitone. Conversely, natural major can be obtained from natural minor by raising degrees III, VI and VII by a chromatic semitone.
@@ -84,7 +84,7 @@ C D E F | G _A B c |]
 
 ```abc
 X:1
-T:Harmonic A minor
+T:Harmonic C minor
 M:4/4
 L:1/4
 Q:1/4=80
@@ -109,7 +109,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"в до мажоре"[B d f _a]4 | "в ля миноре"[^G B d f]4 |]
+"in C major"[B d f _a]4 | "in A minor"[^G B d f]4 |]
 ```
 
 ## § 98. A comparative survey of the melodic modes
@@ -154,7 +154,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"мажор"[c e g]4 | "минор"[c _e g]4 |]
+"major"[c e g]4 | "minor"[c _e g]4 |]
 ```
 
 Degrees VI and VII, though they do influence the colour of the mode, are changeable. The other degrees (I, II, IV, V) influence the colour of the mode in natural, harmonic and melodic major and minor to a far smaller degree.
@@ -202,7 +202,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"б.3"C E | "м.3"C _E |]
+"M3"C E | "m3"C _E |]
 ```
 
 ```abc
@@ -212,7 +212,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"б.6"C A | "м.6"C _A | "б.7"C B | "м.7"C _B |]
+"M6"C A | "m6"C _A | "M7"C B | "m7"C _B |]
 ```
 
 ## § 102. The idea of the meaning of stability and instability
