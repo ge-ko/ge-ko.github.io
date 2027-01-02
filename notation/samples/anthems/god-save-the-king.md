@@ -24,16 +24,16 @@ w: Long live our no-ble King
 A G F | G3 |
 w: God save the King
 d d d | d>c B | c c c | c>B A |
-w: Send him vic-to-rious Hap-py and glo-rious Long to
+w: Send him vic-to-ri-ous Hap-py and glo-ri-ous
 B (c/2B/2) (A/G/) | B>c d | e/c/ B A | G3 |]
-w: reign o-ver us _ God save the King _ _ _ _
+w: Long to_ reign_ o-ver us God_ save the King
 V:2 clef=bass
 %%MIDI program 32
 G, G, A, | F,>G, A, |
 B, B, C | B,>A, G, |
 A, G, F, | G,3 |
 D D D | D>C B, | C C C | C>B, A, |
-B, (C/2B,/2) (A,/G,/) | B>c d | E/C/ B, A, | G,3 |]
+B, (C/2B,/2) (A,/G,/) | B,>C D | E/C/ B, A, | G,3 |]
 V:3 clef=treble
 %%MIDI program 52
 G G A | F>G A |
@@ -47,7 +47,7 @@ G, G, A, | F,>G, A, |
 B, B, C | B,>A, G, |
 A, G, F, | G,3 |
 D D D | D>C B, | C C C | C>B, A, |
-B, (C/2B,/2) (A,/G,/) | B>c d | E/C/ B, A, | G,3 |]
+B, (C/2B,/2) (A,/G,/) | B,>C D | E/C/ B, A, | G,3 |]
 ```
 
 ## The words
