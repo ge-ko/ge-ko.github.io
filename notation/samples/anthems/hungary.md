@@ -1,4 +1,4 @@
-# Himnusz (Hungary)
+# Hungary — Himnusz
 
 Ferenc Kolcsey wrote the poem in 1823, Ferenc Erkel set it in 1844, and it has been Hungary's anthem ever since. The
 opening line asks God to bless the nation, and it is sung slowly, as a hymn rather than a march.

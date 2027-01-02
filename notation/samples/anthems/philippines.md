@@ -1,4 +1,4 @@
-# Lupang Hinirang
+# Philippines — Lupang Hinirang
 
 Julian Felipe wrote the music in 1898, for the declaration of Philippine independence; the words in Filipino were added
 in 1956. It is marked as a march, and it is played at 12/8.

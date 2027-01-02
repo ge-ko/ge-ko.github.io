@@ -1,4 +1,4 @@
-# Jana Gana Mana
+# India — Jana Gana Mana
 
 India. Music by Rabindranath Tagore (arrangement: Herbert Murrill).
 

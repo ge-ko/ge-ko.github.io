@@ -1,4 +1,4 @@
-# Nad Tatrou sa blýska
+# Slovakia — Nad Tatrou sa blýska
 
 Slovakia. Music by traditional (folk tune “Kopala studienku”).
 

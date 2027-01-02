@@ -1,4 +1,4 @@
-# Kimi Ga Yo
+# Japan — Kimi Ga Yo
 
 The words are a tanka from the tenth century; the melody was chosen in 1880, and it is the oldest anthem text in the
 world still in use. It is pentatonic, in a mode on D, and there is no harmony in the traditional setting - the four

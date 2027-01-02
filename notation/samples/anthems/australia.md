@@ -1,4 +1,4 @@
-# Advance Australia Fair
+# Australia — Advance Australia Fair
 
 Peter Dodds McCormick wrote it in 1878, and Australians voted for it over God Save the Queen in 1977. The words of the
 first verse are below.

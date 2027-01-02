@@ -1,4 +1,4 @@
-# Inno Nazionale della Repubblica di San Marino
+# San Marino — Inno Nazionale della Repubblica di San Marino
 
 San Marino. Music by Federico Consolo.
 

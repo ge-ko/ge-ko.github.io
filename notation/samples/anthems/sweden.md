@@ -1,4 +1,4 @@
-# Du gamla, du fria (Sweden)
+# Sweden — Du gamla, du fria
 
 Richard Dybeck wrote the words in 1844 to a melody he took from a Swedish folk tune. Swedes have sung it as their anthem
 ever since, although it was never adopted by law - the title means "Thou ancient, thou free".

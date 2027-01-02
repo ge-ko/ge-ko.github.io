@@ -1,4 +1,4 @@
-# Hen Wlad Fy Nhadau
+# Wales — Hen Wlad Fy Nhadau
 
 James James wrote the tune in 1856 to words by his father Evan James, and it has been sung at Welsh gatherings ever
 since - Land of My Fathers. It is not a state anthem, which is exactly why it is sung with such feeling.

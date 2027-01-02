@@ -1,4 +1,4 @@
-# Schweizerpsalm
+# Switzerland — Schweizerpsalm
 
 Switzerland. Music by Alberich Zwyssig.
 

@@ -1,4 +1,4 @@
-# O Canada
+# Canada — O Canada
 
 Canada. Music by Calixa Lavallée.
 

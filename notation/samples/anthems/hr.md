@@ -1,4 +1,4 @@
-# Lijepa naša domovino
+# Croatia — Lijepa naša domovino
 
 Croatia. Music by Josip Runjanin.
 

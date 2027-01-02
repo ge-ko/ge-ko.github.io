@@ -1,4 +1,4 @@
-# Ще не вмерла України (Ukraine)
+# Ukraine — Ще не вмерла України
 
 Pavlo Chubynsky wrote the words in 1862 and Mykhailo Verbytsky set them the following year. It became the anthem of
 independent Ukraine in 1992, and it is nearly always sung by a choir - the first line, "Shche ne vmerla Ukrainy", is the

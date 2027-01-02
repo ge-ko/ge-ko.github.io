@@ -1,4 +1,4 @@
-# Ύμνος εις την Ελευθερίαν
+# Greece — Ύμνος εις την Ελευθερίαν
 
 Greece. Music by Nikolaos Mantzaros.
 

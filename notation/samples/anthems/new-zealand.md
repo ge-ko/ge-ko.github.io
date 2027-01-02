@@ -1,4 +1,4 @@
-# God Defend New Zealand
+# New Zealand — God Defend New Zealand
 
 Words by Thomas Bracken in the 1870s, music by John Joseph Woods, and an anthem since 1940 - with a Maori verse, E Ihowa
 Atua, that is sung first. The source for this transcription calls the tune a Maori folk song, which is the version most

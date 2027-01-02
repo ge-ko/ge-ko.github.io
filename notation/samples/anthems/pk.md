@@ -1,4 +1,4 @@
-# Qaumi Taranah
+# Pakistan — Qaumi Taranah
 
 Pakistan. Music by Ahmed Ghulamali Chagla.
 

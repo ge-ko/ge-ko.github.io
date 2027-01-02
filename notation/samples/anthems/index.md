@@ -6,46 +6,45 @@ language: en
 
 # National Anthems
 
-Thirty-seven anthems as they are played and sung: the tune, a bass, the choir, and the words where the anthem has them.
-All of them are out of copyright.
+Thirty-seven anthems as they are played and sung, one per country, in country order: the tune, a bass, the choir, and the words where the anthem has them. All of them are out of copyright.
 
-1. [Mila Rodino](mila-rodino.md) - Bulgaria (the full four-part choir and piano score)
-2. [La Marseillaise](marseillaise.md) - France
-3. [God Save the King](god-save-the-king.md) - the United Kingdom
-4. [The Star-Spangled Banner](star-spangled-banner.md) - the United States
-5. [Il Canto degli Italiani](il-canto-degli-italiani.md) - Italy
-6. [Hatikvah](hatikvah.md) - Israel
-7. [Deutschlandlied](germany.md) - Germany
-8. [Maamme](finland.md) - Finland
-9. [Advance Australia Fair](australia.md) - Australia
-10. [God Defend New Zealand](new-zealand.md) - New Zealand
-11. [Lupang Hinirang](philippines.md) - the Philippines
-12. [Hen Wlad Fy Nhadau](wales.md) - Wales
-13. [Kimi Ga Yo](japan.md) - Japan
-14. [Shche ne vmerla Ukrainy](ukraine.md) - Ukraine
-15. [Himnusz](hungary.md) - Hungary
-16. [Du gamla, du fria](sweden.md) - Sweden
-17. [Himni i Flamurit](al.md) - Albania
-18. [Land der Berge, Land am Strome](at.md) - Austria
-19. [La Brabançonne](be.md) - Belgium
-20. [O Canada](ca.md) - Canada
-21. [Schweizerpsalm](ch.md) - Switzerland
-22. [March of the Volunteers](cn.md) - China
-23. [Kde domov můj](cz.md) - Czechia
-24. [Der er et yndigt land](dk.md) - Denmark
-25. [Marcha Real](es.md) - Spain
-26. [Hymn to Liberty](gr.md) - Greece
-27. [Lijepa naša domovino](hr.md) - Croatia
-28. [Indonesia Raya](id.md) - Indonesia
-29. [Arrane Ashoonagh](im.md) - the Isle of Man
-30. [Jana Gana Mana](in.md) - India
-31. [Himno Nacional Mexicano](mx.md) - Mexico
-32. [Wilhelmus](nl.md) - the Netherlands
-33. [Qaumī Tarāna](pk.md) - Pakistan
-34. [Mazurek Dąbrowskiego](pl.md) - Poland
-35. [Nad Tatrou sa blýska](sk.md) - Slovakia
-36. [Inno Nazionale](sm.md) - San Marino
-37. [Inno e Marcia Pontificale](va.md) - Vatican City
+1. [Albania — Himni i Flamurit](al.md)
+2. [Australia — Advance Australia Fair](australia.md)
+3. [Austria — Land der Berge, Land am Strome](at.md)
+4. [Belgium — La Brabançonne](be.md)
+5. [Bulgaria — Мила Родино](mila-rodino.md)
+6. [Canada — O Canada](ca.md)
+7. [China — 义勇军进行曲 (March of the Volunteers)](cn.md)
+8. [Croatia — Lijepa naša domovino](hr.md)
+9. [Czechia — Kde domov můj](cz.md)
+10. [Denmark — Der er et yndigt land](dk.md)
+11. [Finland — Maamme](finland.md)
+12. [France — La Marseillaise](marseillaise.md)
+13. [Germany — Deutschlandlied](germany.md)
+14. [Greece — Ύμνος εις την Ελευθερίαν](gr.md)
+15. [Hungary — Himnusz](hungary.md)
+16. [India — Jana Gana Mana](in.md)
+17. [Indonesia — Indonesia Raya](id.md)
+18. [Isle of Man — Arrane Ashoonagh Vannin](im.md)
+19. [Israel — Hatikvah](hatikvah.md)
+20. [Italy — Il Canto degli Italiani](il-canto-degli-italiani.md)
+21. [Japan — Kimi Ga Yo](japan.md)
+22. [Mexico — Himno Nacional Mexicano](mx.md)
+23. [Netherlands — Het Wilhelmus](nl.md)
+24. [New Zealand — God Defend New Zealand](new-zealand.md)
+25. [Pakistan — Qaumi Taranah](pk.md)
+26. [Philippines — Lupang Hinirang](philippines.md)
+27. [Poland — Mazurek Dąbrowskiego](pl.md)
+28. [San Marino — Inno Nazionale della Repubblica di San Marino](sm.md)
+29. [Slovakia — Nad Tatrou sa blýska](sk.md)
+30. [Spain — Marcha Real](es.md)
+31. [Sweden — Du gamla, du fria](sweden.md)
+32. [Switzerland — Schweizerpsalm](ch.md)
+33. [Ukraine — Ще не вмерла України](ukraine.md)
+34. [United Kingdom — God Save the King](god-save-the-king.md)
+35. [United States — The Star-Spangled Banner](star-spangled-banner.md)
+36. [Vatican City — Inno e Marcia Pontificale](va.md)
+37. [Wales — Hen Wlad Fy Nhadau](wales.md)
 
 ## How each anthem is laid out
 

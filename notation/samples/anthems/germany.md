@@ -1,4 +1,4 @@
-# Deutschlandlied
+# Germany — Deutschlandlied
 
 Joseph Haydn wrote the tune in 1797 for the Austrian emperor, and it has been Germany's anthem since 1922. Only the third
 verse is sung today: Einigkeit und Recht und Freiheit. The words of that verse are below the tune.

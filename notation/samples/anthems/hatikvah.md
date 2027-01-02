@@ -1,4 +1,4 @@
-# Hatikvah
+# Israel — Hatikvah
 
 Naftali Herz Imber wrote the poem in 1878; the melody is a folk song that travelled through Moldavia and Romania before it
 became the tune of the Zionist movement and, in 1948, the anthem of Israel. The words mean "the hope".
