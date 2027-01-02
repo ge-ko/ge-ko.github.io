@@ -28,7 +28,7 @@ K:C
 
 ## The other keys
 
-The fingering for C major works for G, D, A and E major as well, because those keys put the black keys where the same fingers can reach them without a change. F major is different: the fourth finger plays B flat, and the right hand's standard fingering is **1 2 3 4, 1 2 3 4**.
+The fingering for C major works for G, D, A and E major as well, because those keys put the black keys where the same fingers can reach them without a change. F major is different: the right hand plays **1 2 3 4** on F G A B flat and **1 2 3 4** on C D E F, so the fourth finger takes the B flat.
 
 Two rules are worth carrying into every key. The thumb never plays a black key in a scale, and the fourth finger is used only once in an octave, except in the left hand of some flat keys. If you find yourself breaking either rule, the fingering has gone wrong somewhere before it.
 
