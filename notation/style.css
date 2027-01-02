@@ -89,8 +89,20 @@ main { max-width: 54rem; margin: 0 auto; padding: 1.2rem max(1rem, env(safe-area
 .copied { position: absolute; left: calc(100% + .3rem); z-index: 5; padding: .15rem .6rem; border-radius: 6px; background: var(--text); color: var(--bg); font-size: .85rem; line-height: 1.5; white-space: nowrap; pointer-events: none; }
 .block-note { margin: 0; font-size: .85rem; }
 .block-edit { border: 1px solid var(--edge); border-radius: 12px; background: var(--panel); margin: .4rem 0 1rem; }
-.block-bar { display: flex; align-items: center; gap: .4rem; padding: .4rem; border-bottom: 1px solid var(--line); border-radius: 12px 12px 0 0; background: var(--bg); position: sticky; top: var(--bar, 3.7rem); z-index: 3; }
-.block-bar .tools { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; margin: -5px; padding: 5px; } .block-bar .primary { flex: none; margin-left: auto; min-height: 2.4rem; }
+.block-bar { display: grid; gap: .4rem; padding: .4rem; border-bottom: 1px solid var(--line); border-radius: 12px 12px 0 0; background: var(--bg); position: sticky; top: var(--bar, 3.7rem); z-index: 3; }
+.block-bar .tools { min-width: 0; overflow-x: auto; scrollbar-width: none; margin: -5px; padding: 5px; } .block-bar .primary { flex: none; margin-left: auto; min-height: 2.4rem; }
+#blockEdit [hidden] { display: none; }
+.block-top { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.block-view { display: flex; flex-wrap: wrap; gap: .25rem; } .block-view button { min-height: 2.2rem; padding: .2rem .7rem; font-size: .9rem; }
+.palette { display: flex; flex-wrap: wrap; gap: .25rem; } .palette button { display: grid; place-items: center; min-width: 2.4rem; min-height: 2.4rem; padding: .2rem .4rem; font-size: .9rem; }
+.palette svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .palette [aria-pressed=true] { background: var(--accent); color: var(--on-accent); }
+.link-form { display: flex; flex-wrap: wrap; gap: .4rem; } .link-form input { flex: 1 1 12rem; min-width: 0; }
+.rich-note { margin: 0; padding: .6rem 1rem 0; font-size: .9rem; }
+.rich { min-height: 5rem; padding: .8rem 1rem; background: var(--bg); outline-offset: -3px; caret-color: var(--accent); }
+#doc .rich > :first-child { margin-top: 0; } .rich > :last-child { margin-bottom: 0; }
+.rich.even :is(h1, h2, h3, h4, h5, h6) { font-weight: 400; } /* for an instant only, see rich.js */
+/* A phone on its side has no room for a bar that stays. */
+@media (max-height: 30rem) { .block-bar { position: static; } }
 #editor { display: block; width: 100%; min-height: 5rem; padding: .8rem 1rem; border: 0; border-radius: 0; background: none; color: var(--text); line-height: 1.5; resize: none; overflow: hidden; tab-size: 4; }
 #editor:focus-visible { outline-offset: -3px; }
 .block[data-music] #editor { max-height: 45dvh; overflow: auto; }

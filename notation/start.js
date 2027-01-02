@@ -3,7 +3,7 @@
 // some new. Here the browser asks for each one first; what has not changed is answered in a
 // few bytes. Without a connection the app starts with what the browser has.
 const FILES = ['abc.js', 'abccheck.js', 'app.js', 'assist-panel.js', 'assistant.js', 'audio.js', 'blocks.js', 'books.js', 'editor.js', 'effects.js', 'folders.js', 'github.js', 'i18n.js',
-  'live.js', 'parts.js', 'piano.js', 'picker.js', 'player.js', 'providers.js', 'remote.js', 'samples.js', 'score.js', 'store.js', 'views.js'];
+  'live.js', 'parts.js', 'piano.js', 'picker.js', 'player.js', 'providers.js', 'remote.js', 'rich.js', 'richtext.js', 'samples.js', 'score.js', 'store.js', 'views.js'];
 const PATIENCE = 4000; // ms; on a slow line the app starts anyway
 
 const read = (file, cache) => fetch(file, { cache }).then((r) => r.ok ? r.text() : null, () => null);

@@ -74,7 +74,14 @@
 
 <div id="shelf" hidden>
   <div id="blockEdit" class="block-edit">
-    <div class="block-bar">
+    <div id="blockBar" class="block-bar">
+      <div class="block-top">
+        <div id="blockView" class="block-view" role="group" data-i18n-attr="aria-label:rich.view" aria-label="Edit as">
+          <button type="button" id="viewRich" aria-pressed="true" data-i18n="rich.rich">Rich text</button>
+          <button type="button" id="viewSource" aria-pressed="false" data-i18n="rich.source">Markdown source</button>
+        </div>
+        <button type="button" id="blockDone" class="primary" data-i18n="block.done">Done</button>
+      </div>
       <div id="tools" class="tools" role="group" data-i18n-attr="aria-label:ed.tools" aria-label="Insert Markdown">
         <button type="button" data-cmd="heading" data-i18n-attr="aria-label:ed.heading;title:ed.heading"><b aria-hidden="true">H</b></button>
         <button type="button" data-cmd="bold" data-i18n-attr="aria-label:ed.bold;title:ed.bold"><b aria-hidden="true">B</b></button>
@@ -85,8 +92,29 @@
         <button type="button" data-cmd="code" data-i18n-attr="aria-label:ed.code;title:ed.code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></button>
         <button type="button" data-cmd="abc" data-i18n="ed.abc" data-i18n-attr="title:ed.abcTip">♪ ABC block</button>
       </div>
-      <button type="button" id="blockDone" class="primary" data-i18n="block.done">Done</button>
+      <div id="palette" class="palette" role="group" data-i18n-attr="aria-label:rich.palette" aria-label="Formatting" hidden>
+        <button type="button" data-rich="bold" aria-pressed="false" data-i18n-attr="aria-label:ed.bold;title:ed.bold" aria-label="Bold"><b aria-hidden="true">B</b></button>
+        <button type="button" data-rich="italic" aria-pressed="false" data-i18n-attr="aria-label:ed.italic;title:ed.italic" aria-label="Italic"><i aria-hidden="true">I</i></button>
+        <button type="button" data-rich="strike" aria-pressed="false" data-i18n-attr="aria-label:rich.strike;title:rich.strike" aria-label="Strikethrough"><s aria-hidden="true">S</s></button>
+        <button type="button" data-rich="code" aria-pressed="false" data-i18n-attr="aria-label:rich.code;title:rich.code" aria-label="Inline code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></button>
+        <button type="button" data-rich="link" aria-pressed="false" data-i18n-attr="aria-label:ed.link;title:ed.link" aria-label="Link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4.2 4.2 0 0 0-6-6l-1.300 1.300M14 10a4 4 0 0 0-6-.4l-3 3a4.200 4.200 0 0 0 6 6l1.300-1.300"/></svg></button>
+        <button type="button" data-rich="h1" aria-pressed="false" data-i18n-attr="aria-label:rich.h1;title:rich.h1" aria-label="Heading 1"><b aria-hidden="true">H1</b></button>
+        <button type="button" data-rich="h2" aria-pressed="false" data-i18n-attr="aria-label:rich.h2;title:rich.h2" aria-label="Heading 2"><b aria-hidden="true">H2</b></button>
+        <button type="button" data-rich="h3" aria-pressed="false" data-i18n-attr="aria-label:rich.h3;title:rich.h3" aria-label="Heading 3"><b aria-hidden="true">H3</b></button>
+        <button type="button" data-rich="ul" aria-pressed="false" data-i18n-attr="aria-label:rich.ul;title:rich.ul" aria-label="Bulleted list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3.200"/></svg></button>
+        <button type="button" data-rich="ol" aria-pressed="false" data-i18n-attr="aria-label:rich.ol;title:rich.ol" aria-label="Numbered list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M3.500 5 5 4v5M3.500 15.500c0-2 3-2 3 0 0 1.200-3 2.500-3 4h3"/></svg></button>
+        <button type="button" data-rich="quote" aria-pressed="false" data-i18n-attr="aria-label:ed.quote;title:ed.quote" aria-label="Quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M10 7h10M10 12h10M10 17h6"/></svg></button>
+        <button type="button" data-rich="hr" data-i18n-attr="aria-label:rich.hr;title:rich.hr" aria-label="Horizontal rule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M7 6h10M7 18h10" stroke-dasharray="none"/></svg></button>
+        <button type="button" data-rich="clear" data-i18n-attr="aria-label:rich.clear;title:rich.clear" aria-label="Clear formatting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12M12 5l-2 9M4 20 20 4M8 19h5"/></svg></button>
+      </div>
+      <form id="linkForm" class="link-form" hidden>
+        <input type="text" id="linkUrl" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://" data-i18n-attr="aria-label:rich.address" aria-label="Link address">
+        <button type="submit" data-i18n="rich.setLink">Set link</button>
+        <button type="button" id="linkDrop" data-i18n="rich.dropLink">Remove link</button>
+      </form>
     </div>
+    <p id="richNote" class="rich-note hint" role="status" hidden></p>
+    <div id="rich" class="rich" contenteditable="true" role="textbox" aria-multiline="true" lang="" spellcheck="false" data-i18n-attr="aria-label:rich.label" aria-label="Rich text" aria-describedby="editorHelp" hidden></div>
     <textarea id="editor" lang="" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3" data-i18n-attr="aria-label:ed.label" aria-label="Markdown text" aria-describedby="editorHelp"></textarea>
     <p id="editorHelp" hidden data-i18n="ed.help">Tab indents and Shift+Tab outdents. Press Escape when you are done.</p>
     <p class="block-foot hint"><span id="counts"></span><span class="status-hint" data-i18n="stat.hint">Esc: done</span></p>

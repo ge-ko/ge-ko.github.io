@@ -8,6 +8,8 @@ import { openFolder, deviceFolder, pickedFolder, findIndex } from './folders.js'
 import { Book, resolveLink, splitFrontMatter } from './books.js';
 import { recents, remember, forget, getFile, putFile, keyForHandle, claimDraft, keepDraft, dropDraft, choice, keepChoice } from './store.js';
 import { setUpEditor, setText, counts, isShortcut } from './editor.js';
+import { openRich } from './richtext.js';
+import { setUpRichArea } from './rich.js';
 import { openLink, parseLink } from './remote.js';
 import { samples, books, categories } from './samples.js';
 import { setUpAssistant } from './assist-panel.js';
@@ -17,7 +19,7 @@ import { date, language, languages, number, onLanguage, setLanguage, t, translat
 
 const $ = (id) => document.getElementById(id);
 const ui = Object.fromEntries(['homeBtn', 'docName', 'openBtn', 'saveBtn', 'saveAsBtn', 'settingsBtn', 'language', 'workbar', 'tools',
-  'notice', 'noticeLink', 'noticeAct', 'noticeClose', 'home', 'recent', 'work', 'editor', 'preview', 'doc', 'shelf', 'blockEdit', 'blockDone', 'counts', 'drop', 'picker',
+  'notice', 'noticeLink', 'noticeAct', 'noticeClose', 'home', 'recent', 'work', 'editor', 'preview', 'doc', 'shelf', 'blockEdit', 'blockDone', 'blockBar', 'blockView', 'viewRich', 'viewSource', 'palette', 'rich', 'richNote', 'linkForm', 'linkUrl', 'linkDrop', 'counts', 'drop', 'picker',
   'files', 'filesTitle', 'nameRow', 'saveName', 'places', 'filesStatus', 'fileList', 'urlForm', 'url', 'urlGo', 'urlStatus', 'urlRecent', 'urlList',
   'bookBar', 'contentsBtn', 'prevBtn', 'nextBtn', 'contents', 'bookTitle', 'bookBy', 'bookSearch', 'searchStatus', 'hits', 'toc', 'pager', 'folderPicker',
   'folderActs', 'githubBox', 'samples', 'samplesStatus', 'sampleTabs', 'samplePanel', 'sampleList', 'settings', 'soundSet', 'redirect', 'copyBtn', 'providers'].map((id) => [id, $(id)]));
@@ -325,6 +327,7 @@ function scoreChanged(slot, i, abc) {
 
 ui.doc.addEventListener('click', (e) => {
   const a = e.target.closest('a[href]');
+  if (ui.rich.contains(a)) return e.preventDefault(); // being edited
   if (bookLinks.has(a) && (book || inDrive())) { e.preventDefault(); return book ? followLink(bookLinks.get(a)) : guard(followFromDrive)(bookLinks.get(a)); }
   if (!a?.getAttribute('href').startsWith('#')) return;
   e.preventDefault();
@@ -528,8 +531,9 @@ addEventListener('keydown', (e) => {
 
 /* ---------- Editing a block in place ---------- */
 
-// There is one text field. It stands in the block being edited, and on a hidden shelf otherwise.
-// { view, pre, lead, post, was, slot, abc, fresh }: the document is pre + lead + the field + what joins it to post.
+// There is one text field. It stands in the block being edited, and on a hidden shelf otherwise. In rich text it is
+// out of sight and holds the Markdown for what the rich text area shows.
+// { view, pre, lead, post, was, slot, abc, fresh, rich, why }: the document is pre + lead + the field + what joins it to post.
 let editing = null;
 const commands = setUpEditor(ui.editor, { leave: () => finishEdit(), markdown: () => !editing?.abc });
 ui.tools.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) commands[b.dataset.cmd](); });
@@ -556,19 +560,62 @@ function openEditor(next, value) {
   view.el.classList.add('editing');
   view.el.toggleAttribute('data-music', Boolean(editing.abc));
   view.gutter.after(ui.blockEdit);
-  ui.tools.hidden = Boolean(editing.abc);
+  ui.blockView.hidden = Boolean(editing.abc);
   ui.editor.setAttribute('aria-label', t(editing.abc ? 'ed.labelAbc' : 'ed.label'));
   ui.editor.value = value;
-  fitEditor();
   showCounts();
-  ui.editor.focus({ preventScroll: true });
   ui.editor.setSelectionRange(0, 0);
   ui.editor.scrollTop = 0;
+  setView(!editing.abc);
   ui.blockEdit.scrollIntoView({ block: 'nearest' });
   assistant.refresh();
 }
+function withoutIds(text) {
+  const fragment = parse(text, { apart: true });
+  for (const e of fragment.querySelectorAll('[id]')) e.removeAttribute('id'); // the block itself still has them
+  return fragment;
+}
+// Rich text or Markdown source. Some Markdown has no safe way back from rich text: that stays source, with a line saying why.
+function setView(rich) {
+  let open = null;
+  if (rich) {
+    const labels = Object.keys(markdown.lexer(editing.was).links || {});
+    open = openRich(ui.rich, ui.editor.value, { lexer: (s) => markdown.lexer(s), render: withoutIds, labels });
+  }
+  editing.why = open?.reason || null;
+  editing.rich = open && !open.reason ? open : null;
+  const on = Boolean(editing.rich);
+  ui.rich.hidden = ui.palette.hidden = !on;
+  ui.editor.hidden = on;
+  ui.tools.hidden = on || editing.abc;
+  ui.linkForm.hidden = true;
+  ui.viewRich.setAttribute('aria-pressed', String(on));
+  ui.viewSource.setAttribute('aria-pressed', String(!on));
+  sayWhy();
+  if (on) return richArea.opened();
+  ui.rich.replaceChildren();
+  fitEditor();
+  ui.editor.focus({ preventScroll: true });
+}
+function sayWhy() {
+  ui.richNote.hidden = !editing?.why;
+  ui.richNote.textContent = editing?.why ? t('rich.why', { what: t(`rich.why.${editing.why}`) }) : '';
+}
+const richArea = setUpRichArea({ area: ui.rich, palette: ui.palette, linkForm: ui.linkForm, linkUrl: ui.linkUrl, linkDrop: ui.linkDrop }, {
+  bar: ui.blockBar,
+  leave: () => finishEdit(),
+  changed() {
+    if (!editing?.rich) return;
+    ui.editor.value = editing.rich.write();
+    typed();
+  },
+});
+ui.viewRich.onclick = () => { if (editing && !editing.rich) setView(true); };
+ui.viewSource.onclick = () => { if (editing?.rich) setView(false); };
 function shelve() {
   if (!editing) return;
+  ui.rich.hidden = true;
+  ui.rich.replaceChildren();
   editing.view.el.classList.remove('editing');
   if (editing.fresh) editing.view.el.remove();
   ui.shelf.append(ui.blockEdit);
@@ -599,13 +646,14 @@ function finishEdit({ focus = true } = {}) {
 // As tall as its text, so that the page scrolls and not the field. Music keeps to half a screen: the score is below it.
 function fitEditor() {
   const { editor } = ui, top = scrollY;
+  if (editor.hidden) return;
   editor.style.height = 'auto';
   editor.style.height = `${editor.scrollHeight + editor.offsetHeight - editor.clientHeight}px`;
   if (scrollY !== top) scrollTo(0, top);
 }
 addEventListener('resize', () => { if (editing) fitEditor(); });
 let countTimer = null;
-ui.editor.addEventListener('input', () => {
+function typed() {
   if (!editing) return;
   writeBlock();
   changed();
@@ -617,7 +665,8 @@ ui.editor.addEventListener('input', () => {
   clearTimeout(slot.timer);
   slot.want = ui.editor.value;
   slot.timer = setTimeout(() => drawSlot(slot), SCORE_WAIT);
-});
+}
+ui.editor.addEventListener('input', typed);
 
 /* ---------- Leaving ---------- */
 
@@ -1871,12 +1920,13 @@ $('skip').onclick = (e) => {
 const assistant = setUpAssistant({
   doc() {
     if (!doc || doc.failed) return null;
-    const { selectionStart: from, selectionEnd: to } = ui.editor, end = doc.text.length, base = editing ? editing.pre.length + editing.lead.length : 0;
+    const at = editing?.rich?.caretEnd(richArea.caret()); // in rich text: after the paragraph with the caret
+    const { selectionStart: from, selectionEnd: to } = at === undefined ? ui.editor : { selectionStart: at, selectionEnd: at }, end = doc.text.length, base = editing ? editing.pre.length + editing.lead.length : 0;
     return { text: doc.text, from: editing ? base + from : end, to: editing ? base + to : end };
   },
   put(from, to, text) {
     const base = editing ? editing.pre.length + editing.lead.length : 0;
-    if (editing && from >= base && to <= base + ui.editor.value.length) return commands.replace(from - base, to - base, text);
+    if (editing && from >= base && to <= base + ui.editor.value.length) { if (editing.rich) setView(false); return commands.replace(from - base, to - base, text); }
     finishEdit({ focus: false });
     change(doc.text.slice(0, from) + text + doc.text.slice(to), from);
   },
@@ -1920,6 +1970,7 @@ onLanguage(() => {
   drawRecent();
   for (const s of slots) for (const c of s.cards) c?.relabel();
   nameBlocks();
+  sayWhy();
   for (const e of ui.doc.querySelectorAll('.score.bad')) { e.lang = language(); e.firstElementChild.textContent = t('doc.badBlock'); }
 });
 translate();

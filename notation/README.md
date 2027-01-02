@@ -7,6 +7,8 @@ music with playback. No build step and no server: serve the folder as it is.
 | --- | --- |
 | `app.js` | Opening, saving, the document's blocks and editing them in place, dialogs |
 | `blocks.js` | Splits a document into blocks, and moves or removes one; pure text |
+| `richtext.js` | Rich text to Markdown and back, and which blocks may not be rich text |
+| `rich.js` | The rich text area: palette, keys, pasting |
 | `editor.js` | What the toolbar and keyboard do to the text |
 | `remote.js` | Open from URL: GitHub and gist links to raw files, and the error messages |
 | `samples.js`, `samples/` | The sample library: a list, and one Markdown file per piece. `samples/book/` is the example book (Open a book → Example book) |
@@ -167,6 +169,10 @@ in code or `data-i18n`, `data-i18n-html` and `data-i18n-attr` in HTML. Text set 
 
 **Scores.** A percussion voice needs `clef=perc`, `%%MIDI channel 10` and a `%%percmap` line for each written note.
 `%%MIDI swing 66` swings the off-beat eighths; abcjs parses that line but does not act on it, so `score.js` does.
+
+A Markdown block opens as rich text. `openRich()` refuses what has no single way back (tables, pictures, HTML, code blocks, footnotes, link
+definitions, checkboxes), and whatever it cannot write so that it reads back the same; those open as source. Paragraphs, and the items of a list,
+that nobody touched are written back from their own source, byte for byte.
 
 A document is a list of blocks (`blocks.js`): a heading with its text, or an ABC fence. There is one text field, which stands in the
 block being edited; what is typed goes into `doc.text` at once, and the page is drawn again when the block is done, replacing only
