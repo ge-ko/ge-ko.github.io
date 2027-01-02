@@ -31,7 +31,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"^A4"F B | "d5"B f |]
+"A4"F B | "d5"B f |]
 ```
 
 To determine in which keys of natural major and minor a given diatonic interval occurs, one can use the circle of fifths. Thus, for example, the third A–C sharp must occur in three pairs of relative keys (there are, according to the table, three major thirds or minor sixths), with no fewer than two sharps (C sharp is the second sharp in order) and no more than four (A in this interval is natural, with no sign, and A sharp is the fifth sharp), namely in D, A and E major and their relative minors.
@@ -75,7 +75,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:Am
-"^A2"F ^G | "d7"^G f | "^A5"C ^G | "d4"^G c |]
+"A2"F ^G | "d7"^G f | "A5"C ^G | "d4"^G c |]
 ```
 
 ```abc
@@ -85,7 +85,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:Am
-"d5"^G d | "^A4"D ^G |]
+"d5"^G d | "A4"D ^G |]
 ```
 
 To find in a given key the intervals formed in the harmonic mode one should turn to the altered degree from which the required interval is formed upward or downward (in major and in minor in different directions). To determine in which keys of harmonic major and minor a given interval occurs, one should take one of the sounds of the interval first as the lowered degree VI of major and determine the key, then take its other sound as the raised degree VII of minor and likewise determine the key.
@@ -97,7 +97,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"^A2"_A B | "d7"B _a |]
+"A2"_A B | "d7"B _a |]
 ```
 
 ## § 85. Stable and unstable intervals
@@ -130,7 +130,7 @@ K:C
 
 ## § 86. The resolution of dissonances
 
-Dissonant intervals are as a rule unstable. Their resolution, which took shape historically, is only partly connected with the simplest modal pull. The resolution of dissonances consists in turning them into consonant intervals, whatever their stability or instability.
+Dissonant intervals are as a rule unstable. Their resolution, which took shape historically, is only partly connected with the simplest modal tendency. The resolution of dissonances consists in turning them into consonant intervals, whatever their stability or instability.
 
 In every dissonant interval a dissonant and a free sound are distinguished. The most typical position of the dissonant sound is this: in a second, below; in its inversion, the seventh, above; in a ninth, below (a ninth as a second) or above (a ninth as such); in a fourth, above or below. To sum up briefly: in a second the lower sound is dissonant, in a seventh the upper one, in a ninth and a fourth one of the two. The second sound of each of these intervals counts as free.
 
@@ -216,11 +216,11 @@ K:C
 [G c]2 | [G d]2 |]
 ```
 
-## § 89. The idea of dissonances on light beats
+## § 89. The idea of dissonances on weak beats
 
-All that has been said above about the resolution of dissonances refers in particular to dissonant intervals that form part of chords or are brought in on heavy beats. Dissonances brought in on light beats resolve in the same way, but may besides pass into any interval by the smooth movement of at least one part in any direction.
+All that has been said above about the resolution of dissonances refers in particular to dissonant intervals that form part of chords or are brought in on strong beats. Dissonances brought in on weak beats resolve in the same way, but may besides pass into any interval by the smooth movement of at least one part in any direction.
 
-## § 90. The main triads of major and minor. Their resolution
+## § 90. The primary triads of major and minor. Their resolution
 
 Among the many chords of major and minor some are more important, since they are the most characteristic of the mode. **Main** triads are those built on degrees I (tonic), IV (subdominant) and V (dominant) of the mode, which are therefore also called the main degrees. The triad built on degree I is called the tonic triad; on degree IV, the subdominant triad; on degree V, the dominant triad. Like every triad, each of them has two inversions, the sixth chord and the six-four chord.
 
@@ -258,11 +258,11 @@ K:C
 
 ## § 91. The idea of secondary triads
 
-The triads of the mode built on all the degrees (II, III, VI, VII) other than the main ones (I, IV, V) are called **secondary**.
+The triads of the mode built on all the degrees (II, III, VI, VII) other than the primary ones (I, IV, V) are called **secondary**.
 
 ## § 92. The dominant seventh chord with its inversions and its resolution
 
-The **dominant seventh chord** is the seventh chord built on degree V of major and of harmonic minor. In the simplest way it resolves into the tonic chord. This resolution rests on the pull of the unstable sounds, in particular on the two-way resolution of the tritone, and on the normal downward resolution of the upper sound of the interval of a seventh.
+The **dominant seventh chord** is the seventh chord built on degree V of major and of harmonic minor. In the simplest way it resolves into the tonic chord. This resolution rests on the tendency of the unstable sounds, in particular on the two-way resolution of the tritone, and on the normal downward resolution of the upper sound of the interval of a seventh.
 
 The root dominant seventh resolves into a tonic triad without the fifth, with three primes, or into a complete triad:
 
@@ -314,7 +314,7 @@ K:Am
 
 Like all seventh chords, the leading seventh chords have three inversions.
 
-Both leading seventh chords resolve into the tonic triad with a doubled third, on the basis of the simplest pull of the unstable sounds, including the two-way resolution of the tritones and the normal leading of the upper sound of the interval of a seventh a second downward.
+Both leading seventh chords resolve into the tonic triad with a doubled third, on the basis of the simplest tendency of the unstable sounds, including the two-way resolution of the tritones and the normal leading of the upper sound of the interval of a seventh a second downward.
 
 ## § 94. The manifestation of chords in a melody
 

@@ -95,12 +95,12 @@ Besides the numeral, each degree of a mode has a special name:
 | Degree | Name |
 | --- | --- |
 | I | tonic (T), tonic prime |
-| II | descending leading tone |
+| II | lower leading tone |
 | III | tonic third, mediant |
 | IV | subdominant (S) |
 | V | tonic fifth, dominant (D) |
 | VI | submediant |
-| VII | ascending leading tone |
+| VII | upper leading tone |
 
 Most of these names have a harmonic meaning. The tonic, subdominant and dominant are called the **main degrees**, since they serve as the roots of the most important chords (see Chapter IX). The tonic lies in the middle, the dominant a perfect fifth above it and the subdominant a perfect fifth below it:
 
@@ -126,7 +126,7 @@ K:C
 "S"F, "Sm"A, "T"C "M"E "^D"G |]
 ```
 
-The leading tones are so called because they pull clearly towards the tonic in musical conditions that favour it. The names "ascending" and "descending" rest on the direction of their pull:
+The leading tones are so called because they tend clearly towards the tonic in musical conditions that favour it. The names "upper" and "lower" rest on where the leading tone lies:
 
 ```abc
 X:1
@@ -146,7 +146,7 @@ The stability of these degrees is not equal. The most stable is degree I, the to
 
 Any of these degrees appears stable only when the triad of degree I sounds together with it, or is implied as one that could sound. Any of the same three degrees stops being stable if accompanied by another sonority. It follows that even within a limited modal system the stability of any degree (the tonic included) is only potential (that is, it may show itself, but need not), since it depends on what sounds at the same time with it and on a number of other conditions (see the end of § 59). It should therefore be remembered that in what follows the terms "stable" and "unstable", without special qualification, will be used precisely in this sense of possibilities, which may or may not be realised.
 
-The remaining four degrees of natural major, II, IV, VI and VII, are unstable, and under suitable conditions a pull by a second towards stable sounds shows itself in them.
+The remaining four degrees of natural major, II, IV, VI and VII, are unstable, and under suitable conditions a tendency by a second towards stable sounds shows itself in them.
 
 As the scheme shows, the unstable degrees II and IV can resolve by a second in either direction, down and up: II–I, II–III, IV–III, IV–V. Here these four resolutions are played one after the other:
 
@@ -174,11 +174,11 @@ A G | B c |]
 
 The sharpness of the tension of unstable degrees differs and depends on two causes:
 
-1) on the distance between the unstable and the stable degree, since a pull by a semitone (VII–I, IV–III) is sharper than one by a whole tone (II–I, II–III, IV–V, VI–V);
+1) on the distance between the unstable and the stable degree, since a tendency by a semitone (VII–I, IV–III) is sharper than one by a whole tone (II–I, II–III, IV–V, VI–V);
 
-2) on the degree of stability of the resolving sound: the pull II–I towards the chief supporting sound is stronger than the pull II–III.
+2) on the degree of stability of the resolving sound: the tendency II–I towards the chief supporting sound is stronger than the tendency II–III.
 
-The sharpest, and therefore the most evident, is the pull of the ascending leading tone, VII–I. Compare the semitone pull B–C with the whole-tone pull D–C:
+The sharpest, and therefore the most evident, is the tendency of the upper leading tone, VII–I. Compare the semitone tendency B–C with the whole-tone tendency D–C:
 
 ```abc
 X:1
@@ -209,7 +209,7 @@ Whatever sound is taken as the tonic, the inner structure of all major keys is a
 
 1. The stable sounds together form a major triad.
 2. The natural scale consists of the succession of seconds: two major, minor, three major, minor.
-3. Of the six pulls of unstable sounds, two are by a minor second: IV–III and VII–I.
+3. Of the six tendencies of unstable sounds, two are by a minor second: IV–III and VII–I.
 
 To create such relations in all major keys except the key of C, one or another number of altered degrees is needed, that is, the same number of accidental signs. The example of A major and A flat major shows how this looks in notes:
 
@@ -267,7 +267,7 @@ Repeating this action five more times gives five more sharp keys, the last of wh
 
 A group has formed as a whole, made up of the seven sharp major keys. These keys are arranged by perfect fifths upward, and the sharps are therefore also added by perfect fifths upward, starting from F sharp. It is in this order that the sharps are written at the key.
 
-In each of the sharp keys its last sharp in order belongs to the ascending leading tone of that key:
+In each of the sharp keys its last sharp in order belongs to the upper leading tone of that key:
 
 **Sharp major keys**
 
@@ -570,7 +570,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-C D E F | G _A "^A2"B c |]
+C D E F | G _A "A2"B c |]
 ```
 
 In the book this example is followed by a passage from Schubert's sonata op. 143 for piano, where harmonic major is shown in living music: the lowered sixth degree appears in the melody and in the accompaniment, and then the music returns to natural major and moves off into D minor. The passage is not reprinted here.
@@ -599,7 +599,7 @@ Natural major is the basic variety of this mode, still keeping its importance bo
 
 Harmonic major began to be used roughly at the turn of the seventeenth and eighteenth centuries and was at first used very sparingly, for example in the music of J. S. Bach and the Viennese classics (Haydn, Mozart, Beethoven). It gained far greater importance in the music of the Western romantics (Schubert, Schumann, Liszt, Wagner) and of the composers of the Russian classical school (Glinka, Balakirev, Borodin, Musorgsky, Rimsky-Korsakov).
 
-Melodic major, a variety of late origin (the nineteenth century), is used sparingly, mainly when the melody moves downward through the degrees I – l.VII – l.VI – V. The lowered degree VII together with the lowered VI forms a compound pull downward to degree V.
+Melodic major, a variety of late origin (the nineteenth century), is used sparingly, mainly when the melody moves downward through the degrees I – l.VII – l.VI – V. The lowered degree VII together with the lowered VI forms a compound tendency downward to degree V.
 
 ```abc
 X:1

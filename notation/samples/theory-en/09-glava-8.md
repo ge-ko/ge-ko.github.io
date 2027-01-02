@@ -60,13 +60,13 @@ K:Dm
 "M2"C D "M2"E | "M2"G A "M2"B |]
 ```
 
-The names of the degrees stay the same as in major. For precision it is better to call degree VII the natural ascending leading tone, as distinct from the leading tone of harmonic minor (§ 81), which rises by a semitone.
+The names of the degrees stay the same as in major. For precision it is better to call degree VII the natural upper leading tone, as distinct from the leading tone of harmonic minor (§ 81), which rises by a semitone.
 
-In natural minor the direction of the pulls of the degrees that do not belong to the tonic triad is in general the same as in major. The pulls by a semitone are the sharpest: II–III and VI–V.
+In natural minor the direction of the tendencies of the degrees that do not belong to the tonic triad is in general the same as in major. The tendencies by a semitone are the sharpest: II–III and VI–V.
 
 ```abc
 X:1
-T:Pulls by semitone
+T:Tendencies by semitone
 M:2/4
 L:1/4
 Q:1/4=80
@@ -74,11 +74,11 @@ K:Am
 "II"B, "III"C | "VI"F "V"E |]
 ```
 
-The pulls II–I and VII–I, directed to the chief support of the mode, the tonic, are however expressed clearly enough.
+The tendencies II–I and VII–I, directed to the chief support of the mode, the tonic, are however expressed clearly enough.
 
 ```abc
 X:1
-T:Pulls towards the tonic
+T:Tendencies towards the tonic
 M:2/4
 L:1/4
 Q:1/4=80
@@ -165,7 +165,7 @@ Minor keys, like major ones, can be arranged on a circle of fifths of their own,
 
 Minor, like major, underwent a development that showed itself especially clearly in the chromatic alteration of some of its basic degrees. Harmonic and melodic minor are of especially great importance.
 
-**Harmonic minor** is minor distinguished from the natural one by a raised degree VII. Thanks to this raising a leading tone arises in minor, pulling sharply by a semitone up to the tonic, as in major. The raising of degree VII in minor is explained by the influence of the structure of major on minor (example 192a):
+**Harmonic minor** is minor distinguished from the natural one by a raised degree VII. Thanks to this raising a leading tone arises in minor, tending sharply by a semitone up to the tonic, as in major. The raising of degree VII in minor is explained by the influence of the structure of major on minor (example 192a):
 
 ```abc
 X:1
@@ -186,14 +186,14 @@ M:2/4
 L:1/4
 Q:1/4=80
 K:Am
-"^A2"F ^G | A2 |]
+"A2"F ^G | A2 |]
 ```
 
 In example 192b this augmented second sounds in the melody of the Russian folk song "More, my sea" from Balakirev's collection; the passage is not reprinted here.
 
 The harmonic minor scale is usually performed the same way (with degree VII raised) both upward and downward.
 
-**Melodic minor** is minor with degrees VI and VII raised. The raised degree VI no longer pulls to degree V as clearly as degree VI does in natural or harmonic minor. The raised degree VI together with the raised degree VII that follows it forms a compound pull upward:
+**Melodic minor** is minor with degrees VI and VII raised. The raised degree VI no longer tends to degree V as clearly as degree VI does in natural or harmonic minor. The raised degree VI together with the raised degree VII that follows it forms a compound tendency upward:
 
 ```abc
 X:1

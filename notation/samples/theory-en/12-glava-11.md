@@ -34,7 +34,7 @@ C D E G | A4 |]
 
 The pentatonic can be obtained from the natural major scale by removing the sounds that form the tritone (degrees IV and VII). The black keys of the piano make up a pentatonic.
 
-The characteristic marks of the pentatonic are: 1) the absence of minor seconds and of the sharp pulls proper to them; 2) the formation of groups of three sounds making up a minor third with a major second adjoining it above or below, such groups being called trichords; 3) the degrees of the pentatonic can be arranged by perfect fifths.
+The characteristic marks of the pentatonic are: 1) the absence of minor seconds and of the sharp tendencies proper to them; 2) the formation of groups of three sounds making up a minor third with a major second adjoining it above or below, such groups being called trichords; 3) the degrees of the pentatonic can be arranged by perfect fifths.
 
 ```abc
 X:1
@@ -261,7 +261,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:Am
-A, B, "^A2"C ^D | E "^A2"F ^G A |]
+A, B, "A2"C ^D | E "A2"F ^G A |]
 ```
 
 Let us call the **dominant mode of minor** a mode in which the dominant of one of the kinds of minor serves as the chief support, that is the tonic. The book shows how modes resting on the dominant, C, are formed from F minor of various kinds (example 303).

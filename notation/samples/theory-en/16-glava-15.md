@@ -58,7 +58,7 @@ K:C
 E F G A | G2 E2 |]
 ```
 
-Note that it is precisely in the full perfect and full imperfect cadences that the pull of unstable sounds towards stable ones shows most distinctly.
+Note that it is precisely in the full perfect and full imperfect cadences that the tendency of unstable sounds towards stable ones shows most distinctly.
 
 3. **Half cadences** on unstable degrees (counting degree V when it is accompanied not by the tonic triad but, for example, by a real or implied dominant triad or dominant seventh; see example 159). Half cadences express incompleteness and are therefore used inside a structure.
 
@@ -102,10 +102,10 @@ The most typical of them are the one-bar units (also called **motives**) and the
 
 Already in one-bar units the organisation of the sound relations, rhythm among them, shows quite clearly. Very often the first bar tells one the character of the music to come. In small musical structures (one-bar and half-bar units) rhythmic figures often recall the structure of feet in verse. But with fine and complex rhythmic subdivision the likeness of rhythmically meaningful groups of sounds in music to verse rhythms is only very approximate. So, without going into excessive detail, it is enough to divide the rhythmic one-bar groupings into two types:
 
-1. **Ascending** ones, moving from the anacrusis to the heavy beat, with an ending on that heavy beat or on a light beat after it (see example 85).
-2. **Descending** ones, moving from the heavy beat to a light one (see example 308).
+1. **Ascending** ones, moving from the anacrusis to the strong beat, with an ending on that strong beat or on a weak beat after it (see example 85).
+2. **Descending** ones, moving from the strong beat to a weak one (see example 308).
 
-Ascending rhythmic groupings (formulas or figures) have no heavy beat at the beginning and reach towards it as towards a metrical support, as towards a goal. They are therefore often more active than descending ones, which begin from the metrical support.
+Ascending rhythmic groupings (formulas or figures) have no strong beat at the beginning and reach towards it as towards a metrical support, as towards a goal. They are therefore often more active than descending ones, which begin from the metrical support.
 
 ```abc
 X:1

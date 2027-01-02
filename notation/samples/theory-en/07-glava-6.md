@@ -32,11 +32,11 @@ In systems of this kind there are sounds used as a support (in particular for en
 
 Among the supporting sounds of a system, musical practice mostly singles out one as the firmest, the chief support. The chief stable sound of a system is called the **tonic**. In example 157a the tonic of the system C–D–E–F–G–A–B is the sound C.
 
-For a tonic or another stable sound to express the end of a musical thought or of part of it as well as possible, it is brought in under specially favourable conditions. The most important of these are: 1) the appearance of the potentially stable sound on a heavy beat of the bar, or at least a relatively heavy one; 2) its appearance when the musical thought or part of it comes to an end, which more often happens in even-numbered bars (especially the 4th, 8th, 12th, 16th and so on); 3) to a certain extent the return of the melody from time to time to the stable sound, which reinforces its meaning as a support.
+For a tonic or another stable sound to express the end of a musical thought or of part of it as well as possible, it is brought in under specially favourable conditions. The most important of these are: 1) the appearance of the potentially stable sound on a strong beat of the bar, or at least a relatively strong one; 2) its appearance when the musical thought or part of it comes to an end, which more often happens in even-numbered bars (especially the 4th, 8th, 12th, 16th and so on); 3) to a certain extent the return of the melody from time to time to the stable sound, which reinforces its meaning as a support.
 
 ```abc
 X:1
-T:Tonic on a heavy beat at the end
+T:Tonic on a strong beat at the end
 M:4/4
 L:1/4
 Q:1/4=80
@@ -44,7 +44,7 @@ K:C
 E F G A | G F E2 | C4 |]
 ```
 
-## § 60. The idea of instability. Pull. Resolution
+## § 60. The idea of instability. Tendency. Resolution
 
 It was said above that some sounds of a system are used as stable ones. The stability of these sounds shows itself when they are set against other sounds with different properties, that is unstable ones.
 
@@ -70,13 +70,13 @@ K:C
 C D E F | G A B C |]
 ```
 
-In the next-to-last sound of example 157b a pull towards the sound A, the tonic that ends the example, is expressed.
+In the next-to-last sound of example 157b a tendency towards the sound A, the tonic that ends the example, is expressed.
 
-**Pull** is the attraction of an unstable sound of a system to a stable one standing a second away from it. The passing of an unstable sound into a stable one is called **resolution**. Pull is one of the important sides of the connection of sounds in a system.
+**Tendency** is the attraction of an unstable sound of a system to a stable one standing a second away from it. The passing of an unstable sound into a stable one is called **resolution**. Tendency is one of the important sides of the connection of sounds in a system.
 
 ```abc
 X:1
-T:Pull: B to C
+T:Tendency: B to C
 M:2/4
 L:1/4
 Q:1/4=80
@@ -86,7 +86,7 @@ B2 C2 |]
 
 ```abc
 X:1
-T:Pull upward: D to E
+T:Tendency upward: D to E
 M:2/4
 L:1/4
 Q:1/4=80

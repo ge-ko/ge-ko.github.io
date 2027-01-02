@@ -101,7 +101,7 @@ It was said above that modulation is usually expressed by accidentals; chromatic
 
 ## § 115. Alteration
 
-**Alteration** is the chromatic change of degrees of a mode that do not belong to the tonic triad, which brings them within a minor second of the sounds of that triad and thereby makes the pull sharper. Although every chromaticism might be called alteration, here the name is given by convention to its particular cases connected with movement by a minor second towards the sounds of the tonic triad.
+**Alteration** is the chromatic change of degrees of a mode that do not belong to the tonic triad, which brings them within a minor second of the sounds of that triad and thereby makes the tendency sharper. Although every chromaticism might be called alteration, here the name is given by convention to its particular cases connected with movement by a minor second towards the sounds of the tonic triad.
 
 Only those degrees can be altered in the way described that in the diatonic mode lie a major second from the sounds of the tonic triad. On this basis the following alterations exist:
 
@@ -185,7 +185,7 @@ A ^G =G ^F | =F E ^D =D | ^C =C B, _B, | A,4 |]
 
 ## § 117. The idea of the role of chromaticism in music
 
-In the chapters devoted to major and minor it was said that in these modes the pulls by a minor second are sharper than those by a major second. The bringing of chromatic degrees into a mode forms sharp pulls, in essence to any degree of the mode. A raised degree pulls by a minor second upward, a lowered one downward.
+In the chapters devoted to major and minor it was said that in these modes the tendencies by a minor second are sharper than those by a major second. The bringing of chromatic degrees into a mode forms sharp tendencies, in essence to any degree of the mode. A raised degree tends by a minor second upward, a lowered one downward.
 
 ```abc
 X:1
@@ -197,12 +197,12 @@ K:C
 C ^C D ^D | E F ^F G | ^G A _B =B | c4 |]
 ```
 
-In the book example 323 is a scheme of C major with arrows showing the pull of the chromatic degrees; arrows cannot be set in ABC, so the chromatic succession itself is shown.
+In the book example 323 is a scheme of C major with arrows showing the tendency of the chromatic degrees; arrows cannot be set in ABC, so the chromatic succession itself is shown.
 
-What has been said applies also to the particular case of chromaticism, alteration, which creates a sharpened pull towards the sounds of the tonic triad.
+What has been said applies also to the particular case of chromaticism, alteration, which creates a sharpened tendency towards the sounds of the tonic triad.
 
 This general property of chromaticism can, where needed, be used for a sharper expressiveness of the music, if chromatic complications alternate with simpler combinations. In other words, heightened tensions are understood as tensions precisely when they are discharged (resolved) from time to time. If those resolutions are too rare or even absent altogether, the ear stops feeling the final goal and therefore the tension too, because tension and discharge are known only in comparison with one another.
 
-Another side of the matter is important as well. Folk music is as a rule diatonic, so music that is excessively chromaticised inevitably becomes formalistic, unintelligible to the people, and departs from the folk sources that feed all realistic art. In any case the melody, the foundation of music, becomes as it were shapeless, blurred and hard to remember under heavy chromaticisation.
+Another side of the matter is important as well. Folk music is as a rule diatonic, so music that is excessively chromaticised inevitably becomes formalistic, unintelligible to the people, and departs from the folk sources that feed all realistic art. In any case the melody, the foundation of music, becomes as it were shapeless, blurred and hard to remember under strong chromaticisation.
 
 Abuse of the chromatic, an overload of dissonances, are characteristic features of formalistic music, unintelligible and alien to the broad masses of listeners. Yet as a characterising element even long chromatic successions can be not only acceptable but artistically valuable: in the book this is shown by passages from Musorgsky's Khovanshchina and from Glinka's Ruslan and Lyudmila, and by Glazunov's fugue op. 101 as an example of the opposite.

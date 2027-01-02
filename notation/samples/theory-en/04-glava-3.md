@@ -280,7 +280,7 @@ K:C
 
 Meter is the continuously repeated succession of accented and unaccented rhythmic units of equal length (stretches of time). Meter is used to organise musical sounds by means of their differing weight.
 
-The accents used to form the meter are called metric accents. The accented and unaccented rhythmic units of time of equal length that form the meter are called metric beats. An accented beat is called heavy or strong, an unaccented one light or weak.
+The accents used to form the meter are called metric accents. The accented and unaccented rhythmic units of time of equal length that form the meter are called metric beats. An accented beat is called strong, an unaccented one weak.
 
 Metric accents are mostly regularly periodic, that is they repeat after an equal number of beats: after one, after two and so on.
 
@@ -310,7 +310,7 @@ A time signature in musical notation is a meter whose beat is expressed by a def
 
 A time signature given as a fraction is more exact; a whole number is more properly used to designate the meter, since a whole number gives an idea only of the number of beats, not of their concrete notation.
 
-A bar is a part of a musical work, and also the corresponding part of the notation, which begins on a heavy beat and ends before the next heavy beat. A bar therefore represents the union of meter (that is of a definite combination of heavy and light beats) and rhythm (that is of the succession of durations), which separately are possible only as abstract notions, while in music they always exist simultaneously.
+A bar is a part of a musical work, and also the corresponding part of the notation, which begins on a strong beat and ends before the next strong beat. A bar therefore represents the union of meter (that is of a definite combination of strong and weak beats) and rhythm (that is of the succession of durations), which separately are possible only as abstract notions, while in music they always exist simultaneously.
 
 The barline is the vertical stroke across the staff that separates bars from one another. The barline is placed immediately before the strong beat of the bar and serves only to designate it. No other properties should as a rule be ascribed to the barline (for example, the separation of parts of a work according to their meaning).
 
@@ -442,11 +442,11 @@ C3 D | E3 F |]
 
 6. If a beat group contains more than one note, a dot on the last note of that group, borrowing part of the next beat, is not recommended because it is insufficiently clear.
 
-## § 28. Compound meters and time signatures. Heavy and relatively heavy beats
+## § 28. Compound meters and time signatures. Strong and relatively strong beats
 
 Compound are the meters and time signatures formed by the merging, in succession, of homogeneous simple meters (time signatures) and therefore having more than one accent. The number of accents equals the number of simple meters merged into one compound meter.
 
-The accent of the first of the merged simple meters is stronger than the accents of the simple meters that follow it in the compound meter. The first beat of the whole compound meter is therefore called heavy (strong), and the first beats of the simple meters that enter into it are called relatively heavy (relatively strong). The presence of one main accent, that is of a heavy beat, to two or more simple meters is the reason for their merging into a compound meter.
+The accent of the first of the merged simple meters is stronger than the accents of the simple meters that follow it in the compound meter. The first beat of the whole compound meter is therefore called strong (strong), and the first beats of the simple meters that enter into it are called relatively strong (relatively strong). The presence of one main accent, that is of a strong beat, to two or more simple meters is the reason for their merging into a compound meter.
 Strictly speaking, the relatively strong beats and the degree of their emphasis depend on the rhythmic division, and also on the general speed, that is on the tempo, and on the character of the music.
 
 Compound meters and time signatures are either duple or triple. Compound duple are the meters and time signatures formed by merging only duple simple meters. Of these only the four-beat meter is widely used. The time signature 4/4 is often designated by the sign C, and 4/2 by the sign C with a vertical stroke.
@@ -577,7 +577,7 @@ CD EF | [M:3/4] GA Bc de | [M:2/4] fg ab | [M:3/4] c'4 z2 |]
 
 No less often one meets irregularly (non-periodically) changing meters, with the number of beats changing after unequal stretches of time. Changing meters are very characteristic of slow (drawn-out) Russian folk songs and in part of works by Russian composers (more often those close to folk music).
 
-Polymeter is the simultaneous combination of different meters. The main accents (the heavy beats) may sometimes wholly or partly fail to coincide.
+Polymeter is the simultaneous combination of different meters. The main accents (the strong beats) may sometimes wholly or partly fail to coincide.
 
 ## § 32. Grouping in vocal music. Some important exceptions to the general rules of grouping
 
@@ -613,7 +613,7 @@ The general rules of grouping are sometimes broken in order to indicate the desi
 
 ## § 33. The anacrusis
 
-The anacrusis is a group of durations forming an incomplete bar without a heavy beat, with which a work begins (or any part of it).
+The anacrusis is a group of durations forming an incomplete bar without a strong beat, with which a work begins (or any part of it).
 
 ```abc
 X:1
@@ -629,7 +629,7 @@ In the last bar of a work there are often as many durations missing as there wer
 
 ## § 34. Syncopation
 
-A syncopation is a sound that begins on a light beat and is held over onto the heavy beat that follows it. A syncopation is usually accompanied by a shift of the accent from the heavy beat, on which the syncopated sound continues, to the light beat on which it begins. The exceptions are those cases in which a real accent is absent altogether, as for example in playing the organ.
+A syncopation is a sound that begins on a weak beat and is held over onto the strong beat that follows it. A syncopation is usually accompanied by a shift of the accent from the strong beat, on which the syncopated sound continues, to the weak beat on which it begins. The exceptions are those cases in which a real accent is absent altogether, as for example in playing the organ.
 
 The most important kinds of syncopation are the two-beat ones, that is those which together represent a duration divisible by two (the relation of the parts being 1:1).
 
@@ -655,7 +655,7 @@ K:C
 C D2- | D E2 |]
 ```
 
-Syncopations of other structure are also met with (in the relation of the light and heavy beats): 3:1, 4:1, 6:1, 1:3, 1:4, 1:6 and so on.
+Syncopations of other structure are also met with (in the relation of the weak and strong beats): 3:1, 4:1, 6:1, 1:3, 1:4, 1:6 and so on.
 
 ## § 35. Rhythmic pattern. The meaning of rhythm and meter in music
 

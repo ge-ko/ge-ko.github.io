@@ -53,10 +53,10 @@ Natural minor can therefore be obtained from natural major by lowering degrees I
 | There are four unstable sounds (degrees II, IV, VI and VII). Together they make a small leading seventh chord | There are four unstable sounds (degrees II, IV, VI and VII). Together they make a seventh chord on degree VII, sounding like a dominant seventh |
 | Of them two, degrees IV and VII, forming a tritone, surround from outside with minor seconds the lower major third of the tonic triad | Of them two, degrees II and VI, forming a tritone, surround from outside with minor seconds the upper major third of the tonic triad |
 | The remaining distances between unstable and the nearest stable sounds are major seconds | the same |
-| The directions of the pulls are three upward and three downward, that is two towards each of the sounds of the tonic triad (one from above and one from below) | the same |
-| The sharpest pulls are by semitone: IV–III and VII–I. The pull II–I is also clearly expressed | The sharpest pulls are by semitone: II–III and VI–V. The pull II–I is also clearly expressed |
+| The directions of the tendencies are three upward and three downward, that is two towards each of the sounds of the tonic triad (one from above and one from below) | the same |
+| The sharpest tendencies are by semitone: IV–III and VII–I. The tendency II–I is also clearly expressed | The sharpest tendencies are by semitone: II–III and VI–V. The tendency II–I is also clearly expressed |
 | Degrees III, VI and VII lie from the tonic at a major third, sixth and seventh | Degrees III, VI and VII lie from the tonic at a minor third, sixth and seventh |
-| Accordingly all three main triads (tonic, subdominant and dominant) are major | Accordingly all three main triads (tonic, subdominant and dominant) are minor |
+| Accordingly all three primary triads (tonic, subdominant and dominant) are major | Accordingly all three primary triads (tonic, subdominant and dominant) are minor |
 
 ```abc
 X:1
@@ -95,16 +95,16 @@ C D E F | G A =B c |]
 | harmonic major | harmonic minor |
 | --- | --- |
 | The stable sounds are the same as in natural major | The stable sounds are the same as in natural minor |
-| There are four unstable sounds, as in natural major, and the direction of their pulls is the same | the same |
-| Together they make the leading diminished seventh chord | the same |
-| But one of the pulls, lowered VI – V, is sharper than in natural major, thanks to the minor second between the unstable and the stable sound | But one of the pulls, raised VII – I, is sharper than in natural minor, thanks to the minor second between the unstable and the stable sound |
-| In harmonic major three unstable sounds resolve by a minor second; together they make the leading diminished seventh chord on degree VII without the third | In harmonic minor three unstable sounds resolve by a minor second; together they make the leading diminished seventh chord on degree VII without the fifth |
+| There are four unstable sounds, as in natural major, and the direction of their tendencies is the same | the same |
+| Together they make the leading-tone seventh chord | the same |
+| But one of the tendencies, lowered VI – V, is sharper than in natural major, thanks to the minor second between the unstable and the stable sound | But one of the tendencies, raised VII – I, is sharper than in natural minor, thanks to the minor second between the unstable and the stable sound |
+| In harmonic major three unstable sounds resolve by a minor second; together they make the leading-tone seventh chord on degree VII without the third | In harmonic minor three unstable sounds resolve by a minor second; together they make the leading-tone seventh chord on degree VII without the fifth |
 | Degrees III and VII, as in natural major, lie from the tonic at a major third and seventh; degree VI at a minor sixth. The tonic and dominant triads are major | Degrees III and VI, as in natural minor, lie from the tonic at a minor third and sixth; degree VII at a major seventh. The tonic and subdominant triads are minor |
 | The subdominant triad is minor, as in natural and harmonic minor | The dominant triad is major, as in natural and harmonic major |
 
 ```abc
 X:1
-T:The leading diminished seventh
+T:The leading-tone seventh
 M:4/4
 L:1/4
 Q:1/4=80
@@ -139,8 +139,8 @@ A, B, C D | E ^F ^G A |]
 | melodic major | melodic minor |
 | --- | --- |
 | The stable sounds are the same as in natural and harmonic major | The stable sounds are the same as in natural and harmonic minor |
-| Of the minor-second pulls of the natural mode one remains: IV–III. The second semitone pull is as in harmonic major: lowered VI – V. The lowered degree VII mostly takes part in a compound pull through the lowered VI into V | Of the minor-second pulls of the natural mode one remains: II–III. The second semitone pull is as in harmonic minor: raised VII – I. The raised degree VI mostly takes part in a compound pull through the raised VII into I |
-| The other three pulls are the same as in the two previous kinds of major | The other three pulls are the same as in the two previous kinds of minor |
+| Of the minor-second tendencies of the natural mode one remains: IV–III. The second semitone tendency is as in harmonic major: lowered VI – V. The lowered degree VII mostly takes part in a compound tendency through the lowered VI into V | Of the minor-second tendencies of the natural mode one remains: II–III. The second semitone tendency is as in harmonic minor: raised VII – I. The raised degree VI mostly takes part in a compound tendency through the raised VII into I |
+| The other three tendencies are the same as in the two previous kinds of major | The other three tendencies are the same as in the two previous kinds of minor |
 | Degree III, as in all kinds of major, lies from the tonic at a major third; VI and VII at a minor sixth and seventh, as in natural minor. The tonic triad is still major; the subdominant and dominant are minor, as in natural minor | Degree III, as in all kinds of minor, lies from the tonic at a minor third; VI and VII at a major sixth and seventh, as in natural major. The tonic triad is still minor; the subdominant and dominant are major, as in natural major |
 
 ## § 99. Brief general conclusions
@@ -179,7 +179,7 @@ This diversity of character in music written in minor is further proof that moda
 
 ## § 101. The modal colouring of the intervals of a melody
 
-The modal colour of music is created by the use of particular degrees of the mode, and therefore of the intervals formed between them. Each degree of a mode in a melody is coloured by its relation to the tonic (degree I) and to the other supporting sounds (degrees III, V), or to the sounds stressed by their metrical position (the heavy beat, the anacrusis), and to the sound that immediately precedes it in the melody.
+The modal colour of music is created by the use of particular degrees of the mode, and therefore of the intervals formed between them. Each degree of a mode in a melody is coloured by its relation to the tonic (degree I) and to the other supporting sounds (degrees III, V), or to the sounds stressed by their metrical position (the strong beat, the anacrusis), and to the sound that immediately precedes it in the melody.
 
 Among the sounds of a mode there are degrees less definite in colour (I, II, IV, V), since their pitch is the same in major and in minor. A melody made up only of these degrees has an indefinite modal colour.
 
