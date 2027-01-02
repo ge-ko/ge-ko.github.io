@@ -18,13 +18,15 @@ The notes of the examples were not changed by these corrections. Where an exampl
 
 ## Chapter III
 
-### § 22. The nonuplet in ABC
+### § 22. The nonuplet in this edition's setting
 
-**Was:** "The nonuplet and the decuplet cannot be set in this version of ABC: it knows only triplets, quintuplets, sextuplets and septuplets. They remain a description here."
+This place belongs to our edition, not to the author. The 1951 book says nothing about ABC, and could not: there the nonuplet is only described in words. What follows is a note we added ourselves when setting the text, and the note was inaccurate.
 
-**Now:** "The nonuplet is set in ABC like any other group: `(9:8:9`. The decuplet and larger groups cannot be set in this version of ABC: it knows groups of no more than nine sounds. They remain a description here."
+**What we first wrote:** "The nonuplet and the decuplet cannot be set in this version of ABC: it knows only triplets, quintuplets, sextuplets and septuplets. They remain a description here."
 
-**Why.** This is a note of the edition, not of the author, and it was inaccurate. The number of sounds in a group is written in ABC as a single digit, so a group of nine sounds in place of eight is still possible, and one of ten is not. It was checked on the program that draws the notes in the app.
+**What stands now:** "The nonuplet is set in ABC like any other group: `(9:8:9`. The decuplet and larger groups cannot be set in this version of ABC: it knows groups of no more than nine sounds. They remain a description here."
+
+**Why.** The number of sounds in a group is written in ABC as a single digit, so a group of nine sounds in place of eight is still possible, and one of ten is not. It was checked on the program that draws the notes in the app.
 
 ## Chapter IV
 
@@ -50,13 +52,13 @@ The example was not changed: in the first bar it shows a minor sixth, in the sec
 
 ## Chapter VI
 
-### § 60. The caption to the example of a pull
+### § 60. The caption to the example of a tendency
 
-**Was:** the caption "Pull downward: B to C"
+**Was:** the caption "Tendency downward: B to C"
 
-**Now:** the caption "Pull: B to C"
+**Now:** the caption "Tendency: B to C"
 
-**Why.** A pull is defined in this same paragraph as an attraction to a stable sound a second away. A second above B lies C: B is the upward leading sound, degree VII, and it pulls upward, VII–I (§§ 67 and 68). The word "downward" contradicted this.
+**Why.** A tendency is defined in this same paragraph as an attraction to a stable sound a second away. A second above B lies C: B is the upward leading sound, degree VII, and it tends upward, VII–I (§§ 67 and 68). The word "downward" contradicted this.
 
 The notes of the example were not changed: C is written below B in them, though by sense it is the nearest C above it.
 
@@ -96,7 +98,7 @@ The example at this place was left unchanged and shows the older reading: it has
 
 **Now:** "In A minor that third is C–E: B lies a semitone below it and F a semitone above it:"
 
-**Why.** The tonic triad of A minor is A–C–E; its upper third C–E contains 2 tones and is therefore major. D is not part of the triad. Minor seconds join this third at B (B–C) and F (E–F): these are the pulls II–III and VI–V that the paragraph further on calls the sharpest. Between C and D lies a major second.
+**Why.** The tonic triad of A minor is A–C–E; its upper third C–E contains 2 tones and is therefore major. D is not part of the triad. Minor seconds join this third at B (B–C) and F (E–F): these are the tendencies II–III and VI–V that the paragraph further on calls the sharpest. Between C and D lies a major second.
 
 The example at this place was left unchanged and shows the older reading: the label "m2" over D in it is wrong, and F should stand above, after E.
 
@@ -106,7 +108,7 @@ The example at this place was left unchanged and shows the older reading: the la
 
 **Now:** "In D minor the tonic D is surrounded by C and E, and below the fifth A lies G at a whole tone; above it, at a semitone, lies B flat:"
 
-**Why.** D minor has one flat in the key signature, B (§ 80), so degree VI is B flat. A–B flat is a minor second, the very pull VI–V; by major seconds the tonic is surrounded on both sides and the fifth only from below.
+**Why.** D minor has one flat in the key signature, B (§ 80), so degree VI is B flat. A–B flat is a minor second, the very tendency VI–V; by major seconds the tonic is surrounded on both sides and the fifth only from below.
 
 The example at this place was left unchanged and shows the older reading: the label "M2" over the last sound is wrong, a minor second stands there.
 
@@ -162,13 +164,13 @@ The example at this place was left unchanged and shows the older reading: the la
 
 **Why.** A major triad is made of a major and a minor third, and the major one is the lower: in C major C–E, surrounded by B and F (§ 66). In a minor triad the order is reversed and the major third is the upper one: in A minor C–E, surrounded by the same B and F (§ 78). The words "upper" and "lower" stood the wrong way round.
 
-### § 96. The semitone pulls in the natural minor
+### § 96. The semitone tendencies in the natural minor
 
-**Was:** "The sharpest pulls are by semitone: VI–V and VII–I."
+**Was:** "The sharpest tendencies are by semitone: VI–V and VII–I."
 
-**Now:** "The sharpest pulls are by semitone: II–III and VI–V."
+**Now:** "The sharpest tendencies are by semitone: II–III and VI–V."
 
-**Why.** In natural minor degree VII lies a whole tone from the tonic: G–A in A minor. It becomes a semitone only in the harmonic form, with the raising (§ 81). The semitones of natural minor lie between degrees II and III, V and VI; the same two pulls, II–III and VI–V, are named in § 78.
+**Why.** In natural minor degree VII lies a whole tone from the tonic: G–A in A minor. It becomes a semitone only in the harmonic form, with the raising (§ 81). The semitones of natural minor lie between degrees II and III, V and VI; the same two tendencies, II–III and VI–V, are named in § 78.
 
 ### § 101. The degrees that are the same in major and minor
 
