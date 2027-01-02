@@ -4,6 +4,26 @@ Mexico. Music by Jaime Nunó.
 
 The tune comes from the public-domain transcription of this anthem on Wikimedia Commons, set here for 3 voices: the tune on the trumpet, the bass under it and the bass doubled by the choir's lower voice.
 
+## The words
+
+Francisco González Bocanegra's chorus and first stanza, in Spanish.
+
+Mexicanos, al grito de guerra<br>
+el acero aprestad y el bridón,<br>
+y retiemble en sus centros la tierra<br>
+al sonoro rugir del cañón.<br>
+Y retiemble en sus centros la tierra<br>
+al sonoro rugir del cañón.<br>
+
+Ciña ¡oh Patria! tus sienes de oliva<br>
+de la paz el arcángel divino,<br>
+que en el cielo tu eterno destino<br>
+por el dedo de Dios se escribió.<br>
+Mas si osare un extraño enemigo<br>
+profanar con su planta tu suelo,<br>
+piensa ¡oh Patria querida! que el cielo<br>
+un soldado en cada hijo te dio.
+
 ```abc
 X:1
 T:Himno Nacional Mexicano (Mexico)

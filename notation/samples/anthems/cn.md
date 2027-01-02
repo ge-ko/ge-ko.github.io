@@ -4,6 +4,20 @@ China. Music by Nie Er.
 
 The tune comes from the public-domain transcription of this anthem on Wikimedia Commons, set here for a single voice: the tune on the trumpet.
 
+## The words
+
+Tian Han's words, in Chinese, as they are sung.
+
+起来！不愿做奴隶的人们！<br>
+把我们的血肉，筑成我们新的长城！<br>
+中华民族到了最危险的时候，<br>
+每个人被迫着发出最后的吼声。<br>
+起来！起来！起来！<br>
+我们万众一心，<br>
+冒着敌人的炮火，前进！<br>
+冒着敌人的炮火，前进！<br>
+前进！前进！进！
+
 ```abc
 X:1
 T:义勇军进行曲 (March of the Volunteers) (China)
