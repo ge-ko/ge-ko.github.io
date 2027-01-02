@@ -4,6 +4,8 @@ Pakistan. Music by Ahmed Ghulamali Chagla.
 
 The tune comes from the public-domain transcription of this anthem on Wikimedia Commons, set here for 4 voices: the tune on the trumpet, the bass under it, the inner harmony on the choir's upper voice and the bass doubled by the choir's lower voice.
 
+The words are not printed here, because they are still protected by copyright in some countries.
+
 ```abc
 X:1
 T:Qaumi Taranah (Pakistan)
