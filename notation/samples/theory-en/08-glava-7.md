@@ -24,6 +24,9 @@ See example 157a.
 
 ## § 66. The scale. Natural major. Tetrachords
 
+
+![A piano keyboard with the C major scale marked](img/scale.svg)
+
 A **scale** is the arrangement of the sounds of a mode in order of pitch from tonic to tonic. A scale may be ascending or descending.
 
 A scale in which the seconds are arranged in ascending order, two major, minor, three major, minor (M2, M2, m2, M2, M2, M2, m2), is called the **natural major scale**:
@@ -62,7 +65,7 @@ K:C
 C D E | F G A |]
 ```
 
-The natural major scale consists of two parts identical in structure (M2, M2, m2), which are called **tetrachords** (more on this in § 106).
+The natural major scale consists of two parts identical in structure (M2, M2, m2), which are called **tetrachords** (more on this in [§ 106](12-glava-11.md#106-tetrachords)).
 
 In the major scale the tetrachords are separated by a major second: the lower tetrachord is C–D–E–F, the upper one G–A–B–C, and between F and G lies a major second:
 
@@ -102,7 +105,7 @@ Besides the numeral, each degree of a mode has a special name:
 | VI | submediant |
 | VII | lower leading tone |
 
-Most of these names have a harmonic meaning. The tonic, subdominant and dominant are called the **main degrees**, since they serve as the roots of the most important chords (see Chapter IX). The tonic lies in the middle, the dominant a perfect fifth above it and the subdominant a perfect fifth below it:
+Most of these names have a harmonic meaning. The tonic, subdominant and dominant are called the **main degrees**, since they serve as the roots of the most important chords (see [Chapter IX](10-glava-9.md)). The tonic lies in the middle, the dominant a perfect fifth above it and the subdominant a perfect fifth below it:
 
 ```abc
 X:1
@@ -144,7 +147,7 @@ As was said above, major has three stable sounds (degrees I, III and V), which t
 
 The stability of these degrees is not equal. The most stable is degree I, the tonic (tonic prime), which serves as the chief support of the mode; degrees III and V are less stable.
 
-Any of these degrees appears stable only when the triad of degree I sounds together with it, or is implied as one that could sound. Any of the same three degrees stops being stable if accompanied by another sonority. It follows that even within a limited modal system the stability of any degree (the tonic included) is only potential (that is, it may show itself, but need not), since it depends on what sounds at the same time with it and on a number of other conditions (see the end of § 59). It should therefore be remembered that in what follows the terms "stable" and "unstable", without special qualification, will be used precisely in this sense of possibilities, which may or may not be realised.
+Any of these degrees appears stable only when the triad of degree I sounds together with it, or is implied as one that could sound. Any of the same three degrees stops being stable if accompanied by another sonority. It follows that even within a limited modal system the stability of any degree (the tonic included) is only potential (that is, it may show itself, but need not), since it depends on what sounds at the same time with it and on a number of other conditions (see the end of [§ 59](07-glava-6.md#59-the-idea-of-stability-the-tonic)). It should therefore be remembered that in what follows the terms "stable" and "unstable", without special qualification, will be used precisely in this sense of possibilities, which may or may not be realised.
 
 The remaining four degrees of natural major, II, IV, VI and VII, are unstable, and under suitable conditions a tendency by a second towards stable sounds shows itself in them.
 
@@ -223,9 +226,9 @@ K:A
 A B c d | e f g a | [K:Ab] A B c d | e f g a |]
 ```
 
-The **accidental signs** required to form a particular key of natural major are placed at the clef at the start of the staff. Such signs, as is well known (§ 12), are called **key signatures**.
+The **accidental signs** required to form a particular key of natural major are placed at the clef at the start of the staff. Such signs, as is well known ([§ 12](03-glava-2.md#12-the-derived-degrees-of-the-pitch-series-alteration-and-altered-degrees-accidentals)), are called **key signatures**.
 
-Key signatures are always of one kind: sharps only, or flats only. Keys are accordingly divided into sharp keys and flat keys. Sharps and flats at the key are always written in a definite order (see §§ 70–72).
+Key signatures are always of one kind: sharps only, or flats only. Keys are accordingly divided into sharp keys and flat keys. Sharps and flats at the key are always written in a definite order (see §[§ 70](08-glava-7.md#70-sharp-keys)–72).
 
 ## § 70. Sharp keys
 
@@ -506,7 +509,7 @@ The **circle of fifths** is a system in which all the keys of one mode are arran
 | by fifths upward, towards sharps | C, G, D, A, E, H, Fis, Cis |
 | by fifths downward, towards flats | C, F, B, Es, As, Des, Ges, Ces |
 
-From this scheme it is clear that the circle of fifths is in essence a spiral in which the sharp and flat branches can in theory be continued endlessly, by further movement in fifths in both directions (upward and downward). The spiral closes into a circle through the enharmonic equality of one of the three pairs of keys named in the previous paragraph, or at another point of it, if either branch of the spiral is continued beyond the seven key signatures (a little more on this in § 74). As a result, movement up or down in fifths leads back to the starting point, that is, to the closing of the circle.
+From this scheme it is clear that the circle of fifths is in essence a spiral in which the sharp and flat branches can in theory be continued endlessly, by further movement in fifths in both directions (upward and downward). The spiral closes into a circle through the enharmonic equality of one of the three pairs of keys named in the previous paragraph, or at another point of it, if either branch of the spiral is continued beyond the seven key signatures (a little more on this in [§ 74](08-glava-7.md#74-keys-with-more-than-seven-signs)). As a result, movement up or down in fifths leads back to the starting point, that is, to the closing of the circle.
 
 The main properties of the circle of fifths are these.
 

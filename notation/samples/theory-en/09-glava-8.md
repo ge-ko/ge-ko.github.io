@@ -60,7 +60,7 @@ K:Dm
 "M2"C D "M2"E | "M2"G A "M2"B |]
 ```
 
-The names of the degrees stay the same as in major. For precision it is better to call degree VII the natural lower leading tone, as distinct from the leading tone of harmonic minor (§ 81), which rises by a semitone.
+The names of the degrees stay the same as in major. For precision it is better to call degree VII the natural lower leading tone, as distinct from the leading tone of harmonic minor ([§ 81](09-glava-8.md#81-harmonic-and-melodic-minor)), which rises by a semitone.
 
 In natural minor the direction of the tendencies of the degrees that do not belong to the tonic triad is in general the same as in major. The tendencies by a semitone are the sharpest: II–III and VI–V.
 
@@ -159,7 +159,7 @@ Flat keys:
 | E flat minor (es-moll) | 6 flats: B, E, A, D, G, C | G flat major |
 | A flat minor (as-moll) | 7 flats: B, E, A, D, G, C, F | C flat major |
 
-Minor keys, like major ones, can be arranged on a circle of fifths of their own, but the circle of fifths shared by the major keys with their relative minors is more convenient: it is the same as in § 73, only beside each major stands its relative minor.
+Minor keys, like major ones, can be arranged on a circle of fifths of their own, but the circle of fifths shared by the major keys with their relative minors is more convenient: it is the same as in [§ 73](08-glava-7.md#73-the-circle-of-fifths), only beside each major stands its relative minor.
 
 ## § 81. Harmonic and melodic minor
 

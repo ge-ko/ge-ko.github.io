@@ -34,7 +34,7 @@ The musical system and its pitch series are seen most clearly on the piano (upri
 
 The musical system, being generally accepted, is a norm of correct and desirable relations of sounds in pitch. In musical practice, however, only an approximation to this norm is attainable, both in singing and in playing instruments. Each sound of the system, which theoretically ought to correspond to a strictly definite frequency of vibration, corresponds in practice to one of a whole series of frequencies close to one another, which together form a whole band (a "zone").
 
-To ensure the correct construction (manufacture) of musical instruments, and also the performance of music at the correct pitch, an instrument called the tuning fork is used. It is a small two-pronged fork, more rarely a little pipe, from which a sound of a definite standard pitch is drawn, most often a¹ (the a of the first octave, see §§ 4 and 7), for which 440 vibrations a second has been officially established.
+To ensure the correct construction (manufacture) of musical instruments, and also the performance of music at the correct pitch, an instrument called the tuning fork is used. It is a small two-pronged fork, more rarely a little pipe, from which a sound of a definite standard pitch is drawn, most often a¹ (the a of the first octave, see §[§ 4](02-glava-1.md#4-the-degree-the-principal-degrees-of-the-pitch-series-and-their-names) and 7), for which 440 vibrations a second has been officially established.
 
 ## § 4. The degree. The principal degrees of the pitch series and their names
 
@@ -46,17 +46,17 @@ The seven degrees of the musical system (of the pitch series) that have been giv
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Letter names | c | d | e | f | g | a | h |
 
-On the piano keyboard there are 52 such white keys, and they correspond to 52 principal degrees of the pitch series. Only seven names are applied to them, however, and these repeat periodically and belong to corresponding degrees, high (to the right on the keyboard), low (to the left) and middle. This circumstance rests on the fact that every eighth degree in succession is similar to the one taken as the first, and for that reason bears the same name. This will be said in more detail in § 7.
+On the piano keyboard there are 52 such white keys, and they correspond to 52 principal degrees of the pitch series. Only seven names are applied to them, however, and these repeat periodically and belong to corresponding degrees, high (to the right on the keyboard), low (to the left) and middle. This circumstance rests on the fact that every eighth degree in succession is similar to the one taken as the first, and for that reason bears the same name. This will be said in more detail in [§ 7](02-glava-1.md#7-the-octave-system).
 
 The names of the principal degrees took shape in the Middle Ages, at a time when they really were not only principal but almost the only degrees. There are two systems of naming sounds: the solmisation system and the letter system. The solmisation system, based on the initial syllables of the parts (stanzas) of a medieval hymn, established itself through the convenience of singing the names of the sounds.
 
 The letter system of naming sounds, which exists alongside the solmisation system, is based on the letters of the Latin alphabet. The arrangement of the letters in the names of the sounds, incorrect from the point of view of alphabetical order, is explained by the fact that in the Middle Ages the sound la (a) was considered the principal sound of the series, and it was followed by the sound si flat, which was designated in order by the letter b. Later the degree si acquired the principal meaning in place of si flat, and for it the letter h, the next in the alphabet after the letters already used, had to be introduced.
 
-In our country the letter system is mostly used, because of its brevity, to designate keys (see § 69), and to designate sounds almost exclusively in scholarly musical literature. In certain other countries (Germany, England, Holland) the letter system is the principal one.
+In our country the letter system is mostly used, because of its brevity, to designate keys (see [§ 69](08-glava-7.md#69-key)), and to designate sounds almost exclusively in scholarly musical literature. In certain other countries (Germany, England, Holland) the letter system is the principal one.
 
 ## § 5. The notation of a sound. The staff. The initial barline. The brace
 
-An oval, empty inside or filled in, is used to designate a sound. The oval that designates a sound is called a note. To the oval (see Chapter II) certain further signs are added to designate the duration of the sound.
+An oval, empty inside or filled in, is used to designate a sound. The oval that designates a sound is called a note. To the oval (see [Chapter II](03-glava-2.md)) certain further signs are added to designate the duration of the sound.
 
 The staff (stave) is a system of five parallel horizontal lines on which notes are placed. The lines are counted from the bottom upwards.
 
@@ -94,9 +94,12 @@ C, C | c c' |]
 
 ## § 7. The octave system
 
+
+![A piano keyboard with one octave marked](img/keyboard.svg)
+
 To survey the pitch series of the musical system it will again be convenient to turn to the piano keyboard, since its 88 white and black keys correspond to the 88 sounds of the pitch series and, as was said above, cover it almost completely.
 
-At the beginning of § 4 it was pointed out that the seven principal degrees with their independent names repeat periodically in different parts of the pitch series. The reason for this was mentioned there too: the similarity of the degrees. The essence of this similarity is that if a given degree is taken as the first, then the eighth degree (counting in succession) appears as it were a repetition of the first at another pitch. The eighth degree therefore receives the same name as the first. The distance from a given degree up or down to the eighth of the same name is called an octave.
+At the beginning of [§ 4](02-glava-1.md#4-the-degree-the-principal-degrees-of-the-pitch-series-and-their-names) it was pointed out that the seven principal degrees with their independent names repeat periodically in different parts of the pitch series. The reason for this was mentioned there too: the similarity of the degrees. The essence of this similarity is that if a given degree is taken as the first, then the eighth degree (counting in succession) appears as it were a repetition of the first at another pitch. The eighth degree therefore receives the same name as the first. The distance from a given degree up or down to the eighth of the same name is called an octave.
 
 The octave similarity, obvious for individual sounds, is no less obvious for a whole melody consisting of a series of sounds. For example, the following melody, sung or played first in its original form and then an octave higher, appears almost unchanged. If both versions are performed together, they merge so closely that they seem to be a single voice.
 

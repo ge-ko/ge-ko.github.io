@@ -171,7 +171,7 @@ C2 | D2 | E F | G A |]
 
 ## § 141. Some devices of melodic development. The sequence
 
-In § 35 it was said that rhythmic unity in a musical work can be expressed in the repetition of rhythmic successions, exact or altered. The repetition of rhythms is often accompanied by the repetition of melodic figures. The devices of such repetitions are these.
+In [§ 35](04-glava-3.md#35-rhythmic-pattern-the-meaning-of-rhythm-and-meter-in-music) it was said that rhythmic unity in a musical work can be expressed in the repetition of rhythmic successions, exact or altered. The repetition of rhythms is often accompanied by the repetition of melodic figures. The devices of such repetitions are these.
 
 1. **Simple (exact) repetition**, used mostly once.
 

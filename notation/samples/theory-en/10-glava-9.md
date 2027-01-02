@@ -102,7 +102,7 @@ K:C
 
 ## § 85. Stable and unstable intervals
 
-In Chapter V intervals were divided into consonances and dissonances. From the point of view of the modal meaning of the sounds making them up, intervals can be regarded as stable and unstable. Consonances can be stable and unstable; the ideas of consonance and of stability should therefore not be confused.
+In [Chapter V](06-glava-5.md) intervals were divided into consonances and dissonances. From the point of view of the modal meaning of the sounds making them up, intervals can be regarded as stable and unstable. Consonances can be stable and unstable; the ideas of consonance and of stability should therefore not be confused.
 
 Stable intervals are those formed from sounds belonging to the tonic triad. From the sounds of the tonic triad only consonances are formed, except the fourth, which can also have the meaning of a dissonance.
 
@@ -180,7 +180,7 @@ K:Am
 [^G f]2 | [A e]2 |]
 ```
 
-Among the augmented and diminished intervals there are some that, besides resolving on the general grounds, often resolve in two directions at once, by the movement of two parts together. Here the widening of the distance after augmented intervals and its narrowing after diminished ones coincides with the resolution of unstable sounds into stable ones. This group includes the augmented second, the diminished seventh, the augmented fourth and the diminished fifth, and also the diminished third and its inversion the augmented sixth (see § 115), which resolve only in two directions.
+Among the augmented and diminished intervals there are some that, besides resolving on the general grounds, often resolve in two directions at once, by the movement of two parts together. Here the widening of the distance after augmented intervals and its narrowing after diminished ones coincides with the resolution of unstable sounds into stable ones. This group includes the augmented second, the diminished seventh, the augmented fourth and the diminished fifth, and also the diminished third and its inversion the augmented sixth (see [§ 115](13-glava-12.md#115-alteration)), which resolve only in two directions.
 
 ```abc
 X:1
@@ -204,7 +204,7 @@ K:C
 
 ## § 88. The idea of rarer types of resolution
 
-In the dissonant intervals listed in § 86 the opposite sound may be taken as the dissonant one instead: in a second the upper, in a seventh the lower. The sound taken in this way as dissonant is led a second upward. The second sound, being free, mostly stays where it is. A fourth too can resolve by the upper part moving up, and a ninth by one of the parts moving up.
+In the dissonant intervals listed in [§ 86](10-glava-9.md#86-the-resolution-of-dissonances) the opposite sound may be taken as the dissonant one instead: in a second the upper, in a seventh the lower. The sound taken in this way as dissonant is led a second upward. The second sound, being free, mostly stays where it is. A fourth too can resolve by the upper part moving up, and a ninth by one of the parts moving up.
 
 ```abc
 X:1

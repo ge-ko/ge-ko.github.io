@@ -198,7 +198,7 @@ Note that intervals change in this way:
 - they grow larger when the top is raised and when the base is lowered;
 - they grow smaller when the top is lowered and when the base is raised.
 
-Example: build a minor sixth upward from B. A sixth is built, B–G, and it contains 4 tones, so it is already minor and no accidental is needed. If the degree G is lowered, the result is 3 1/2 tones, that is a diminished sixth (§ 44).
+Example: build a minor sixth upward from B. A sixth is built, B–G, and it contains 4 tones, so it is already minor and no accidental is needed. If the degree G is lowered, the result is 3 1/2 tones, that is a diminished sixth ([§ 44](05-glava-4.md#44-augmented-and-diminished-intervals)).
 
 ```abc
 X:1

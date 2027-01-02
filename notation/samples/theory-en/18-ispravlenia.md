@@ -2,7 +2,7 @@
 
 Twenty-one places are listed here where the text of this edition disagreed with the theory or with itself, and where the owner of the edition decided to correct it. For each place the entry gives what stood, what stands now and why.
 
-Most of the argument is taken from the book itself: one paragraph is checked against another. The paragraph numbers are the author's. This edition gives no page numbers of the printed book, and nothing here claims that every one of these slips is also in print: some may have come in with the retyping. Two places, in § 22 and on the plan page, belong to the edition itself rather than to the author; the plan page exists only in the Russian book, so the last entry here is recorded but this edition has no such page.
+Most of the argument is taken from the book itself: one paragraph is checked against another. The paragraph numbers are the author's. This edition gives no page numbers of the printed book, and nothing here claims that every one of these slips is also in print: some may have come in with the retyping. Two places, in [§ 22](04-glava-3.md#22-irregular-divisions-of-durations) and on the plan page, belong to the edition itself rather than to the author; the plan page exists only in the Russian book, so the last entry here is recorded but this edition has no such page.
 
 The notes of the examples were not changed by these corrections. Where an example still shows the older reading, the entry says so.
 
@@ -34,9 +34,9 @@ This place belongs to our edition, not to the author. The 1951 book says nothing
 
 **Was:** "A sixth is built, B–G, which gives a major sixth (4 1/2 tones), so the degree G is lowered to obtain 4 tones."
 
-**Now:** "A sixth is built, B–G, and it contains 4 tones, so it is already minor and no accidental is needed. If the degree G is lowered, the result is 3 1/2 tones, that is a diminished sixth (§ 44)."
+**Now:** "A sixth is built, B–G, and it contains 4 tones, so it is already minor and no accidental is needed. If the degree G is lowered, the result is 3 1/2 tones, that is a diminished sixth ([§ 44](05-glava-4.md#44-augmented-and-diminished-intervals))."
 
-**Why.** From B upward to G: B–C is 1/2 tone, C–D 1, D–E 1, E–F 1/2, F–G 1, four tones in all. That is what a minor sixth contains; § 42 names B–G outright among the three minor sixths between the basic degrees. Lowering G takes away another half tone and gives an interval narrower than a minor one, that is a diminished one.
+**Why.** From B upward to G: B–C is 1/2 tone, C–D 1, D–E 1, E–F 1/2, F–G 1, four tones in all. That is what a minor sixth contains; [§ 42](05-glava-4.md#42-intervals-between-the-basic-degrees-of-the-scale) names B–G outright among the three minor sixths between the basic degrees. Lowering G takes away another half tone and gives an interval narrower than a minor one, that is a diminished one.
 
 The example was not changed: in the first bar it shows a minor sixth, in the second a diminished one.
 
@@ -48,7 +48,7 @@ The example was not changed: in the first bar it shows a minor sixth, in the sec
 
 **Now:** "to the ear this chord coincides with the dominant seventh on B flat — D — F — A flat taken with the seventh at the bottom, but it is written"
 
-**Why.** G sharp is enharmonically equal to A flat. After the replacement the sounds are B flat — D — F — A flat: major third, perfect fifth and minor seventh, that is a dominant seventh (§ 54), and with A flat at the bottom its third inversion. A diminished seventh divides the octave into four equal minor thirds, while here the neighbouring sounds lie 1, 2, 1 1/2 and 1 1/2 tones apart.
+**Why.** G sharp is enharmonically equal to A flat. After the replacement the sounds are B flat — D — F — A flat: major third, perfect fifth and minor seventh, that is a dominant seventh ([§ 54](06-glava-5.md#54-seventh-chords-the-dominant-seventh-and-its-inversions)), and with A flat at the bottom its third inversion. A diminished seventh divides the octave into four equal minor thirds, while here the neighbouring sounds lie 1, 2, 1 1/2 and 1 1/2 tones apart.
 
 ## Chapter VI
 
@@ -58,7 +58,7 @@ The example was not changed: in the first bar it shows a minor sixth, in the sec
 
 **Now:** the caption "Tendency: B to C"
 
-**Why.** A tendency is defined in this same paragraph as an attraction to a stable sound a second away. A second above B lies C: B is the upward leading sound, degree VII, and it tends upward, VII–I (§§ 67 and 68). The word "downward" contradicted this.
+**Why.** A tendency is defined in this same paragraph as an attraction to a stable sound a second away. A second above B lies C: B is the upward leading sound, degree VII, and it tends upward, VII–I (§[§ 67](08-glava-7.md#67-the-notation-and-names-of-the-degrees-of-a-mode) and 68). The word "downward" contradicted this.
 
 The notes of the example were not changed: C is written below B in them, though by sense it is the nearest C above it.
 
@@ -68,7 +68,7 @@ The notes of the example were not changed: C is written below B in them, though 
 
 **Now:** "appears stable under the system F–G–A–B flat–C–D–E."
 
-**Why.** "Dreaming" is written in F major. The natural major is built in the order of seconds M2, M2, m2, M2, M2, M2, m2 (§ 66), and the fourth degree above F is B flat; it is the one in the key signature (§ 71). With B natural the mode would be Lydian (§ 107), not major.
+**Why.** "Dreaming" is written in F major. The natural major is built in the order of seconds M2, M2, m2, M2, M2, M2, m2 ([§ 66](08-glava-7.md#66-the-scale-natural-major-tetrachords)), and the fourth degree above F is B flat; it is the one in the key signature ([§ 71](08-glava-7.md#71-flat-keys)). With B natural the mode would be Lydian ([§ 107](12-glava-11.md#107-special-kinds-of-diatonic-major-and-minor)), not major.
 
 The example at this place was left unchanged and shows the older reading: it has B natural in it.
 
@@ -80,7 +80,7 @@ The example at this place was left unchanged and shows the older reading: it has
 
 **Now:** "Heses-dur, B double flat major"
 
-**Why.** The letter system marks a double flat with the ending eses, and heses is B double flat (§ 13). B flat major is B-dur with two flats, while this is a key with nine: 12 − 3 = 9, enharmonically equal to A-dur with three sharps.
+**Why.** The letter system marks a double flat with the ending eses, and heses is B double flat ([§ 13](03-glava-2.md#13-the-names-of-the-derived-degrees)). B flat major is B-dur with two flats, while this is a key with nine: 12 − 3 = 9, enharmonically equal to A-dur with three sharps.
 
 ### § 74. The name Eses-dur
 
@@ -88,7 +88,7 @@ The example at this place was left unchanged and shows the older reading: it has
 
 **Now:** "Eses-dur, E double flat major"
 
-**Why.** For the same reason: es is E flat, eses is E double flat (§ 13). E flat major is Es-dur with three flats, while Eses-dur has ten and is equal to D-dur with two sharps.
+**Why.** For the same reason: es is E flat, eses is E double flat ([§ 13](03-glava-2.md#13-the-names-of-the-derived-degrees)). E flat major is Es-dur with three flats, while Eses-dur has ten and is equal to D-dur with two sharps.
 
 ## Chapter VIII
 
@@ -108,7 +108,7 @@ The example at this place was left unchanged and shows the older reading: the la
 
 **Now:** "In D minor the tonic D is surrounded by C and E, and below the fifth A lies G at a whole tone; above it, at a semitone, lies B flat:"
 
-**Why.** D minor has one flat in the key signature, B (§ 80), so degree VI is B flat. A–B flat is a minor second, the very tendency VI–V; by major seconds the tonic is surrounded on both sides and the fifth only from below.
+**Why.** D minor has one flat in the key signature, B ([§ 80](09-glava-8.md#80-minor-keys)), so degree VI is B flat. A–B flat is a minor second, the very tendency VI–V; by major seconds the tonic is surrounded on both sides and the fifth only from below.
 
 The example at this place was left unchanged and shows the older reading: the label "M2" over the last sound is wrong, a minor second stands there.
 
@@ -120,7 +120,7 @@ The example at this place was left unchanged and shows the older reading: the la
 
 **Now:** in the table, "m2 — M7": 2
 
-**Why.** Between the basic degrees there are two minor seconds, E–F and B–C; the other five are major (§ 42). Each kind of interval occurs seven times, once per degree: 2 + 5 = 7. The old number gave ten. Major sevenths, the inversions of minor seconds, are also two: C–B and F–E.
+**Why.** Between the basic degrees there are two minor seconds, E–F and B–C; the other five are major ([§ 42](05-glava-4.md#42-intervals-between-the-basic-degrees-of-the-scale)). Each kind of interval occurs seven times, once per degree: 2 + 5 = 7. The old number gave ten. Major sevenths, the inversions of minor seconds, are also two: C–B and F–E.
 
 ### § 83. Words missing in the brackets about the third A–C sharp
 
@@ -154,7 +154,7 @@ The example at this place was left unchanged and shows the older reading: the la
 
 **Now:** for major, "a minor leading-tone seventh chord"; for minor, "a seventh chord on degree VII, sounding like a dominant seventh"
 
-**Why.** Two different statements had been run into one. In C major it is B — D — F — A: minor third, diminished fifth, minor seventh, that is a minor leading-tone seventh chord (§ 93), and it does not coincide with a dominant seventh. In A minor it is G — B — D — F: major third, perfect fifth, minor seventh, the structure of a dominant seventh (§ 54); it is the dominant seventh of the relative C major.
+**Why.** Two different statements had been run into one. In C major it is B — D — F — A: minor third, diminished fifth, minor seventh, that is a minor leading-tone seventh chord ([§ 93](10-glava-9.md#93-the-leading-tone-seventh-chords)), and it does not coincide with a dominant seventh. In A minor it is G — B — D — F: major third, perfect fifth, minor seventh, the structure of a dominant seventh ([§ 54](06-glava-5.md#54-seventh-chords-the-dominant-seventh-and-its-inversions)); it is the dominant seventh of the relative C major.
 
 ### § 96. Which third is surrounded by minor seconds
 
@@ -162,7 +162,7 @@ The example at this place was left unchanged and shows the older reading: the la
 
 **Now:** in major, "the lower major third"; in minor, "the upper major third"
 
-**Why.** A major triad is made of a major and a minor third, and the major one is the lower: in C major C–E, surrounded by B and F (§ 66). In a minor triad the order is reversed and the major third is the upper one: in A minor C–E, surrounded by the same B and F (§ 78). The words "upper" and "lower" stood the wrong way round.
+**Why.** A major triad is made of a major and a minor third, and the major one is the lower: in C major C–E, surrounded by B and F ([§ 66](08-glava-7.md#66-the-scale-natural-major-tetrachords)). In a minor triad the order is reversed and the major third is the upper one: in A minor C–E, surrounded by the same B and F ([§ 78](09-glava-8.md#78-natural-minor-its-scale-the-names-and-properties-of-the-degrees)). The words "upper" and "lower" stood the wrong way round.
 
 ### § 96. The semitone tendencies in the natural minor
 
@@ -170,7 +170,7 @@ The example at this place was left unchanged and shows the older reading: the la
 
 **Now:** "The sharpest tendencies are by semitone: II–III and VI–V."
 
-**Why.** In natural minor degree VII lies a whole tone from the tonic: G–A in A minor. It becomes a semitone only in the harmonic form, with the raising (§ 81). The semitones of natural minor lie between degrees II and III, V and VI; the same two tendencies, II–III and VI–V, are named in § 78.
+**Why.** In natural minor degree VII lies a whole tone from the tonic: G–A in A minor. It becomes a semitone only in the harmonic form, with the raising ([§ 81](09-glava-8.md#81-harmonic-and-melodic-minor)). The semitones of natural minor lie between degrees II and III, V and VI; the same two tendencies, II–III and VI–V, are named in [§ 78](09-glava-8.md#78-natural-minor-its-scale-the-names-and-properties-of-the-degrees).
 
 ### § 101. The degrees that are the same in major and minor
 
@@ -178,7 +178,7 @@ The example at this place was left unchanged and shows the older reading: the la
 
 **Now:** "less definite in colour (I, II, IV, V)"
 
-**Why.** Parallel major and minor differ in degrees III, VI and VII, while I, II, IV and V have the same pitch (§§ 96 and 99). Degree III, on the contrary, determines the mode most surely, and this same paragraph calls it the most characteristic.
+**Why.** Parallel major and minor differ in degrees III, VI and VII, while I, II, IV and V have the same pitch (§[§ 96](11-glava-10.md#96-a-comparative-survey-of-natural-major-and-minor) and 99). Degree III, on the contrary, determines the mode most surely, and this same paragraph calls it the most characteristic.
 
 The example at this place was left unchanged and shows the older reading: its melody includes E, degree III of C major.
 
@@ -190,7 +190,7 @@ The example at this place was left unchanged and shows the older reading: its me
 
 **Now:** "the Ionian mode (major), the Dorian and the Phrygian. Other modes consist of tetrachords of different structure: the Aeolian (minor), the Lydian, the Mixolydian and the obikhod (chant) mode."
 
-**Why.** The Aeolian mode is the natural minor, and its tetrachords differ: the lower M2, m2, M2, the upper m2, M2, M2 (§ 78), that is the Dorian and the Phrygian. Three modes are built of like tetrachords: the Ionian (M2, M2, m2 twice), the Dorian (M2, m2, M2 twice) and the Phrygian (m2, M2, M2 twice).
+**Why.** The Aeolian mode is the natural minor, and its tetrachords differ: the lower M2, m2, M2, the upper m2, M2, M2 ([§ 78](09-glava-8.md#78-natural-minor-its-scale-the-names-and-properties-of-the-degrees)), that is the Dorian and the Phrygian. Three modes are built of like tetrachords: the Ionian (M2, M2, m2 twice), the Dorian (M2, m2, M2 twice) and the Phrygian (m2, M2, M2 twice).
 
 ### § 107. The order of the modes by perfect fifths
 
@@ -204,8 +204,8 @@ The example at this place was left unchanged and shows the older reading: its me
 
 ### The bounds of Chapters IX and XII
 
-**Was:** "Chapter IX (paragraphs 83–93)", "Chapter XII (paragraphs 111–116)"
+**Was:** "[Chapter IX](10-glava-9.md) (paragraphs 83–93)", "[Chapter XII](13-glava-12.md) (paragraphs 111–116)"
 
-**Now:** "Chapter IX (paragraphs 83–94)", "Chapter XII (paragraphs 111–117)"
+**Now:** "[Chapter IX](10-glava-9.md) (paragraphs 83–94)", "[Chapter XII](13-glava-12.md) (paragraphs 111–117)"
 
-**Why.** This is a page of the edition itself and it exists only in the Russian book; this edition has no such page. Chapter IX ends with § 94 on chords showing in a melody, Chapter XII with § 117 on the role of chromaticism; Chapter XI begins at § 104 and Chapter XIII at § 118, so no paragraphs are missing between them.
+**Why.** This is a page of the edition itself and it exists only in the Russian book; this edition has no such page. [Chapter IX](10-glava-9.md) ends with [§ 94](10-glava-9.md#94-the-manifestation-of-chords-in-a-melody) on chords showing in a melody, [Chapter XII](13-glava-12.md) with [§ 117](13-glava-12.md#117-the-idea-of-the-role-of-chromaticism-in-music) on the role of chromaticism; [Chapter XI](12-glava-11.md) begins at [§ 104](12-glava-11.md#104-diatonicism) and [Chapter XIII](14-glava-13.md) at [§ 118](14-glava-13.md#118-transposition), so no paragraphs are missing between them.

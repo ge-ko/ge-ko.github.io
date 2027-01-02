@@ -6,6 +6,9 @@ Designating very high and very low sounds requires a large number of ledger line
 
 ## § 11. Tuning. The idea of equal temperament. The semitone. The whole tone
 
+
+![A piano keyboard: a tone between C and D, a semitone between E and F](img/tones.svg)
+
 Tuning is the totality of the constant relations in pitch between the sounds of the musical system.
 
 A tuning is called tempered when it divides every octave of the pitch series into equal parts. Since the beginning of the eighteenth century European music has used twelve-sound (twelve-degree) temperament, which divides the octave into twelve parts equal to one another and called semitones. Thus: 1) the semitone is the smallest distance in pitch possible in the twelve-sound tempered tuning; 2) there are twelve semitones in an octave.

@@ -52,7 +52,7 @@ K:C
 
 In the book itself this case is shown by an excerpt from a folk song in which the voices move and come together into a chord of fourths; the excerpt is not reprinted here, and the fourth chord above is given as a neutral example.
 
-Harmony is the combining of sounds into sonorities, and the succession of sonorities. Its purpose is to help express the content of a melody more fully by accompanying it with chords, and also to unite several melodies sounding at the same time (§ 126).
+Harmony is the combining of sounds into sonorities, and the succession of sonorities. Its purpose is to help express the content of a melody more fully by accompanying it with chords, and also to unite several melodies sounding at the same time ([§ 126](15-glava-14.md#126-the-idea-of-texture-part-score)).
 
 ## § 52. Triads. Consonant and dissonant triads
 
@@ -466,4 +466,4 @@ K:C
 [CEG]2 [CEG_B]2 |]
 ```
 
-No special examples of the use of chords in art music are given here, since the general information on the role of consonances and dissonances set out in § 50 was supported mainly by samples in several parts. A deeper and more detailed study of this question lies outside the aims of this course.
+No special examples of the use of chords in art music are given here, since the general information on the role of consonances and dissonances set out in [§ 50](05-glava-4.md#50-the-use-of-intervals-in-music) was supported mainly by samples in several parts. A deeper and more detailed study of this question lies outside the aims of this course.

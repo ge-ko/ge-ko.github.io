@@ -70,7 +70,7 @@ c B c B c B c B |]
 
 ## § 146. Octave signs
 
-1. The signs for transfer by an octave, used to avoid numerous ledger lines, are given in § 10.
+1. The signs for transfer by an octave, used to avoid numerous ledger lines, are given in [§ 10](03-glava-2.md#10-the-sign-for-transposition-by-an-octave).
 
 2. Signs for adding an octave to a given sound above or below: above the staff one writes 8-va (an octave above), below the staff 8-va bassa (an octave below). What is written under such a sign is performed an octave higher or an octave lower than written.
 

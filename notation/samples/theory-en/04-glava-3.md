@@ -6,7 +6,7 @@ Rhythm is the organised succession of the durations of sounds.
 
 A series of basic notational signs serves to designate the durations of sounds:
 
-1. The **oval of the note**, which, as was said in § 5, is used empty or filled in.
+1. The **oval of the note**, which, as was said in [§ 5](02-glava-1.md#5-the-notation-of-a-sound-the-staff-the-initial-barline-the-brace), is used empty or filled in.
 2. The **vertical stroke (stem)**, which is added to the oval. A filled oval always has a stem. The stem is written upwards on the right or downwards on the left.
 3. **Tails (flags)**, from one to four (more rarely up to five, even six), added to the stem on the right. In a group of notes the tails mostly merge into common straight (parallel, if there are two or more) lines.
 
@@ -497,7 +497,7 @@ K:C
 
 The rules of grouping in compound bars are these.
 
-1. The simple bars merged into a given compound bar must be clearly separated from one another. A compound bar therefore contains as many groups as it has simple bars. Within each of these simple bars the grouping is done by the rules set out in § 27.
+1. The simple bars merged into a given compound bar must be clearly separated from one another. A compound bar therefore contains as many groups as it has simple bars. Within each of these simple bars the grouping is done by the rules set out in [§ 27](04-glava-3.md#27-the-grouping-of-durations-in-simple-bars).
 
 ```abc
 X:1

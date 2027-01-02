@@ -98,7 +98,7 @@ D2 E2 |]
 
 A **mode** is a system of pitch connections united by a tonic. The number of sounds in a mode is as a rule limited. Very many modes consist of seven sounds, but modes with fewer and with more exist.
 
-From this it is clear how systems that are modes differ from the general musical system of sounds spoken of in § 3. There the system in question was one of fixed pitch relations, wholly inert and serving only as material (a "musical alphabet") for systems that are modes. Modes, by contrast, are characterised by melodic and intervallic connections, and not only by pitch relations of sounds as such. Naturally the musical "alphabet" system is fully suited to constructing modes, because it was itself produced by them, just as the ordinary alphabet of letters was derived from the practice of speech.
+From this it is clear how systems that are modes differ from the general musical system of sounds spoken of in [§ 3](02-glava-1.md#3-the-musical-system-the-pitch-series-the-tuning-fork). There the system in question was one of fixed pitch relations, wholly inert and serving only as material (a "musical alphabet") for systems that are modes. Modes, by contrast, are characterised by melodic and intervallic connections, and not only by pitch relations of sounds as such. Naturally the musical "alphabet" system is fully suited to constructing modes, because it was itself produced by them, just as the ordinary alphabet of letters was derived from the practice of speech.
 
 A **degree of the mode** is a sound that has entered the given modal system.
 
@@ -114,7 +114,7 @@ K:C
 C D E F | G A B c |]
 ```
 
-The numbers of the degrees are counted upward from the tonic: C is I, D is II, E is III, F is IV, G is V, A is VI, B is VII. The special names of the degrees and their meaning are dealt with in Chapter VII.
+The numbers of the degrees are counted upward from the tonic: C is I, D is II, E is III, F is IV, G is V, A is VI, B is VII. The special names of the degrees and their meaning are dealt with in [Chapter VII](08-glava-7.md).
 
 ## § 62. Modal relations in music in several parts
 
