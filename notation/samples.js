@@ -21,6 +21,7 @@ export const samples = [
 ];
 // Whole books, opened as books. dir is the folder, title a text in i18n.js.
 export const books = [
+  { id: 'theory-ru', dir: 'samples/theory-ru/', title: 'book.theoryRu' },
   { id: 'anthems', dir: 'samples/anthems/', title: 'book.anthems' },
   { id: 'mandolin', dir: 'samples/mandolin/', title: 'book.mandolin' },
 ];
