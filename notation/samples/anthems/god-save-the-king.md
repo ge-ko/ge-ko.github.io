@@ -17,20 +17,37 @@ K:G
 %%score {(1 3) (2 4)}
 V:1 clef=treble
 %%MIDI program 19
-G G A | F>G A | B B c | B>A G | A G F | G3 |
-d d d | d>c B | c c c | c>B A | B (c/2B/2) (A/G/) | B>c d | e/c/ B A | G3 |]
+G G A | F>G A |
+w: God save our gra-cious King
+B B c | B>A G |
+w: Long live our no-ble King
+A G F | G3 |
+w: God save the King
+d d d | d>c B | c c c | c>B A |
+w: Send him vic-to-rious Hap-py and glo-rious Long to
+B (c/2B/2) (A/G/) | B>c d | e/c/ B A | G3 |]
+w: reign o-ver us _ God save the King _ _ _ _
 V:2 clef=bass
 %%MIDI program 32
-G, G, A, | F,>G, A, | B, B, C | B,>A, G, | A, G, F, | G,3 |
-D D D | D>C B, | C C C | C>B, A, | B, (C/2B,/2) (A,/G,/) | B,>C D | E/C/ B, A, | G,3 |]
+G, G, A, | F,>G, A, |
+B, B, C | B,>A, G, |
+A, G, F, | G,3 |
+D D D | D>C B, | C C C | C>B, A, |
+B, (C/2B,/2) (A,/G,/) | B>c d | E/C/ B, A, | G,3 |]
 V:3 clef=treble
 %%MIDI program 52
-G G A | F>G A | B B c | B>A G | A G F | G3 |
-d d d | d>c B | c c c | c>B A | B (c/2B/2) (A/G/) | B>c d | e/c/ B A | G3 |]
+G G A | F>G A |
+B B c | B>A G |
+A G F | G3 |
+d d d | d>c B | c c c | c>B A |
+B (c/2B/2) (A/G/) | B>c d | e/c/ B A | G3 |]
 V:4 clef=bass
 %%MIDI program 52
-G, G, A, | F,>G, A, | B, B, C | B,>A, G, | A, G, F, | G,3 |
-D D D | D>C B, | C C C | C>B, A, | B, (C/2B,/2) (A,/G,/) | B,>C D | E/C/ B, A, | G,3 |]
+G, G, A, | F,>G, A, |
+B, B, C | B,>A, G, |
+A, G, F, | G,3 |
+D D D | D>C B, | C C C | C>B, A, |
+B, (C/2B,/2) (A,/G,/) | B>c d | E/C/ B, A, | G,3 |]
 ```
 
 ## The words
