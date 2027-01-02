@@ -11,7 +11,7 @@ Tian Han's words, in Chinese, as they are sung. The text may still be protected 
 起来！不愿做奴隶的人们！<br>
 Qilai! Buyuan zuo nuli de renmen!<br>
 把我们的血肉，筑成我们新的长城！<br>
-Ba women de xinrou, zhu cheng women xin de Changcheng!<br>
+Ba women de xuerou, zhu cheng women xin de Changcheng!<br>
 中华民族到了最危险的时候，<br>
 Zhonghua minzu dao le zui weixian de shihou,<br>
 每个人被迫着发出最后的吼声。<br>
