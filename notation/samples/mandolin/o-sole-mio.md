@@ -12,7 +12,7 @@ C:Eduardo di Capua, 1898; words by Giovanni Capurro
 M:4/4
 L:1/4
 Q:1/4=100
-%%MIDI program 25
+%%MIDI program 45
 K:C
 |: "C"zG FE | D2 C2 | CD EC | "Dm"B,2 A,2 | zB, CD |
 w:Che bel-la co-sa na jur-na-ta'e so-le, n'a-ria~se-

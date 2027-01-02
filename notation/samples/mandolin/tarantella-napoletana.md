@@ -12,7 +12,7 @@ O:Italy, traditional
 M:6/8
 L:1/8
 Q:3/8=170
-%%MIDI program 25
+%%MIDI program 45
 K:Am
 |: a2a | "Am"e2e a2a | e2-e e2e | "Dm"f2-f fgf | "Am"f2e efe |
 "E7"e2d ded | "Am"d2c cdc | "E7"B2B c2B | "Am"A2z :|

@@ -13,7 +13,7 @@ C:Teodoro Cottrau, 1850
 M:3/4
 L:1/8
 Q:1/4=96
-%%MIDI program 25
+%%MIDI program 45
 K:Bb
 "Bb"F2 F3 B | "F7"BA A4 | F2 F3 G | "Bb"G2 F4 |
 w:Sul ma-re luc-ci-ca l'as-tro d'ar-gen-to,
