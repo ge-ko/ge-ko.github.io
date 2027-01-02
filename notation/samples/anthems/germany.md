@@ -4,36 +4,37 @@ Joseph Haydn wrote the tune in 1797 for the Austrian emperor, and it has been Ge
 verse is sung today: Einigkeit und Recht und Freiheit. The words of that verse are below the tune.
 
 Haydn built it on a Croatian folk song, which is why it sounds like a hymn and marches at the same time.
+
 ## The words
 
 Only the third verse is sung now.
 
-Deutschland, Deutschland \"uber alles,
-\"Uber alles in der Welt,
+Deutschland, Deutschland über alles,
+Über alles in der Welt,
 Wenn es stets zum Schutz und Trutze
-Br\"uderlich zusammenh\"alt;
+Brüderlich zusammenhält;
 Von der Maas bis an die Memel,
 Von der Etsch bis an den Belt:
-Deutschland, Deutschland \"uber alles,
-\"Uber alles in der Welt!
+Deutschland, Deutschland über alles,
+Über alles in der Welt!
 
 Deutsche Frauen, deutsche Treue,
 Deutscher Wein und deutscher Sang
 Sollen in der Welt behalten
-Ihren alten, sch\"onen Klang,
+Ihren alten, schönen Klang,
 Uns zu edler Tat begeistern
 Unser ganzes Leben lang:
 Deutsche Frauen, deutsche Treue,
 Deutscher Wein und deutscher Sang!
 
 Einigkeit und Recht und Freiheit
-F\"ur das deutsche Vaterland.
-Danach la\sst uns alle streben,
-Br\"uderlich mit Herz und Hand.
+Für das deutsche Vaterland.
+Danach laßt uns alle streben,
+Brüderlich mit Herz und Hand.
 Einigkeit und Recht und Freiheit
-Sind des Gl\"uckes Unterpfand.
-Bl\"uh' im Glanze dieses Gl\"uckes,
-Bl\"uhe deutsches Vaterland.
+Sind des Glückes Unterpfand.
+Blüh' im Glanze dieses Glückes,
+Blühe deutsches Vaterland.
 
 ```abc
 X: 1
