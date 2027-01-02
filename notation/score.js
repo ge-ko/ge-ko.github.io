@@ -8,7 +8,7 @@ import { readVoices, readVelocities, voiceAt, voiceGroups, programAt, setVoicePr
 import { Blocked, audioRuns, audioSupported, confirmAudio, wakeAudio, loadSounds } from './audio.js';
 import { effects, PRESETS, RANGES } from './effects.js';
 import { Piano, drawFalling } from './piano.js';
-import { partId, partName, showPartNames } from './parts.js';
+import { ownSignatures, partId, partName, placeSignatures, showPartNames } from './parts.js';
 import { DRUMS, closePanel, drumName, instrumentButton, instrumentName, openPanel } from './picker.js';
 import { Player } from './player.js';
 import { choice, keepChoice } from './store.js';
@@ -398,7 +398,7 @@ export class ScoreCard {
   draw() {
     const width = Math.floor(this.staff.clientWidth || this.staff.parentElement?.clientWidth || 700);
     this.renderedWidth = width;
-    const options = { add_classes: true, responsive: 'resize', foregroundColor: 'currentColor', afterParsing: showPartNames,
+    const options = { add_classes: true, responsive: 'resize', foregroundColor: 'currentColor', afterParsing: (tune) => { showPartNames(tune); placeSignatures(tune); },
       paddingleft: 0, paddingright: 0, paddingtop: 6, paddingbottom: 6 };
     const reflow = width < 640;
     if (reflow) { // re-flow the bars instead of shrinking the notes
@@ -407,6 +407,8 @@ export class ScoreCard {
       options.format = this.smallWords(options.staffwidth);
       options.afterParsing = (tune) => {
         showPartNames(tune);
+        placeSignatures(tune);
+        ownSignatures(tune);
         // Less empty paper between the player and the first staff, unless the score asks for it.
         tune.formatting = { staffsep: 24, musicspace: 0, composerspace: 2, subtitlespace: 0, titlespace: 0, ...tune.formatting };
       };

@@ -138,6 +138,27 @@ await part('Books', async () => {
     const wrong = (await Promise.all(b.order.map(async (path) => checkMarkdown((await b.chapter(path)).text).length ? path : null))).filter(Boolean);
     same(`${t(title)}: ${b.order.length} chapters open, and their music is fine`, [b.order.length > 1, has(title), wrong], [true, true, []]);
   }
+  // On a phone abcjs re-flows the lines, and used to print “element type keySignature” at a change of key or metre.
+  const changing = ['X:1\nM:4/4\nL:1/4\nK:F\n%%score (1 2)\nV:1\nCDEF|GABc|\nV:2\nC,D,E,F,|G,A,B,C|\nM:3/4\nV:1\nCDE|FGA|\nV:2\nC,D,E,|F,G,A,|\n'];
+  for (const name of ['il-canto-degli-italiani', 'philippines']) changing.push(findAbcFences(await text(`samples/anthems/${name}.md`))[0].content);
+  const narrow = document.createElement('div');
+  narrow.style.width = '390px';
+  bench.append(narrow);
+  const drawn = changing.map((abc) => {
+    const card = new ScoreCard(abc, { onChange() {} });
+    narrow.replaceChildren(card.el);
+    card.draw();
+    const debug = card.staff.textContent.match(/element type \w+/g) || [];
+    // Signs of a key inside the music, by staff: a bass staff has them two steps lower than a treble one.
+    const signs = new Set(card.drawn.lines.flatMap((l) => (l.staff || []).flatMap((s) => s.voices.flatMap((v) => v.filter((e) => e.accidentals && /^key/.test(e.el_type))
+      .map((e) => `${s.clef.type} ${e.accidentals.map((a) => a.acc + a.note + a.verticalPos)}`)))));
+    card.destroy();
+    return [debug, [...signs].sort()];
+  });
+  narrow.remove();
+  same('a key or metre that changes inside the music is drawn on a small screen', drawn, [[[], []], [[], ['bass flatB4,flate7', 'treble flatB6,flate9']],
+    [[], ['bass naturalf8', 'bass sharpf8', 'treble naturalf10', 'treble sharpf10']]]);
+
   let hits;
   await book.search('two voices', null, (r) => { hits = r.hits; });
   check('search finds the phrase in several chapters', new Set(hits.map((h) => h.path)).size >= 3);
