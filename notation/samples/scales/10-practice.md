@@ -17,9 +17,9 @@ M:4/4
 L:1/4
 K:C
 V:1
-c d e f | g a b c |
+C D E F | G A B c |
 V:2
-C, B,, A,, G,, | F,, E,, D,, C,, |
+C B, A, G, | F, E, D, C, |
 ```
 
 ## Rhythm patterns
