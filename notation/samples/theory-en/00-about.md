@@ -2,7 +2,9 @@
 
 **Source.** I. V. Sposobin. *Elementary Theory of Music* (Элементарная теория музыки). A textbook for music colleges. The text is reset from the edition collated with the Kifara reprint, with the author's own wording kept.
 
-**What this is.** The text of the book in Markdown, with the music examples in ABC: every example is drawn and plays inside the app. The text follows the printed edition, with scanning errors corrected; the section numbers are the author's. A copy is kept in a private store and opened only by the owner.
+**What this is.** The text of the book in Markdown, with the music examples in ABC: every example is drawn and plays inside the app. The text follows the printed edition, with scanning errors corrected; the section numbers are the author's. A copy is published in the app, in its public Samples library, and is open to anyone who uses the app.
+
+**About this translation.** The English text is our own translation from the Russian original, not a translation of an existing English edition. The music examples are the same in every language edition of this book; only the prose and the example titles differ.
 
 ## Copyright
 
