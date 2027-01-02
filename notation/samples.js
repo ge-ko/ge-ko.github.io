@@ -24,6 +24,7 @@ export const books = [
   { id: 'theory-ru', dir: 'samples/theory-ru/', title: 'book.theoryRu' },
   { id: 'theory-en', dir: 'samples/theory-en/', title: 'book.theoryEn' },
   { id: 'theory-zh', dir: 'samples/theory-zh/', title: 'book.theoryZh' },
+  { id: 'theory-bg', dir: 'samples/theory-bg/', title: 'book.theoryBg' },
   { id: 'abc-en', dir: 'samples/abc-en/', title: 'book.abcEn' },
   { id: 'abc-bg', dir: 'samples/abc-bg/', title: 'book.abcBg' },
   { id: 'anthems', dir: 'samples/anthems/', title: 'book.anthems' },
