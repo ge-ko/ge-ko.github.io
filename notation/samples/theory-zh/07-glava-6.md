@@ -114,7 +114,7 @@ K:C
 C D E F | G A B c |]
 ```
 
-音级的编号从主音向上读：do——I，re——II，mi——III，fa——IV，sol——V，la——VI，si——VII。音级的特殊名称及其意义在第七章中讨论。
+音级的编号从主音向上读：do——I，re——II，mi——III，fa——IV，sol——V，la——VI，si——VII。音级的特殊名称及其意义在[第七章](08-glava-7.md)中讨论。
 
 ## § 62. 多声部音乐中的调式关系
 
