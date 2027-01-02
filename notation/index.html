@@ -36,22 +36,6 @@
       <button type="button" id="prevBtn" data-i18n-attr="aria-label:book.prevTip;title:book.prevTip" aria-label="Previous chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
       <button type="button" id="nextBtn" data-i18n-attr="aria-label:book.nextTip;title:book.nextTip" aria-label="Next chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
     </div>
-    <div id="modes" class="segment" role="group" data-i18n-attr="aria-label:mode.label" aria-label="Layout">
-      <button type="button" data-mode="split" data-i18n="mode.split">Split</button>
-      <button type="button" data-mode="edit" data-i18n="mode.edit">Editor only</button>
-      <button type="button" data-mode="view" data-i18n="mode.view" data-i18n-attr="title:mode.viewTip">Preview only</button>
-    </div>
-    <div id="tools" class="tools" role="group" data-i18n-attr="aria-label:ed.tools" aria-label="Insert Markdown">
-      <button type="button" data-cmd="heading" data-i18n-attr="aria-label:ed.heading;title:ed.heading"><b aria-hidden="true">H</b></button>
-      <button type="button" data-cmd="bold" data-i18n-attr="aria-label:ed.bold;title:ed.bold"><b aria-hidden="true">B</b></button>
-      <button type="button" data-cmd="italic" data-i18n-attr="aria-label:ed.italic;title:ed.italic"><i aria-hidden="true">I</i></button>
-      <button type="button" data-cmd="link" data-i18n-attr="aria-label:ed.link;title:ed.link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4.2 4.2 0 0 0-6-6l-1.300 1.300M14 10a4 4 0 0 0-6-.4l-3 3a4.200 4.200 0 0 0 6 6l1.300-1.300"/></svg></button>
-      <button type="button" data-cmd="list" data-i18n-attr="aria-label:ed.list;title:ed.list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3.200"/></svg></button>
-      <button type="button" data-cmd="quote" data-i18n-attr="aria-label:ed.quote;title:ed.quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M10 7h10M10 12h10M10 17h6"/></svg></button>
-      <button type="button" data-cmd="code" data-i18n-attr="aria-label:ed.code;title:ed.code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></button>
-      <button type="button" data-cmd="abc" data-i18n="ed.abc" data-i18n-attr="title:ed.abcTip">♪ ABC block</button>
-    </div>
-    <label id="syncRow" class="sync"><input type="checkbox" id="sync"> <span data-i18n="ed.sync">Scroll together</span></label>
   </div>
 </header>
 
@@ -84,14 +68,30 @@
     <nav id="toc" data-i18n-attr="aria-label:book.chapters" aria-label="Chapters" lang=""></nav>
   </aside>
   <section id="work" hidden>
-    <h1 id="workTitle" class="unseen" lang="" hidden></h1>
-    <textarea id="editor" lang="" spellcheck="false" autocapitalize="off" autocomplete="off" data-i18n-attr="aria-label:ed.label" aria-label="Markdown text" aria-describedby="editorHelp"></textarea>
-    <p id="editorHelp" hidden data-i18n="ed.help">Tab indents and Shift+Tab outdents. Press Escape to leave the editor.</p>
     <div id="preview"><article id="doc" lang="" tabindex="-1"></article><nav id="pager" class="pager" data-i18n-attr="aria-label:book.pager" aria-label="Previous and next chapter" hidden></nav></div>
   </section>
 </main>
 
-<footer id="status" class="statusbar" data-i18n-attr="aria-label:stat.label" aria-label="Document size" hidden><span id="counts"></span><span class="status-hint" data-i18n="stat.hint">Esc leaves the editor</span></footer>
+<div id="shelf" hidden>
+  <div id="blockEdit" class="block-edit">
+    <div class="block-bar">
+      <div id="tools" class="tools" role="group" data-i18n-attr="aria-label:ed.tools" aria-label="Insert Markdown">
+        <button type="button" data-cmd="heading" data-i18n-attr="aria-label:ed.heading;title:ed.heading"><b aria-hidden="true">H</b></button>
+        <button type="button" data-cmd="bold" data-i18n-attr="aria-label:ed.bold;title:ed.bold"><b aria-hidden="true">B</b></button>
+        <button type="button" data-cmd="italic" data-i18n-attr="aria-label:ed.italic;title:ed.italic"><i aria-hidden="true">I</i></button>
+        <button type="button" data-cmd="link" data-i18n-attr="aria-label:ed.link;title:ed.link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4.2 4.2 0 0 0-6-6l-1.300 1.300M14 10a4 4 0 0 0-6-.4l-3 3a4.200 4.200 0 0 0 6 6l1.300-1.300"/></svg></button>
+        <button type="button" data-cmd="list" data-i18n-attr="aria-label:ed.list;title:ed.list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3.200"/></svg></button>
+        <button type="button" data-cmd="quote" data-i18n-attr="aria-label:ed.quote;title:ed.quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M10 7h10M10 12h10M10 17h6"/></svg></button>
+        <button type="button" data-cmd="code" data-i18n-attr="aria-label:ed.code;title:ed.code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></button>
+        <button type="button" data-cmd="abc" data-i18n="ed.abc" data-i18n-attr="title:ed.abcTip">♪ ABC block</button>
+      </div>
+      <button type="button" id="blockDone" class="primary" data-i18n="block.done">Done</button>
+    </div>
+    <textarea id="editor" lang="" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3" data-i18n-attr="aria-label:ed.label" aria-label="Markdown text" aria-describedby="editorHelp"></textarea>
+    <p id="editorHelp" hidden data-i18n="ed.help">Tab indents and Shift+Tab outdents. Press Escape when you are done.</p>
+    <p class="block-foot hint"><span id="counts"></span><span class="status-hint" data-i18n="stat.hint">Esc: done</span></p>
+  </div>
+</div>
 
 <aside id="assistant" class="assistant" aria-labelledby="aiTitle" hidden>
   <div class="dialog-head"><h2 id="aiTitle" data-i18n="ai.title">Assistant</h2><button type="button" id="aiClose" data-i18n-attr="aria-label:app.close" aria-label="Close">✕</button></div>

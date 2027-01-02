@@ -15,7 +15,7 @@
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar, 3.7rem) + .8rem); }
 /* What the Tab key reaches must not end up under the pinned transport. */
-html:has(.score), #preview:has(.score) { scroll-padding-top: calc(var(--stick, var(--bar, 3.7rem)) + 7rem); }
+html:has(.score) { scroll-padding-top: calc(var(--stick, var(--bar, 3.7rem)) + 7rem); }
 body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 a { color: var(--accent); }
 code, pre, textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
@@ -74,31 +74,36 @@ main { max-width: 54rem; margin: 0 auto; padding: 1.2rem max(1rem, env(safe-area
 .language select { padding: .3rem .4rem .3rem 1.95rem; max-width: 9.5rem; }
 .bar svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Editor beside preview. With the editor showing, the page is exactly one screen
-   high and each pane scrolls by itself; preview only is an ordinary page. */
 .workbar { flex: 1 0 100%; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1rem; }
-.segment { display: inline-flex; }
-.segment button { border-radius: 0; margin-left: -1px; min-height: 2.4rem; font-size: .88rem; }
-.segment button:first-child, .segment [hidden]:first-child + button { border-radius: 8px 0 0 8px; margin: 0; }
-.segment button:last-child { border-radius: 0 8px 8px 0; }
-.segment button[aria-pressed=true] { background: var(--panel); position: relative; z-index: 1; }
-.segment button:focus-visible { position: relative; z-index: 2; }
 .tools { display: flex; gap: .25rem; }
 .tools button { flex: none; min-width: 2.4rem; min-height: 2.4rem; padding: .2rem .5rem; display: grid; place-items: center; white-space: nowrap; font-size: .9rem; }
 .tools svg { width: 1.2rem; height: 1.2rem; }
-.sync { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; margin-left: auto; min-height: 2.4rem; cursor: pointer; }
-.sync input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--accent); }
 
-body:is([data-mode=split], [data-mode=edit]) { height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
-body:is([data-mode=split], [data-mode=edit]) main { flex: 1; min-height: 0; width: 100%; max-width: none; margin: 0; padding: 0; }
-#work:is([data-mode=split], [data-mode=edit]) { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
-#work[data-mode=split] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#editor { width: 100%; height: 100%; padding: 1rem max(1rem, env(safe-area-inset-left)); border: 0; border-radius: 0; background: var(--panel); color: var(--text); line-height: 1.5; resize: none; tab-size: 4; }
+/* Blocks. Left of each one is its gutter, shown to the block under the mouse or the one with the focus.
+   Where there is no mouse, or no room, it is a row above the block, and always there. */
+.block { position: relative; }
+.gutter button { display: grid; place-items: center; min-width: 0; min-height: 0; width: 1.75rem; height: 1.75rem; padding: 0; border-color: transparent; background: none; color: var(--muted); }
+.gutter button:hover:not(:disabled) { color: var(--accent); background: var(--panel); }
+.gutter button:disabled { opacity: .3; }
+.gutter svg { width: 1.1rem; height: 1.1rem; } .block-bar .tools svg, .gutter svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.block-note { margin: 0; font-size: .85rem; }
+.block-edit { border: 1px solid var(--edge); border-radius: 12px; background: var(--panel); margin: .4rem 0 1rem; }
+.block-bar { display: flex; align-items: center; gap: .4rem; padding: .4rem; border-bottom: 1px solid var(--line); border-radius: 12px 12px 0 0; background: var(--bg); position: sticky; top: var(--bar, 3.7rem); z-index: 3; }
+.block-bar .tools { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; margin: -5px; padding: 5px; } .block-bar .primary { flex: none; margin-left: auto; min-height: 2.4rem; }
+#editor { display: block; width: 100%; min-height: 5rem; padding: .8rem 1rem; border: 0; border-radius: 0; background: none; color: var(--text); line-height: 1.5; resize: none; overflow: hidden; tab-size: 4; }
 #editor:focus-visible { outline-offset: -3px; }
-#work[data-mode=edit] #editor { padding-inline: max(1rem, 50vw - 26rem); }
-#work[data-mode=split] #editor { border-right: 1px solid var(--line); }
-#work[data-mode=split] #preview { --stick: 0px; overflow: auto; overscroll-behavior: contain; padding: 1rem 1.2rem 3rem; }
-.statusbar { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem max(1rem, env(safe-area-inset-right)) max(.3rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); border-top: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.block[data-music] #editor { max-height: 45dvh; overflow: auto; }
+.block-foot { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: .3rem 1rem .5rem; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.block.editing:not([data-music]) > :not(.gutter, .block-edit) { display: none; }
+@media (min-width: 48.01rem) and (hover: hover) and (pointer: fine) {
+  #doc { padding-left: 3.9rem; }
+  .gutter { position: absolute; left: -3.9rem; top: 0; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; width: 3.5rem; opacity: 0; pointer-events: none; }
+  .block:is(:hover, :focus-within, .editing) > .gutter { opacity: 1; pointer-events: auto; } .block:hover > .gutter { z-index: 3; }
+}
+@media (max-width: 48rem), (hover: none), (pointer: coarse) {
+  .gutter { display: flex; flex-wrap: wrap; margin: .8rem 0 0 -.4rem; } .gutter button { width: 2.2rem; height: 2.2rem; }
+  #doc .gutter + .block-note + * { margin-top: 0; } #doc > :first-child > .gutter { margin-top: 0; }
+}
 
 /* Books: the contents stand left of the chapter; on a phone they cover it. */
 #bookBar button { display: inline-flex; align-items: center; gap: .4rem; }
@@ -126,11 +131,11 @@ mark { background: color-mix(in srgb, var(--accent) 28%, transparent); color: in
 
 @media (min-width: 48.01rem) {
   body[data-sidebar] main { display: grid; grid-template-columns: 17rem minmax(0, 1fr); }
-  body[data-sidebar]:is([data-mode=split], [data-mode=edit]) main { grid-template-rows: minmax(0, 1fr); }
+  body[data-mode=view] main { max-width: 57.9rem; }
   body[data-sidebar] #contents { border-right: 1px solid var(--line); }
-  body[data-sidebar][data-mode=view] main { max-width: 74rem; padding-left: 0; column-gap: 2rem; }
+  body[data-sidebar][data-mode=view] main { max-width: 77.9rem; padding-left: 0; column-gap: 2rem; }
   body[data-sidebar][data-mode=view] main { padding-top: 0; }
-  body[data-sidebar][data-mode=view] #work { padding-top: 1.2rem; max-width: 52rem; min-width: 0; }
+  body[data-sidebar][data-mode=view] #work { padding-top: 1.2rem; max-width: 55.9rem; min-width: 0; }
   body[data-sidebar][data-mode=view] #contents { position: sticky; top: var(--bar, 3.7rem); height: calc(100dvh - var(--bar, 3.7rem)); }
 }
 @media (max-width: 48rem) {
@@ -187,7 +192,7 @@ dialog .pieces li { margin: 0; }
 
 /* The rendered document */
 #doc { overflow-wrap: break-word; }
-#doc > :first-child { margin-top: 0; }
+#doc > :first-child, #doc > .block:first-child > .gutter + .block-note + * { margin-top: 0; }
 #doc h1, #doc h2, #doc h3, #doc h4 { line-height: 1.25; margin: 1.8em 0 .5em; }
 #doc h1 { font-size: 1.9rem; } #doc h2 { font-size: 1.4rem; } #doc h3 { font-size: 1.15rem; }
 #doc img { max-width: 100%; height: auto; }
@@ -330,7 +335,7 @@ kbd { font: inherit; font-size: .85rem; padding: .1rem .5rem; border: 1px solid 
 
 /* Only the score: it covers the page, with its transport on top. */
 .score.zen { --stick: 0px; position: fixed; inset: 0; z-index: 50; margin: 0; padding: 0 max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); border: 0; border-radius: 0; overflow: auto; background: var(--bg); }
-.zen :is(.source, .abc-warning) { display: none; }
+.zen .abc-warning { display: none; }
 body[data-zen] { overflow: hidden; }
 .zen .staff, .zen .words, .zen .guitar { max-width: 70rem; margin-inline: auto; }
 .zen .scope, .zen .falling { height: 60vh; }
@@ -339,7 +344,6 @@ body[data-zen] { overflow: hidden; }
 .swatch { flex: none; width: .8rem; height: .8rem; border-radius: 50%; background: var(--c0); }
 .swatch[data-colour="1"] { background: var(--c1); } .swatch[data-colour="2"] { background: var(--c2); } .swatch[data-colour="3"] { background: var(--c3); } .swatch[data-colour=chords] { background: var(--chords); }
 .status, .abc-warning { margin: .8rem 0 0; padding: .5rem .8rem; border-radius: 8px; background: var(--panel); font-size: .95rem; }
-.source { margin-top: .8rem; }
 summary { cursor: pointer; color: var(--accent); padding: .3rem 0; }
 
 /* Dialogs */
@@ -375,7 +379,6 @@ dialog ol { padding-left: 1.3rem; } dialog li { margin: .4rem 0; }
   .doc-name { text-align: right; }
   /* One row of tools that slides sideways, so that the text keeps the room. */
   .workbar { flex-wrap: nowrap; gap: .5rem; overflow-x: auto; scrollbar-width: none; margin: -5px; padding: 5px; flex-basis: calc(100% + 10px); }
-  .segment button { padding: .3rem .6rem; white-space: nowrap; }
   .status-hint { display: none; }
   #contentsBtn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   #bookBar button { min-width: 2.4rem; justify-content: center; }
@@ -415,7 +418,7 @@ dialog ol { padding-left: 1.3rem; } dialog li { margin: .4rem 0; }
   :is(button, select, summary, input:not([type=checkbox], [type=radio], [type=range])) { min-height: 44px !important; } button { min-width: 44px !important; }
   summary { display: flex; align-items: center; } summary::before { content: "▸ "; white-space: pre; } details[open] > summary::before { content: "▾ "; }
   input[type=range] { min-height: 44px !important; }
-  :is(.sync, .tick, .ai-modes label) { min-height: 44px; } .option { min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 .4rem; }
+  :is(.tick, .ai-modes label) { min-height: 44px; } .option { min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 .4rem; }
   .lane { height: 44px; } .lane-text { line-height: 44px; } .handle { width: 44px; height: 44px; margin-left: -22px; } .track { height: 44px; } .track::before, .fill { top: 17px; } .knob { top: 12px; }
   .foot a, .plain a, #aiKeyLink { display: inline-flex; align-items: center; min-height: 44px; }
 }

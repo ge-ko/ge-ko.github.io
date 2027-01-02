@@ -1,4 +1,5 @@
 import { findAbcFences, replaceFence, splitTunes } from './abc.js';
+import { canSwap, musicIn, removeBlock, splitBlocks, swapBlocks } from './blocks.js';
 import { ScoreCard, changeSounds } from './score.js';
 import { soundSet } from './audio.js';
 import { providers, providerById, finishSignIn, redirectUri, NeedsSignIn, Conflict, Missing } from './providers.js';
@@ -15,8 +16,8 @@ import { showPartNames } from './parts.js';
 import { date, language, languages, number, onLanguage, setLanguage, t, translate } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
-const ui = Object.fromEntries(['homeBtn', 'docName', 'openBtn', 'saveBtn', 'saveAsBtn', 'settingsBtn', 'language', 'workbar', 'modes', 'tools',
-  'syncRow', 'sync', 'notice', 'noticeLink', 'noticeAct', 'noticeClose', 'home', 'recent', 'work', 'workTitle', 'editor', 'preview', 'doc', 'status', 'counts', 'drop', 'picker',
+const ui = Object.fromEntries(['homeBtn', 'docName', 'openBtn', 'saveBtn', 'saveAsBtn', 'settingsBtn', 'language', 'workbar', 'tools',
+  'notice', 'noticeLink', 'noticeAct', 'noticeClose', 'home', 'recent', 'work', 'editor', 'preview', 'doc', 'shelf', 'blockEdit', 'blockDone', 'counts', 'drop', 'picker',
   'files', 'filesTitle', 'nameRow', 'saveName', 'places', 'filesStatus', 'fileList', 'urlForm', 'url', 'urlGo', 'urlStatus', 'urlRecent', 'urlList',
   'bookBar', 'contentsBtn', 'prevBtn', 'nextBtn', 'contents', 'bookTitle', 'bookBy', 'bookSearch', 'searchStatus', 'hits', 'toc', 'pager', 'folderPicker',
   'folderActs', 'githubBox', 'samples', 'samplesStatus', 'sampleTabs', 'samplePanel', 'sampleList', 'settings', 'soundSet', 'redirect', 'copyBtn', 'providers'].map((id) => [id, $(id)]));
@@ -105,10 +106,12 @@ const markdown = new Marked({
 let slots = [];
 const keys = new WeakMap(); // a top-level node of the document -> what it was made from
 
-function parse(text, apart = false) {
+// `apart` is for Markdown outside the document. With `blocks` the document is made block by block, with a mark before each.
+function parse(text, { apart = false, blocks } = {}) {
   fenceTexts = [];
   slugs = new Set();
-  const fragment = window.DOMPurify.sanitize(markdown.parse(text), {
+  const html = blocks ? blocks.map((b, i) => `<div data-block="${nonce}-${i}"></div>${markdown.parser(b.tokens)}`).join('') : markdown.parse(text);
+  const fragment = window.DOMPurify.sanitize(html, {
     RETURN_DOM_FRAGMENT: true, SANITIZE_NAMED_PROPS: true,
     FORBID_TAGS: ['style', 'form', 'button', 'textarea', 'select', 'dialog'], FORBID_ATTR: ['style'],
   });
@@ -138,15 +141,14 @@ function locateFences() {
   });
 }
 
-// Changed scores are drawn at once when a document opens, and a little later while typing.
-function render({ now = false } = {}) {
-  clearTimeout(renderTimer);
-  renderTimer = null;
+function render() {
+  if (editing) return void finishEdit({ focus: false }); // which comes back here
   if (doc.failed) return showFailure();
-  const fragment = parse(splitFrontMatter(doc.text).body);
+  const made = splitBlocks(doc.text, (s) => markdown.lexer(s));
+  const fragment = parse('', { blocks: made });
   const wanted = locateFences();
 
-  // Same text first, then whatever is left, in order: that is a fence being edited.
+  // Same text first, then whatever is left, in order: that is a fence that was edited.
   const spare = new Set(slots);
   const next = wanted.map(({ text }) => {
     const same = [...spare].find((s) => s.want === text);
@@ -174,38 +176,89 @@ function render({ now = false } = {}) {
       place.replaceWith(el);
     }
   }
-  const fresh = [...fragment.childNodes].map((node) => {
+  const found = groupBlocks(fragment, made).map((b) => ({ ...b, nodes: b.nodes.map((node) => {
     const el = tops.get(node);
     if (el) { keys.set(el, el); return el; }
     keys.set(node, tops.has(node) ? {} : node.outerHTML ?? `text ${node.nodeValue}`);
     return node;
-  });
-  replaceChanged(ui.doc, fresh);
+  }) }));
+  drawBlocks(found);
 
   slots.forEach((slot, i) => {
     slot.fence = wanted[i].fence;
-    const { text } = wanted[i];
-    if (text === slot.drawn) { clearTimeout(slot.timer); slot.want = text; return; }
-    if (text === slot.want && !now) return; // already on its way
     clearTimeout(slot.timer);
-    slot.want = text;
-    if (now) drawSlot(slot); else slot.timer = setTimeout(() => drawSlot(slot), SCORE_WAIT - PREVIEW_WAIT);
+    slot.want = wanted[i].text;
+    if (slot.want !== slot.drawn) drawSlot(slot);
   });
 }
 
-// Keeps the nodes at both ends that did not change, so that pictures do not
-// load again and scores stay where they are.
-function replaceChanged(parent, fresh) {
-  const old = [...parent.childNodes];
-  const same = (a, b) => a === b || keys.get(a) === keys.get(b);
+// What was rendered between one mark and the next. HTML in the text can hold several blocks in one element, such as
+// a <details> with headings in it: those cannot be taken apart on the page, so there they are one block.
+function groupBlocks(fragment, made) {
+  const groups = [];
+  const number = (e) => e.dataset?.block?.startsWith(`${nonce}-`) ? Number(e.dataset.block.slice(nonce.length + 1)) : -1;
+  for (const node of [...fragment.childNodes]) {
+    const n = number(node);
+    if (n < 0) { if (groups.length) groups.at(-1).nodes.push(node); continue; }
+    groups.push({ kind: made[n].kind, start: groups.length ? made[n].start : 0, front: made[n].front, n, nodes: [] });
+    node.remove();
+  }
+  for (const e of fragment.querySelectorAll('[data-block]')) if (number(e) >= 0) e.remove();
+  groups.forEach((g, i) => {
+    const after = groups[i + 1];
+    g.end = after?.start ?? doc.text.length;
+    if ((after?.n ?? made.length) > g.n + 1) Object.assign(g, { kind: 'md', front: false });
+  });
+  return groups;
+}
+
+// The blocks on the page: { el, kind, start, end, front, nodes, slot, name }, start and end being places in doc.text.
+let views = [];
+const sameNode = (a, b) => a === b || keys.get(a) === keys.get(b);
+const sameBlock = (a, b) => a.kind === b.kind && a.nodes.length === b.nodes.length && a.nodes.every((n, i) => n.parentNode === a.el && sameNode(n, b.nodes[i]));
+// Keeps the blocks at both ends that did not change, so that pictures do not load again and scores stay where they are.
+function drawBlocks(fresh) {
+  const old = views;
   let from = 0, end = 0;
   const most = Math.min(old.length, fresh.length);
-  while (from < most && same(old[from], fresh[from])) from++;
-  while (end < most - from && same(old[old.length - 1 - end], fresh[fresh.length - 1 - end])) end++;
-  const anchor = end ? old[old.length - end] : null;
-  const middle = fresh.slice(from, fresh.length - end);
+  while (from < most && sameBlock(old[from], fresh[from])) from++;
+  while (end < most - from && sameBlock(old[old.length - 1 - end], fresh[fresh.length - 1 - end])) end++;
+  const spare = old.slice(from, old.length - end);
+  views = fresh.map((b, i) => {
+    const kept = i < from ? old[i] : i >= fresh.length - end ? old[old.length - (fresh.length - i)] : null;
+    const view = kept || spare.shift() || newBlock(), { nodes, ...rest } = b;
+    Object.assign(view, rest);
+    if (!kept) fill(view, nodes);
+    return view;
+  });
+  for (const v of spare) v.el.remove();
+  if (ui.doc.firstChild && !views.some((v) => v.el === ui.doc.firstChild)) ui.doc.replaceChildren();
+  views.forEach((v, i) => {
+    if (ui.doc.children[i] !== v.el) ui.doc.insertBefore(v.el, ui.doc.children[i] || null);
+    v.el.dataset.kind = v.kind;
+    v.el.dataset.i = i;
+    v.slot = v.kind === 'abc' ? slots.find((s) => v.nodes.includes(s.el)) : null;
+    const bare = !v.nodes.some((n) => n.nodeType === 1 || n.nodeValue.trim());
+    v.note.hidden = !bare;
+  });
+  nameBlocks();
+}
+function newBlock() {
+  const el = make('section', { className: 'block' }), note = make('p', { className: 'hint block-note', hidden: true });
+  const gutter = makeGutter();
+  el.append(gutter, note);
+  return { el, gutter, note, nodes: [] };
+}
+function fill(view, fresh) {
+  const old = view.nodes.filter((n) => n.parentNode === view.el);
+  let from = 0, end = 0;
+  const most = Math.min(old.length, fresh.length);
+  while (from < most && sameNode(old[from], fresh[from])) from++;
+  while (end < most - from && sameNode(old[old.length - 1 - end], fresh[fresh.length - 1 - end])) end++;
+  const anchor = end ? old[old.length - end] : null, middle = fresh.slice(from, fresh.length - end);
   for (const node of old.slice(from, old.length - end)) if (!middle.includes(node)) node.remove();
-  for (const node of middle) parent.insertBefore(node, anchor);
+  for (const node of middle) view.el.insertBefore(node, anchor);
+  view.nodes = [...old.slice(0, from), ...middle, ...(end ? old.slice(-end) : [])];
 }
 
 function dropSlot(slot) {
@@ -215,15 +268,16 @@ function dropSlot(slot) {
   slot.el.remove();
 }
 function clearDocument() {
-  clearTimeout(renderTimer);
-  renderTimer = null;
+  shelve();
+  undone.length = 0;
+  views = [];
   for (const s of slots) dropSlot(s);
   slots = [];
   ui.doc.replaceChildren();
 }
 
 function drawSlot(slot) {
-  if (!doc || mode === 'edit') return; // drawn when the preview comes back
+  if (!doc) return;
   const text = slot.drawn = slot.want;
   const before = slot.tunes || [];
   const tunes = slot.tunes = splitTunes(text);
@@ -254,11 +308,17 @@ function drawSlot(slot) {
 
 // Someone chose another instrument on a card, which rewrites its ABC.
 function scoreChanged(slot, i, abc) {
-  if (findAbcFences(doc.text)[slot.fence]?.content !== slot.drawn) return render({ now: true }); // newer text was just typed
+  if (editing && editing.slot !== slot) finishEdit({ focus: false });
+  if (editing && slot.want !== slot.drawn) { clearTimeout(slot.timer); return drawSlot(slot); } // newer text was just typed
+  if (!editing && findAbcFences(doc.text)[slot.fence]?.content !== slot.drawn) return render();
   slot.tunes[i] = abc;
   slot.drawn = slot.want = slot.tunes.join('');
-  doc.text = replaceFence(doc.text, slot.fence, slot.drawn);
-  setText(ui.editor, doc.text);
+  if (editing) { setText(ui.editor, slot.drawn); writeBlock(); } else {
+    keepUndo(doc.text);
+    const before = doc.text.length, at = views.findIndex((v) => v.el.contains(slot.el));
+    doc.text = replaceFence(doc.text, slot.fence, slot.drawn);
+    views.forEach((v, n) => { if (n > at) v.start += doc.text.length - before; if (n >= at) v.end += doc.text.length - before; });
+  }
   changed();
 }
 
@@ -283,18 +343,14 @@ function show(next, { edit = false } = {}) {
   doc = { dirty: false, eol, ...next, text: next.text.replace(/^\ufeff/, '').replace(/\r\n?/g, '\n') };
   if (next.source.type !== 'book') leaveBook();
   ui.home.hidden = true;
-  for (const e of [ui.work, ui.workbar, ui.saveBtn, ui.saveAsBtn]) e.hidden = false;
-  ui.modes.hidden = ui.saveBtn.hidden = ui.saveAsBtn.hidden = Boolean(doc.failed);
+  for (const e of [ui.work, ui.saveBtn, ui.saveAsBtn]) e.hidden = false;
+  ui.saveBtn.hidden = ui.saveAsBtn.hidden = Boolean(doc.failed);
   drawBook();
-  ui.editor.value = doc.text;
-  ui.editor.setSelectionRange(0, 0);
-  const usual = doc.failed ? 'view' : modes[width()];
-  setMode(edit && usual === 'view' ? (narrow.matches ? 'edit' : 'split') : usual);
+  document.body.dataset.mode = 'view';
+  render();
   showName();
-  showCounts();
-  for (const pane of [document.scrollingElement, ui.editor, ui.preview]) pane.scrollTop = 0;
-  driver = null;
-  caretPlaced = false;
+  document.scrollingElement.scrollTop = 0;
+  if (edit && views.length) startEdit(views[0]);
   assistant?.refresh();
 }
 
@@ -304,7 +360,6 @@ function showName() {
   const at = doc?.source.type === 'book' ? { name: doc.source.path, place: doc.source.book ? placeName(doc.source.book) : t('place.folder') } : doc && { name: doc.name, place: placeName(doc.source) };
   ui.docName.title = doc ? t(doc.dirty ? 'doc.tipDirty' : 'doc.tip', at) : '';
   document.title = doc ? `${name} – Notation` : 'Notation';
-  ui.workTitle.textContent = name || '';
 }
 function showCounts() {
   if (!doc) return;
@@ -328,83 +383,204 @@ function keepDraftNow() {
 }
 addEventListener('pagehide', () => { if (draftTimer) keepDraftNow(); });
 
-/* ---------- Editor and preview ---------- */
+/* ---------- Blocks: the gutter ---------- */
 
-const PREVIEW_WAIT = 200; // ms after the last key
-const SCORE_WAIT = 500;
+const SCORE_WAIT = 500; // ms after the last key
 const narrow = matchMedia('(max-width: 48rem)');
-const width = () => narrow.matches ? 'narrow' : 'wide';
-// Split is for wide screens; a phone shows one pane at a time and starts with the music.
-const modes = { wide: 'split', narrow: 'view', ...choice('layout', {}) };
-let mode = 'view';
-let renderTimer = null;
-
-function setMode(next) {
-  if (next === 'split' && narrow.matches) next = 'view';
-  const place = doc && ui.work.dataset.mode ? scrollPart(mode === 'view' ? document.scrollingElement : mode === 'edit' ? ui.editor : driver || ui.editor) : 0;
-  mode = next;
-  ui.work.dataset.mode = document.body.dataset.mode = next;
-  for (const b of ui.modes.children) {
-    b.hidden = b.dataset.mode === 'split' && narrow.matches;
-    b.setAttribute('aria-pressed', String(b.dataset.mode === next));
-  }
-  ui.editor.hidden = ui.tools.hidden = ui.status.hidden = next === 'view';
-  ui.preview.hidden = next === 'edit';
-  ui.workTitle.hidden = next !== 'edit'; // the document's own heading is out of sight then
-  ui.syncRow.hidden = next !== 'split';
-  if (next === 'edit') { for (const s of slots) for (const c of s.cards) c?.pause(); } else render({ now: true });
-  for (const pane of next === 'view' ? [document.scrollingElement] : [ui.editor, ui.preview]) scrollToPart(pane, place);
-}
-function chooseMode(next) {
-  modes[width()] = next;
-  keepChoice('layout', modes);
-  setMode(next);
-}
-let beforeView = null;
-function toggleView() {
-  if (mode !== 'view') { beforeView = mode; chooseMode('view'); return ui.modes.querySelector('[data-mode=view]').focus(); }
-  chooseMode(beforeView && !(beforeView === 'split' && narrow.matches) ? beforeView : narrow.matches ? 'edit' : 'split');
-  ui.editor.focus();
-}
-ui.modes.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) chooseMode(b.dataset.mode); });
 narrow.addEventListener('change', () => {
   sidebar = narrow.matches ? false : choice('contents', true);
   drawBook();
-  if (doc) setMode(doc.failed ? 'view' : narrow.matches && document.activeElement === ui.editor ? 'edit' : modes[width()]);
 });
 
-const commands = setUpEditor(ui.editor, { leave: () => ui.modes.querySelector('[aria-pressed=true]').focus() });
+const GUTTER = {
+  edit: 'm4 20 1-4L16.500 4.500a2.100 2.100 0 0 1 3 3L8 19z M14.500 6.500l3 3',
+  up: 'M12 19V5M6 11l6-6 6 6',
+  down: 'M12 5v14M6 13l6 6 6-6',
+  insert: 'M12 5v14M5 12h14',
+  remove: 'M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13M10.500 11v5.500M13.500 11v5.500',
+};
+function makeGutter() {
+  const gutter = make('div', { className: 'gutter' });
+  gutter.setAttribute('role', 'group');
+  for (const [act, path] of Object.entries(GUTTER)) {
+    const b = make('button', { type: 'button' });
+    b.dataset.act = act;
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`; // fixed text
+    gutter.append(b);
+  }
+  return gutter;
+}
+// Every button says which block it is for; the tip stays short.
+function nameBlocks() {
+  views.forEach((v, i) => {
+    const title = v.kind === 'abc' ? doc.text.slice(v.start, v.end).match(/^T:\s*(.+)$/m)?.[1] : v.nodes.find((n) => /^H[1-6]$/.test(n.tagName))?.textContent;
+    v.name = title?.trim() || t(v.front ? 'block.front' : v.kind === 'abc' ? 'block.music' : 'block.text', { n: number(i + 1) });
+    v.note.textContent = t(v.front ? 'block.front' : 'block.bare');
+    v.note.lang = v.gutter.lang = language();
+    v.gutter.setAttribute('aria-label', v.name);
+    for (const b of v.gutter.children) {
+      const { act } = b.dataset;
+      b.title = t(`block.${act}`);
+      b.setAttribute('aria-label', `${t(`block.${act}`)}: ${v.name}`);
+      b.disabled = act === 'up' ? !(i && canSwap(doc.text, views, i - 1)) : act === 'down' ? !canSwap(doc.text, views, i) : act === 'remove' && v.front;
+    }
+  });
+}
+const viewAt = (at) => views.find((v) => at >= v.start && at < v.end) || views.at(-1);
+
+ui.doc.addEventListener('click', (e) => {
+  const button = e.target.closest('.gutter button'), el = button?.closest('.block');
+  if (!el) return;
+  const { act } = button.dataset, own = editing?.view.el === el;
+  if (act === 'edit' && own) return finishEdit();
+  // Closing another editor can change which blocks there are, but not the one that was pressed.
+  const view = own ? finishEdit({ focus: false }) : (finishEdit({ focus: false }), views.find((v) => v.el === el));
+  if (!view) return;
+  const i = views.indexOf(view);
+  if (act === 'edit') return startEdit(view);
+  if (act === 'insert') return insertBelow(view);
+  if (act === 'remove') {
+    const { name } = view;
+    change(removeBlock(doc.text, views, i), Math.max(0, view.start - 1));
+    (views[Math.min(i, views.length - 1)]?.gutter.querySelector('button') || ui.doc).focus({ preventScroll: true });
+    return notice(t('block.removed', { name }), { action: t('block.undo'), run: undo });
+  }
+  const upper = act === 'up' ? i - 1 : i;
+  if (!views[upper] || !canSwap(doc.text, views, upper)) return;
+  const { text, first, second } = swapBlocks(doc.text, views, upper), at = act === 'up' ? first : second;
+  change(text, at);
+  const moved = viewAt(at), again = moved.gutter.querySelector(`[data-act=${act}]`);
+  (again.disabled ? moved.gutter.firstChild : again).focus({ preventScroll: true });
+});
+
+/* ---------- Changing the whole text, and taking it back ---------- */
+
+const UNDO = 50;
+const undone = []; // the text before each change, the latest last
+function keepUndo(before) {
+  undone.push(before);
+  if (undone.length > UNDO) undone.shift();
+}
+function change(text, at) {
+  if (text === doc.text) return;
+  keepUndo(doc.text);
+  replaceText(text, at);
+}
+function replaceText(text, at) {
+  doc.text = text;
+  changed();
+  render();
+  viewAt(at)?.el.scrollIntoView({ block: 'nearest' });
+}
+function undo() {
+  finishEdit({ focus: false });
+  const text = undone.pop();
+  if (text === undefined) return;
+  let at = 0;
+  while (at < text.length && text[at] === doc.text[at]) at++;
+  replaceText(text, at);
+  notice(t('block.undone'));
+}
+// In a text field the field's own undo is meant.
+addEventListener('keydown', (e) => {
+  if (!doc || e.defaultPrevented || !isShortcut(e, 'z') || !undone.length || document.querySelector('dialog[open]')) return;
+  if (e.target.closest?.('textarea, select, [contenteditable], input:not([type=range], [type=checkbox], [type=radio])')) return;
+  e.preventDefault();
+  undo();
+});
+
+/* ---------- Editing a block in place ---------- */
+
+// There is one text field. It stands in the block being edited, and on a hidden shelf otherwise.
+// { view, pre, lead, post, was, slot, abc, fresh }: the document is pre + lead + the field + what joins it to post.
+let editing = null;
+const commands = setUpEditor(ui.editor, { leave: () => finishEdit(), markdown: () => !editing?.abc });
 ui.tools.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) commands[b.dataset.cmd](); });
 // Keeps the caret, and on a phone the keyboard, while a tool is pressed.
 ui.tools.addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
-ui.editor.addEventListener('input', () => {
-  doc.text = ui.editor.value;
-  changed();
-  clearTimeout(renderTimer);
-  renderTimer = setTimeout(() => { showCounts(); if (mode !== 'edit') render(); }, PREVIEW_WAIT);
-});
+ui.blockDone.onclick = () => finishEdit();
+ui.blockEdit.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); finishEdit(); } });
 
-// The pane that the person is using leads and the other follows, each by the
-// share of its own length. Only the leader is listened to, so they never fight.
-let driver = null;
-let still = false; // both panes were just placed on purpose, until the person moves one
-const scrollPart = (e) => e.scrollTop / Math.max(1, e.scrollHeight - e.clientHeight);
-const scrollToPart = (e, part) => { e.scrollTop = part * (e.scrollHeight - e.clientHeight); };
-let frame = 0;
-for (const [pane, other] of [[ui.editor, ui.preview], [ui.preview, ui.editor]]) {
-  for (const type of ['pointerdown', 'wheel', 'touchstart', 'keydown', 'focusin']) pane.addEventListener(type, () => { driver = pane; still = false; }, { passive: true });
-  pane.addEventListener('scroll', () => {
-    driver ||= pane;
-    if (still || driver !== pane || mode !== 'split' || !ui.sync.checked) return;
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => scrollToPart(other, scrollPart(pane)));
-  }, { passive: true });
+function startEdit(view) {
+  const music = view.kind === 'abc' && view.slot ? musicIn(doc.text, view) : null;
+  const from = music?.from ?? view.start, to = music?.to ?? view.end;
+  openEditor({ view, pre: doc.text.slice(0, from), lead: '', post: doc.text.slice(to), slot: music && view.slot, abc: Boolean(music), empty: music?.empty }, doc.text.slice(from, to));
 }
-ui.sync.checked = choice('sync', true);
-ui.sync.onchange = () => {
-  keepChoice('sync', ui.sync.checked);
-  if (ui.sync.checked) scrollToPart(driver === ui.preview ? ui.editor : ui.preview, scrollPart(driver || ui.editor));
-};
+// A new block is not in the text until something is written in it.
+function insertBelow(after) {
+  const view = newBlock(), pre = doc.text.slice(0, after.end);
+  view.gutter.hidden = true;
+  after.el.after(view.el);
+  openEditor({ view, pre, lead: pre.endsWith('\n\n') ? '' : pre.endsWith('\n') ? '\n' : '\n\n', post: doc.text.slice(after.end), fresh: true }, '');
+}
+function openEditor(next, value) {
+  const { view } = editing = { was: doc.text, slot: null, ...next };
+  for (const s of slots) if (s !== editing.slot && view.el.contains(s.el)) for (const c of s.cards) c?.pause();
+  view.el.classList.add('editing');
+  view.el.toggleAttribute('data-music', Boolean(editing.abc));
+  view.gutter.after(ui.blockEdit);
+  ui.tools.hidden = Boolean(editing.abc);
+  ui.editor.setAttribute('aria-label', t(editing.abc ? 'ed.labelAbc' : 'ed.label'));
+  ui.editor.value = value;
+  fitEditor();
+  showCounts();
+  ui.editor.focus({ preventScroll: true });
+  ui.editor.setSelectionRange(0, 0);
+  ui.editor.scrollTop = 0;
+  ui.blockEdit.scrollIntoView({ block: 'nearest' });
+  assistant.refresh();
+}
+function shelve() {
+  if (!editing) return;
+  editing.view.el.classList.remove('editing');
+  if (editing.fresh) editing.view.el.remove();
+  ui.shelf.append(ui.blockEdit);
+  editing = null;
+}
+// Puts the field's text in its place. What follows must start on a line of its own.
+function writeBlock() {
+  const { pre, lead, post, abc, empty, fresh } = editing, value = ui.editor.value;
+  if (!value) { doc.text = fresh ? editing.was : pre + post; return; }
+  const join = abc ? (empty ? '\n' : '') : !post ? '' : fresh ? '\n'.repeat(Math.max(0, 2 - value.match(/\n*$/)[0].length)) : value.endsWith('\n') ? '' : '\n';
+  doc.text = pre + lead + value + join + post;
+}
+// Back to the preview, with the text kept. Returns the block that was edited.
+function finishEdit({ focus = true } = {}) {
+  if (!editing) return null;
+  const { was, pre, lead, post } = editing;
+  shelve();
+  if (doc.text !== was) keepUndo(was);
+  render();
+  assistant.refresh();
+  const view = viewAt(Math.min(pre.length + lead.length, Math.max(0, doc.text.length - post.length - 1)));
+  if (focus && view) {
+    view.gutter.firstChild.focus({ preventScroll: true });
+    view.el.scrollIntoView({ block: 'nearest' });
+  }
+  return view;
+}
+// As tall as its text, so that the page scrolls and not the field. Music keeps to half a screen: the score is below it.
+function fitEditor() {
+  const { editor } = ui, top = scrollY;
+  editor.style.height = 'auto';
+  editor.style.height = `${editor.scrollHeight + editor.offsetHeight - editor.clientHeight}px`;
+  if (scrollY !== top) scrollTo(0, top);
+}
+addEventListener('resize', () => { if (editing) fitEditor(); });
+let countTimer = null;
+ui.editor.addEventListener('input', () => {
+  if (!editing) return;
+  writeBlock();
+  changed();
+  fitEditor();
+  clearTimeout(countTimer);
+  countTimer = setTimeout(showCounts, 200);
+  const { slot } = editing;
+  if (!slot) return;
+  clearTimeout(slot.timer);
+  slot.want = ui.editor.value;
+  slot.timer = setTimeout(() => drawSlot(slot), SCORE_WAIT);
+});
 
 /* ---------- Leaving ---------- */
 
@@ -417,9 +593,8 @@ function goHome() {
   dropDraft();
   doc = null;
   leaveBook();
-  for (const e of [ui.work, ui.workbar, ui.status, ui.saveBtn, ui.saveAsBtn]) e.hidden = true;
+  for (const e of [ui.work, ui.workbar, ui.saveBtn, ui.saveAsBtn]) e.hidden = true;
   delete document.body.dataset.mode;
-  delete ui.work.dataset.mode;
   ui.home.hidden = false;
   showName();
   drawRecent();
@@ -443,7 +618,6 @@ async function openSample(id) {
 
 function newDocument() {
   show({ name: `${t('doc.untitled')}.md`, source: { type: 'new' }, text: t('doc.template') }, { edit: true });
-  ui.editor.focus();
 }
 
 async function openFromLink(input) {
@@ -718,7 +892,9 @@ addEventListener('keydown', (e) => {
     if (!document.querySelector('dialog[open]')) guard(save)();
   } else if (!doc.failed && e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.altKey && !document.querySelector('dialog[open]')) {
     e.preventDefault();
-    toggleView();
+    if (editing) return finishEdit();
+    const view = views.find((v) => v.el.contains(document.activeElement));
+    if (view) startEdit(view);
   }
 });
 
@@ -1084,6 +1260,7 @@ async function openChapter(path, { anchor = '', hit = null, entering = false, hi
   arrive({ anchor, hit });
 }
 function arrive({ anchor, hit }) {
+  if (hit || anchor) finishEdit({ focus: false });
   if (hit) showHit(hit);
   else if (anchor) scrollToAnchor(anchor);
 }
@@ -1144,7 +1321,7 @@ function languageName(code) {
 }
 
 function drawBook() {
-  ui.bookBar.hidden = ui.pager.hidden = !book;
+  ui.workbar.hidden = ui.bookBar.hidden = ui.pager.hidden = !book;
   drawSidebar();
   if (!book || !doc) return;
   const here = doc.source.path;
@@ -1252,7 +1429,7 @@ async function followFromDrive(to) {
     showName();
     drawBook();
     placeInHistory('push');
-    render({ now: true });
+    render();
   } finally { joining = false; }
   followLink(to);
 }
@@ -1394,7 +1571,7 @@ async function rejoinBook(desc, ask = false) {
   showName();
   drawBook();
   placeInHistory('push');
-  if (mode !== 'edit') render({ now: true });
+  render();
 }
 function askForBook(desc) {
   notice(t('book.restored', { name: doc.name }), { action: t('book.reopen'), run: guard(async () => { notice(''); await rejoinBook(desc, true); }) });
@@ -1447,27 +1624,12 @@ function hitRow(hit) {
     make('span', {}, cut, make('mark', { textContent: hit.text.slice(hit.start, hit.start + hit.length) }), after.length > 90 ? `${after.slice(0, 86)}…` : after)));
 }
 
-// Brings a hit on screen: in the text, in the rendered chapter, or both.
+// Brings a hit on screen.
 function showHit(hit) {
-  if (mode !== 'view') {
-    const { editor } = ui;
-    editor.setSelectionRange(hit.at, hit.at + hit.length);
-    const ruler = editor.cloneNode(); // how far down the text it is, wrapped lines included
-    ruler.removeAttribute('id');
-    ruler.style.cssText = `position:absolute;visibility:hidden;height:0;min-height:0;width:${editor.clientWidth}px;padding:${getComputedStyle(editor).padding};font:${getComputedStyle(editor).font};border:0;overflow:hidden`;
-    ruler.value = editor.value.slice(0, hit.at + hit.length);
-    document.body.append(ruler);
-    const down = ruler.scrollHeight;
-    ruler.remove();
-    still = true;
-    editor.scrollTop = down - editor.clientHeight / 2;
-    if (mode === 'edit') return editor.focus({ preventScroll: true });
-  }
   const spot = spotOf(hit);
   if (!spot) return;
   spot.element.tabIndex = -1;
   spot.element.focus({ preventScroll: true });
-  still = true;
   spot.element.scrollIntoView({ block: 'center' });
   if (spot.range) { const s = getSelection(); s.removeAllRanges(); s.addRange(spot.range); }
 }
@@ -1629,25 +1791,25 @@ const bar = document.querySelector('.bar');
 new ResizeObserver(() => document.documentElement.style.setProperty('--bar', getComputedStyle(bar).position === 'sticky' ? `${bar.offsetHeight}px` : '0px')).observe(bar);
 $('skip').onclick = (e) => {
   e.preventDefault();
-  const to = !doc ? ui.home : mode === 'edit' ? ui.editor : ui.doc;
+  const to = !doc ? ui.home : ui.doc;
   if (to === ui.home) to.tabIndex = -1;
   to.focus();
 };
 
 /* ---------- Assistant ---------- */
 
-// Until the caret has been put somewhere, “at the cursor” means at the end.
-let caretPlaced = false;
-ui.editor.addEventListener('focus', () => { caretPlaced = true; });
+// “At the cursor” is where the caret is in the block being edited; without one it means at the end.
 const assistant = setUpAssistant({
   doc() {
     if (!doc || doc.failed) return null;
-    const { selectionStart: from, selectionEnd: to } = ui.editor, end = doc.text.length;
-    return { text: doc.text, from: caretPlaced ? from : end, to: caretPlaced ? to : end };
+    const { selectionStart: from, selectionEnd: to } = ui.editor, end = doc.text.length, base = editing ? editing.pre.length + editing.lead.length : 0;
+    return { text: doc.text, from: editing ? base + from : end, to: editing ? base + to : end };
   },
   put(from, to, text) {
-    commands.replace(from, to, text);
-    if (mode === 'view') { clearTimeout(renderTimer); showCounts(); render({ now: true }); }
+    const base = editing ? editing.pre.length + editing.lead.length : 0;
+    if (editing && from >= base && to <= base + ui.editor.value.length) return commands.replace(from - base, to - base, text);
+    finishEdit({ focus: false });
+    change(doc.text.slice(0, from) + text + doc.text.slice(to), from);
   },
   open(text) {
     if (!mayLeave()) return false;
@@ -1660,7 +1822,7 @@ const assistant = setUpAssistant({
 });
 // Markdown outside the document, with its music drawn but not playable.
 function showMarkdown(text, box) {
-  const fragment = parse(text, true);
+  const fragment = parse(text, { apart: true });
   for (const e of fragment.querySelectorAll('[id]')) e.removeAttribute('id'); // they may be in the document too
   for (const a of fragment.querySelectorAll('a[href]:not([target])')) a.removeAttribute('href');
   for (const img of fragment.querySelectorAll('img')) img.replaceWith(img.alt); // an answer may not make the page call anyone
@@ -1688,6 +1850,7 @@ onLanguage(() => {
   if (doc?.failed) showFailure();
   drawRecent();
   for (const s of slots) for (const c of s.cards) c?.relabel();
+  nameBlocks();
   for (const e of ui.doc.querySelectorAll('.score.bad')) { e.lang = language(); e.firstElementChild.textContent = t('doc.badBlock'); }
 });
 translate();

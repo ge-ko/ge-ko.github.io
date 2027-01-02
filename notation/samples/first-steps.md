@@ -18,7 +18,8 @@ code block tagged `abc` becomes a score you can *play*.
 4. Slow the tempo down:
    - the pitch stays the same
    - the highlight stays with the sound
-5. On a wide screen, press **Split** at the top and change a note in the text. Only that score is drawn again.
+5. Point at a score, press the pencil on its left (on a phone it is above the score) and change a note. Only that score
+   is drawn again.
 
 > The two pieces are independent. Each has its own tempo, volume and instruments.
 

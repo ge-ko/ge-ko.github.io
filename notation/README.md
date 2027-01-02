@@ -5,7 +5,8 @@ music with playback. No build step and no server: serve the folder as it is.
 
 | File | What it does |
 | --- | --- |
-| `app.js` | Opening, saving, Markdown preview, layout and scroll sync, dialogs |
+| `app.js` | Opening, saving, the document's blocks and editing them in place, dialogs |
+| `blocks.js` | Splits a document into blocks, and moves or removes one; pure text |
 | `editor.js` | What the toolbar and keyboard do to the text |
 | `remote.js` | Open from URL: GitHub and gist links to raw files, and the error messages |
 | `samples.js`, `samples/` | The sample library: a list, and one Markdown file per piece. `samples/book/` is the example book (Open a book → Example book) |
@@ -114,9 +115,10 @@ An answer changes nothing by itself. Before it is inserted, every ABC block that
 | Space | Play or pause |
 | ← → | One bar back or forward; on the view tabs, the next view |
 | ↑ ↓ | Volume, once a score has been used |
-| Esc | Leave full screen, the editor, a panel or a dialog |
+| Esc | Leave full screen, a panel or a dialog; in a section being edited, done |
 | Ctrl/⌘+S | Save |
-| Ctrl/⌘+Enter | Preview only, and back; in the assistant, send |
+| Ctrl/⌘+Enter | Edit the section in focus, and done; in the assistant, send |
+| Ctrl/⌘+Z | Outside a text field: take back the last move, deletion or edit of a section |
 | Alt+Page Up, Alt+Page Down | Previous or next chapter of a book |
 | Ctrl/⌘+B, I, K | Bold, italic, link |
 | Tab, Shift+Tab | Indent or outdent in the editor; Esc first, to move on |
@@ -162,5 +164,6 @@ in code or `data-i18n`, `data-i18n-html` and `data-i18n-attr` in HTML. Text set 
 **Scores.** A percussion voice needs `clef=perc`, `%%MIDI channel 10` and a `%%percmap` line for each written note.
 `%%MIDI swing 66` swings the off-beat eighths; abcjs parses that line but does not act on it, so `score.js` does.
 
-The preview redraws 200 ms after the last key, and replaces only the blocks that changed. A score is redrawn 500 ms after
-its own text changed. `connect-src` allows any https host because “Open from URL” reads whatever address is pasted.
+A document is a list of blocks (`blocks.js`): a heading with its text, or an ABC fence. There is one text field, which stands in the
+block being edited; what is typed goes into `doc.text` at once, and the page is drawn again when the block is done, replacing only
+what changed. A score being edited is redrawn 500 ms after the last key. `connect-src` allows any https host because “Open from URL” reads whatever address is pasted.

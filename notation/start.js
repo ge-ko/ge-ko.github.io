@@ -2,7 +2,7 @@
 // minutes without asking, so after an update a visitor could get old files, or some old and
 // some new. Here the browser asks for each one first; what has not changed is answered in a
 // few bytes. Without a connection the app starts with what the browser has.
-const FILES = ['abc.js', 'abccheck.js', 'app.js', 'assist-panel.js', 'assistant.js', 'audio.js', 'books.js', 'editor.js', 'effects.js', 'folders.js', 'github.js', 'i18n.js',
+const FILES = ['abc.js', 'abccheck.js', 'app.js', 'assist-panel.js', 'assistant.js', 'audio.js', 'blocks.js', 'books.js', 'editor.js', 'effects.js', 'folders.js', 'github.js', 'i18n.js',
   'live.js', 'parts.js', 'piano.js', 'picker.js', 'player.js', 'providers.js', 'remote.js', 'samples.js', 'score.js', 'store.js', 'views.js'];
 const PATIENCE = 4000; // ms; on a slow line the app starts anyway
 

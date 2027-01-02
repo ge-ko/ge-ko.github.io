@@ -1,4 +1,4 @@
-// The Markdown text field: what the toolbar and the keyboard do to the text.
+// The text field: what the toolbar and the keyboard do to the text.
 // Every change goes through insert(), so the browser's own undo keeps working.
 import { t } from './i18n.js';
 
@@ -16,7 +16,8 @@ export function counts(text, blocks) {
   return { lines: text.split('\n').length, words: (text.match(/\S*[\p{L}\p{N}]\S*/gu) || []).length, blocks };
 }
 
-export function setUpEditor(area, { leave }) {
+// `markdown` says whether the text is Markdown now; in ABC the letters' shortcuts do nothing.
+export function setUpEditor(area, { leave, markdown }) {
   // Replaces a stretch of the text and selects part of the result.
   function insert(from, to, text, selectFrom = from + text.length, selectTo = selectFrom) {
     const wanted = area.value.slice(0, from) + text + area.value.slice(to);
@@ -130,6 +131,7 @@ export function setUpEditor(area, { leave }) {
     let run = null;
     if (e.key === 'Tab' && !e.ctrlKey && !e.metaKey && !e.altKey) run = e.shiftKey ? commands.outdent : commands.indent;
     else if (e.key === 'Escape') run = leave;
+    else if (!markdown()) return;
     else if (isShortcut(e, 'b')) run = commands.bold;
     else if (isShortcut(e, 'i')) run = commands.italic;
     else if (isShortcut(e, 'k')) run = commands.link;

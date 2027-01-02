@@ -1,4 +1,4 @@
-// One score card: staff, other views, transport, mixer, effects, source.
+// One score card: staff, other views, transport, mixer, effects.
 //
 // There is a single clock. player.js plans every note on the AudioContext, and the
 // card asks it where the music is on every frame. Which notes sound there comes from
@@ -209,8 +209,6 @@ export class ScoreCard {
 
     this.status = el('p', { className: 'status', hidden: true });
     this.warn = el('p', { className: 'abc-warning', hidden: true });
-    this.source = el('code', { lang: '' });
-    this.summary = el('summary');
 
     // In sight all the time: two buttons, the place in the piece, the volume, and the way to the rest.
     // The rest is folded away, so that the staff comes right after.
@@ -228,8 +226,7 @@ export class ScoreCard {
           this.loopGroup = el('div', { className: 'group loop' }, this.loopBtn, this.aBtn, this.bBtn, this.noAB, this.lane)),
         this.mixer, this.fx),
       this.warn,
-      this.panel = el('div', { className: 'view-panel', id: `${id}-panel` }, this.legend = el('ul', { className: 'legend', hidden: true }), this.staff, this.piano.el, this.guitar.el, this.words.el, this.scope.el),
-      el('details', { className: 'source' }, this.summary, el('pre', {}, this.source)));
+      this.panel = el('div', { className: 'view-panel', id: `${id}-panel` }, this.legend = el('ul', { className: 'legend', hidden: true }), this.staff, this.piano.el, this.guitar.el, this.words.el, this.scope.el));
     this.loopGroup.setAttribute('role', 'group');
     this.settings.setAttribute('role', 'group');
     // Escape folds the settings again, unless something open in them takes it first.
@@ -276,7 +273,6 @@ export class ScoreCard {
     this.lane.title = t('play.laneTip');
     this.laneText.textContent = t('play.lane');
     face(this.volumeLabel, 'volume', t('score.volume'));
-    this.summary.textContent = t('score.source');
     this.mixSummary.textContent = t('mix.title');
     this.resetBtn.textContent = t('mix.reset');
     this.fxSummary.textContent = t('fx.title');
@@ -339,7 +335,7 @@ export class ScoreCard {
     const mod = t('key.mod');
     const groups = [
       ['help.player', [[t('key.space'), 'help.space'], ['← →', 'help.seek'], ['↑ ↓', 'help.volume'], ['Esc', 'help.escape']]],
-      ['help.document', [[`${mod}+S`, 'help.save'], [`${mod}+Enter`, 'help.preview'], ['Alt+Page Up / Down', 'help.chapter']]],
+      ['help.document', [[`${mod}+S`, 'help.save'], [`${mod}+Enter`, 'help.preview'], [`${mod}+Z`, 'help.undo'], ['Alt+Page Up / Down', 'help.chapter']]],
       ['help.editor', [[`${mod}+B / I / K`, 'help.format'], ['Tab / Shift+Tab', 'help.indent'], ['Esc', 'help.leave']]],
     ];
     const panel = el('div', { className: 'panel help-panel', tabIndex: 0 }, el('h2', { textContent: t('play.help') }),
@@ -357,7 +353,6 @@ export class ScoreCard {
   // Everything that depends on the ABC text.
   render() {
     this.info = readVoices(this.abc);
-    this.source.textContent = this.abc.replace(/\n+$/, '');
     this.draw();
     if (this.tempo === undefined) {
       const q = this.tune.metaText.tempo;
