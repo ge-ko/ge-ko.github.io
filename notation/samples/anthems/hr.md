@@ -4,6 +4,19 @@ Croatia. Music by Josip Runjanin.
 
 The tune comes from the public-domain transcription of this anthem on Wikimedia Commons, set here for 4 voices: the tune on the trumpet, the bass under it, the inner harmony on the choir's upper voice and the bass doubled by the choir's lower voice.
 
+## The words
+
+Antun Mihanović's first stanza, the one that is sung.
+
+Lijepa naša domovino,<br>
+Oj, junačka zemljo mila,<br>
+Stare slave djedovino,<br>
+Da bi vazda sretna bila!<br>
+Mila, kano si nam slavna,<br>
+Mila, si nam ti jedina,<br>
+Mila, kuda si nam ravna,<br>
+Mila, kuda si planina!
+
 ```abc
 X:1
 T:Lijepa naša domovino (Croatia)

@@ -4,6 +4,19 @@ Albania. Music by Ciprian Porumbescu.
 
 The tune comes from the public-domain transcription of this anthem on Wikimedia Commons, set here for a single voice: the tune on the trumpet.
 
+## The words
+
+Asdreni's first stanza, in Albanian, the one that is sung.
+
+Rreth flamurit të përbashkuar,<br>
+me një dëshirë dhe një qëllim,<br>
+të gjithë atij duke iu betuar,<br>
+të lidhim besën për shpëtim.<br>
+Prej lufte veç ai largohet,<br>
+që është lindur tradhëtor.<br>
+Kush është burrë nuk frikësohet,<br>
+po vdes, po vdes si një dëshmor!
+
 ```abc
 X:1
 T:Himni i Flamurit (Albania)

@@ -5,6 +5,22 @@ became the tune of the Zionist movement and, in 1948, the anthem of Israel. The 
 
 It is in a minor key and moves slowly; the third line lifts into the upper octave and is the moment to breathe before.
 
+## The words
+
+Naftali Herz Imber's first stanza, in the pointed Hebrew of the official text; its last two lines are sung twice.
+
+כֹּל עוֹד בַּלֵּבָב פְּנִימָה<br>
+נֶפֶשׁ יְהוּדִי הוֹמִיָּה,<br>
+וּלְפַאֲתֵי מִזְרָח קָדִימָה,<br>
+עַיִן לְצִיּוֹן צוֹפִיָּה;<br>
+עוֹד לֹא אָבְדָה תִקְוָתֵנוּ,<br>
+הַתִּקְוָה בַּת שְׁנוֹת אַלְפַּיִם,<br>
+לִהְיוֹת עַם חָפְשִׁי בְּאַרְצֵנוּ,<br>
+אֶרֶץ צִיּוֹן וִירוּשָׁלַיִם.<br>
+
+לִהְיוֹת עַם חָפְשִׁי בְּאַרְצֵנוּ,<br>
+אֶרֶץ צִיּוֹן וִירוּשָׁלַיִם.
+
 ```abc
 X:1
 T:Hatikvah

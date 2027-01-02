@@ -4,6 +4,16 @@ Slovakia. Music by traditional (folk tune “Kopala studienku”).
 
 The tune comes from the public-domain transcription of this anthem on Wikimedia Commons, set here for 2 voices: the tune on the trumpet and the inner harmony on the choir's upper voice.
 
+## The words
+
+Janko Matúška's first stanza, in Slovak; each pair of lines is sung twice.
+
+Nad Tatrou sa blýska,<br>
+hromy divo bijú.<br>
+Zastavme ich, bratia,<br>
+veď sa ony stratia,<br>
+Slováci ožijú.
+
 ```abc
 X:1
 T:Nad Tatrou sa blýska (Slovakia)

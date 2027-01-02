@@ -6,6 +6,28 @@ since 2017.
 
 The tune starts in F and turns to B flat for the second half - the step up is what gives the last verse its lift.
 
+## The words
+
+Goffredo Mameli's first strophe and the chorus, which is what is sung; the hymn has six strophes.
+
+Fratelli d'Italia,<br>
+l'Italia s'è desta,<br>
+dell'elmo di Scipio<br>
+s'è cinta la testa.<br>
+Dov'è la Vittoria?<br>
+Le porga la chioma,<br>
+ché schiava di Roma<br>
+Iddio la creò.<br>
+
+Stringiamci a coorte,<br>
+siam pronti alla morte.<br>
+Siam pronti alla morte,<br>
+l'Italia chiamò.<br>
+Stringiamci a coorte,<br>
+siam pronti alla morte.<br>
+Siam pronti alla morte,<br>
+l'Italia chiamò, sì!
+
 ```abc
 X:1
 T:Il Canto degli Italiani (Fratelli d'Italia)
