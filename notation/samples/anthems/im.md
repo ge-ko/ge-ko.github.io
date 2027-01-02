@@ -4,6 +4,17 @@ Isle of Man. Music by William Henry Gill (after a Manx folk tune).
 
 The tune comes from the public-domain transcription of this anthem on Wikimedia Commons, set here for 4 voices: the tune on the trumpet, the bass under it, the inner harmony on the choir's upper voice and the bass doubled by the choir's lower voice.
 
+## The words
+
+William Henry Gill's words in the Manx translation by John J. Kneen; the first verse is the one usually sung.
+
+O Halloo nyn ghooie,<br>
+O Chliegeen ny s'bwaaie<br>
+Ry gheddyn er ooir aalin Yee,<br>
+Ta dt' Ardstoyl Reill Thie<br>
+Myr Barrool er ny hoie<br>
+Dy reayl shin ayns seyrsnys as shee.
+
 ```abc
 X:1
 T:Arrane Ashoonagh Vannin (Isle of Man)

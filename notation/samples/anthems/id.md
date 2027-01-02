@@ -4,6 +4,28 @@ Indonesia. Music by Wage Rudolf Supratman.
 
 The tune comes from the public-domain transcription of this anthem on Wikimedia Commons, set here for a single voice: the tune on the trumpet.
 
+## The words
+
+Wage Rudolf Supratman's words, in Indonesian: the first stanza and the refrain.
+
+Indonesia, tanah airku<br>
+tanah tumpah darahku<br>
+di sanalah aku berdiri<br>
+jadi pandu ibuku<br>
+Indonesia, kebangsaanku<br>
+bangsa dan tanah airku<br>
+marilah kita berseru<br>
+Indonesia bersatu!<br>
+Hiduplah tanahku, hiduplah negeriku<br>
+bangsaku, rakyatku, semuanya<br>
+bangunlah jiwanya, bangunlah badannya<br>
+untuk Indonesia Raya!
+
+Indonesia Raya, merdeka! Merdeka!<br>
+tanahku, negeriku yang kucinta<br>
+Indonesia Raya, merdeka! Merdeka!<br>
+hiduplah Indonesia Raya!
+
 ```abc
 X:1
 T:Indonesia Raya (Indonesia)

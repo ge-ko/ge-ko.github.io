@@ -4,6 +4,19 @@ Greece. Music by Nikolaos Mantzaros.
 
 The tune comes from the public-domain transcription of this anthem on Wikimedia Commons, set here for a single voice: the tune on the trumpet.
 
+## The words
+
+Dionysios Solomos wrote the Hymn to Liberty in 1823, in Greek; the anthem is its first stanza.
+
+Σὲ γνωρίζω ἀπὸ τὴν κόψι<br>
+τοῦ σπαθιοῦ τὴν τρομερή,<br>
+σὲ γνωρίζω ἀπὸ τὴν ὄψι,<br>
+ποὺ μὲ βία μετράει τὴ γῆ.<br>
+Ἀπ' τὰ κόκκαλα βγαλμένη<br>
+τῶν Ἑλλήνων τὰ ἱερά,<br>
+καὶ σὰν πρῶτα ἀνδρειωμένη,<br>
+χαῖρε, ὢ χαῖρε, Ἐλευθεριά!
+
 ```abc
 X:1
 T:Ύμνος εις την Ελευθερίαν (Greece)
