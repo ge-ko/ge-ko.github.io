@@ -46,7 +46,7 @@ C,2 | "F"(C,D,)C,2 z2A,2 | (A,B,)A,2 z2A,2 | (CB,)A,2 "C7"z2G,2 |
 (CB,)A,2 "C7"z2G,2 | "F"(A,G,)F,2 z2A,2 | "A7"A,2E,2 z2(F,G,) |
 "Dm"(F,E,)D,2 z2F,2 | "A7"(E,F,)G,2 z2A,,2 | "Dm"A,4 "C7"B,2C,2 |
 "F"(C,D,)C,2 z2A,2 | (A,B,)A,2 z2A,2 | (CB,)A,2- "C7"(A,C) (G,C) |
-"F"F,2 F,F, F,2 F,F, | F,2 F,F, F,^F, G,A, | "Bb"B,2(B,D,) D,2 D,C, ||[K:B,B]
+"F"F,2 F,F, F,2 F,F, | F,2 F,F, F,^F, G,A, | "Bb"B,2(B,D,) D,2 D,C, ||[K:Bb]
 "Eb"E,2"Bb"D,F, F,2F,=E, | "Eb"G,2"Bb"F,F, F,2G,A, | B,2D,E, "Eb"G,2"Bb"F,D, |
 "F7"E,2C,C, C,2C,=B,, | "Bb"D,2"F7"C,E, E,2E,D, | "Bb"F,2"F7"E,C C2CB, |
 A,2A,G, F,2F,E, | "Bb"D,3D, "Gm"D,2D,^C, | "Cm"E,2"Gm"D,D, D,2=C,B,, |
@@ -72,7 +72,7 @@ C,2 | "F"(C,D,)C,2 z2A,2 | (A,B,)A,2 z2A,2 | (CB,)A,2 "C7"z2G,2 |
 (CB,)A,2 "C7"z2G,2 | "F"(A,G,)F,2 z2A,2 | "A7"A,2E,2 z2(F,G,) |
 "Dm"(F,E,)D,2 z2F,2 | "A7"(E,F,)G,2 z2A,,2 | "Dm"A,4 "C7"B,2C,2 |
 "F"(C,D,)C,2 z2A,2 | (A,B,)A,2 z2A,2 | (CB,)A,2- "C7"(A,C) (G,C) |
-"F"F,2 F,F, F,2 F,F, | F,2 F,F, F,^F, G,A, | "Bb"B,2(B,D,) D,2 D,C, ||[K:B,B]
+"F"F,2 F,F, F,2 F,F, | F,2 F,F, F,^F, G,A, | "Bb"B,2(B,D,) D,2 D,C, ||[K:Bb]
 "Eb"E,2"Bb"D,F, F,2F,=E, | "Eb"G,2"Bb"F,F, F,2G,A, | B,2D,E, "Eb"G,2"Bb"F,D, |
 "F7"E,2C,C, C,2C,=B,, | "Bb"D,2"F7"C,E, E,2E,D, | "Bb"F,2"F7"E,C C2CB, |
 A,2A,G, F,2F,E, | "Bb"D,3D, "Gm"D,2D,^C, | "Cm"E,2"Gm"D,D, D,2=C,B,, |
