@@ -13,7 +13,7 @@ O:Bulgaria, traditional
 M:9/8
 L:1/8
 Q:3/8=200
-%%MIDI program 24
+%%MIDI program 25
 K:Bm
 |: A2 e2 c2 A2 z| A2 =c2 B2 A2 z| A2 e2 c2 A2 z| A2 =c2 B2 A2 z :|
 |: A2 A2 AB c3 | dcB2 ABc3 | dcB2 ABc3 | dcB2 A2 A3 :|

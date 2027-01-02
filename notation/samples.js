@@ -19,4 +19,9 @@ export const samples = [
   { id: 'handel-lascia', category: 'italian', key: 'D' },
   { id: 'donna-mobile', category: 'italian', key: 'Bb' },
 ];
-export const categories = [...new Set(samples.map((s) => s.category))];
+// Whole books, opened as books. dir is the folder, title a text in i18n.js.
+export const books = [
+  { id: 'mandolin', dir: 'samples/mandolin/', title: 'book.mandolin' },
+  { id: 'anthems', dir: 'samples/anthems/', title: 'book.anthems' },
+];
+export const categories = ['books', ...new Set(samples.map((s) => s.category))];

@@ -7,7 +7,7 @@ import { Book, resolveLink, splitFrontMatter } from './books.js';
 import { recents, remember, forget, getFile, putFile, keyForHandle, claimDraft, keepDraft, dropDraft, choice, keepChoice } from './store.js';
 import { setUpEditor, setText, counts, isShortcut } from './editor.js';
 import { openLink, parseLink } from './remote.js';
-import { samples, categories } from './samples.js';
+import { samples, books, categories } from './samples.js';
 import { setUpAssistant } from './assist-panel.js';
 import { announce } from './live.js';
 import { showPartNames } from './parts.js';
@@ -916,6 +916,16 @@ function drawSamples() {
     return tab;
   }));
   ui.samplePanel.setAttribute('aria-labelledby', `tab-${category}`);
+  if (category === 'books') {
+    ui.sampleList.replaceChildren(...books.map(({ dir, title }) => make('li', {},
+      make('button', { type: 'button', className: 'piece', onclick: async () => {
+        if (!mayLeave()) return;
+        try { await startBook(await openFolder({ type: 'sample', id: dir }), 'Notation'); } catch (e) { saySamples(e.message); }
+      } },
+      make('strong', { textContent: t(title) }), ' ',
+      make('small', { textContent: t('book.tag') })))));
+    return;
+  }
   ui.sampleList.replaceChildren(...samples.filter((s) => s.category === category).map(({ id, key }) => make('li', {},
     make('button', { type: 'button', className: 'piece', onclick: async () => {
       if (!mayLeave()) return;

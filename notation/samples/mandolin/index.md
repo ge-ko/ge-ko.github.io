@@ -21,13 +21,13 @@ second mandolin, a guitar or a tambura can play along.
 ## How to read it
 
 Every tune is written as one melody line with chord symbols in quotes above the staff. The chords are for whoever plays with
-you; the app plays the melody. Press **Play** under any tune and it sounds straight away.
+you; the app also sounds them, as a piano, and that voice can be muted in the mixer. Press **Play** under any tune and it sounds straight away.
 
 ## About the mandolin sound
 
-The General MIDI set has no mandolin in it, so each tune here sets its voice to program 24, the acoustic steel guitar - the
-closest plucked string in the set. If you would rather hear another instrument, open **Instrumenti i mikser** under the
-player and pick one.
+The General MIDI set has no mandolin in it, so each tune here sets its voice to program 25, the steel-string guitar - the
+closest plucked string in the set. If you would rather hear another instrument, open **Инструменти и миксер** in the
+player's settings and pick one.
 
 ## Playing notes
 

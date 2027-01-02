@@ -10,7 +10,7 @@ import { dictionaries, gaps, has, language, setLanguage, t, translate } from './
 import { partId, partName } from './parts.js';
 import { Player, loudness } from './player.js';
 import { rawAddress } from './remote.js';
-import { samples } from './samples.js';
+import { books, samples } from './samples.js';
 import { ScoreCard } from './score.js';
 import { findChords, placeOnNeck } from './views.js';
 
@@ -133,6 +133,11 @@ await part('Books', async () => {
     check(`example book: ${path} opens, and its music is fine`, chapter.text && !checkMarkdown(chapter.text).length, chapter.message || '');
   }
   same('neighbours', [book.neighbour('index.md', -1), book.neighbour('index.md', 1), book.neighbour('your-own-book.md', 1)], [undefined, 'first-tune.md', undefined]);
+  for (const { dir, title } of books) {
+    const b = await Book.open(await openFolder({ type: 'sample', id: dir }), 'index.md', 'x');
+    const wrong = (await Promise.all(b.order.map(async (path) => checkMarkdown((await b.chapter(path)).text).length ? path : null))).filter(Boolean);
+    same(`${t(title)}: ${b.order.length} chapters open, and their music is fine`, [b.order.length > 1, has(title), wrong], [true, true, []]);
+  }
   let hits;
   await book.search('two voices', null, (r) => { hits = r.hits; });
   check('search finds the phrase in several chapters', new Set(hits.map((h) => h.path)).size >= 3);
