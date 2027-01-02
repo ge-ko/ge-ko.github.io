@@ -757,6 +757,7 @@ function chooseWhere(mode) {
     cloud(dropbox, () => browseDropbox('')),
     cloud(github, () => browseGitHub()),
     place(t('book.example'), () => mayLeave() && openExampleBook()),
+    place(t('book.mandolin'), () => mayLeave() && openMandolinBook()),
   ] : [
     place(t('place.file'), () => saving ? saveToDevice(fileName()) : mayLeave() && openFromDevice()),
     ...providers.flatMap((p) => [cloud(p, () => saving ? saveToCloud(p, fileName()) : listCloud(p)),
@@ -969,6 +970,7 @@ async function openCloudBook(desc, name) {
   if (mayLeave()) await startBook(await openFolder(desc), name);
 }
 const openExampleBook = async () => startBook(await openFolder({ type: 'sample', id: 'samples/book/' }), 'Notation');
+const openMandolinBook = async () => startBook(await openFolder({ type: 'sample', id: 'samples/mandolin/' }), 'Notation');
 
 // Google shows the app only files that were picked, so after the folder come its files.
 async function pickDriveBook() {
