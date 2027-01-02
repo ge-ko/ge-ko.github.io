@@ -5,7 +5,6 @@ Atua, that is sung first. The source for this transcription calls the tune a Mao
 often printed.
 
 It is in G and 4/4, and the last line rises to the top of the range.
-
 ## The words
 
 Transation:

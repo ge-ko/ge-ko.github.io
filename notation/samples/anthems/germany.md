@@ -4,7 +4,6 @@ Joseph Haydn wrote the tune in 1797 for the Austrian emperor, and it has been Ge
 verse is sung today: Einigkeit und Recht und Freiheit. The words of that verse are below the tune.
 
 Haydn built it on a Croatian folk song, which is why it sounds like a hymn and marches at the same time.
-
 ## The words
 
 Only the third verse is sung now.

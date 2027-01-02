@@ -30,19 +30,6 @@ w: cour-age let us all com-bine~to Ad-vance Aus-tra-lia Fair. In
    fe dc | BA Gc | e>c d>B | c3 |]
 w: joy-ful strains then let us sing, ad-vance Aus-tra-lia Fair.
 w: joy-ful strains then let us sing, ad-vance Aus-tra-lia Fair.
-X: 1
-T: Advance Australia Fair    (D)
-C: Peter Dodds McCormick
-M: C
-L: 1/4
-K: C
-G |\
-cG EG | c>c ce | dcBc | d2 zG |\
-cG EC | G>G Ae | dc BA | Gz zG |\
-A>B cA | G>E EG |
-Ac fe | dz zG |\
-A>B cA | G>c cd | e>c d>B | c3 e |\
-fe dc | BA Gc | e>c d>B | c3 |]
 V:2 clef=bass
 %%MIDI program 32
 G, | CG, E,G, | C>C CE | DCB,C | D2 zG, |
@@ -50,19 +37,6 @@ G, | CG, E,G, | C>C CE | DCB,C | D2 zG, |
    A,>B, CA, | G,>E, E,G, | A,C FE | Dz zG, |
    A,>B, CA, | G,>C CD | E>C D>B, | C3 E |
    FE DC | B,A, G,C | E>C D>B, | C3 |]
-X: 1
-T: A,DvAnCE A,ustrAliA F,Air    (D,)
-C,: PEtEr D,oDDs MCC,ormiCk
-M: C,
-L: 1/4
-K: C,
-G, |\
-CG, E,G, | C>C CE | DCB,C | D2 zG, |\
-CG, E,C, | G,>G, A,E | DC B,A, | G,z zG, |\
-A,>B, CA, | G,>E, E,G, |
-A,C FE | Dz zG, |\
-A,>B, CA, | G,>C CD | E>C D>B, | C3 E |\
-FE DC | B,A, G,C | E>C D>B, | C3 |]
 V:3 clef=treble
 %%MIDI program 52
 G | cG EG | c>c ce | dcBc | d2 zG |
@@ -70,19 +44,6 @@ G | cG EG | c>c ce | dcBc | d2 zG |
    A>B cA | G>E EG | Ac fe | dz zG |
    A>B cA | G>c cd | e>c d>B | c3 e |
    fe dc | BA Gc | e>c d>B | c3 |]
-X: 1
-T: Advance Australia Fair    (D)
-C: Peter Dodds McCormick
-M: C
-L: 1/4
-K: C
-G |\
-cG EG | c>c ce | dcBc | d2 zG |\
-cG EC | G>G Ae | dc BA | Gz zG |\
-A>B cA | G>E EG |
-Ac fe | dz zG |\
-A>B cA | G>c cd | e>c d>B | c3 e |\
-fe dc | BA Gc | e>c d>B | c3 |]
 V:4 clef=bass
 %%MIDI program 52
 G, | CG, E,G, | C>C CE | DCB,C | D2 zG, |
@@ -90,17 +51,4 @@ G, | CG, E,G, | C>C CE | DCB,C | D2 zG, |
    A,>B, CA, | G,>E, E,G, | A,C FE | Dz zG, |
    A,>B, CA, | G,>C CD | E>C D>B, | C3 E |
    FE DC | B,A, G,C | E>C D>B, | C3 |]
-X: 1
-T: A,DvAnCE A,ustrAliA F,Air    (D,)
-C,: PEtEr D,oDDs MCC,ormiCk
-M: C,
-L: 1/4
-K: C,
-G, |\
-CG, E,G, | C>C CE | DCB,C | D2 zG, |\
-CG, E,C, | G,>G, A,E | DC B,A, | G,z zG, |\
-A,>B, CA, | G,>E, E,G, |
-A,C FE | Dz zG, |\
-A,>B, CA, | G,>C CD | E>C D>B, | C3 E |\
-FE DC | B,A, G,C | E>C D>B, | C3 |]
 ```
