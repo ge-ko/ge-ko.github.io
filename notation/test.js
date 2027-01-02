@@ -302,12 +302,13 @@ await part('Seeking, loops and the clock', async () => {
   card.draw();
   same('Korobeiniki: 17 bars with the repeat, each a whole note', [card.bars.length, card.length, card.bars.every((b, i) => near(b.from, i) && near(b.to, i + 1))], [17, 17, true]);
   same('the bar at a position', [0, 0.99, 1, 16.5].map((p) => card.barAt(p).from), [0, 0, 1, 16]);
-  const names = () => [...card.transport.querySelectorAll('button')].filter((b) => !b.hidden).map((b) => b.getAttribute('aria-label'));
+  const names = () => [...card.transport.querySelectorAll('button:not([role=tab])')].filter((b) => !b.hidden).map((b) => b.getAttribute('aria-label'));
   const was = language(), said = {};
   for (const code of ['en', 'bg']) { setLanguage(code); card.relabel(); said[code] = names(); }
   setLanguage(was);
   card.relabel();
   same('the player has three buttons, with names', said, { en: ['Back to the start', 'Play', 'Playback settings'], bg: ['В началото', 'Пускане', 'Настройки на изпълнението'] });
+  same('the views are in sight, by name', [...card.transport.querySelectorAll('.views button')].map((b) => b.textContent), ['staff', 'keys', 'both', 'fall', 'guitar', 'words', 'wave'].map((v) => t(`score.${v}`)));
   check('everything else is folded away at first, and opens', card.settings.hidden && (card.settingsBtn.click(), !card.settings.hidden) && (card.settingsBtn.click(), card.settings.hidden));
   card.seek(5);
   card.startBtn.click();

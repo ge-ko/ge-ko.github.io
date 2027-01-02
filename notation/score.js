@@ -114,7 +114,7 @@ export class ScoreCard {
     });
     for (const e of [this.piano.el, this.guitar.el, this.scope.el]) this.panelSizer.observe(e);
     // The open settings are pinned right below the player.
-    this.barSizer = new ResizeObserver(() => this.el.style.setProperty('--player', `${this.transport.offsetHeight}px`));
+    this.barSizer = new ResizeObserver(() => { this.el.style.setProperty('--player', `${this.transport.offsetHeight}px`); this.showTab(); });
     this.barSizer.observe(this.transport);
     this.unlisten = effects.listen(() => this.showEffects());
   }
@@ -210,16 +210,15 @@ export class ScoreCard {
     this.status = el('p', { className: 'status', hidden: true });
     this.warn = el('p', { className: 'abc-warning', hidden: true });
 
-    // In sight all the time: two buttons, the place in the piece, the volume, and the way to the rest.
+    // In sight all the time: two buttons, the place in the piece, the volume, the views, and the way to the rest.
     // The rest is folded away, so that the staff comes right after.
     this.el = el('section', { className: 'score' },
       this.transport = el('div', { className: 'transport' },
         el('div', { className: 'group main' }, this.startBtn, this.playBtn, this.count),
         this.seekBox, this.time,
         el('div', { className: 'group volume' }, this.volumeLabel, this.volumeBar),
-        this.settingsBtn, this.zenOut, this.status),
+        this.settingsBtn, this.zenOut, views, this.status),
       this.settings = el('div', { className: 'settings', id: `${id}-settings`, hidden: true },
-        views,
         el('div', { className: 'knobs' },
           el('div', { className: 'group tempo' }, this.beat, this.tempoBar, this.bpm, this.tapBtn, this.tempoBack), this.allBox,
           el('div', { className: 'group options' }, this.clickBtn, this.countBtn, this.followBtn, this.zenBtn, el('span', { className: 'anchor' }, this.helpBtn)),
@@ -307,9 +306,17 @@ export class ScoreCard {
       b.tabIndex = on ? 0 : -1;
       if (on) this.panel.setAttribute('aria-labelledby', b.id);
     }
+    this.showTab();
     this.freshen();
     if (this.notes) this.paint();
     if (this.state === 'playing') this.follow(true);
+  }
+  // On a narrow screen the switch slides in its own row: brings the current view into it, with a bit of its neighbours.
+  showTab() {
+    const row = this.views, tab = row.querySelector('[aria-selected=true]');
+    if (!tab || row.scrollWidth <= row.clientWidth) return;
+    const a = tab.getBoundingClientRect(), b = row.getBoundingClientRect(), room = 36;
+    if (a.left < b.left + room) row.scrollLeft += a.left - b.left - room; else if (a.right > b.right - room) row.scrollLeft += a.right - b.right + room;
   }
 
   say(text, kind = 'info', quiet = false) {
