@@ -21,7 +21,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"m2"E F "m2"B c | "M2"C D "M2"F G |]
+"^m2"E F "^m2"B c | "^M2"C D "^M2"F G |]
 ```
 
 ```abc
@@ -31,7 +31,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"^A4"F B | "d5"B f |]
+"^A4"F B | "^d5"B f |]
 ```
 
 To determine in which keys of natural major and minor a given diatonic interval occurs, one can use the circle of fifths. Thus, for example, the third A–C sharp must occur in three pairs of relative keys (there are, according to the table, three major thirds or minor sixths), with no fewer than two sharps (C sharp is the second sharp in order) and no more than four (A in this interval is natural, with no sign, and A sharp is the fifth sharp), namely in D, A and E major and their relative minors.
@@ -45,7 +45,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:Ab
-"M3"A c | "M3"D F | "M3"E G |]
+"^M3"A c | "^M3"D F | "^M3"E G |]
 ```
 
 ## § 84. The intervals of harmonic major and minor
@@ -75,7 +75,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:Am
-"^A2"F ^G | "d7"^G f | "^A5"C ^G | "d4"^G c |]
+"^A2"F ^G | "^d7"^G f | "^A5"C ^G | "^d4"^G c |]
 ```
 
 ```abc
@@ -85,7 +85,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:Am
-"d5"^G d | "^A4"D ^G |]
+"^d5"^G d | "^A4"D ^G |]
 ```
 
 To find in a given key the intervals formed in the harmonic mode one should turn to the altered degree from which the required interval is formed upward or downward (in major and in minor in different directions). To determine in which keys of harmonic major and minor a given interval occurs, one should take one of the sounds of the interval first as the lowered degree VI of major and determine the key, then take its other sound as the raised degree VII of minor and likewise determine the key.
@@ -97,7 +97,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"^A2"_A B | "d7"B _a |]
+"^A2"_A B | "^d7"B _a |]
 ```
 
 ## § 85. Stable and unstable intervals
@@ -222,7 +222,7 @@ All that has been said above about the resolution of dissonances refers in parti
 
 ## § 90. The primary triads of major and minor. Their resolution
 
-Among the many chords of major and minor some are more important, since they are the most characteristic of the mode. **Main** triads are those built on degrees I (tonic), IV (subdominant) and V (dominant) of the mode, which are therefore also called the main degrees. The triad built on degree I is called the tonic triad; on degree IV, the subdominant triad; on degree V, the dominant triad. Like every triad, each of them has two inversions, the sixth chord and the six-four chord.
+Among the many chords of major and minor some are more important, since they are the most characteristic of the mode. **Primary** triads are those built on degrees I (tonic), IV (subdominant) and V (dominant) of the mode, which are therefore also called the main degrees. The triad built on degree I is called the tonic triad; on degree IV, the subdominant triad; on degree V, the dominant triad. Like every triad, each of them has two inversions, the sixth chord and the six-four chord.
 
 ```abc
 X:1
