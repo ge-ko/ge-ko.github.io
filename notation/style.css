@@ -348,6 +348,8 @@ dialog::backdrop { background: rgb(0 0 0 / .45); }
 .dialog-head { display: flex; justify-content: space-between; align-items: center; }
 .dialog-head h2 { margin: 0; font-size: 1.25rem; }
 .dialog-head button { border: 0; background: none; }
+.sound-set { margin: 0 0 1.2rem; padding: .4rem .8rem .6rem; border: 1px solid var(--line); border-radius: 8px; } .sound-set legend { padding: 0 .3rem; font-weight: 600; }
+.sound-set label { display: flex; align-items: center; gap: .5rem; padding: .35rem 0; } .sound-set input { flex: none; width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--accent); } .sound-set .hint { margin: .3rem 0 0; }
 .field { display: block; margin: .8rem 0; font-weight: 600; }
 .field input { display: block; width: 100%; margin-top: .3rem; font-weight: 400; }
 .built-in { margin-left: .3rem; padding: .1rem .5rem; border: 1px solid var(--line); border-radius: 1rem; color: var(--muted); font-weight: 400; }

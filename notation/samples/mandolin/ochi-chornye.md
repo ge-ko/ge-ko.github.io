@@ -32,7 +32,7 @@ O:Russia
 M:3/4
 L:1/4
 Q:1/4=132
-%%MIDI program 45
+%%MIDI program 106
 K:Gm
 H^CHD|:"D7"E>DD|"D7"z^CD|"Gm"E>DD|"Gm"zDG|"D7"G>^FG|"D7"zAB|"Gm"A>GG|"Gm"zBc|
 "Cm"B>AA|"Cm"zAB|"Gm"A>GGG|"Gm"z^CD|"D7"E>DD|[1"D7"zA,D|"Gm"C>=B,_B,-|"Gm"B,^CD:|[2"D7"zA(B/B/)|"Gm"A>GG-|G|]

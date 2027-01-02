@@ -56,8 +56,11 @@ The access token is in localStorage, which every page on the same origin can rea
 The Picker is loaded from `apis.google.com` when first asked for. The Picker's
 API key is restricted by website, so the page's `no-referrer` policy is relaxed while the Picker is open.
 
-Instrument samples come from `https://paulrosen.github.io/midi-js-soundfonts/`, for the scores of the open document, after the first tap or key on the page
-(not with the browser's data saver on).
+Instrument samples come for the scores of the open document, after the first tap or key on the page (not with the browser's data
+saver on). `soundUrl()` in `audio.js` says from where: the Salamander piano from `educandu.github.io`, Musyng Kite for the rest from
+`paulrosen.github.io`, or FluidR3 for both with “Light” in Settings. General MIDI has no mandolin, so program 106 (the shamisen)
+is ours, in `soundfonts/shamisen-mp3/`: one file per semitone from G3 to D7, made from ten CC0 recordings of
+https://github.com/0x4D44/ferrosintesis. They last about a second, so a long note fades early.
 
 iOS can stop an AudioContext at any time, above all during a long download. So `wakeAudio()` runs inside the tap and plays one silent
 sample there, and a score enters `playing` only through `start()` in `score.js`, which first sees the audio clock move. If it does not,

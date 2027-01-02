@@ -1,5 +1,6 @@
 import { findAbcFences, replaceFence, splitTunes } from './abc.js';
-import { ScoreCard } from './score.js';
+import { ScoreCard, changeSounds } from './score.js';
+import { soundSet } from './audio.js';
 import { providers, providerById, finishSignIn, redirectUri, NeedsSignIn, Conflict, Missing } from './providers.js';
 import { github, fileId, splitId, isMarkdown } from './github.js';
 import { openFolder, deviceFolder, pickedFolder, findIndex } from './folders.js';
@@ -18,7 +19,7 @@ const ui = Object.fromEntries(['homeBtn', 'docName', 'openBtn', 'saveBtn', 'save
   'syncRow', 'sync', 'notice', 'noticeLink', 'noticeAct', 'noticeClose', 'home', 'recent', 'work', 'workTitle', 'editor', 'preview', 'doc', 'status', 'counts', 'drop', 'picker',
   'files', 'filesTitle', 'nameRow', 'saveName', 'places', 'filesStatus', 'fileList', 'urlForm', 'url', 'urlGo', 'urlStatus', 'urlRecent', 'urlList',
   'bookBar', 'contentsBtn', 'prevBtn', 'nextBtn', 'contents', 'bookTitle', 'bookBy', 'bookSearch', 'searchStatus', 'hits', 'toc', 'pager', 'folderPicker',
-  'folderActs', 'githubBox', 'samples', 'samplesStatus', 'sampleTabs', 'samplePanel', 'sampleList', 'settings', 'redirect', 'copyBtn', 'providers'].map((id) => [id, $(id)]));
+  'folderActs', 'githubBox', 'samples', 'samplesStatus', 'sampleTabs', 'samplePanel', 'sampleList', 'settings', 'soundSet', 'redirect', 'copyBtn', 'providers'].map((id) => [id, $(id)]));
 const DRAFT = 'notation.draft'; // in sessionStorage, only while signing in
 
 // { name, text, eol, dirty, source: { type, id, rev, key } }
@@ -1514,7 +1515,10 @@ ui.copyBtn.onclick = async () => {
   setTimeout(() => { ui.copyBtn.textContent = t('set.copy'); }, 1500);
 };
 
+ui.soundSet.onchange = (e) => { keepChoice('sound', e.target.value); changeSounds(); };
+
 function drawSettings() {
+  for (const input of ui.soundSet.querySelectorAll('input')) input.checked = input.value === soundSet();
   drawGitHubSettings();
   ui.providers.replaceChildren(...providers.map((p) => {
     const input = make('input', { type: 'text', value: p.clientId, placeholder: p.placeholder, autocomplete: 'off', spellcheck: false });

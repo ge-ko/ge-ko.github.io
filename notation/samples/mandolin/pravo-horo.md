@@ -13,7 +13,7 @@ O:Bulgaria, traditional
 M:6/16
 L:1/16
 Q:3/16=110
-%%MIDI program 45
+%%MIDI program 106
 K:Bm
 |: "Bm"F2B ^A2B | cdz ~c2B | "F#"^A3- A3 | "Em"B2c B3 | ~^A2G GFE |
 "Bm"F2B ^A2B | cdz ~c2B | "F#"^A3- A3 | "Em"B2c B3 | ~^A2G GFE |

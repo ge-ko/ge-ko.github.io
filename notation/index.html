@@ -165,6 +165,11 @@
 
 <dialog id="settings" aria-modal="true" aria-labelledby="settingsTitle">
   <div class="dialog-head"><h2 id="settingsTitle" data-i18n="set.title">Settings</h2><button type="button" data-close data-i18n-attr="aria-label:app.close" aria-label="Close">✕</button></div>
+  <fieldset class="sound-set" id="soundSet"><legend data-i18n="set.sound">Sound</legend>
+    <label><input type="radio" name="sound" value="rich"> <span data-i18n="set.soundRich">Rich – Salamander piano, Musyng Kite</span></label>
+    <label><input type="radio" name="sound" value="light"> <span data-i18n="set.soundLight">Light – FluidR3</span></label>
+    <p class="hint" data-i18n="set.soundCredit">Sounds: Salamander Grand Piano (public domain), Musyng Kite (CC BY-SA 3.0), mandolin from ferrosintesis (CC0).</p>
+  </fieldset>
   <p data-i18n="set.intro">Connect your own Google Drive or Dropbox.</p>
   <div class="field">
     <label for="redirect" data-i18n="set.redirect">Redirect URI, for the registration</label>

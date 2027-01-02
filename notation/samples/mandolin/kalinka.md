@@ -36,7 +36,7 @@ O:Russia
 M:2/4
 L:1/16
 Q:1/4=132
-%%MIDI program 45
+%%MIDI program 106
 K:G
 HB4 HB4 |A4 F2G2 |A4 F2G2 |A4 G2F2 | E4 B4 |
 (A3G) F2G2 |A4 F2G2 |A4 G2F2 | E4 B4 |

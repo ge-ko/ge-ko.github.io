@@ -49,7 +49,7 @@ C:Luigi Denza, 1880
 M:6/8
 L:1/8
 Q:3/8=150
-%%MIDI program 45
+%%MIDI program 106
 K:F
 |: c | "F"f6- | f2f e2e | c2c d2d | A3 A3- | A2A "C7"G2F | "F"F6 |
 z2A "C7"G2F | "F"F6- | Fz2 z2 :|

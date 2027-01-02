@@ -189,6 +189,10 @@ const en = {
   's.donna-mobile.note': 'The tenor aria with its words, over the “oom-pah-pah” that makes it stick.',
 
   'set.title': 'Settings',
+  'set.sound': 'Sound',
+  'set.soundRich': 'Rich – Salamander piano, Musyng Kite',
+  'set.soundLight': 'Light – FluidR3',
+  'set.soundCredit': 'Sounds: Salamander Grand Piano (public domain), Musyng Kite (CC BY-SA 3.0), mandolin from ferrosintesis (CC0).',
   'set.intro': 'Connect your own Google Drive, Dropbox or GitHub. For the first two: where an ID is marked “built-in”, just press Connect. Otherwise, or to use an app of your own, register a free app with the provider and paste its ID. The page talks to the provider directly; there is no server in between.',
   'set.redirect': 'Redirect URI, for the registration',
   'set.copy': 'Copy',
@@ -702,7 +706,7 @@ const en = {
   'priv.remove2': '<strong>✕</strong> beside a Recent entry removes that entry and any copy kept with it.',
   'priv.remove3': 'Clearing this site’s data in your browser removes everything listed above. Files in your Drive, your Dropbox or on your device stay until you delete them there.',
   'priv.sites': 'Other sites the app contacts',
-  'priv.sites1': '<strong>GitHub Pages</strong> serves this app, and the instrument sounds (from <code>paulrosen.github.io</code>) shortly after you first tap or type on a page with a score, so that Play starts quickly.',
+  'priv.sites1': '<strong>GitHub Pages</strong> serves this app, and the instrument sounds (the mandolin from this site, the others from <code>paulrosen.github.io</code> and <code>educandu.github.io</code>) shortly after you first tap or type on a page with a score, so that Play starts quickly.',
   'priv.sites2': '<strong>Google, Dropbox and GitHub’s API</strong>, only if you connect them. Google’s file picker, including a script from <code>apis.google.com</code>, is loaded only when you choose “Choose any file in Drive…”.',
   'priv.sites3': '<strong>The site in a link you open</strong> with “Open from URL”. For a gist, the app also asks <code>api.github.com</code> which files it has.',
   'priv.sites3a': '<strong>The assistant’s provider</strong> (OpenAI, Anthropic or Google), only if you paste a key. It gets your request and, unless you leave it out, the document or the part you selected. Its own terms decide what it keeps. With “On this device” nothing of that is sent; only the model is downloaded, from <code>huggingface.co</code>.',
@@ -893,6 +897,10 @@ const bg = {
   's.donna-mobile.note': 'Арията на тенора с текста ѝ, върху валсовия съпровод, който я прави незабравима.',
 
   'set.title': 'Настройки',
+  'set.sound': 'Звук',
+  'set.soundRich': 'Богат – пиано Salamander, Musyng Kite',
+  'set.soundLight': 'Лек – FluidR3',
+  'set.soundCredit': 'Звуци: Salamander Grand Piano (обществено достояние), Musyng Kite (CC BY-SA 3.0), мандолина от ferrosintesis (CC0).',
   'set.intro': 'Свържете своя Google Диск, Dropbox или GitHub. За първите два: ако до идентификатора пише „вграден“, просто натиснете „Свързване“. В противен случай, или ако искате да използвате собствено приложение, регистрирайте безплатно приложение при доставчика и поставете идентификатора му тук. Страницата се свързва направо с доставчика, без сървър помежду.',
   'set.redirect': 'Адрес за пренасочване (Redirect URI) за регистрацията',
   'set.copy': 'Копиране',
@@ -1406,7 +1414,7 @@ const bg = {
   'priv.remove2': '<strong>✕</strong> до документ в списъка „Последно отваряни“ премахва записа и копието, ако има такова.',
   'priv.remove3': 'Ако изчистите данните на този сайт от браузъра, ще се изтрие всичко изброено по-горе. Файловете в Диска, в Dropbox и на устройството ви остават, докато не ги изтриете там.',
   'priv.sites': 'С кои други сайтове се свързва приложението',
-  'priv.sites1': '<strong>GitHub Pages</strong> – оттам се зареждат самото приложение и звуците на инструментите (от <code>paulrosen.github.io</code>), малко след първото докосване или натискане на клавиш в страница с партитура, за да започне изпълнението бързо.',
+  'priv.sites1': '<strong>GitHub Pages</strong> – оттам се зареждат самото приложение и звуците на инструментите (мандолината от този сайт, останалите от <code>paulrosen.github.io</code> и <code>educandu.github.io</code>), малко след първото докосване или натискане на клавиш в страница с партитура, за да започне изпълнението бързо.',
   'priv.sites2': '<strong>Google, Dropbox и API на GitHub</strong> – само ако ги свържете. Прозорецът на Google за избор на файл, заедно със скрипт от <code>apis.google.com</code>, се зарежда само когато натиснете „Избор на файл от Диск…“.',
   'priv.sites3': '<strong>Сайтът, към който води връзката</strong>, когато използвате „Отваряне от адрес“. При gist приложението пита и <code>api.github.com</code> какви файлове има в него.',
   'priv.sites3a': '<strong>Доставчикът на асистента</strong> (OpenAI, Anthropic или Google) – само ако поставите ключ. Той получава заявката ви и документа или избраната част, освен ако не ги изключите. Какво пази, зависи от неговите условия. При „На това устройство“ нищо от това не се изпраща; изтегля се само моделът, от <code>huggingface.co</code>.',
@@ -1432,7 +1440,7 @@ Piccolo|Flute|Recorder|Pan flute|Blown bottle|Shakuhachi|Whistle|Ocarina
 Lead 1 (square)|Lead 2 (sawtooth)|Lead 3 (calliope)|Lead 4 (chiff)|Lead 5 (charang)|Lead 6 (voice)|Lead 7 (fifths)|Lead 8 (bass and lead)
 Pad 1 (new age)|Pad 2 (warm)|Pad 3 (polysynth)|Pad 4 (choir)|Pad 5 (bowed)|Pad 6 (metallic)|Pad 7 (halo)|Pad 8 (sweep)
 Effect 1 (rain)|Effect 2 (soundtrack)|Effect 3 (crystal)|Effect 4 (atmosphere)|Effect 5 (brightness)|Effect 6 (goblins)|Effect 7 (echoes)|Effect 8 (sci-fi)
-Sitar|Banjo|Shamisen|Koto|Kalimba|Bagpipe|Fiddle|Shanai
+Sitar|Banjo|Mandolin|Koto|Kalimba|Bagpipe|Fiddle|Shanai
 Tinkle bell|Agogo|Steel drums|Woodblock|Taiko drum|Melodic tom|Synth drum|Reverse cymbal
 Guitar fret noise|Breath noise|Seashore|Bird tweet|Telephone ring|Helicopter|Applause|Gunshot
 Drum kit`);
@@ -1449,7 +1457,7 @@ names(bg, 'inst', 0, `Пиано|Светло пиано|Електрическ�
 Соло синтезатор 1 (правоъгълна вълна)|Соло синтезатор 2 (трион)|Соло синтезатор 3 (калиопа)|Соло синтезатор 4 (шиф)|Соло синтезатор 5 (чаранг)|Соло синтезатор 6 (глас)|Соло синтезатор 7 (квинти)|Соло синтезатор 8 (бас и соло)
 Пад 1 (ню ейдж)|Пад 2 (топъл)|Пад 3 (полисинтезатор)|Пад 4 (хор)|Пад 5 (лъков)|Пад 6 (метален)|Пад 7 (ореол)|Пад 8 (преливащ)
 Ефект 1 (дъжд)|Ефект 2 (саундтрак)|Ефект 3 (кристал)|Ефект 4 (атмосфера)|Ефект 5 (сияние)|Ефект 6 (гоблини)|Ефект 7 (ехо)|Ефект 8 (фантастика)
-Ситар|Банджо|Шамисен|Кото|Калимба|Гайда|Фидел|Шенай
+Ситар|Банджо|Мандолина|Кото|Калимба|Гайда|Фидел|Шенай
 Звънчета|Агого|Стийл дръм|Дървено блокче|Тайко|Мелодичен том|Синтезаторен барабан|Обърнат чинел
 Шум от прагчета|Дихание|Морски прибой|Птича песен|Телефонен звън|Хеликоптер|Аплодисменти|Изстрел
 Барабани`);

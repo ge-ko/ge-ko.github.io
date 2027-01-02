@@ -1,9 +1,24 @@
-// The shared AudioContext, and the sounds of the soundfont, downloaded and decoded.
+// The shared AudioContext, and the sounds of the instruments, downloaded and decoded.
 import { t } from './i18n.js';
+import { choice } from './store.js';
 
 const ABCJS = window.ABCJS;
 
-export const SOUNDFONT = 'https://paulrosen.github.io/midi-js-soundfonts/FluidR3_GM/'; // abcjs's own default
+// The two sets in Settings. General MIDI has no mandolin: number 106, the shamisen, is given to ours.
+const FLUID = 'https://paulrosen.github.io/midi-js-soundfonts/FluidR3_GM/';
+const mandolin = new URL('soundfonts/', document.baseURI).href;
+const sets = {
+  rich: { piano: 'https://educandu.github.io/abcjs-soundfonts/FluidR3_Salamander_GM/', other: 'https://paulrosen.github.io/midi-js-soundfonts/MusyngKite/', mandolin },
+  light: { piano: FLUID, other: FLUID, mandolin },
+};
+const MANDOLIN = 'shamisen';
+export const soundSet = () => (choice('sound', 'rich') === 'light' ? 'light' : 'rich');
+// Where the sound `instrument/note` is.
+export function soundUrl(key) {
+  const [instrument, note] = key.split('/'), set = sets[soundSet()];
+  const base = instrument === MANDOLIN ? set.mandolin : instrument === 'acoustic_grand_piano' ? set.piano : set.other;
+  return `${base}${instrument}-mp3/${note}.mp3`;
+}
 export const audioSupported = Boolean(
   (window.AudioContext || window.webkitAudioContext) && (window.OfflineAudioContext || window.webkitOfflineAudioContext));
 
@@ -73,8 +88,10 @@ export async function confirmAudio(patience = 1500) {
 }
 
 // Decoded sounds by key, `instrument/note`. null: the soundfont has no such note.
-const sounds = new Map();
-const coming = new Map(); // key -> Promise
+let sounds = new Map();
+let coming = new Map(); // key -> Promise
+// For another set of sounds. What is still on its way ends up in the old maps, which nobody reads.
+export function clearSounds() { sounds = new Map(); coming = new Map(); }
 export const sound = (key) => sounds.get(key);
 
 // Sounds can come before the first tap on Play, when there is no AudioContext yet.
@@ -83,11 +100,11 @@ const decoder = () => ctx || (offline ||= new (window.OfflineAudioContext || win
 
 function fetchSound(key) {
   if (!coming.has(key)) {
-    const [instrument, note] = key.split('/');
+    const into = sounds, among = coming;
     const stop = new AbortController();
     const timer = setTimeout(() => stop.abort(), 30000);
-    coming.set(key, fetch(`${SOUNDFONT}${instrument}-mp3/${note}.mp3`, { signal: stop.signal }).then(async (r) => {
-      if (r.status === 404) return sounds.set(key, null);
+    among.set(key, fetch(soundUrl(key), { signal: stop.signal }).then(async (r) => {
+      if (r.status === 404) return into.set(key, null);
       if (!r.ok) throw new Error(t('audio.status', { status: r.status }));
       const data = await r.arrayBuffer();
       const buffer = await decoder().decodeAudioData(data).catch(() => { throw new Unreadable(t('score.notPrepared')); });
@@ -96,8 +113,8 @@ function fetchSound(key) {
         const d = buffer.getChannelData(c);
         for (let i = 0; i < d.length; i += 3) { const a = d[i] < 0 ? -d[i] : d[i]; if (a > peak) peak = a; }
       }
-      return sounds.set(key, { buffer, peak });
-    }).finally(() => { clearTimeout(timer); coming.delete(key); })); // a failure is not remembered, so Try again really does
+      return into.set(key, { buffer, peak, level: key.startsWith(`${MANDOLIN}/`) ? 1 / 3 : 1 }); // the sets are quiet, ours is not: see LOUDNESS
+    }).finally(() => { clearTimeout(timer); among.delete(key); })); // a failure is not remembered, so Try again really does
   }
   return coming.get(key);
 }
@@ -118,7 +135,7 @@ export async function loadSounds(keys, onProgress) {
         const why = navigator.onLine === false ? t('audio.offline')
           : e.name === 'AbortError' ? t('audio.slow')
           : e instanceof TypeError ? t('audio.refused') : e.message;
-        throw new Error(t('audio.failed', { host: new URL(SOUNDFONT).host, why }));
+        throw new Error(t('audio.failed', { host: new URL(soundUrl(key)).host, why }));
       }
       onProgress(++done, all);
     }

@@ -5,7 +5,7 @@
 // abcjs: its timing events for the staff and its note sequence, the same one that is
 // played, for everything else.
 import { readVoices, readVelocities, voiceAt, voiceGroups, programAt, setVoiceProgram, setVoiceDrums, clearVoiceDrums } from './abc.js';
-import { Blocked, audioRuns, audioSupported, confirmAudio, wakeAudio, loadSounds } from './audio.js';
+import { Blocked, audioRuns, audioSupported, clearSounds, confirmAudio, wakeAudio, loadSounds } from './audio.js';
 import { effects, PRESETS, RANGES } from './effects.js';
 import { Piano, drawFalling } from './piano.js';
 import { ownSignatures, partId, partName, placeSignatures, showPartNames } from './parts.js';
@@ -67,6 +67,12 @@ function fetchAhead(wait = 1200) {
 }
 for (const type of ['pointerdown', 'keydown']) {
   document.addEventListener(type, () => { touched = true; fetchAhead(150); }, { once: true, capture: true, passive: true });
+}
+// Another set of sounds was chosen: nothing of the old one stays, and the new one comes as for a document just opened.
+export function changeSounds() {
+  for (const c of cards) if (c.state === 'playing' || c.state === 'loading') c.pause();
+  clearSounds();
+  fetchAhead(150);
 }
 const soundOf = (n) => `${ABCJS.synth.instrumentIndexToName[n.instrument]}/${ABCJS.synth.pitchToNoteName[n.pitch]}`;
 

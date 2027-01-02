@@ -11,7 +11,7 @@ import { sound } from './audio.js';
 const AHEAD = 0.7;         // seconds planned ahead
 const AHEAD_HIDDEN = 2.5;  // browsers wake a hidden tab only about once a second
 const RELEASE = 0.2;       // as abcjs fades a note
-const LOUDNESS = 3;        // abcjs's own factor for this soundfont
+const LOUDNESS = 3;        // abcjs's own factor for these soundfonts
 // What a note's velocity does to its sound, the same for every voice and instrument.
 export const loudness = (velocity) => velocity / 96 * LOUDNESS;
 
@@ -55,7 +55,7 @@ export class Player {
   headroom() {
     const changes = [];
     for (const n of this.notes) {
-      const peak = (sound(n.sound)?.peak || 0) * loudness(n.volume);
+      const made = sound(n.sound), peak = made ? made.peak * made.level * loudness(n.volume) : 0;
       changes.push([n.from, peak], [n.to, -peak]);
     }
     changes.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
@@ -147,7 +147,7 @@ export class Player {
     const late = ctx.currentTime - at;
     if (late > 0) { at += late; into += late; } // the page was busy: join the note where it should be by now
     if (into >= made.buffer.duration || end - at < 0.005) return;
-    const node = ctx.createBufferSource(), gain = ctx.createGain(), level = loudness(n.volume), fade = cut ? 0.03 : RELEASE;
+    const node = ctx.createBufferSource(), gain = ctx.createGain(), level = loudness(n.volume) * made.level, fade = cut ? 0.03 : RELEASE;
     node.buffer = made.buffer;
     if (n.cents) node.playbackRate.value = 2 ** (n.cents / 1200);
     gain.gain.setValueAtTime(into ? 0 : level, at);
