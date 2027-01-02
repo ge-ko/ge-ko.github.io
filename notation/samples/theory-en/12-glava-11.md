@@ -9,8 +9,8 @@ Harmonic and melodic major and minor are sometimes counted among the diatonic mo
 The common marks of the diatonic seven-degree modes are: 1) their seven degrees can be arranged by perfect fifths; 2) between neighbouring degrees of their scales five major seconds and two minor seconds are formed, the latter lying a perfect fifth apart from one another (that is, the lower sound of one from the lower sound of the other, and the upper from the upper). The body of basic degrees of the scale is the simplest example of the diatonic.
 
 ```abc
-T:Degrees in perfect fifths
 X:1
+T:Degrees in perfect fifths
 M:4/4
 L:1/4
 Q:1/4=80
@@ -51,8 +51,8 @@ Each trichord group serves as the basis for a whole series of melodic figures. I
 From the point of view of major and minor, the first and the last of these variants have the most definite modal colour. In one of them a major third and a perfect fifth are formed on the tonic, creating a major colour (as the marks of a major triad); the whole mode is, as it were, natural major without the degrees forming the tritone, IV and VII. This is the **major pentatonic**.
 
 ```abc
-T:Major pentatonic
 X:1
+T:Major pentatonic
 M:4/4
 L:1/4
 Q:1/4=80
@@ -112,7 +112,7 @@ K:C
 E F G A |]
 ```
 
-Tetrachords were formerly counted one of the important foundations of a mode, since the seven-degree diatonic modes were regarded as a combination of tetrachords. From this point of view some modes consist of tetrachords built alike: the Ionian mode (major) and the Phrygian, and also the Aeolian mode (minor) and the Dorian. Other modes consist of tetrachords of different structure: the Lydian, the Mixolydian and the obikhod (chant) mode.
+Tetrachords were formerly counted one of the important foundations of a mode, since the seven-degree diatonic modes were regarded as a combination of tetrachords. From this point of view some modes consist of tetrachords built alike: the Ionian mode (major), the Dorian and the Phrygian. Other modes consist of tetrachords of different structure: the Aeolian (minor), the Lydian, the Mixolydian and the obikhod (chant) mode.
 
 In all these modes except the obikhod and the Lydian the tetrachords are separated from one another by a major second, the so-called diazeuctic, that is dividing, whole tone.
 
@@ -129,8 +129,8 @@ C D E F | G A B c |]
 The division of the scale into tetrachords keeps some importance for the music (mainly monophonic) of some peoples. But for contemporary harmonic music in several parts, resting on the major and minor triad with its fifth (and not its fourth), such a division has evidently lost its importance, and the scale divides more naturally into a pentachord (a five-sound series) within the span of a major or minor triad, and a tetrachord.
 
 ```abc
-T:Pentachord and tetrachord
 X:1
+T:Pentachord and tetrachord
 M:4/4
 L:1/4
 Q:1/4=80
@@ -197,21 +197,21 @@ Of the six modes listed, then, three are major ones, the Ionian, Lydian and Mixo
 
 Each of these modes has a colour of its own in the sense of the degree of majorness or minorness. The general picture becomes clearer if the modes are arranged by perfect fifths:
 
-| more minor | | | | more major |
-| --- | --- | --- | --- | --- |
-| Phrygian | Aeolian | Dorian | Mixolydian | Lydian |
-| minor | | | | major |
+| more minor | | | | | more major |
+| --- | --- | --- | --- | --- | --- |
+| Phrygian | Aeolian | Dorian | Mixolydian | Ionian | Lydian |
+| minor | | | | | major |
 
 The special kinds of major are placed a perfect fifth below and above natural (Ionian) major, consisting of the same sounds; the special kinds of minor are likewise placed a perfect fifth below and above natural (Aeolian) minor, consisting of the same sounds.
 
 ```abc
-T:Three major modes from one scale
 X:1
+T:Three major modes from one scale
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"Lydian"F G A B | c d e f | "Ionian"C D E F | G A B c | "Mixolydian"G A B c | d e f g |]
+"лидийский"F G A B | c d e f | "ионийский"C D E F | G A B c | "миксолидийский"G A B c | d e f g |]
 ```
 
 In the book the special modes are shown by passages: the Dorian by Lyadov, op. 15 no. 2, a mazurka; the Phrygian by Rimsky-Korsakov, Mlada; the Lydian by Grieg, op. 72 no. 4, a halling; the Mixolydian by a Russian folk song from Rimsky-Korsakov's collection. The passages are not reprinted here.
@@ -255,13 +255,13 @@ In Russian folk music, and in professional music too, modal variability of other
 In minor in which degrees VII and IV are raised compared with the natural one, two augmented seconds are formed. Such a mode is often called Hungarian, gipsy or oriental.
 
 ```abc
-T:Minor with two augmented seconds
 X:1
+T:Minor with two augmented seconds
 M:4/4
 L:1/4
 Q:1/4=80
 K:Am
-A, B, "aug. 2"C ^D | E "aug. 2"F ^G A |]
+A, B, "ув.2"C ^D | E "ув.2"F ^G A |]
 ```
 
 Let us call the **dominant mode of minor** a mode in which the dominant of one of the kinds of minor serves as the chief support, that is the tonic. The book shows how modes resting on the dominant, C, are formed from F minor of various kinds (example 303).
@@ -279,8 +279,8 @@ K:C
 ```
 
 ```abc
-T:Whole-tone scale
 X:1
+T:Whole-tone scale
 M:4/4
 L:1/4
 Q:1/4=80

@@ -76,7 +76,7 @@ In the next-to-last sound of example 157b a pull towards the sound A, the tonic 
 
 ```abc
 X:1
-T:Pull downward: B to C
+T:Pull: B to C
 M:2/4
 L:1/4
 Q:1/4=80
@@ -136,7 +136,7 @@ K:C
 
 Stability and instability are relative in the sense that a sound or chord stable in one system is unstable in another. Among chords this applies to the major and minor triads.
 
-The sound F that ends the passage from Schumann's "Dreaming" (op. 15 no. 7) appears stable under the system F–G–A–B–C–D–E.
+The sound F that ends the passage from Schumann's "Dreaming" (op. 15 no. 7) appears stable under the system F–G–A–B flat–C–D–E.
 
 ```abc
 X:1

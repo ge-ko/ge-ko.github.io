@@ -104,7 +104,7 @@ Note the exceptions: es instead of ees, as instead of aes, and b instead of hes.
 
 Enharmonic equivalence is the equality of sounds in pitch together with a difference in their meaning and notation. It rests on temperament, since only when semitones are equal can a derived degree coincide in pitch with a principal degree, or a derived degree with another derived degree.
 
-Enharmonic coincidences are many in the tempered tuning: every key of the piano, except the white keys do and fa, has several names. For example, the key do is do, si-sharp and re-double-flat; the key re is re, do-double-sharp and mi-double-flat.
+Enharmonic coincidences are many in the tempered tuning: every key of the piano has several names — three each, and only the black key G sharp, which is also A flat, has two. For example, the key do is do, si-sharp and re-double-flat; the key re is re, do-double-sharp and mi-double-flat.
 
 The most typical enharmonic equality is one that involves principal degrees and degrees with a single raising or lowering.
 

@@ -39,7 +39,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"M.3"E "m.3"_E | "M.6"A "m.6"_A | "M.7"B "m.7"_B |]
+"б.3"E "м.3"_E | "б.6"A "м.6"_A | "б.7"B "м.7"_B |]
 ```
 
 Natural minor can therefore be obtained from natural major by lowering degrees III, VI and VII by a chromatic semitone. Conversely, natural major can be obtained from natural minor by raising degrees III, VI and VII by a chromatic semitone.
@@ -50,11 +50,11 @@ Natural minor can therefore be obtained from natural major by lowering degrees I
 | There are three stable sounds, degrees I, III and V; I and V make a perfect fifth | There are three stable sounds, degrees I, III and V; I and V make a perfect fifth |
 | Degree III lies a major third from degree I | Degree III lies a minor third from degree I |
 | Together the stable sounds make a major triad (M3 + m3) | Together the stable sounds make a minor triad (m3 + M3) |
-| There are four unstable sounds (degrees II, IV, VI and VII). Together they make a small leading seventh chord, sounding like a dominant seventh | the same |
-| Of them two, degrees IV and VII, forming a tritone, surround from outside with minor seconds the upper major third of the tonic triad | Of them two, degrees II and VI, forming a tritone, surround from outside with minor seconds the lower major third of the tonic triad |
+| There are four unstable sounds (degrees II, IV, VI and VII). Together they make a small leading seventh chord | There are four unstable sounds (degrees II, IV, VI and VII). Together they make a seventh chord on degree VII, sounding like a dominant seventh |
+| Of them two, degrees IV and VII, forming a tritone, surround from outside with minor seconds the lower major third of the tonic triad | Of them two, degrees II and VI, forming a tritone, surround from outside with minor seconds the upper major third of the tonic triad |
 | The remaining distances between unstable and the nearest stable sounds are major seconds | the same |
 | The directions of the pulls are three upward and three downward, that is two towards each of the sounds of the tonic triad (one from above and one from below) | the same |
-| The sharpest pulls are by semitone: IV–III and VII–I. The pull II–I is also clearly expressed | The sharpest pulls are by semitone: VI–V and VII–I. The pull II–I is also clearly expressed |
+| The sharpest pulls are by semitone: IV–III and VII–I. The pull II–I is also clearly expressed | The sharpest pulls are by semitone: II–III and VI–V. The pull II–I is also clearly expressed |
 | Degrees III, VI and VII lie from the tonic at a major third, sixth and seventh | Degrees III, VI and VII lie from the tonic at a minor third, sixth and seventh |
 | Accordingly all three main triads (tonic, subdominant and dominant) are major | Accordingly all three main triads (tonic, subdominant and dominant) are minor |
 
@@ -83,8 +83,8 @@ C D E F | G _A B c |]
 ```
 
 ```abc
-T:Harmonic A minor
 X:1
+T:Harmonic A minor
 M:4/4
 L:1/4
 Q:1/4=80
@@ -109,7 +109,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"in C major"[B d f _a]4 | "in A minor"[^G B d f]4 |]
+"в до мажоре"[B d f _a]4 | "в ля миноре"[^G B d f]4 |]
 ```
 
 ## § 98. A comparative survey of the melodic modes
@@ -154,7 +154,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"major"[c e g]4 | "minor"[c _e g]4 |]
+"мажор"[c e g]4 | "минор"[c _e g]4 |]
 ```
 
 Degrees VI and VII, though they do influence the colour of the mode, are changeable. The other degrees (I, II, IV, V) influence the colour of the mode in natural, harmonic and melodic major and minor to a far smaller degree.
@@ -181,7 +181,7 @@ This diversity of character in music written in minor is further proof that moda
 
 The modal colour of music is created by the use of particular degrees of the mode, and therefore of the intervals formed between them. Each degree of a mode in a melody is coloured by its relation to the tonic (degree I) and to the other supporting sounds (degrees III, V), or to the sounds stressed by their metrical position (the heavy beat, the anacrusis), and to the sound that immediately precedes it in the melody.
 
-Among the sounds of a mode there are degrees less definite in colour (I, III, IV, V), since their pitch is the same in major and in minor. A melody made up only of these degrees has an indefinite modal colour.
+Among the sounds of a mode there are degrees less definite in colour (I, II, IV, V), since their pitch is the same in major and in minor. A melody made up only of these degrees has an indefinite modal colour.
 
 ```abc
 X:1
@@ -202,7 +202,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"M.3"C E | "m.3"C _E |]
+"б.3"C E | "м.3"C _E |]
 ```
 
 ```abc
@@ -212,7 +212,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"M.6"C A | "m.6"C _A | "M.7"C B | "m.7"C _B |]
+"б.6"C A | "м.6"C _A | "б.7"C B | "м.7"C _B |]
 ```
 
 ## § 102. The idea of the meaning of stability and instability

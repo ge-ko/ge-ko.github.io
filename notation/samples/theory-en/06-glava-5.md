@@ -41,8 +41,8 @@ K:C
 This definition holds for the overwhelming majority of cases. There are, however, chords built on other principles. For example, in Russian folk songs in several parts one sometimes meets a chord built in fourths.
 
 ```abc
-T:A chord built in fourths
 X:1
+T:A chord built in fourths
 M:2/4
 L:1/4
 Q:1/4=76
@@ -291,8 +291,8 @@ K:C
 Since every seventh chord has, besides the prime, three further sounds, seventh chords have three inversions: the **six-five chord** (written 5/6, sometimes 6/5), which has the third of the root chord at the bottom; the **four-three chord** (written 3/4, sometimes 4/3), which has its fifth at the bottom; and the **four-two chord** (written 2, sometimes 4/2 or 2/4), which has its seventh at the bottom.
 
 ```abc
-T:A seventh chord and its inversions
 X:1
+T:A seventh chord and its inversions
 M:4/4
 L:1/4
 Q:1/4=76
@@ -329,8 +329,8 @@ K:C
 To build on a given sound the second inversion, the four-three chord (3/4), the prime is taken a perfect fifth below the given sound. On it too the root dominant seventh is built and inverted into a four-three chord. Let the given sound be G: the prime is C, and the four-three chord sought is G–B flat–C–E.
 
 ```abc
-T:Four-three chord on G
 X:1
+T:Four-three chord on G
 M:4/4
 L:1/4
 Q:1/4=76
@@ -341,8 +341,8 @@ K:C
 Finally, to build on a given sound the four-two chord (2), the prime is taken a minor seventh below the given sound. The root dominant seventh built on it is inverted into a four-two chord. Let the given sound be B flat: the prime is C, and the four-two chord sought is B flat–C–E–G.
 
 ```abc
-T:Four-two chord on B flat
 X:1
+T:Four-two chord on B flat
 M:4/4
 L:1/4
 Q:1/4=76
@@ -409,8 +409,8 @@ K:C
 So may seventh chords with a diminished third, where the distance between the prime and the third is less than a minor third.
 
 ```abc
-T:Seventh chord, diminished third
 X:1
+T:Seventh chord, diminished third
 M:2/4
 L:1/4
 Q:1/4=76
@@ -418,7 +418,7 @@ K:C
 [^G,_B,DF]2 |]
 ```
 
-Here G sharp–B flat is the diminished third: to the ear this chord coincides with a diminished seventh chord, but it is written on different degrees and is therefore analysed differently.
+Here G sharp–B flat is the diminished third: to the ear this chord coincides with the dominant seventh on B flat — D — F — A flat taken with the seventh at the bottom, but it is written on different degrees and is therefore analysed differently.
 
 ## § 57. The use of chords in music
 

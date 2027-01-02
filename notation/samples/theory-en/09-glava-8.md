@@ -36,7 +36,7 @@ K:Am
 A, B, C D | E F G A | A G F E | D C B, A, |]
 ```
 
-Another mark of natural minor is the surrounding from outside by minor seconds of the upper (major) third of the tonic triad (example 186). In A minor the upper major third of the tonic triad is C–E, and the sound C is surrounded by B below and D above:
+Another mark of natural minor is the surrounding from outside by minor seconds of the upper (major) third of the tonic triad (example 186). In A minor that third is C–E: B lies a semitone below it and F a semitone above it:
 
 ```abc
 X:1
@@ -45,10 +45,10 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:Am
-"m.2"B C "m.2"D | [A c e]4 |]
+"м.2"B C "м.2"D | [A c e]4 |]
 ```
 
-The remaining surroundings of the sounds of the tonic triad are major seconds (example 187). In D minor the tonic D is surrounded by C and E, and the fifth A by G and B:
+The remaining surroundings of the sounds of the tonic triad are major seconds (example 187). In D minor the tonic D is surrounded by C and E, and below the fifth A lies G at a whole tone; above it, at a semitone, lies B flat:
 
 ```abc
 X:1
@@ -57,7 +57,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:Dm
-"M.2"C D "M.2"E | "M.2"G A "M.2"B |]
+"б.2"C D "б.2"E | "б.2"G A "б.2"B |]
 ```
 
 The names of the degrees stay the same as in major. For precision it is better to call degree VII the natural ascending leading tone, as distinct from the leading tone of harmonic minor (§ 81), which rises by a semitone.
@@ -65,8 +65,8 @@ The names of the degrees stay the same as in major. For precision it is better t
 In natural minor the direction of the pulls of the degrees that do not belong to the tonic triad is in general the same as in major. The pulls by a semitone are the sharpest: II–III and VI–V.
 
 ```abc
-T:Pulls by semitone
 X:1
+T:Pulls by semitone
 M:2/4
 L:1/4
 Q:1/4=80
@@ -77,8 +77,8 @@ K:Am
 The pulls II–I and VII–I, directed to the chief support of the mode, the tonic, are however expressed clearly enough.
 
 ```abc
-T:Pulls towards the tonic
 X:1
+T:Pulls towards the tonic
 M:2/4
 L:1/4
 Q:1/4=80
@@ -119,8 +119,8 @@ From the definition and the scheme it is clear that minor is, as it were, built 
 The kinship of relative keys is greatly strengthened by the major third their tonic triads share. This major third becomes the lower one in the tonic triad of major if a minor third is added above it. The same major third becomes the upper one in the tonic triad of minor if a minor third is added below it (example 189):
 
 ```abc
-T:A third common to both triads
 X:1
+T:A third common to both triads
 M:4/4
 L:1/4
 Q:1/4=80
@@ -186,7 +186,7 @@ M:2/4
 L:1/4
 Q:1/4=80
 K:Am
-"aug.2"F ^G | A2 |]
+"ув.2"F ^G | A2 |]
 ```
 
 In example 192b this augmented second sounds in the melody of the Russian folk song "More, my sea" from Balakirev's collection; the passage is not reprinted here.

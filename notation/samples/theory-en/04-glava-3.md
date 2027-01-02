@@ -215,8 +215,8 @@ K:C
 If a duration is divided into five parts instead of four, a quintuplet is formed; into six parts instead of four, a sextuplet; into seven parts instead of four, a septuplet.
 
 ```abc
-T:Quintuplet
 X:1
+T:Quintuplet
 M:4/4
 L:1/4
 Q:1/4=80
@@ -225,8 +225,8 @@ K:C
 ```
 
 ```abc
-T:Sextuplet
 X:1
+T:Sextuplet
 M:4/4
 L:1/4
 Q:1/4=80
@@ -235,8 +235,8 @@ K:C
 ```
 
 ```abc
-T:Septuplet
 X:1
+T:Septuplet
 M:4/4
 L:1/4
 Q:1/4=80
@@ -248,7 +248,7 @@ A double triplet (of whose six sounds the first and the fourth are accented) sho
 
 A division into nine parts instead of eight gives a nonuplet, into ten parts instead of eight a decuplet. The division of a dotted duration into two parts instead of three gives a duplet, into four parts instead of three a quadruplet.
 
-The nonuplet and the decuplet cannot be set in this version of ABC: it knows only triplets, quintuplets, sextuplets and septuplets. They remain a description here.
+The nonuplet is set in ABC like any other group: `(9:8:9`. The decuplet and larger groups cannot be set in this version of ABC: it knows groups of no more than nine sounds. They remain a description here.
 
 Other cases of arbitrary division are met with too, giving various replacements of a simpler division: groups of 11, 12, 13, 14 and so on sounds are formed. In every case of arbitrary division the writing of the resulting group is based on the durations of the simplest division that it replaces. Rests may enter any group of irregular division.
 
@@ -393,8 +393,8 @@ CD EF | GA Bc |]
 ```
 
 ```abc
-T:Grouping by beats in 3/4
 X:1
+T:Grouping by beats in 3/4
 M:3/4
 L:1/8
 Q:1/4=88
@@ -566,8 +566,8 @@ Meters in which the number of beats changes throughout a work or a part of it ar
 Such meters may be regularly (periodically) changing, that is with the number of beats changing after equal stretches of time. In such cases the time signature may be designated by two (or three) fractions placed side by side.
 
 ```abc
-T:Changing time signature 2/4 and 3/4
 X:1
+T:Changing time signature 2/4 and 3/4
 M:2/4
 L:1/8
 Q:1/4=88
@@ -598,8 +598,8 @@ C D E F |]
 2. If one syllable of the text falls on several (two or more) sounds, the notes corresponding to them follow the general rules of grouping set out in the preceding sections. All the notes falling on one syllable are covered by one common slur.
 
 ```abc
-T:One syllable to several sounds
 X:1
+T:One syllable to several sounds
 M:2/4
 L:1/8
 Q:1/4=80
@@ -646,8 +646,8 @@ C C2 C | D D2 D |]
 Or the three-beat ones, that is those divisible by three (the relation of the parts being mostly 2:1, much more rarely 1:2).
 
 ```abc
-T:Three-beat syncopation
 X:1
+T:Three-beat syncopation
 M:3/4
 L:1/4
 Q:1/4=80

@@ -7,7 +7,7 @@ Natural major and natural minor contain only diatonic intervals, that is perfect
 | narrower intervals | their inversions | number |
 | --- | --- | --- |
 | P1 | P8 | 7 (all) |
-| m2 | M7 | 5 |
+| m2 | M7 | 2 |
 | M2 | m7 | 5 |
 | m3 | M6 | 4 |
 | M3 | m6 | 3 |
@@ -21,20 +21,20 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"m.2"E F "m.2"B c | "M.2"C D "M.2"F G |]
+"м.2"E F "м.2"B c | "б.2"C D "б.2"F G |]
 ```
 
 ```abc
-T:Tritones in C major
 X:1
+T:Tritones in C major
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"aug.4"F B | "dim.5"B f |]
+"ув.4"F B | "ум.5"B f |]
 ```
 
-To determine in which keys of natural major and minor a given diatonic interval occurs, one can use the circle of fifths. Thus, for example, the third A–C sharp must occur in three pairs of relative keys (there are, according to the table, three major thirds or minor sixths), with no fewer than two sharps (C sharp is the second sharp in order) and no more than four (this interval contains no A sharp, and A sharp is the fifth sharp), namely in D, A and E major and their relative minors.
+To determine in which keys of natural major and minor a given diatonic interval occurs, one can use the circle of fifths. Thus, for example, the third A–C sharp must occur in three pairs of relative keys (there are, according to the table, three major thirds or minor sixths), with no fewer than two sharps (C sharp is the second sharp in order) and no more than four (A in this interval is natural, with no sign, and A sharp is the fifth sharp), namely in D, A and E major and their relative minors.
 
 To build the intervals of a required kind in a given key one can select them. For example, if the major thirds in A flat major are to be found, then, taking the thirds in turn on all the degrees, one selects from them A flat–C, D flat–F and E flat–G.
 
@@ -45,7 +45,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:Ab
-"M.3"A c | "M.3"D F | "M.3"E G |]
+"б.3"A c | "б.3"D F | "б.3"E G |]
 ```
 
 ## § 84. The intervals of harmonic major and minor
@@ -57,47 +57,47 @@ In the harmonic modes, compared with the natural ones, there are new intervals: 
 | narrower intervals | their inversions | number | compared with the natural mode |
 | --- | --- | --- | --- |
 | P1 | P8 | 7 (all) | — |
-| m2 | M7 | 4 | 1 new |
+| m2 | M7 | 3 | 1 new |
 | M2 | m7 | 3 | 1 new |
 | aug. 2 | dim. 7 | 1 | new |
 | m3 | M6 | 4 | 1 new |
 | M3 | m6 | 3 | 1 new |
 | dim. 4 | aug. 5 | 1 | new |
-| P4 | P5 | 6 | 2 new |
+| P4 | P5 | 4 | 2 new |
 | aug. 4 | dim. 5 | 2 | 1 new |
 
 The harmonic modes contain two pairs of mutually inverting chromatic intervals, aug. 2 with dim. 7, and aug. 5 with dim. 4, which are called the **characteristic intervals of the harmonic mode**. To them should be added the second pair of mutually inverting tritones, which the natural modes do not have.
 
 ```abc
-T:Characteristic intervals of A minor
 X:1
+T:Characteristic intervals of A minor
 M:4/4
 L:1/4
 Q:1/4=80
 K:Am
-"aug.2"F ^G | "dim.7"^G f | "aug.5"C ^G | "dim.4"^G c |]
+"ув.2"F ^G | "ум.7"^G f | "ув.5"C ^G | "ум.4"^G c |]
 ```
 
 ```abc
-T:The second tritone of A minor
 X:1
+T:The second tritone of A minor
 M:4/4
 L:1/4
 Q:1/4=80
 K:Am
-"dim.5"^G d | "aug.4"D ^G |]
+"ум.5"^G d | "ув.4"D ^G |]
 ```
 
 To find in a given key the intervals formed in the harmonic mode one should turn to the altered degree from which the required interval is formed upward or downward (in major and in minor in different directions). To determine in which keys of harmonic major and minor a given interval occurs, one should take one of the sounds of the interval first as the lowered degree VI of major and determine the key, then take its other sound as the raised degree VII of minor and likewise determine the key.
 
 ```abc
-T:Aug. 2nd in C harmonic major
 X:1
+T:Aug. 2nd in C harmonic major
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"aug.2"_A B | "dim.7"B _a |]
+"ув.2"_A B | "ум.7"B _a |]
 ```
 
 ## § 85. Stable and unstable intervals
@@ -119,8 +119,8 @@ K:C
 All the other consonances of the mode, which consist of one stable and one unstable sound or of two unstable sounds, are unstable. They resolve in the simplest way into stable intervals by moving the unstable sound into the nearby stable one:
 
 ```abc
-T:Resolution of an unstable sixth
 X:1
+T:Resolution of an unstable sixth
 M:4/4
 L:1/4
 Q:1/4=80
@@ -147,8 +147,8 @@ K:C
 ```
 
 ```abc
-T:Resolution of a seventh
 X:1
+T:Resolution of a seventh
 M:4/4
 L:1/4
 Q:1/4=80
@@ -171,8 +171,8 @@ K:Am
 ```
 
 ```abc
-T:Resolution of dim. 7 in A minor
 X:1
+T:Resolution of dim. 7 in A minor
 M:4/4
 L:1/4
 Q:1/4=80
@@ -193,8 +193,8 @@ K:C
 ```
 
 ```abc
-T:Two-way resolution of dim. 5
 X:1
+T:Two-way resolution of dim. 5
 M:4/4
 L:1/4
 Q:1/4=80
@@ -279,8 +279,8 @@ K:C
 The dominant six-five chord resolves into a complete tonic triad, the dominant four-three chord likewise into a complete tonic triad, and the dominant four-two chord into the sixth chord of the tonic triad.
 
 ```abc
-T:Inversions of the dominant seventh
 X:1
+T:Inversions of the dominant seventh
 M:4/4
 L:1/4
 Q:1/4=80

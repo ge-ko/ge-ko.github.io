@@ -198,7 +198,7 @@ Note that intervals change in this way:
 - they grow larger when the top is raised and when the base is lowered;
 - they grow smaller when the top is lowered and when the base is raised.
 
-Example: build a minor sixth upward from B. A sixth is built, B–G, which gives a major sixth (4 1/2 tones), so the degree G is lowered to obtain 4 tones.
+Example: build a minor sixth upward from B. A sixth is built, B–G, and it contains 4 tones, so it is already minor and no accidental is needed. If the degree G is lowered, the result is 3 1/2 tones, that is a diminished sixth (§ 44).
 
 ```abc
 X:1
@@ -359,7 +359,7 @@ M:4/4
 L:1/4
 Q:1/4=76
 K:C
-[CD] | [CB] | [CF] |]
+[CD] | [CB] | [FB] |]
 ```
 
 An augmented or diminished interval that is enharmonically equal to a consonance is dissonant only in theory. In practice augmented and diminished intervals are usually used in conditions where their dissonance is beyond doubt.

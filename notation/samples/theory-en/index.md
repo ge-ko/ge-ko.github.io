@@ -26,3 +26,4 @@ An edition for the app: the text of the book and the notes in ABC, so that every
 16. [Chapter XIV. Melodic movement. Dynamic shades. Texture. Ornaments](15-glava-14.md)
 17. [Chapter XV. Some information from the field of musical syntax](16-glava-15.md)
 18. [Supplements. Abbreviations in notation. Some musical terms](17-dopolnenia.md)
+19. [Corrections in this edition](18-ispravlenia.md)

@@ -17,7 +17,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"tonic"C "ton.3"E "ton.5"G "tonic"c |]
+"тоника"C "тонич.3"E "тонич.5"G "тоника"c |]
 ```
 
 See example 157a.
@@ -105,25 +105,25 @@ Besides the numeral, each degree of a mode has a special name:
 Most of these names have a harmonic meaning. The tonic, subdominant and dominant are called the **main degrees**, since they serve as the roots of the most important chords (see Chapter IX). The tonic lies in the middle, the dominant a perfect fifth above it and the subdominant a perfect fifth below it:
 
 ```abc
-T:The main degrees
 X:1
+T:The main degrees
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"S"F, "T"C "D"G |]
+"S"F, "T"C "^D"G |]
 ```
 
 The mediant lies between the tonic and the dominant, and the submediant between the tonic and the subdominant:
 
 ```abc
-T:Mediant and submediant
 X:1
+T:Mediant and submediant
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"S"F, "Sm"A, "T"C "M"E "D"G |]
+"S"F, "Sm"A, "T"C "M"E "^D"G |]
 ```
 
 The leading tones are so called because they pull clearly towards the tonic in musical conditions that favour it. The names "ascending" and "descending" rest on the direction of their pull:
@@ -163,8 +163,8 @@ D C | D E | F E | F G |]
 The other two unstable degrees can resolve by a second in one direction only: VI–V and VII–I.
 
 ```abc
-T:Resolution one way
 X:1
+T:Resolution one way
 M:2/4
 L:1/4
 Q:1/4=80
@@ -232,35 +232,35 @@ Key signatures are always of one kind: sharps only, or flats only. Keys are acco
 If in the key of C major, which has no key signature, one takes the dominant, that is the sound G, and counts it as the tonic, then F sharp is needed to form the key of G major:
 
 ```abc
-T:C major
 X:1
+T:C major
 M:4/4
 L:1/4
 Q:1/4=80
 K:C
-"T"C D E F | "D"G A B c |]
+"T"C D E F | "^D"G A B c |]
 ```
 
 ```abc
-T:G major
 X:1
+T:G major
 M:4/4
 L:1/4
 Q:1/4=80
 K:G
-"T"G A B c | "D"d e f g |]
+"T"G A B c | "^D"d e f g |]
 ```
 
 If in turn the dominant of G major, the sound D, is counted as the tonic of D major, then to form that key, besides the F sharp already obtained, C sharp must be introduced:
 
 ```abc
-T:D major
 X:1
+T:D major
 M:4/4
 L:1/4
 Q:1/4=80
 K:D
-"T"D E F G | "D"A B c d |]
+"T"D E F G | "^D"A B c d |]
 ```
 
 Repeating this action five more times gives five more sharp keys, the last of which, C sharp major, has 7 sharps.
@@ -360,8 +360,8 @@ C D E F | G A B c |]
 The system of flat keys, compared with the system of sharp keys, is built the opposite way: to form each following key the subdominant of the previous one is taken:
 
 ```abc
-T:C major
 X:1
+T:C major
 M:4/4
 L:1/4
 Q:1/4=80
@@ -372,8 +372,8 @@ K:C
 In the key of C major the subdominant is taken, that is the sound F, and turned into the tonic of F major. B flat is needed for the correct structure of this key:
 
 ```abc
-T:F major
 X:1
+T:F major
 M:4/4
 L:1/4
 Q:1/4=80
@@ -384,8 +384,8 @@ K:F
 Next the subdominant of F major, the sound B flat, is turned into the tonic of the key of B flat major, into which E flat must be introduced:
 
 ```abc
-T:B flat major
 X:1
+T:B flat major
 M:4/4
 L:1/4
 Q:1/4=80
@@ -546,8 +546,8 @@ In the book these keys are shown only by their key signatures: their scales and 
 | Dis-dur, D sharp major | 9 sharps | Es-dur, 3 flats |
 | Ais-dur, A sharp major | 10 sharps | B-dur, 2 flats |
 | Fes-dur, F flat major | 8 flats | E-dur, 4 sharps |
-| Heses-dur, B flat major | 9 flats | A-dur, 3 sharps |
-| Eses-dur, E flat major | 10 flats | D-dur, 2 sharps |
+| Heses-dur, B double flat major | 9 flats | A-dur, 3 sharps |
+| Eses-dur, E double flat major | 10 flats | D-dur, 2 sharps |
 
 All keys of this kind contain double signs (double sharps and double flats), which appear in the same order as the single ones: single signs F sharp, C sharp, G sharp and so on, B flat, E flat, A flat and so on; double signs F double sharp, C double sharp, G double sharp and so on, B double flat, E double flat, A double flat and so on.
 
@@ -570,7 +570,7 @@ M:4/4
 L:1/4
 Q:1/4=80
 K:C
-C D E F | G _A "aug.2"B c |]
+C D E F | G _A "ув.2"B c |]
 ```
 
 In the book this example is followed by a passage from Schubert's sonata op. 143 for piano, where harmonic major is shown in living music: the lowered sixth degree appears in the melody and in the accompaniment, and then the music returns to natural major and moves off into D minor. The passage is not reprinted here.
